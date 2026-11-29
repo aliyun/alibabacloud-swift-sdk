@@ -28,6 +28,34 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addAuditConversionSourceWithOptions(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: AddAuditConversionSourceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> AddAuditConversionSourceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddAuditConversionSource",
+            "version": "2026-05-20",
+            "protocol": "HTTPS",
+            "pathname": "/agentspace/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(agentSpace)) + "/audit/sources/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(type)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(instanceID)),
+            "method": "PUT",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "none"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddAuditConversionSourceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addAuditConversionSource(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: AddAuditConversionSourceRequest) async throws -> AddAuditConversionSourceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await addAuditConversionSourceWithOptions(agentSpace as! String, type as! String, instanceID as! String, request as! AddAuditConversionSourceRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func addDatasetDataWithOptions(_ agentSpace: String, _ datasetName: String, _ request: AddDatasetDataRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> AddDatasetDataResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -786,6 +814,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.pipeline)) {
             body["pipeline"] = request.pipeline!;
         }
+        if (!TeaUtils.Client.isUnset(request.pipelineKind)) {
+            body["pipelineKind"] = request.pipelineKind ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.pipelineName)) {
             body["pipelineName"] = request.pipelineName ?? "";
         }
@@ -1342,6 +1373,34 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await getAgentSpaceWithOptions(agentSpace as! String, request as! GetAgentSpaceRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAuditConversionSourceWithOptions(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: GetAuditConversionSourceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetAuditConversionSourceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetAuditConversionSource",
+            "version": "2026-05-20",
+            "protocol": "HTTPS",
+            "pathname": "/agentspace/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(agentSpace)) + "/audit/sources/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(type)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(instanceID)),
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetAuditConversionSourceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAuditConversionSource(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: GetAuditConversionSourceRequest) async throws -> GetAuditConversionSourceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getAuditConversionSourceWithOptions(agentSpace as! String, type as! String, instanceID as! String, request as! GetAuditConversionSourceRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -2415,6 +2474,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.nextToken)) {
             query["nextToken"] = request.nextToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.pipelineKind)) {
+            query["pipelineKind"] = request.pipelineKind ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.pipelineName)) {
             query["pipelineName"] = request.pipelineName ?? "";
         }
@@ -2576,6 +2638,34 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await previewPipelineWithOptions(agentSpace as! String, request as! PreviewPipelineRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeAuditConversionSourceWithOptions(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: RemoveAuditConversionSourceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveAuditConversionSourceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RemoveAuditConversionSource",
+            "version": "2026-05-20",
+            "protocol": "HTTPS",
+            "pathname": "/agentspace/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(agentSpace)) + "/audit/sources/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(type)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(instanceID)),
+            "method": "DELETE",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "none"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RemoveAuditConversionSourceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeAuditConversionSource(_ agentSpace: String, _ type: String, _ instanceID: String, _ request: RemoveAuditConversionSourceRequest) async throws -> RemoveAuditConversionSourceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await removeAuditConversionSourceWithOptions(agentSpace as! String, type as! String, instanceID as! String, request as! RemoveAuditConversionSourceRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
