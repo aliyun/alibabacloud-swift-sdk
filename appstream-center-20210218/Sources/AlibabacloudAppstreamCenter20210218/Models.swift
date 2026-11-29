@@ -49,6 +49,8 @@ public class CreateThirdAppAccessTokenRequest : Tea.TeaModel {
 
     public var businessChannel: String?
 
+    public var endUserId: String?
+
     public var expiration: Int32?
 
     public var resource: CreateThirdAppAccessTokenRequest.Resource?
@@ -74,6 +76,9 @@ public class CreateThirdAppAccessTokenRequest : Tea.TeaModel {
         if self.businessChannel != nil {
             map["BusinessChannel"] = self.businessChannel!
         }
+        if self.endUserId != nil {
+            map["EndUserId"] = self.endUserId!
+        }
         if self.expiration != nil {
             map["Expiration"] = self.expiration!
         }
@@ -91,6 +96,9 @@ public class CreateThirdAppAccessTokenRequest : Tea.TeaModel {
         if let value = dict["BusinessChannel"] as? String {
             self.businessChannel = value
         }
+        if let value = dict["EndUserId"] as? String {
+            self.endUserId = value
+        }
         if let value = dict["Expiration"] as? Int32 {
             self.expiration = value
         }
@@ -106,6 +114,8 @@ public class CreateThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
     public var authorizerId: String?
 
     public var businessChannel: String?
+
+    public var endUserId: String?
 
     public var expiration: Int32?
 
@@ -131,6 +141,9 @@ public class CreateThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
         if self.businessChannel != nil {
             map["BusinessChannel"] = self.businessChannel!
         }
+        if self.endUserId != nil {
+            map["EndUserId"] = self.endUserId!
+        }
         if self.expiration != nil {
             map["Expiration"] = self.expiration!
         }
@@ -147,6 +160,9 @@ public class CreateThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["BusinessChannel"] as? String {
             self.businessChannel = value
+        }
+        if let value = dict["EndUserId"] as? String {
+            self.endUserId = value
         }
         if let value = dict["Expiration"] as? Int32 {
             self.expiration = value
@@ -658,6 +674,8 @@ public class GetLatestThirdAppAccessTokenRequest : Tea.TeaModel {
 
     public var businessChannel: String?
 
+    public var endUserId: String?
+
     public var resource: GetLatestThirdAppAccessTokenRequest.Resource?
 
     public override init() {
@@ -681,6 +699,9 @@ public class GetLatestThirdAppAccessTokenRequest : Tea.TeaModel {
         if self.businessChannel != nil {
             map["BusinessChannel"] = self.businessChannel!
         }
+        if self.endUserId != nil {
+            map["EndUserId"] = self.endUserId!
+        }
         if self.resource != nil {
             map["Resource"] = self.resource?.toMap()
         }
@@ -695,6 +716,9 @@ public class GetLatestThirdAppAccessTokenRequest : Tea.TeaModel {
         if let value = dict["BusinessChannel"] as? String {
             self.businessChannel = value
         }
+        if let value = dict["EndUserId"] as? String {
+            self.endUserId = value
+        }
         if let value = dict["Resource"] as? [String: Any?] {
             var model = GetLatestThirdAppAccessTokenRequest.Resource()
             model.fromMap(value)
@@ -707,6 +731,8 @@ public class GetLatestThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
     public var authorizerId: String?
 
     public var businessChannel: String?
+
+    public var endUserId: String?
 
     public var resourceShrink: String?
 
@@ -730,6 +756,9 @@ public class GetLatestThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
         if self.businessChannel != nil {
             map["BusinessChannel"] = self.businessChannel!
         }
+        if self.endUserId != nil {
+            map["EndUserId"] = self.endUserId!
+        }
         if self.resourceShrink != nil {
             map["Resource"] = self.resourceShrink!
         }
@@ -743,6 +772,9 @@ public class GetLatestThirdAppAccessTokenShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["BusinessChannel"] as? String {
             self.businessChannel = value
+        }
+        if let value = dict["EndUserId"] as? String {
+            self.endUserId = value
         }
         if let value = dict["Resource"] as? String {
             self.resourceShrink = value

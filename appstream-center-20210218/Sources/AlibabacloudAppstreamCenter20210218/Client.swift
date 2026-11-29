@@ -42,6 +42,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.businessChannel)) {
             body["BusinessChannel"] = request.businessChannel ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.endUserId)) {
+            body["EndUserId"] = request.endUserId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.expiration)) {
             body["Expiration"] = request.expiration!;
         }
@@ -180,6 +183,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.businessChannel)) {
             body["BusinessChannel"] = request.businessChannel ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.endUserId)) {
+            body["EndUserId"] = request.endUserId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.resourceShrink)) {
             body["Resource"] = request.resourceShrink ?? "";
