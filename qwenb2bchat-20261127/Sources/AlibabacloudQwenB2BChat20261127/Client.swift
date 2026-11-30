@@ -30,6 +30,16 @@ open class Client : AlibabacloudOpenApi.Client {
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func chatWithOptions(_ request: ChatRequest, _ headers: ChatHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> ChatResponse {
         try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.communication)) {
+            body["communication"] = request.communication!;
+        }
+        if (!TeaUtils.Client.isUnset(request.data)) {
+            body["data"] = request.data!;
+        }
+        if (!TeaUtils.Client.isUnset(request.params)) {
+            body["params"] = request.params!;
+        }
         var realHeaders: [String: String] = [:]
         if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders ?? [:]
@@ -59,7 +69,8 @@ open class Client : AlibabacloudOpenApi.Client {
             realHeaders["X-Request-Id"] = TeaUtils.Client.toJSONString(headers.xRequestId);
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "headers": realHeaders as! [String: String]
+            "headers": realHeaders as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "Chat",
@@ -81,6 +92,64 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: ChatHeaders = ChatHeaders([:])
         return try await chatWithOptions(request as! ChatRequest, headers as! ChatHeaders, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func manageAgentEntitlementsWithOptions(_ request: ManageAgentEntitlementsRequest, _ headers: ManageAgentEntitlementsHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> ManageAgentEntitlementsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.action)) {
+            body["action"] = request.action ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.edition)) {
+            body["edition"] = request.edition ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.operationId)) {
+            body["operationId"] = request.operationId ?? "";
+        }
+        var realHeaders: [String: String] = [:]
+        if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders ?? [:]
+        }
+        if (!TeaUtils.Client.isUnset(headers.xGWAccess)) {
+            realHeaders["X-GW-Access"] = TeaUtils.Client.toJSONString(headers.xGWAccess);
+        }
+        if (!TeaUtils.Client.isUnset(headers.xGWNonce)) {
+            realHeaders["X-GW-Nonce"] = TeaUtils.Client.toJSONString(headers.xGWNonce);
+        }
+        if (!TeaUtils.Client.isUnset(headers.xGWSignature)) {
+            realHeaders["X-GW-Signature"] = TeaUtils.Client.toJSONString(headers.xGWSignature);
+        }
+        if (!TeaUtils.Client.isUnset(headers.xGWTimestamp)) {
+            realHeaders["X-GW-Timestamp"] = TeaUtils.Client.toJSONString(headers.xGWTimestamp);
+        }
+        if (!TeaUtils.Client.isUnset(headers.xRequestId)) {
+            realHeaders["X-Request-Id"] = TeaUtils.Client.toJSONString(headers.xRequestId);
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": realHeaders as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ManageAgentEntitlements",
+            "version": "2026-11-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/api/agent/entitlements",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ManageAgentEntitlementsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func manageAgentEntitlements(_ request: ManageAgentEntitlementsRequest) async throws -> ManageAgentEntitlementsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: ManageAgentEntitlementsHeaders = ManageAgentEntitlementsHeaders([:])
+        return try await manageAgentEntitlementsWithOptions(request as! ManageAgentEntitlementsRequest, headers as! ManageAgentEntitlementsHeaders, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
