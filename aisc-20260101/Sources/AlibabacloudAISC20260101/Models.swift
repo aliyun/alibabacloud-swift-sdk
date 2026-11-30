@@ -3013,7 +3013,11 @@ public class ListScanTasksByTargetResponse : Tea.TeaModel {
 public class ListSubTasksRequest : Tea.TeaModel {
     public var currentPage: Int32?
 
+    public var onlyRunning: Bool?
+
     public var pageSize: Int32?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var rootTaskId: String?
 
@@ -3036,8 +3040,14 @@ public class ListSubTasksRequest : Tea.TeaModel {
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
+        if self.onlyRunning != nil {
+            map["OnlyRunning"] = self.onlyRunning!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.rootTaskId != nil {
             map["RootTaskId"] = self.rootTaskId!
@@ -3053,8 +3063,14 @@ public class ListSubTasksRequest : Tea.TeaModel {
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
         }
+        if let value = dict["OnlyRunning"] as? Bool {
+            self.onlyRunning = value
+        }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RootTaskId"] as? String {
             self.rootTaskId = value
@@ -3068,6 +3084,483 @@ public class ListSubTasksRequest : Tea.TeaModel {
 public class ListSubTasksResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class TaskResultMessage : Tea.TeaModel {
+            public class FullCheckResult : Tea.TeaModel {
+                public class AssetScan : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class HealthCheck : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class McpCheck : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class MemoryCheck : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class SessionCheck : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class SkillCheck : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public class VulScan : Tea.TeaModel {
+                    public var message: String?
+
+                    public var percent: Int32?
+
+                    public var status: String?
+
+                    public var strategyId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.message != nil {
+                            map["Message"] = self.message!
+                        }
+                        if self.percent != nil {
+                            map["Percent"] = self.percent!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.strategyId != nil {
+                            map["StrategyId"] = self.strategyId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Message"] as? String {
+                            self.message = value
+                        }
+                        if let value = dict["Percent"] as? Int32 {
+                            self.percent = value
+                        }
+                        if let value = dict["Status"] as? String {
+                            self.status = value
+                        }
+                        if let value = dict["StrategyId"] as? Int64 {
+                            self.strategyId = value
+                        }
+                    }
+                }
+                public var assetScan: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.AssetScan?
+
+                public var healthCheck: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.HealthCheck?
+
+                public var mcpCheck: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.McpCheck?
+
+                public var memoryCheck: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.MemoryCheck?
+
+                public var sessionCheck: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.SessionCheck?
+
+                public var skillCheck: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.SkillCheck?
+
+                public var vulScan: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.VulScan?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.assetScan?.validate()
+                    try self.healthCheck?.validate()
+                    try self.mcpCheck?.validate()
+                    try self.memoryCheck?.validate()
+                    try self.sessionCheck?.validate()
+                    try self.skillCheck?.validate()
+                    try self.vulScan?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.assetScan != nil {
+                        map["AssetScan"] = self.assetScan?.toMap()
+                    }
+                    if self.healthCheck != nil {
+                        map["HealthCheck"] = self.healthCheck?.toMap()
+                    }
+                    if self.mcpCheck != nil {
+                        map["McpCheck"] = self.mcpCheck?.toMap()
+                    }
+                    if self.memoryCheck != nil {
+                        map["MemoryCheck"] = self.memoryCheck?.toMap()
+                    }
+                    if self.sessionCheck != nil {
+                        map["SessionCheck"] = self.sessionCheck?.toMap()
+                    }
+                    if self.skillCheck != nil {
+                        map["SkillCheck"] = self.skillCheck?.toMap()
+                    }
+                    if self.vulScan != nil {
+                        map["VulScan"] = self.vulScan?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AssetScan"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.AssetScan()
+                        model.fromMap(value)
+                        self.assetScan = model
+                    }
+                    if let value = dict["HealthCheck"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.HealthCheck()
+                        model.fromMap(value)
+                        self.healthCheck = model
+                    }
+                    if let value = dict["McpCheck"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.McpCheck()
+                        model.fromMap(value)
+                        self.mcpCheck = model
+                    }
+                    if let value = dict["MemoryCheck"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.MemoryCheck()
+                        model.fromMap(value)
+                        self.memoryCheck = model
+                    }
+                    if let value = dict["SessionCheck"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.SessionCheck()
+                        model.fromMap(value)
+                        self.sessionCheck = model
+                    }
+                    if let value = dict["SkillCheck"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.SkillCheck()
+                        model.fromMap(value)
+                        self.skillCheck = model
+                    }
+                    if let value = dict["VulScan"] as? [String: Any?] {
+                        var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult.VulScan()
+                        model.fromMap(value)
+                        self.vulScan = model
+                    }
+                }
+            }
             public class SkillCheckResult : Tea.TeaModel {
                 public class RiskInfo : Tea.TeaModel {
                     public class Ext : Tea.TeaModel {
@@ -3595,7 +4088,15 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
                         }
                     }
                 }
+                public var enReportUrl: String?
+
+                public var enRiskName: String?
+
                 public var riskInfo: [ListSubTasksResponseBody.Data.TaskResultMessage.SkillCheckResult.RiskInfo]?
+
+                public var score: Int32?
+
+                public var zhReportUrl: String?
 
                 public override init() {
                     super.init()
@@ -3611,6 +4112,12 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.enReportUrl != nil {
+                        map["EnReportUrl"] = self.enReportUrl!
+                    }
+                    if self.enRiskName != nil {
+                        map["EnRiskName"] = self.enRiskName!
+                    }
                     if self.riskInfo != nil {
                         var tmp : [Any] = []
                         for k in self.riskInfo! {
@@ -3618,11 +4125,23 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
                         }
                         map["RiskInfo"] = tmp
                     }
+                    if self.score != nil {
+                        map["Score"] = self.score!
+                    }
+                    if self.zhReportUrl != nil {
+                        map["ZhReportUrl"] = self.zhReportUrl!
+                    }
                     return map
                 }
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["EnReportUrl"] as? String {
+                        self.enReportUrl = value
+                    }
+                    if let value = dict["EnRiskName"] as? String {
+                        self.enRiskName = value
+                    }
                     if let value = dict["RiskInfo"] as? [Any?] {
                         var tmp : [ListSubTasksResponseBody.Data.TaskResultMessage.SkillCheckResult.RiskInfo] = []
                         for v in value {
@@ -3636,8 +4155,16 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
                         }
                         self.riskInfo = tmp
                     }
+                    if let value = dict["Score"] as? Int32 {
+                        self.score = value
+                    }
+                    if let value = dict["ZhReportUrl"] as? String {
+                        self.zhReportUrl = value
+                    }
                 }
             }
+            public var fullCheckResult: ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult?
+
             public var skillCheckResult: ListSubTasksResponseBody.Data.TaskResultMessage.SkillCheckResult?
 
             public override init() {
@@ -3650,11 +4177,15 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.fullCheckResult?.validate()
                 try self.skillCheckResult?.validate()
             }
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.fullCheckResult != nil {
+                    map["FullCheckResult"] = self.fullCheckResult?.toMap()
+                }
                 if self.skillCheckResult != nil {
                     map["SkillCheckResult"] = self.skillCheckResult?.toMap()
                 }
@@ -3663,6 +4194,11 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["FullCheckResult"] as? [String: Any?] {
+                    var model = ListSubTasksResponseBody.Data.TaskResultMessage.FullCheckResult()
+                    model.fromMap(value)
+                    self.fullCheckResult = model
+                }
                 if let value = dict["SkillCheckResult"] as? [String: Any?] {
                     var model = ListSubTasksResponseBody.Data.TaskResultMessage.SkillCheckResult()
                     model.fromMap(value)
@@ -3670,7 +4206,13 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentName: String?
+
         public var fileHash: String?
+
+        public var gmtTaskFinished: Int64?
+
+        public var gmtTaskStart: Int64?
 
         public var id: Int64?
 
@@ -3695,8 +4237,17 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentName != nil {
+                map["AgentName"] = self.agentName!
+            }
             if self.fileHash != nil {
                 map["FileHash"] = self.fileHash!
+            }
+            if self.gmtTaskFinished != nil {
+                map["GmtTaskFinished"] = self.gmtTaskFinished!
+            }
+            if self.gmtTaskStart != nil {
+                map["GmtTaskStart"] = self.gmtTaskStart!
             }
             if self.id != nil {
                 map["Id"] = self.id!
@@ -3715,8 +4266,17 @@ public class ListSubTasksResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentName"] as? String {
+                self.agentName = value
+            }
             if let value = dict["FileHash"] as? String {
                 self.fileHash = value
+            }
+            if let value = dict["GmtTaskFinished"] as? Int64 {
+                self.gmtTaskFinished = value
+            }
+            if let value = dict["GmtTaskStart"] as? Int64 {
+                self.gmtTaskStart = value
             }
             if let value = dict["Id"] as? Int64 {
                 self.id = value
