@@ -30,6 +30,16 @@ open class Client : AlibabacloudOpenApi.Client {
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func chatWithOptions(_ request: ChatRequest, _ headers: ChatHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> ChatResponse {
         try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.communication)) {
+            body["communication"] = request.communication!;
+        }
+        if (!TeaUtils.Client.isUnset(request.data)) {
+            body["data"] = request.data!;
+        }
+        if (!TeaUtils.Client.isUnset(request.params)) {
+            body["params"] = request.params!;
+        }
         var realHeaders: [String: String] = [:]
         if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders ?? [:]
@@ -59,7 +69,8 @@ open class Client : AlibabacloudOpenApi.Client {
             realHeaders["X-Request-Id"] = TeaUtils.Client.toJSONString(headers.xRequestId);
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "headers": realHeaders as! [String: String]
+            "headers": realHeaders as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "Chat",
