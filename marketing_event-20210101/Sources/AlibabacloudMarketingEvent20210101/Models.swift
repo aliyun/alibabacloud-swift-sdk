@@ -2825,6 +2825,8 @@ public class QueryAllActivityInfoResponseBody : Tea.TeaModel {
 
         public var companyName: String?
 
+        public var customerLabels: [String]?
+
         public var customerName: String?
 
         public var email: String?
@@ -2862,6 +2864,9 @@ public class QueryAllActivityInfoResponseBody : Tea.TeaModel {
             if self.companyName != nil {
                 map["CompanyName"] = self.companyName!
             }
+            if self.customerLabels != nil {
+                map["CustomerLabels"] = self.customerLabels!
+            }
             if self.customerName != nil {
                 map["CustomerName"] = self.customerName!
             }
@@ -2896,6 +2901,9 @@ public class QueryAllActivityInfoResponseBody : Tea.TeaModel {
             }
             if let value = dict["CompanyName"] as? String {
                 self.companyName = value
+            }
+            if let value = dict["CustomerLabels"] as? [String] {
+                self.customerLabels = value
             }
             if let value = dict["CustomerName"] as? String {
                 self.customerName = value
