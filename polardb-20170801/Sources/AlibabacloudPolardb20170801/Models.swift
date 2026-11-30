@@ -7049,6 +7049,8 @@ public class CreateAccountRequest : Tea.TeaModel {
 
     public var DBName: String?
 
+    public var dryRun: Bool?
+
     public var nodeType: String?
 
     public var ownerAccount: String?
@@ -7099,6 +7101,9 @@ public class CreateAccountRequest : Tea.TeaModel {
         if self.DBName != nil {
             map["DBName"] = self.DBName!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.nodeType != nil {
             map["NodeType"] = self.nodeType!
         }
@@ -7145,6 +7150,9 @@ public class CreateAccountRequest : Tea.TeaModel {
         }
         if let value = dict["DBName"] as? String {
             self.DBName = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NodeType"] as? String {
             self.nodeType = value
@@ -10897,6 +10905,8 @@ public class CreateBackupRequest : Tea.TeaModel {
 
     public var DBClusterId: String?
 
+    public var dryRun: Bool?
+
     public var ownerAccount: String?
 
     public var ownerId: Int64?
@@ -10928,6 +10938,9 @@ public class CreateBackupRequest : Tea.TeaModel {
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
         }
@@ -10953,6 +10966,9 @@ public class CreateBackupRequest : Tea.TeaModel {
         }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -15589,6 +15605,8 @@ public class CreateDatabaseRequest : Tea.TeaModel {
 
     public var characterSetName: String?
 
+    public var clientToken: String?
+
     public var collate: String?
 
     public var ctype: String?
@@ -15598,6 +15616,8 @@ public class CreateDatabaseRequest : Tea.TeaModel {
     public var DBDescription: String?
 
     public var DBName: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -15630,6 +15650,9 @@ public class CreateDatabaseRequest : Tea.TeaModel {
         if self.characterSetName != nil {
             map["CharacterSetName"] = self.characterSetName!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.collate != nil {
             map["Collate"] = self.collate!
         }
@@ -15644,6 +15667,9 @@ public class CreateDatabaseRequest : Tea.TeaModel {
         }
         if self.DBName != nil {
             map["DBName"] = self.DBName!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -15671,6 +15697,9 @@ public class CreateDatabaseRequest : Tea.TeaModel {
         if let value = dict["CharacterSetName"] as? String {
             self.characterSetName = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["Collate"] as? String {
             self.collate = value
         }
@@ -15685,6 +15714,9 @@ public class CreateDatabaseRequest : Tea.TeaModel {
         }
         if let value = dict["DBName"] as? String {
             self.DBName = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -17481,6 +17513,8 @@ public class CreateKBSyncLinkRequest : Tea.TeaModel {
 
     public var sheetMcpEndpoint: String?
 
+    public var sourceConfig: String?
+
     public var sourceDeleteSyncEnabled: Bool?
 
     public var sourceDir: String?
@@ -17550,6 +17584,9 @@ public class CreateKBSyncLinkRequest : Tea.TeaModel {
         if self.sheetMcpEndpoint != nil {
             map["SheetMcpEndpoint"] = self.sheetMcpEndpoint!
         }
+        if self.sourceConfig != nil {
+            map["SourceConfig"] = self.sourceConfig!
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
         }
@@ -17617,6 +17654,9 @@ public class CreateKBSyncLinkRequest : Tea.TeaModel {
         }
         if let value = dict["SheetMcpEndpoint"] as? String {
             self.sheetMcpEndpoint = value
+        }
+        if let value = dict["SourceConfig"] as? String {
+            self.sourceConfig = value
         }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
@@ -26307,9 +26347,13 @@ public class DeleteCostRuleResponse : Tea.TeaModel {
 public class DeleteDBClusterRequest : Tea.TeaModel {
     public var backupRetentionPolicyOnClusterDeletion: String?
 
+    public var clientToken: String?
+
     public var cloudProvider: String?
 
     public var DBClusterId: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -26336,11 +26380,17 @@ public class DeleteDBClusterRequest : Tea.TeaModel {
         if self.backupRetentionPolicyOnClusterDeletion != nil {
             map["BackupRetentionPolicyOnClusterDeletion"] = self.backupRetentionPolicyOnClusterDeletion!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.cloudProvider != nil {
             map["CloudProvider"] = self.cloudProvider!
         }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -26362,11 +26412,17 @@ public class DeleteDBClusterRequest : Tea.TeaModel {
         if let value = dict["BackupRetentionPolicyOnClusterDeletion"] as? String {
             self.backupRetentionPolicyOnClusterDeletion = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["CloudProvider"] as? String {
             self.cloudProvider = value
         }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -27401,9 +27457,13 @@ public class DeleteDataProcessJobTemplateResponse : Tea.TeaModel {
 }
 
 public class DeleteDatabaseRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var DBName: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -27427,11 +27487,17 @@ public class DeleteDatabaseRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
         if self.DBName != nil {
             map["DBName"] = self.DBName!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -27450,11 +27516,17 @@ public class DeleteDatabaseRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
         if let value = dict["DBName"] as? String {
             self.DBName = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -84756,9 +84828,13 @@ public class DescribeKBSyncLinkAttributeResponseBody : Tea.TeaModel {
 
     public var selectionRules: String?
 
+    public var sourceConfig: String?
+
     public var sourceDeleteSyncEnabled: Bool?
 
     public var sourceDir: String?
+
+    public var sourceType: String?
 
     public var syncIntervalMinutes: Int32?
 
@@ -84809,11 +84885,17 @@ public class DescribeKBSyncLinkAttributeResponseBody : Tea.TeaModel {
         if self.selectionRules != nil {
             map["SelectionRules"] = self.selectionRules!
         }
+        if self.sourceConfig != nil {
+            map["SourceConfig"] = self.sourceConfig!
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
         }
         if self.sourceDir != nil {
             map["SourceDir"] = self.sourceDir!
+        }
+        if self.sourceType != nil {
+            map["SourceType"] = self.sourceType!
         }
         if self.syncIntervalMinutes != nil {
             map["SyncIntervalMinutes"] = self.syncIntervalMinutes!
@@ -84858,11 +84940,17 @@ public class DescribeKBSyncLinkAttributeResponseBody : Tea.TeaModel {
         if let value = dict["SelectionRules"] as? String {
             self.selectionRules = value
         }
+        if let value = dict["SourceConfig"] as? String {
+            self.sourceConfig = value
+        }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
         }
         if let value = dict["SourceDir"] as? String {
             self.sourceDir = value
+        }
+        if let value = dict["SourceType"] as? String {
+            self.sourceType = value
         }
         if let value = dict["SyncIntervalMinutes"] as? Int32 {
             self.syncIntervalMinutes = value
@@ -85002,6 +85090,8 @@ public class DescribeKBSyncLinksResponseBody : Tea.TeaModel {
 
         public var sourceDir: String?
 
+        public var sourceType: String?
+
         public var syncIntervalMinutes: Int32?
 
         public var syncStatus: String?
@@ -85041,6 +85131,9 @@ public class DescribeKBSyncLinksResponseBody : Tea.TeaModel {
             if self.sourceDir != nil {
                 map["SourceDir"] = self.sourceDir!
             }
+            if self.sourceType != nil {
+                map["SourceType"] = self.sourceType!
+            }
             if self.syncIntervalMinutes != nil {
                 map["SyncIntervalMinutes"] = self.syncIntervalMinutes!
             }
@@ -85072,6 +85165,9 @@ public class DescribeKBSyncLinksResponseBody : Tea.TeaModel {
             }
             if let value = dict["SourceDir"] as? String {
                 self.sourceDir = value
+            }
+            if let value = dict["SourceType"] as? String {
+                self.sourceType = value
             }
             if let value = dict["SyncIntervalMinutes"] as? Int32 {
                 self.syncIntervalMinutes = value
@@ -106162,6 +106258,190 @@ public class DescribeSearchParametersResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeSearchServerlessConfRequest : Tea.TeaModel {
+    public var DBClusterId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+    }
+}
+
+public class DescribeSearchServerlessConfResponseBody : Tea.TeaModel {
+    public var DBClusterId: String?
+
+    public var DBSearchClusterId: String?
+
+    public var requestId: String?
+
+    public var scaleMax: String?
+
+    public var scaleMin: String?
+
+    public var serverlessRuleCpuEnlargeThreshold: Int32?
+
+    public var serverlessRuleCpuShrinkThreshold: Int32?
+
+    public var serverlessRuleMode: String?
+
+    public var switchs: String?
+
+    public var traditionalScaleMaxThreshold: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.DBSearchClusterId != nil {
+            map["DBSearchClusterId"] = self.DBSearchClusterId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.scaleMax != nil {
+            map["ScaleMax"] = self.scaleMax!
+        }
+        if self.scaleMin != nil {
+            map["ScaleMin"] = self.scaleMin!
+        }
+        if self.serverlessRuleCpuEnlargeThreshold != nil {
+            map["ServerlessRuleCpuEnlargeThreshold"] = self.serverlessRuleCpuEnlargeThreshold!
+        }
+        if self.serverlessRuleCpuShrinkThreshold != nil {
+            map["ServerlessRuleCpuShrinkThreshold"] = self.serverlessRuleCpuShrinkThreshold!
+        }
+        if self.serverlessRuleMode != nil {
+            map["ServerlessRuleMode"] = self.serverlessRuleMode!
+        }
+        if self.switchs != nil {
+            map["Switchs"] = self.switchs!
+        }
+        if self.traditionalScaleMaxThreshold != nil {
+            map["TraditionalScaleMaxThreshold"] = self.traditionalScaleMaxThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+        if let value = dict["DBSearchClusterId"] as? String {
+            self.DBSearchClusterId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["ScaleMax"] as? String {
+            self.scaleMax = value
+        }
+        if let value = dict["ScaleMin"] as? String {
+            self.scaleMin = value
+        }
+        if let value = dict["ServerlessRuleCpuEnlargeThreshold"] as? Int32 {
+            self.serverlessRuleCpuEnlargeThreshold = value
+        }
+        if let value = dict["ServerlessRuleCpuShrinkThreshold"] as? Int32 {
+            self.serverlessRuleCpuShrinkThreshold = value
+        }
+        if let value = dict["ServerlessRuleMode"] as? String {
+            self.serverlessRuleMode = value
+        }
+        if let value = dict["Switchs"] as? String {
+            self.switchs = value
+        }
+        if let value = dict["TraditionalScaleMaxThreshold"] as? String {
+            self.traditionalScaleMaxThreshold = value
+        }
+    }
+}
+
+public class DescribeSearchServerlessConfResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeSearchServerlessConfResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeSearchServerlessConfResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeSharedBackupsRequest : Tea.TeaModel {
     public var backupId: String?
 
@@ -111469,6 +111749,118 @@ public class DisablePolarClawPluginResponse : Tea.TeaModel {
     }
 }
 
+public class DisableSearchServerlessRequest : Tea.TeaModel {
+    public var DBClusterId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+    }
+}
+
+public class DisableSearchServerlessResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DisableSearchServerlessResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DisableSearchServerlessResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DisableSearchServerlessResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class EnableAIDBClusterDatasetServiceRequest : Tea.TeaModel {
     public var DBClusterId: String?
 
@@ -113221,6 +113613,158 @@ public class EnableSQLRateLimitingRulesResponse : Tea.TeaModel {
     }
 }
 
+public class EnableSearchServerlessRequest : Tea.TeaModel {
+    public var DBClusterId: String?
+
+    public var scaleMax: String?
+
+    public var scaleMin: String?
+
+    public var serverlessRuleCpuEnlargeThreshold: Int32?
+
+    public var serverlessRuleCpuShrinkThreshold: Int32?
+
+    public var serverlessRuleMode: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.scaleMax != nil {
+            map["ScaleMax"] = self.scaleMax!
+        }
+        if self.scaleMin != nil {
+            map["ScaleMin"] = self.scaleMin!
+        }
+        if self.serverlessRuleCpuEnlargeThreshold != nil {
+            map["ServerlessRuleCpuEnlargeThreshold"] = self.serverlessRuleCpuEnlargeThreshold!
+        }
+        if self.serverlessRuleCpuShrinkThreshold != nil {
+            map["ServerlessRuleCpuShrinkThreshold"] = self.serverlessRuleCpuShrinkThreshold!
+        }
+        if self.serverlessRuleMode != nil {
+            map["ServerlessRuleMode"] = self.serverlessRuleMode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+        if let value = dict["ScaleMax"] as? String {
+            self.scaleMax = value
+        }
+        if let value = dict["ScaleMin"] as? String {
+            self.scaleMin = value
+        }
+        if let value = dict["ServerlessRuleCpuEnlargeThreshold"] as? Int32 {
+            self.serverlessRuleCpuEnlargeThreshold = value
+        }
+        if let value = dict["ServerlessRuleCpuShrinkThreshold"] as? Int32 {
+            self.serverlessRuleCpuShrinkThreshold = value
+        }
+        if let value = dict["ServerlessRuleMode"] as? String {
+            self.serverlessRuleMode = value
+        }
+    }
+}
+
+public class EnableSearchServerlessResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class EnableSearchServerlessResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EnableSearchServerlessResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EnableSearchServerlessResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class EvaluateRegionResourceRequest : Tea.TeaModel {
     public var DBInstanceConnType: String?
 
@@ -114938,9 +115482,13 @@ public class GrantAccountPrivilegeRequest : Tea.TeaModel {
 
     public var accountPrivilege: String?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var DBName: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -114970,11 +115518,17 @@ public class GrantAccountPrivilegeRequest : Tea.TeaModel {
         if self.accountPrivilege != nil {
             map["AccountPrivilege"] = self.accountPrivilege!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
         if self.DBName != nil {
             map["DBName"] = self.DBName!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -114999,11 +115553,17 @@ public class GrantAccountPrivilegeRequest : Tea.TeaModel {
         if let value = dict["AccountPrivilege"] as? String {
             self.accountPrivilege = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
         if let value = dict["DBName"] as? String {
             self.DBName = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -118969,7 +119529,11 @@ public class ModifyAccountLockStateResponse : Tea.TeaModel {
 public class ModifyAccountPasswordRequest : Tea.TeaModel {
     public var accountName: String?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
+
+    public var dryRun: Bool?
 
     public var newAccountPassword: String?
 
@@ -119000,8 +119564,14 @@ public class ModifyAccountPasswordRequest : Tea.TeaModel {
         if self.accountName != nil {
             map["AccountName"] = self.accountName!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.newAccountPassword != nil {
             map["NewAccountPassword"] = self.newAccountPassword!
@@ -119029,8 +119599,14 @@ public class ModifyAccountPasswordRequest : Tea.TeaModel {
         if let value = dict["AccountName"] as? String {
             self.accountName = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NewAccountPassword"] as? String {
             self.newAccountPassword = value
@@ -121695,6 +122271,8 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
 
     public var backupRetentionPolicyOnClusterDeletion: String?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var dataLevel1BackupFrequency: String?
@@ -121712,6 +122290,8 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
     public var dataLevel2BackupPeriod: String?
 
     public var dataLevel2BackupRetentionPeriod: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -121755,6 +122335,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if self.backupRetentionPolicyOnClusterDeletion != nil {
             map["BackupRetentionPolicyOnClusterDeletion"] = self.backupRetentionPolicyOnClusterDeletion!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
@@ -121781,6 +122364,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         }
         if self.dataLevel2BackupRetentionPeriod != nil {
             map["DataLevel2BackupRetentionPeriod"] = self.dataLevel2BackupRetentionPeriod!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -121827,6 +122413,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if let value = dict["BackupRetentionPolicyOnClusterDeletion"] as? String {
             self.backupRetentionPolicyOnClusterDeletion = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
@@ -121853,6 +122442,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["DataLevel2BackupRetentionPeriod"] as? String {
             self.dataLevel2BackupRetentionPeriod = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -121884,6 +122476,8 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
 
     public var backupRetentionPolicyOnClusterDeletion: String?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var dataLevel1BackupFrequency: String?
@@ -121901,6 +122495,8 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
     public var dataLevel2BackupPeriod: String?
 
     public var dataLevel2BackupRetentionPeriod: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -121940,6 +122536,9 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
         if self.backupRetentionPolicyOnClusterDeletion != nil {
             map["BackupRetentionPolicyOnClusterDeletion"] = self.backupRetentionPolicyOnClusterDeletion!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
@@ -121966,6 +122565,9 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
         }
         if self.dataLevel2BackupRetentionPeriod != nil {
             map["DataLevel2BackupRetentionPeriod"] = self.dataLevel2BackupRetentionPeriod!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -122002,6 +122604,9 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
         if let value = dict["BackupRetentionPolicyOnClusterDeletion"] as? String {
             self.backupRetentionPolicyOnClusterDeletion = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
@@ -122028,6 +122633,9 @@ public class ModifyBackupPolicyShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DataLevel2BackupRetentionPeriod"] as? String {
             self.dataLevel2BackupRetentionPeriod = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -123568,11 +124176,15 @@ public class ModifyDBClusterResponse : Tea.TeaModel {
 }
 
 public class ModifyDBClusterAccessWhitelistRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBClusterIPArrayAttribute: String?
 
     public var DBClusterIPArrayName: String?
 
     public var DBClusterId: String?
+
+    public var dryRun: Bool?
 
     public var modifyMode: String?
 
@@ -123608,6 +124220,9 @@ public class ModifyDBClusterAccessWhitelistRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterIPArrayAttribute != nil {
             map["DBClusterIPArrayAttribute"] = self.DBClusterIPArrayAttribute!
         }
@@ -123616,6 +124231,9 @@ public class ModifyDBClusterAccessWhitelistRequest : Tea.TeaModel {
         }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.modifyMode != nil {
             map["ModifyMode"] = self.modifyMode!
@@ -123652,6 +124270,9 @@ public class ModifyDBClusterAccessWhitelistRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterIPArrayAttribute"] as? String {
             self.DBClusterIPArrayAttribute = value
         }
@@ -123660,6 +124281,9 @@ public class ModifyDBClusterAccessWhitelistRequest : Tea.TeaModel {
         }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["ModifyMode"] as? String {
             self.modifyMode = value
@@ -123778,9 +124402,13 @@ public class ModifyDBClusterAccessWhitelistResponse : Tea.TeaModel {
 public class ModifyDBClusterAndNodesParametersRequest : Tea.TeaModel {
     public var clearBinlog: Bool?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var DBNodeIds: String?
+
+    public var dryRun: Bool?
 
     public var fromTimeService: Bool?
 
@@ -123819,11 +124447,17 @@ public class ModifyDBClusterAndNodesParametersRequest : Tea.TeaModel {
         if self.clearBinlog != nil {
             map["ClearBinlog"] = self.clearBinlog!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
         if self.DBNodeIds != nil {
             map["DBNodeIds"] = self.DBNodeIds!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.fromTimeService != nil {
             map["FromTimeService"] = self.fromTimeService!
@@ -123863,11 +124497,17 @@ public class ModifyDBClusterAndNodesParametersRequest : Tea.TeaModel {
         if let value = dict["ClearBinlog"] as? Bool {
             self.clearBinlog = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
         if let value = dict["DBNodeIds"] as? String {
             self.DBNodeIds = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["FromTimeService"] as? Bool {
             self.fromTimeService = value
@@ -124576,9 +125216,13 @@ public class ModifyDBClusterDeletionResponse : Tea.TeaModel {
 }
 
 public class ModifyDBClusterDescriptionRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBClusterDescription: String?
 
     public var DBClusterId: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -124602,11 +125246,17 @@ public class ModifyDBClusterDescriptionRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterDescription != nil {
             map["DBClusterDescription"] = self.DBClusterDescription!
         }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -124625,11 +125275,17 @@ public class ModifyDBClusterDescriptionRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterDescription"] as? String {
             self.DBClusterDescription = value
         }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -124890,11 +125546,15 @@ public class ModifyDBClusterDescriptionZonalResponse : Tea.TeaModel {
 public class ModifyDBClusterEndpointRequest : Tea.TeaModel {
     public var autoAddNewNodes: String?
 
+    public var clientToken: String?
+
     public var DBClusterId: String?
 
     public var DBEndpointDescription: String?
 
     public var DBEndpointId: String?
+
+    public var dryRun: Bool?
 
     public var endpointConfig: String?
 
@@ -124933,6 +125593,9 @@ public class ModifyDBClusterEndpointRequest : Tea.TeaModel {
         if self.autoAddNewNodes != nil {
             map["AutoAddNewNodes"] = self.autoAddNewNodes!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
@@ -124941,6 +125604,9 @@ public class ModifyDBClusterEndpointRequest : Tea.TeaModel {
         }
         if self.DBEndpointId != nil {
             map["DBEndpointId"] = self.DBEndpointId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.endpointConfig != nil {
             map["EndpointConfig"] = self.endpointConfig!
@@ -124980,6 +125646,9 @@ public class ModifyDBClusterEndpointRequest : Tea.TeaModel {
         if let value = dict["AutoAddNewNodes"] as? String {
             self.autoAddNewNodes = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
@@ -124988,6 +125657,9 @@ public class ModifyDBClusterEndpointRequest : Tea.TeaModel {
         }
         if let value = dict["DBEndpointId"] as? String {
             self.DBEndpointId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["EndpointConfig"] as? String {
             self.endpointConfig = value
@@ -134412,6 +135084,158 @@ public class ModifySearchParametersResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ModifySearchParametersResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ModifySearchServerlessConfRequest : Tea.TeaModel {
+    public var DBClusterId: String?
+
+    public var scaleMax: String?
+
+    public var scaleMin: String?
+
+    public var serverlessRuleCpuEnlargeThreshold: Int32?
+
+    public var serverlessRuleCpuShrinkThreshold: Int32?
+
+    public var serverlessRuleMode: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.scaleMax != nil {
+            map["ScaleMax"] = self.scaleMax!
+        }
+        if self.scaleMin != nil {
+            map["ScaleMin"] = self.scaleMin!
+        }
+        if self.serverlessRuleCpuEnlargeThreshold != nil {
+            map["ServerlessRuleCpuEnlargeThreshold"] = self.serverlessRuleCpuEnlargeThreshold!
+        }
+        if self.serverlessRuleCpuShrinkThreshold != nil {
+            map["ServerlessRuleCpuShrinkThreshold"] = self.serverlessRuleCpuShrinkThreshold!
+        }
+        if self.serverlessRuleMode != nil {
+            map["ServerlessRuleMode"] = self.serverlessRuleMode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+        if let value = dict["ScaleMax"] as? String {
+            self.scaleMax = value
+        }
+        if let value = dict["ScaleMin"] as? String {
+            self.scaleMin = value
+        }
+        if let value = dict["ServerlessRuleCpuEnlargeThreshold"] as? Int32 {
+            self.serverlessRuleCpuEnlargeThreshold = value
+        }
+        if let value = dict["ServerlessRuleCpuShrinkThreshold"] as? Int32 {
+            self.serverlessRuleCpuShrinkThreshold = value
+        }
+        if let value = dict["ServerlessRuleMode"] as? String {
+            self.serverlessRuleMode = value
+        }
+    }
+}
+
+public class ModifySearchServerlessConfResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ModifySearchServerlessConfResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifySearchServerlessConfResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifySearchServerlessConfResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -144331,6 +145155,8 @@ public class UpdateKBSyncLinkRequest : Tea.TeaModel {
 
     public var sheetMcpEndpoint: String?
 
+    public var sourceConfig: String?
+
     public var sourceDeleteSyncEnabled: Bool?
 
     public var syncEnabled: Bool?
@@ -144393,6 +145219,9 @@ public class UpdateKBSyncLinkRequest : Tea.TeaModel {
         if self.sheetMcpEndpoint != nil {
             map["SheetMcpEndpoint"] = self.sheetMcpEndpoint!
         }
+        if self.sourceConfig != nil {
+            map["SourceConfig"] = self.sourceConfig!
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
         }
@@ -144451,6 +145280,9 @@ public class UpdateKBSyncLinkRequest : Tea.TeaModel {
         }
         if let value = dict["SheetMcpEndpoint"] as? String {
             self.sheetMcpEndpoint = value
+        }
+        if let value = dict["SourceConfig"] as? String {
+            self.sourceConfig = value
         }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
