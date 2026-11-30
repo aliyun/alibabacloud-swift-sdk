@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -739,6 +740,8 @@ public class GetLoginTokenRequest : Tea.TeaModel {
 
     public var currentStage: String?
 
+    public var deviceInvitationCode: String?
+
     public var directoryId: String?
 
     public var encryptedFingerPrintData: String?
@@ -844,6 +847,9 @@ public class GetLoginTokenRequest : Tea.TeaModel {
         }
         if self.currentStage != nil {
             map["CurrentStage"] = self.currentStage!
+        }
+        if self.deviceInvitationCode != nil {
+            map["DeviceInvitationCode"] = self.deviceInvitationCode!
         }
         if self.directoryId != nil {
             map["DirectoryId"] = self.directoryId!
@@ -970,6 +976,9 @@ public class GetLoginTokenRequest : Tea.TeaModel {
         if let value = dict["CurrentStage"] as? String {
             self.currentStage = value
         }
+        if let value = dict["DeviceInvitationCode"] as? String {
+            self.deviceInvitationCode = value
+        }
         if let value = dict["DirectoryId"] as? String {
             self.directoryId = value
         }
@@ -1082,6 +1091,8 @@ public class GetLoginTokenShrinkRequest : Tea.TeaModel {
 
     public var currentStage: String?
 
+    public var deviceInvitationCode: String?
+
     public var directoryId: String?
 
     public var encryptedFingerPrintData: String?
@@ -1187,6 +1198,9 @@ public class GetLoginTokenShrinkRequest : Tea.TeaModel {
         }
         if self.currentStage != nil {
             map["CurrentStage"] = self.currentStage!
+        }
+        if self.deviceInvitationCode != nil {
+            map["DeviceInvitationCode"] = self.deviceInvitationCode!
         }
         if self.directoryId != nil {
             map["DirectoryId"] = self.directoryId!
@@ -1312,6 +1326,9 @@ public class GetLoginTokenShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["CurrentStage"] as? String {
             self.currentStage = value
+        }
+        if let value = dict["DeviceInvitationCode"] as? String {
+            self.deviceInvitationCode = value
         }
         if let value = dict["DirectoryId"] as? String {
             self.directoryId = value
