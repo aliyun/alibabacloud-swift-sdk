@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,27 +9,10 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "ververica"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
-        self._endpointMap = [
-            "cn-qingdao": "ververica.cn-qingdao.aliyuncs.com",
-            "cn-shenzhen": "ververica.cn-shenzhen.aliyuncs.com",
-            "cn-wulanchabu": "ververica.cn-wulanchabu.aliyuncs.com",
-            "cn-beijing": "ververica.cn-beijing.aliyuncs.com",
-            "ap-northeast-1": "ververica.ap-northeast-1.aliyuncs.com",
-            "cn-chengdu": "ververica.cn-chengdu.aliyuncs.com",
-            "cn-shanghai": "ververica.cn-shanghai.aliyuncs.com",
-            "cn-hongkong": "ververica.cn-hongkong.aliyuncs.com",
-            "ap-southeast-1": "ververica.ap-southeast-1.aliyuncs.com",
-            "ap-southeast-3": "ververica.ap-southeast-3.aliyuncs.com",
-            "ap-southeast-5": "ververica.ap-southeast-5.aliyuncs.com",
-            "cn-zhangjiakou": "ververica.cn-zhangjiakou.aliyuncs.com",
-            "cn-hangzhou": "ververica.cn-hangzhou.aliyuncs.com",
-            "us-west-1": "ververica.us-west-1.aliyuncs.com",
-            "us-east-1": "ververica.us-east-1.aliyuncs.com",
-            "eu-central-1": "ververica.eu-central-1.aliyuncs.com",
-            "eu-west-1": "ververica.eu-west-1.aliyuncs.com",
-            "cn-shanghai-finance-1": "ververica.cn-shanghai-finance-1.aliyuncs.com"
-        ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("ververica", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
     }
@@ -3177,6 +3161,41 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: ListSessionClustersHeaders = ListSessionClustersHeaders([:])
         return try await listSessionClustersWithOptions(namespace as! String, headers as! ListSessionClustersHeaders, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listUploadedArtifactsWithOptions(_ namespace: String, _ request: ListUploadedArtifactsRequest, _ headers: ListUploadedArtifactsHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListUploadedArtifactsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var realHeaders: [String: String] = [:]
+        if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders ?? [:]
+        }
+        if (!TeaUtils.Client.isUnset(headers.workspace)) {
+            realHeaders["workspace"] = TeaUtils.Client.toJSONString(headers.workspace);
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": realHeaders as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListUploadedArtifacts",
+            "version": "2022-07-18",
+            "protocol": "HTTPS",
+            "pathname": "/artifacts/v2/namespaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(namespace)) + "/artifacts",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListUploadedArtifactsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listUploadedArtifacts(_ namespace: String, _ request: ListUploadedArtifactsRequest) async throws -> ListUploadedArtifactsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: ListUploadedArtifactsHeaders = ListUploadedArtifactsHeaders([:])
+        return try await listUploadedArtifactsWithOptions(namespace as! String, request as! ListUploadedArtifactsRequest, headers as! ListUploadedArtifactsHeaders, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
