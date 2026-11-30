@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -140,6 +141,8 @@ public class AIAgentConfig : Tea.TeaModel {
 
         public var vadLevel: Int32?
 
+        public var vadModel: String?
+
         public override init() {
             super.init()
         }
@@ -178,6 +181,9 @@ public class AIAgentConfig : Tea.TeaModel {
             if self.vadLevel != nil {
                 map["VadLevel"] = self.vadLevel!
             }
+            if self.vadModel != nil {
+                map["VadModel"] = self.vadModel!
+            }
             return map
         }
 
@@ -206,6 +212,9 @@ public class AIAgentConfig : Tea.TeaModel {
             }
             if let value = dict["VadLevel"] as? Int32 {
                 self.vadLevel = value
+            }
+            if let value = dict["VadModel"] as? String {
+                self.vadModel = value
             }
         }
     }
