@@ -1482,6 +1482,44 @@ public class GetEduHomeworkCorrectionResultResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Usage : Tea.TeaModel {
+            public var completionTokens: Int32?
+
+            public var promptTokens: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.completionTokens != nil {
+                    map["completionTokens"] = self.completionTokens!
+                }
+                if self.promptTokens != nil {
+                    map["promptTokens"] = self.promptTokens!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["completionTokens"] as? Int32 {
+                    self.completionTokens = value
+                }
+                if let value = dict["promptTokens"] as? Int32 {
+                    self.promptTokens = value
+                }
+            }
+        }
         public var angle: Int64?
 
         public var dewarpUrl: String?
@@ -1491,6 +1529,8 @@ public class GetEduHomeworkCorrectionResultResponseBody : Tea.TeaModel {
         public var status: String?
 
         public var taskId: String?
+
+        public var usage: GetEduHomeworkCorrectionResultResponseBody.Data.Usage?
 
         public override init() {
             super.init()
@@ -1502,6 +1542,7 @@ public class GetEduHomeworkCorrectionResultResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.usage?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -1524,6 +1565,9 @@ public class GetEduHomeworkCorrectionResultResponseBody : Tea.TeaModel {
             }
             if self.taskId != nil {
                 map["taskId"] = self.taskId!
+            }
+            if self.usage != nil {
+                map["usage"] = self.usage?.toMap()
             }
             return map
         }
@@ -1554,6 +1598,11 @@ public class GetEduHomeworkCorrectionResultResponseBody : Tea.TeaModel {
             }
             if let value = dict["taskId"] as? String {
                 self.taskId = value
+            }
+            if let value = dict["usage"] as? [String: Any?] {
+                var model = GetEduHomeworkCorrectionResultResponseBody.Data.Usage()
+                model.fromMap(value)
+                self.usage = model
             }
         }
     }
