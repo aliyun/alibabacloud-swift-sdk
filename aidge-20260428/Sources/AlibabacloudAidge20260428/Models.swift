@@ -18673,6 +18673,8 @@ public class VideoGenerationRequest : Tea.TeaModel {
 
         public var images: [String]?
 
+        public var orbitProfile: String?
+
         public var title: String?
 
         public override init() {
@@ -18702,6 +18704,9 @@ public class VideoGenerationRequest : Tea.TeaModel {
             if self.images != nil {
                 map["Images"] = self.images!
             }
+            if self.orbitProfile != nil {
+                map["OrbitProfile"] = self.orbitProfile!
+            }
             if self.title != nil {
                 map["Title"] = self.title!
             }
@@ -18728,6 +18733,9 @@ public class VideoGenerationRequest : Tea.TeaModel {
             }
             if let value = dict["Images"] as? [String] {
                 self.images = value
+            }
+            if let value = dict["OrbitProfile"] as? String {
+                self.orbitProfile = value
             }
             if let value = dict["Title"] as? String {
                 self.title = value
