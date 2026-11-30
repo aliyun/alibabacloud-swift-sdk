@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import DarabonbaXML
 import AlibabaCloudCredentials
 import TeaFileForm
@@ -11,6 +12,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "Cloudauth"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "central"
         self._endpointMap = [
             "cn-beijing": "cloudauth.cn-beijing.aliyuncs.com"
@@ -3865,11 +3869,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.readImg)) {
             query["ReadImg"] = request.readImg ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.retryCount)) {
+            query["RetryCount"] = request.retryCount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.retryMode)) {
+            query["RetryMode"] = request.retryMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.returnUrl)) {
             query["ReturnUrl"] = request.returnUrl ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sceneId)) {
             query["SceneId"] = request.sceneId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.strictAnswerMatch)) {
+            query["StrictAnswerMatch"] = request.strictAnswerMatch ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.suitableType)) {
             query["SuitableType"] = request.suitableType ?? "";
@@ -3885,6 +3898,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.videoEvidence)) {
             query["VideoEvidence"] = request.videoEvidence ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.voluntaryCustomizedAnswers)) {
+            query["VoluntaryCustomizedAnswers"] = request.voluntaryCustomizedAnswers ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.voluntaryCustomizedContent)) {
             query["VoluntaryCustomizedContent"] = request.voluntaryCustomizedContent ?? "";

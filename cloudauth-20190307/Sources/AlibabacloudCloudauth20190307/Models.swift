@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import DarabonbaXML
 import AlibabaCloudCredentials
 import TeaFileForm
@@ -18024,9 +18025,15 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
 
     public var readImg: String?
 
+    public var retryCount: String?
+
+    public var retryMode: String?
+
     public var returnUrl: String?
 
     public var sceneId: Int64?
+
+    public var strictAnswerMatch: String?
 
     public var suitableType: String?
 
@@ -18037,6 +18044,8 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
     public var validityDate: String?
 
     public var videoEvidence: String?
+
+    public var voluntaryCustomizedAnswers: String?
 
     public var voluntaryCustomizedContent: String?
 
@@ -18156,11 +18165,20 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
         if self.readImg != nil {
             map["ReadImg"] = self.readImg!
         }
+        if self.retryCount != nil {
+            map["RetryCount"] = self.retryCount!
+        }
+        if self.retryMode != nil {
+            map["RetryMode"] = self.retryMode!
+        }
         if self.returnUrl != nil {
             map["ReturnUrl"] = self.returnUrl!
         }
         if self.sceneId != nil {
             map["SceneId"] = self.sceneId!
+        }
+        if self.strictAnswerMatch != nil {
+            map["StrictAnswerMatch"] = self.strictAnswerMatch!
         }
         if self.suitableType != nil {
             map["SuitableType"] = self.suitableType!
@@ -18176,6 +18194,9 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
         }
         if self.videoEvidence != nil {
             map["VideoEvidence"] = self.videoEvidence!
+        }
+        if self.voluntaryCustomizedAnswers != nil {
+            map["VoluntaryCustomizedAnswers"] = self.voluntaryCustomizedAnswers!
         }
         if self.voluntaryCustomizedContent != nil {
             map["VoluntaryCustomizedContent"] = self.voluntaryCustomizedContent!
@@ -18287,11 +18308,20 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
         if let value = dict["ReadImg"] as? String {
             self.readImg = value
         }
+        if let value = dict["RetryCount"] as? String {
+            self.retryCount = value
+        }
+        if let value = dict["RetryMode"] as? String {
+            self.retryMode = value
+        }
         if let value = dict["ReturnUrl"] as? String {
             self.returnUrl = value
         }
         if let value = dict["SceneId"] as? Int64 {
             self.sceneId = value
+        }
+        if let value = dict["StrictAnswerMatch"] as? String {
+            self.strictAnswerMatch = value
         }
         if let value = dict["SuitableType"] as? String {
             self.suitableType = value
@@ -18307,6 +18337,9 @@ public class InitFaceVerifyRequest : Tea.TeaModel {
         }
         if let value = dict["VideoEvidence"] as? String {
             self.videoEvidence = value
+        }
+        if let value = dict["VoluntaryCustomizedAnswers"] as? String {
+            self.voluntaryCustomizedAnswers = value
         }
         if let value = dict["VoluntaryCustomizedContent"] as? String {
             self.voluntaryCustomizedContent = value
