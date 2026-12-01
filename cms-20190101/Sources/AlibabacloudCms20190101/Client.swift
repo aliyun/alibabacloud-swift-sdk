@@ -1017,6 +1017,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.customSchedule)) {
             query["CustomSchedule"] = request.customSchedule ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
+        }
         if (!TeaUtils.Client.isUnset(request.interval)) {
             query["Interval"] = request.interval ?? "";
         }
@@ -5085,6 +5088,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func disableSiteMonitorsWithOptions(_ request: DisableSiteMonitorsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DisableSiteMonitorsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
+        }
         if (!TeaUtils.Client.isUnset(request.taskIds)) {
             query["TaskIds"] = request.taskIds ?? "";
         }
@@ -5792,6 +5798,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.customSchedule)) {
             query["CustomSchedule"] = request.customSchedule ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
         }
         if (!TeaUtils.Client.isUnset(request.interval)) {
             query["Interval"] = request.interval ?? "";

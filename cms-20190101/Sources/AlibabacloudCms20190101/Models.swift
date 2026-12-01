@@ -9844,6 +9844,8 @@ public class CreateSiteMonitorRequest : Tea.TeaModel {
 
     public var customSchedule: String?
 
+    public var dryRun: Bool?
+
     public var interval: String?
 
     public var ispCities: String?
@@ -9884,6 +9886,9 @@ public class CreateSiteMonitorRequest : Tea.TeaModel {
         if self.customSchedule != nil {
             map["CustomSchedule"] = self.customSchedule!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.interval != nil {
             map["Interval"] = self.interval!
         }
@@ -9921,6 +9926,9 @@ public class CreateSiteMonitorRequest : Tea.TeaModel {
         }
         if let value = dict["CustomSchedule"] as? String {
             self.customSchedule = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["Interval"] as? String {
             self.interval = value
@@ -45801,6 +45809,8 @@ public class DisableMetricRulesResponse : Tea.TeaModel {
 }
 
 public class DisableSiteMonitorsRequest : Tea.TeaModel {
+    public var dryRun: Bool?
+
     public var regionId: String?
 
     public var taskIds: String?
@@ -45819,6 +45829,9 @@ public class DisableSiteMonitorsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -45830,6 +45843,9 @@ public class DisableSiteMonitorsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -50285,6 +50301,8 @@ public class ModifySiteMonitorRequest : Tea.TeaModel {
 
     public var customSchedule: String?
 
+    public var dryRun: Bool?
+
     public var interval: String?
 
     public var intervalUnit: String?
@@ -50322,6 +50340,9 @@ public class ModifySiteMonitorRequest : Tea.TeaModel {
         if self.customSchedule != nil {
             map["CustomSchedule"] = self.customSchedule!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.interval != nil {
             map["Interval"] = self.interval!
         }
@@ -50356,6 +50377,9 @@ public class ModifySiteMonitorRequest : Tea.TeaModel {
         }
         if let value = dict["CustomSchedule"] as? String {
             self.customSchedule = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["Interval"] as? String {
             self.interval = value
