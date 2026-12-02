@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "Dysmsapi"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "central"
         self._endpointMap = [
             "ap-southeast-1": "dysmsapi.ap-southeast-1.aliyuncs.com",
@@ -15,18 +19,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "cn-beijing": "dysmsapi-proxy.cn-beijing.aliyuncs.com",
             "cn-hongkong": "dysmsapi-xman.cn-hongkong.aliyuncs.com",
             "eu-central-1": "dysmsapi.eu-central-1.aliyuncs.com",
-            "us-east-1": "dysmsapi.us-east-1.aliyuncs.com",
-            "cn-zhangjiakou": "dysmsapi.aliyuncs.com",
-            "cn-shenzhen-finance-1": "dysmsapi.aliyuncs.com",
-            "cn-shenzhen": "dysmsapi.aliyuncs.com",
-            "cn-shanghai-finance-1": "dysmsapi.aliyuncs.com",
-            "cn-qingdao": "dysmsapi.aliyuncs.com",
-            "cn-north-2-gov-1": "dysmsapi.aliyuncs.com",
-            "cn-huhehaote": "dysmsapi.aliyuncs.com",
-            "cn-hangzhou-finance": "dysmsapi.aliyuncs.com",
-            "cn-hangzhou": "dysmsapi.aliyuncs.com",
-            "cn-chengdu": "dysmsapi.aliyuncs.com",
-            "cn-beijing-finance-1": "dysmsapi.aliyuncs.com"
+            "us-east-1": "dysmsapi.us-east-1.aliyuncs.com"
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("dysmsapi", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -268,6 +261,40 @@ open class Client : AlibabacloudOpenApi.Client {
     public func addSmsTemplate(_ request: AddSmsTemplateRequest) async throws -> AddSmsTemplateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await addSmsTemplateWithOptions(request as! AddSmsTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addTemplateSignRelWithOptions(_ request: AddTemplateSignRelRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddTemplateSignRelResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.signNames)) {
+            query["SignNames"] = request.signNames ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.templateCode)) {
+            query["TemplateCode"] = request.templateCode ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddTemplateSignRel",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddTemplateSignRelResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addTemplateSignRel(_ request: AddTemplateSignRelRequest) async throws -> AddTemplateSignRelResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await addTemplateSignRelWithOptions(request as! AddTemplateSignRelRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -557,6 +584,46 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createDigitalSmsTemplate(_ request: CreateDigitalSmsTemplateRequest) async throws -> CreateDigitalSmsTemplateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await createDigitalSmsTemplateWithOptions(request as! CreateDigitalSmsTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createRCSAssetWithOptions(_ request: CreateRCSAssetRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateRCSAssetResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.assetFileOssKey)) {
+            query["AssetFileOssKey"] = request.assetFileOssKey ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.assetFileType)) {
+            query["AssetFileType"] = request.assetFileType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.signName)) {
+            query["SignName"] = request.signName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.thumbnailFileOssKey)) {
+            query["ThumbnailFileOssKey"] = request.thumbnailFileOssKey ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateRCSAsset",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateRCSAssetResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createRCSAsset(_ request: CreateRCSAssetRequest) async throws -> CreateRCSAssetResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createRCSAssetWithOptions(request as! CreateRCSAssetRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -923,6 +990,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
         }
+        if (!TeaUtils.Client.isUnset(request.saleSkuCode)) {
+            query["SaleSkuCode"] = request.saleSkuCode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.templateContent)) {
             query["TemplateContent"] = request.templateContent ?? "";
         }
@@ -1055,6 +1125,40 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteExtCodeSign(_ request: DeleteExtCodeSignRequest) async throws -> DeleteExtCodeSignResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteExtCodeSignWithOptions(request as! DeleteExtCodeSignRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteRCSAssetWithOptions(_ request: DeleteRCSAssetRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteRCSAssetResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.assetCode)) {
+            query["AssetCode"] = request.assetCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.signName)) {
+            query["SignName"] = request.signName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteRCSAsset",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteRCSAssetResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteRCSAsset(_ request: DeleteRCSAssetRequest) async throws -> DeleteRCSAssetResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteRCSAssetWithOptions(request as! DeleteRCSAssetRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1220,6 +1324,40 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteSmsTemplate(_ request: DeleteSmsTemplateRequest) async throws -> DeleteSmsTemplateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteSmsTemplateWithOptions(request as! DeleteSmsTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteTemplateSignRelWithOptions(_ request: DeleteTemplateSignRelRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteTemplateSignRelResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.signNames)) {
+            query["SignNames"] = request.signNames ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.templateCode)) {
+            query["TemplateCode"] = request.templateCode ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteTemplateSignRel",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteTemplateSignRelResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteTemplateSignRel(_ request: DeleteTemplateSignRelRequest) async throws -> DeleteTemplateSignRelResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteTemplateSignRelWithOptions(request as! DeleteTemplateSignRelRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -2121,6 +2259,83 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryRCSAssetDetailWithOptions(_ request: QueryRCSAssetDetailRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryRCSAssetDetailResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.assetCode)) {
+            query["AssetCode"] = request.assetCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.signName)) {
+            query["SignName"] = request.signName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryRCSAssetDetail",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryRCSAssetDetailResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryRCSAssetDetail(_ request: QueryRCSAssetDetailRequest) async throws -> QueryRCSAssetDetailResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await queryRCSAssetDetailWithOptions(request as! QueryRCSAssetDetailRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryRCSAssetListWithOptions(_ request: QueryRCSAssetListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryRCSAssetListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.assetCode)) {
+            query["AssetCode"] = request.assetCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expireStatus)) {
+            query["ExpireStatus"] = request.expireStatus!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNo)) {
+            query["PageNo"] = request.pageNo!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.signName)) {
+            query["SignName"] = request.signName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryRCSAssetList",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryRCSAssetListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryRCSAssetList(_ request: QueryRCSAssetListRequest) async throws -> QueryRCSAssetListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await queryRCSAssetListWithOptions(request as! QueryRCSAssetListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func queryRCSMobileCapableWithOptions(_ request: QueryRCSMobileCapableRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryRCSMobileCapableResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -2332,6 +2547,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.signName)) {
             query["SignName"] = request.signName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.skuCode)) {
+            query["SkuCode"] = request.skuCode ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.startDate)) {
             query["StartDate"] = request.startDate ?? "";
@@ -2752,6 +2970,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.skuCode)) {
+            query["SkuCode"] = request.skuCode ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -3253,6 +3474,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func sendTestVerificationWithOptions(_ request: SendTestVerificationRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SendTestVerificationResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.phone)) {
+            query["Phone"] = request.phone ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SendTestVerification",
+            "version": "2017-05-25",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SendTestVerificationResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func sendTestVerification(_ request: SendTestVerificationRequest) async throws -> SendTestVerificationResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await sendTestVerificationWithOptions(request as! SendTestVerificationRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func smsConversionIntlWithOptions(_ request: SmsConversionIntlRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SmsConversionIntlResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -3572,12 +3824,6 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateRCSSignatureWithOptions(_ request: UpdateRCSSignatureRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateRCSSignatureResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.backgroundImage)) {
-            query["BackgroundImage"] = request.backgroundImage ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.bubbleColor)) {
-            query["BubbleColor"] = request.bubbleColor ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.category)) {
             query["Category"] = request.category!;
         }
@@ -3848,6 +4094,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
         }
+        if (!TeaUtils.Client.isUnset(request.saleSkuCode)) {
+            query["SaleSkuCode"] = request.saleSkuCode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.templateCode)) {
             query["TemplateCode"] = request.templateCode ?? "";
         }
@@ -3894,12 +4143,6 @@ open class Client : AlibabacloudOpenApi.Client {
     public func upgradeToRCSSignatureWithOptions(_ request: UpgradeToRCSSignatureRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpgradeToRCSSignatureResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.backgroundImage)) {
-            query["BackgroundImage"] = request.backgroundImage ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.bubbleColor)) {
-            query["BubbleColor"] = request.bubbleColor ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.category)) {
             query["Category"] = request.category!;
         }
