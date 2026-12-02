@@ -157,8 +157,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createDocParserJobWithOptions(_ request: CreateDocParserJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateDocParserJobResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createDocParserJobWithOptions(_ tmpReq: CreateDocParserJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateDocParserJobResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateDocParserJobShrinkRequest = CreateDocParserJobShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.agentName)) {
             query["AgentName"] = request.agentName ?? "";
@@ -225,6 +230,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reservedShrink)) {
+            query["Reserved"] = request.reservedShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.responseMode)) {
             query["ResponseMode"] = request.responseMode ?? "";
@@ -328,7 +336,7 @@ open class Client : AlibabacloudOpenApi.Client {
                 "contentType": ""
             ])
             ossHeader = [
-                "host": AlibabaCloudOpenApiUtil.Client.getEndpoint(authResponseBody["Endpoint"], useAccelerate, self._endpointType),
+                "host": authResponseBody["Endpoint"] ?? "",
                 "OSSAccessKeyId": authResponseBody["AccessKeyId"] ?? "",
                 "policy": authResponseBody["EncodedPolicy"] ?? "",
                 "Signature": authResponseBody["Signature"] ?? "",
@@ -336,7 +344,7 @@ open class Client : AlibabacloudOpenApi.Client {
                 "file": fileObj as! TeaFileForm.FileField,
                 "success_action_status": "201"
             ]
-            try await _postOSSObject(authResponseBody["Bucket"] ?? "", ossHeader as! [String: Any], runtime as! TeaUtils.RuntimeOptions)
+            try await _uploadOSSObject(authResponseBody["Bucket"] ?? "", ossHeader as! [String: Any], useAccelerate as! Bool, runtime as! TeaUtils.RuntimeOptions)
             createDocParserJobReq.fileUrl = "http://" + (authResponseBody["Bucket"] ?? "") + "." + (authResponseBody["Endpoint"] ?? "") + "/" + (authResponseBody["ObjectKey"] ?? "")
         }
         var createDocParserJobResp: CreateDocParserJobResponse = try await createDocParserJobWithOptions(createDocParserJobReq as! CreateDocParserJobRequest, runtime as! TeaUtils.RuntimeOptions)
@@ -421,8 +429,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func webFetchWithOptions(_ request: WebFetchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> WebFetchResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func webFetchWithOptions(_ tmpReq: WebFetchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> WebFetchResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: WebFetchShrinkRequest = WebFetchShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.agentName)) {
             query["AgentName"] = request.agentName ?? "";
@@ -432,6 +445,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reservedShrink)) {
+            query["Reserved"] = request.reservedShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.url)) {
             query["Url"] = request.url ?? "";
@@ -461,8 +477,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func webSearchWithOptions(_ request: WebSearchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> WebSearchResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func webSearchWithOptions(_ tmpReq: WebSearchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> WebSearchResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: WebSearchShrinkRequest = WebSearchShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.agentName)) {
             query["AgentName"] = request.agentName ?? "";
@@ -475,6 +496,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reservedShrink)) {
+            query["Reserved"] = request.reservedShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.urlScopeDomains)) {
             query["UrlScopeDomains"] = request.urlScopeDomains ?? "";
@@ -504,5 +528,16 @@ open class Client : AlibabacloudOpenApi.Client {
     public func webSearch(_ request: WebSearchRequest) async throws -> WebSearchResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await webSearchWithOptions(request as! WebSearchRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func _uploadOSSObject(_ bucketName: String, _ data: [String: Any], _ useAccelerate: Bool, _ runtime: TeaUtils.RuntimeOptions) async throws -> [String: Any] {
+        var ossPrivateUrl: String = getOSSPrivateUrl(runtime as! TeaUtils.RuntimeOptions)
+        if (!TeaUtils.Client.empty(ossPrivateUrl)) {
+            return try await postOSSObjectWithURL(ossPrivateUrl as! String, bucketName as! String, data as! [String: Any], runtime as! TeaUtils.RuntimeOptions)
+        }
+        var form: [String: Any] = try TeaUtils.Client.assertAsMap(data)
+        form["host"] = AlibabaCloudOpenApiUtil.Client.getEndpoint(try TeaUtils.Client.assertAsString(form["host"]), useAccelerate, self._endpointType)
+        return try await _postOSSObject(bucketName as! String, form as! [String: Any], runtime as! TeaUtils.RuntimeOptions)
     }
 }

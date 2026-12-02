@@ -354,6 +354,8 @@ public class CreateDocParserJobRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var reserved: [String: Any]?
+
     public var responseMode: String?
 
     public var resultType: String?
@@ -440,6 +442,9 @@ public class CreateDocParserJobRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.reserved != nil {
+            map["Reserved"] = self.reserved!
+        }
         if self.responseMode != nil {
             map["ResponseMode"] = self.responseMode!
         }
@@ -520,6 +525,9 @@ public class CreateDocParserJobRequest : Tea.TeaModel {
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
+        if let value = dict["Reserved"] as? [String: Any] {
+            self.reserved = value
+        }
         if let value = dict["ResponseMode"] as? String {
             self.responseMode = value
         }
@@ -576,6 +584,8 @@ public class CreateDocParserJobAdvanceRequest : Tea.TeaModel {
     public var parseScene: String?
 
     public var regionId: String?
+
+    public var reserved: [String: Any]?
 
     public var responseMode: String?
 
@@ -663,6 +673,9 @@ public class CreateDocParserJobAdvanceRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.reserved != nil {
+            map["Reserved"] = self.reserved!
+        }
         if self.responseMode != nil {
             map["ResponseMode"] = self.responseMode!
         }
@@ -742,6 +755,240 @@ public class CreateDocParserJobAdvanceRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["Reserved"] as? [String: Any] {
+            self.reserved = value
+        }
+        if let value = dict["ResponseMode"] as? String {
+            self.responseMode = value
+        }
+        if let value = dict["ResultType"] as? String {
+            self.resultType = value
+        }
+        if let value = dict["TableFormat"] as? String {
+            self.tableFormat = value
+        }
+    }
+}
+
+public class CreateDocParserJobShrinkRequest : Tea.TeaModel {
+    public var agentName: String?
+
+    public var asrLanguage: String?
+
+    public var audioClipOutput: Bool?
+
+    public var audioWindowSeconds: Int32?
+
+    public var chunkSummary: Bool?
+
+    public var documentStructure: Bool?
+
+    public var fileFormat: String?
+
+    public var fileName: String?
+
+    public var fileUrl: String?
+
+    public var frameOutput: Bool?
+
+    public var globalSummary: Bool?
+
+    public var imageMode: String?
+
+    public var imageUnderstanding: String?
+
+    public var mediaChunkIntervalSeconds: Int32?
+
+    public var mediaChunkStrategy: String?
+
+    public var mediaFramesPerMinute: Double?
+
+    public var mediaMaxFrameBudget: Int32?
+
+    public var mediaMinFrameBudget: Int32?
+
+    public var ossFileUrl: String?
+
+    public var outputFormat: String?
+
+    public var parseScene: String?
+
+    public var regionId: String?
+
+    public var reservedShrink: String?
+
+    public var responseMode: String?
+
+    public var resultType: String?
+
+    public var tableFormat: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentName != nil {
+            map["AgentName"] = self.agentName!
+        }
+        if self.asrLanguage != nil {
+            map["AsrLanguage"] = self.asrLanguage!
+        }
+        if self.audioClipOutput != nil {
+            map["AudioClipOutput"] = self.audioClipOutput!
+        }
+        if self.audioWindowSeconds != nil {
+            map["AudioWindowSeconds"] = self.audioWindowSeconds!
+        }
+        if self.chunkSummary != nil {
+            map["ChunkSummary"] = self.chunkSummary!
+        }
+        if self.documentStructure != nil {
+            map["DocumentStructure"] = self.documentStructure!
+        }
+        if self.fileFormat != nil {
+            map["FileFormat"] = self.fileFormat!
+        }
+        if self.fileName != nil {
+            map["FileName"] = self.fileName!
+        }
+        if self.fileUrl != nil {
+            map["FileUrl"] = self.fileUrl!
+        }
+        if self.frameOutput != nil {
+            map["FrameOutput"] = self.frameOutput!
+        }
+        if self.globalSummary != nil {
+            map["GlobalSummary"] = self.globalSummary!
+        }
+        if self.imageMode != nil {
+            map["ImageMode"] = self.imageMode!
+        }
+        if self.imageUnderstanding != nil {
+            map["ImageUnderstanding"] = self.imageUnderstanding!
+        }
+        if self.mediaChunkIntervalSeconds != nil {
+            map["MediaChunkIntervalSeconds"] = self.mediaChunkIntervalSeconds!
+        }
+        if self.mediaChunkStrategy != nil {
+            map["MediaChunkStrategy"] = self.mediaChunkStrategy!
+        }
+        if self.mediaFramesPerMinute != nil {
+            map["MediaFramesPerMinute"] = self.mediaFramesPerMinute!
+        }
+        if self.mediaMaxFrameBudget != nil {
+            map["MediaMaxFrameBudget"] = self.mediaMaxFrameBudget!
+        }
+        if self.mediaMinFrameBudget != nil {
+            map["MediaMinFrameBudget"] = self.mediaMinFrameBudget!
+        }
+        if self.ossFileUrl != nil {
+            map["OssFileUrl"] = self.ossFileUrl!
+        }
+        if self.outputFormat != nil {
+            map["OutputFormat"] = self.outputFormat!
+        }
+        if self.parseScene != nil {
+            map["ParseScene"] = self.parseScene!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.reservedShrink != nil {
+            map["Reserved"] = self.reservedShrink!
+        }
+        if self.responseMode != nil {
+            map["ResponseMode"] = self.responseMode!
+        }
+        if self.resultType != nil {
+            map["ResultType"] = self.resultType!
+        }
+        if self.tableFormat != nil {
+            map["TableFormat"] = self.tableFormat!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AgentName"] as? String {
+            self.agentName = value
+        }
+        if let value = dict["AsrLanguage"] as? String {
+            self.asrLanguage = value
+        }
+        if let value = dict["AudioClipOutput"] as? Bool {
+            self.audioClipOutput = value
+        }
+        if let value = dict["AudioWindowSeconds"] as? Int32 {
+            self.audioWindowSeconds = value
+        }
+        if let value = dict["ChunkSummary"] as? Bool {
+            self.chunkSummary = value
+        }
+        if let value = dict["DocumentStructure"] as? Bool {
+            self.documentStructure = value
+        }
+        if let value = dict["FileFormat"] as? String {
+            self.fileFormat = value
+        }
+        if let value = dict["FileName"] as? String {
+            self.fileName = value
+        }
+        if let value = dict["FileUrl"] as? String {
+            self.fileUrl = value
+        }
+        if let value = dict["FrameOutput"] as? Bool {
+            self.frameOutput = value
+        }
+        if let value = dict["GlobalSummary"] as? Bool {
+            self.globalSummary = value
+        }
+        if let value = dict["ImageMode"] as? String {
+            self.imageMode = value
+        }
+        if let value = dict["ImageUnderstanding"] as? String {
+            self.imageUnderstanding = value
+        }
+        if let value = dict["MediaChunkIntervalSeconds"] as? Int32 {
+            self.mediaChunkIntervalSeconds = value
+        }
+        if let value = dict["MediaChunkStrategy"] as? String {
+            self.mediaChunkStrategy = value
+        }
+        if let value = dict["MediaFramesPerMinute"] as? Double {
+            self.mediaFramesPerMinute = value
+        }
+        if let value = dict["MediaMaxFrameBudget"] as? Int32 {
+            self.mediaMaxFrameBudget = value
+        }
+        if let value = dict["MediaMinFrameBudget"] as? Int32 {
+            self.mediaMinFrameBudget = value
+        }
+        if let value = dict["OssFileUrl"] as? String {
+            self.ossFileUrl = value
+        }
+        if let value = dict["OutputFormat"] as? String {
+            self.outputFormat = value
+        }
+        if let value = dict["ParseScene"] as? String {
+            self.parseScene = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Reserved"] as? String {
+            self.reservedShrink = value
         }
         if let value = dict["ResponseMode"] as? String {
             self.responseMode = value
@@ -1283,6 +1530,8 @@ public class WebFetchRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var reserved: [String: Any]?
+
     public var url: String?
 
     public override init() {
@@ -1308,6 +1557,9 @@ public class WebFetchRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.reserved != nil {
+            map["Reserved"] = self.reserved!
+        }
         if self.url != nil {
             map["Url"] = self.url!
         }
@@ -1324,6 +1576,72 @@ public class WebFetchRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["Reserved"] as? [String: Any] {
+            self.reserved = value
+        }
+        if let value = dict["Url"] as? String {
+            self.url = value
+        }
+    }
+}
+
+public class WebFetchShrinkRequest : Tea.TeaModel {
+    public var agentName: String?
+
+    public var outputFormat: String?
+
+    public var regionId: String?
+
+    public var reservedShrink: String?
+
+    public var url: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentName != nil {
+            map["AgentName"] = self.agentName!
+        }
+        if self.outputFormat != nil {
+            map["OutputFormat"] = self.outputFormat!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.reservedShrink != nil {
+            map["Reserved"] = self.reservedShrink!
+        }
+        if self.url != nil {
+            map["Url"] = self.url!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AgentName"] as? String {
+            self.agentName = value
+        }
+        if let value = dict["OutputFormat"] as? String {
+            self.outputFormat = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Reserved"] as? String {
+            self.reservedShrink = value
         }
         if let value = dict["Url"] as? String {
             self.url = value
@@ -1493,6 +1811,8 @@ public class WebSearchRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var reserved: [String: Any]?
+
     public var urlScopeDomains: String?
 
     public var urlScopeMode: String?
@@ -1523,6 +1843,9 @@ public class WebSearchRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.reserved != nil {
+            map["Reserved"] = self.reserved!
+        }
         if self.urlScopeDomains != nil {
             map["UrlScopeDomains"] = self.urlScopeDomains!
         }
@@ -1545,6 +1868,88 @@ public class WebSearchRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["Reserved"] as? [String: Any] {
+            self.reserved = value
+        }
+        if let value = dict["UrlScopeDomains"] as? String {
+            self.urlScopeDomains = value
+        }
+        if let value = dict["UrlScopeMode"] as? String {
+            self.urlScopeMode = value
+        }
+    }
+}
+
+public class WebSearchShrinkRequest : Tea.TeaModel {
+    public var agentName: String?
+
+    public var maxResults: Int32?
+
+    public var query: String?
+
+    public var regionId: String?
+
+    public var reservedShrink: String?
+
+    public var urlScopeDomains: String?
+
+    public var urlScopeMode: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentName != nil {
+            map["AgentName"] = self.agentName!
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.query != nil {
+            map["Query"] = self.query!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.reservedShrink != nil {
+            map["Reserved"] = self.reservedShrink!
+        }
+        if self.urlScopeDomains != nil {
+            map["UrlScopeDomains"] = self.urlScopeDomains!
+        }
+        if self.urlScopeMode != nil {
+            map["UrlScopeMode"] = self.urlScopeMode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AgentName"] as? String {
+            self.agentName = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["Query"] as? String {
+            self.query = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Reserved"] as? String {
+            self.reservedShrink = value
         }
         if let value = dict["UrlScopeDomains"] as? String {
             self.urlScopeDomains = value
