@@ -6805,6 +6805,60 @@ public class CreateClusterNodePoolRequest : Tea.TeaModel {
         }
     }
     public class AutoScaling : Tea.TeaModel {
+        public class ScalingConfig : Tea.TeaModel {
+            public var gpuUtilizationThreshold: String?
+
+            public var scaleDownEnabled: Bool?
+
+            public var unneededDuration: String?
+
+            public var utilizationThreshold: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.gpuUtilizationThreshold != nil {
+                    map["gpu_utilization_threshold"] = self.gpuUtilizationThreshold!
+                }
+                if self.scaleDownEnabled != nil {
+                    map["scale_down_enabled"] = self.scaleDownEnabled!
+                }
+                if self.unneededDuration != nil {
+                    map["unneeded_duration"] = self.unneededDuration!
+                }
+                if self.utilizationThreshold != nil {
+                    map["utilization_threshold"] = self.utilizationThreshold!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["gpu_utilization_threshold"] as? String {
+                    self.gpuUtilizationThreshold = value
+                }
+                if let value = dict["scale_down_enabled"] as? Bool {
+                    self.scaleDownEnabled = value
+                }
+                if let value = dict["unneeded_duration"] as? String {
+                    self.unneededDuration = value
+                }
+                if let value = dict["utilization_threshold"] as? String {
+                    self.utilizationThreshold = value
+                }
+            }
+        }
         public var eipBandwidth: Int64?
 
         public var eipInternetChargeType: String?
@@ -6816,6 +6870,12 @@ public class CreateClusterNodePoolRequest : Tea.TeaModel {
         public var maxInstances: Int64?
 
         public var minInstances: Int64?
+
+        public var priorityPolicy: String?
+
+        public var scalingConfig: CreateClusterNodePoolRequest.AutoScaling.ScalingConfig?
+
+        public var scalingConfigEnabled: Bool?
 
         public var type: String?
 
@@ -6829,6 +6889,7 @@ public class CreateClusterNodePoolRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.scalingConfig?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -6850,6 +6911,15 @@ public class CreateClusterNodePoolRequest : Tea.TeaModel {
             }
             if self.minInstances != nil {
                 map["min_instances"] = self.minInstances!
+            }
+            if self.priorityPolicy != nil {
+                map["priority_policy"] = self.priorityPolicy!
+            }
+            if self.scalingConfig != nil {
+                map["scaling_config"] = self.scalingConfig?.toMap()
+            }
+            if self.scalingConfigEnabled != nil {
+                map["scaling_config_enabled"] = self.scalingConfigEnabled!
             }
             if self.type != nil {
                 map["type"] = self.type!
@@ -6876,6 +6946,17 @@ public class CreateClusterNodePoolRequest : Tea.TeaModel {
             }
             if let value = dict["min_instances"] as? Int64 {
                 self.minInstances = value
+            }
+            if let value = dict["priority_policy"] as? String {
+                self.priorityPolicy = value
+            }
+            if let value = dict["scaling_config"] as? [String: Any?] {
+                var model = CreateClusterNodePoolRequest.AutoScaling.ScalingConfig()
+                model.fromMap(value)
+                self.scalingConfig = model
+            }
+            if let value = dict["scaling_config_enabled"] as? Bool {
+                self.scalingConfigEnabled = value
             }
             if let value = dict["type"] as? String {
                 self.type = value
@@ -14288,6 +14369,60 @@ public class DescribeClusterNodePoolDetailResponseBody : Tea.TeaModel {
         }
     }
     public class AutoScaling : Tea.TeaModel {
+        public class ScalingConfig : Tea.TeaModel {
+            public var gpuUtilizationThreshold: String?
+
+            public var scaleDownEnabled: Bool?
+
+            public var unneededDuration: String?
+
+            public var utilizationThreshold: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.gpuUtilizationThreshold != nil {
+                    map["gpu_utilization_threshold"] = self.gpuUtilizationThreshold!
+                }
+                if self.scaleDownEnabled != nil {
+                    map["scale_down_enabled"] = self.scaleDownEnabled!
+                }
+                if self.unneededDuration != nil {
+                    map["unneeded_duration"] = self.unneededDuration!
+                }
+                if self.utilizationThreshold != nil {
+                    map["utilization_threshold"] = self.utilizationThreshold!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["gpu_utilization_threshold"] as? String {
+                    self.gpuUtilizationThreshold = value
+                }
+                if let value = dict["scale_down_enabled"] as? Bool {
+                    self.scaleDownEnabled = value
+                }
+                if let value = dict["unneeded_duration"] as? String {
+                    self.unneededDuration = value
+                }
+                if let value = dict["utilization_threshold"] as? String {
+                    self.utilizationThreshold = value
+                }
+            }
+        }
         public var eipBandwidth: Int64?
 
         public var eipInternetChargeType: String?
@@ -14299,6 +14434,12 @@ public class DescribeClusterNodePoolDetailResponseBody : Tea.TeaModel {
         public var maxInstances: Int64?
 
         public var minInstances: Int64?
+
+        public var priorityPolicy: String?
+
+        public var scalingConfig: DescribeClusterNodePoolDetailResponseBody.AutoScaling.ScalingConfig?
+
+        public var scalingConfigEnabled: Bool?
 
         public var type: String?
 
@@ -14312,6 +14453,7 @@ public class DescribeClusterNodePoolDetailResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.scalingConfig?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -14333,6 +14475,15 @@ public class DescribeClusterNodePoolDetailResponseBody : Tea.TeaModel {
             }
             if self.minInstances != nil {
                 map["min_instances"] = self.minInstances!
+            }
+            if self.priorityPolicy != nil {
+                map["priority_policy"] = self.priorityPolicy!
+            }
+            if self.scalingConfig != nil {
+                map["scaling_config"] = self.scalingConfig?.toMap()
+            }
+            if self.scalingConfigEnabled != nil {
+                map["scaling_config_enabled"] = self.scalingConfigEnabled!
             }
             if self.type != nil {
                 map["type"] = self.type!
@@ -14359,6 +14510,17 @@ public class DescribeClusterNodePoolDetailResponseBody : Tea.TeaModel {
             }
             if let value = dict["min_instances"] as? Int64 {
                 self.minInstances = value
+            }
+            if let value = dict["priority_policy"] as? String {
+                self.priorityPolicy = value
+            }
+            if let value = dict["scaling_config"] as? [String: Any?] {
+                var model = DescribeClusterNodePoolDetailResponseBody.AutoScaling.ScalingConfig()
+                model.fromMap(value)
+                self.scalingConfig = model
+            }
+            if let value = dict["scaling_config_enabled"] as? Bool {
+                self.scalingConfigEnabled = value
             }
             if let value = dict["type"] as? String {
                 self.type = value
@@ -16426,6 +16588,60 @@ public class DescribeClusterNodePoolsResponseBody : Tea.TeaModel {
             }
         }
         public class AutoScaling : Tea.TeaModel {
+            public class ScalingConfig : Tea.TeaModel {
+                public var gpuUtilizationThreshold: String?
+
+                public var scaleDownEnabled: Bool?
+
+                public var unneededDuration: String?
+
+                public var utilizationThreshold: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.gpuUtilizationThreshold != nil {
+                        map["gpu_utilization_threshold"] = self.gpuUtilizationThreshold!
+                    }
+                    if self.scaleDownEnabled != nil {
+                        map["scale_down_enabled"] = self.scaleDownEnabled!
+                    }
+                    if self.unneededDuration != nil {
+                        map["unneeded_duration"] = self.unneededDuration!
+                    }
+                    if self.utilizationThreshold != nil {
+                        map["utilization_threshold"] = self.utilizationThreshold!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["gpu_utilization_threshold"] as? String {
+                        self.gpuUtilizationThreshold = value
+                    }
+                    if let value = dict["scale_down_enabled"] as? Bool {
+                        self.scaleDownEnabled = value
+                    }
+                    if let value = dict["unneeded_duration"] as? String {
+                        self.unneededDuration = value
+                    }
+                    if let value = dict["utilization_threshold"] as? String {
+                        self.utilizationThreshold = value
+                    }
+                }
+            }
             public var eipBandwidth: Int64?
 
             public var eipInternetChargeType: String?
@@ -16437,6 +16653,12 @@ public class DescribeClusterNodePoolsResponseBody : Tea.TeaModel {
             public var maxInstances: Int64?
 
             public var minInstances: Int64?
+
+            public var priorityPolicy: String?
+
+            public var scalingConfig: DescribeClusterNodePoolsResponseBody.Nodepools.AutoScaling.ScalingConfig?
+
+            public var scalingConfigEnabled: Bool?
 
             public var type: String?
 
@@ -16450,6 +16672,7 @@ public class DescribeClusterNodePoolsResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.scalingConfig?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -16471,6 +16694,15 @@ public class DescribeClusterNodePoolsResponseBody : Tea.TeaModel {
                 }
                 if self.minInstances != nil {
                     map["min_instances"] = self.minInstances!
+                }
+                if self.priorityPolicy != nil {
+                    map["priority_policy"] = self.priorityPolicy!
+                }
+                if self.scalingConfig != nil {
+                    map["scaling_config"] = self.scalingConfig?.toMap()
+                }
+                if self.scalingConfigEnabled != nil {
+                    map["scaling_config_enabled"] = self.scalingConfigEnabled!
                 }
                 if self.type != nil {
                     map["type"] = self.type!
@@ -16497,6 +16729,17 @@ public class DescribeClusterNodePoolsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["min_instances"] as? Int64 {
                     self.minInstances = value
+                }
+                if let value = dict["priority_policy"] as? String {
+                    self.priorityPolicy = value
+                }
+                if let value = dict["scaling_config"] as? [String: Any?] {
+                    var model = DescribeClusterNodePoolsResponseBody.Nodepools.AutoScaling.ScalingConfig()
+                    model.fromMap(value)
+                    self.scalingConfig = model
+                }
+                if let value = dict["scaling_config_enabled"] as? Bool {
+                    self.scalingConfigEnabled = value
                 }
                 if let value = dict["type"] as? String {
                     self.type = value
@@ -35368,6 +35611,60 @@ public class ModifyClusterAddonResponse : Tea.TeaModel {
 
 public class ModifyClusterNodePoolRequest : Tea.TeaModel {
     public class AutoScaling : Tea.TeaModel {
+        public class ScalingConfig : Tea.TeaModel {
+            public var gpuUtilizationThreshold: String?
+
+            public var scaleDownEnabled: Bool?
+
+            public var unneededDuration: String?
+
+            public var utilizationThreshold: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.gpuUtilizationThreshold != nil {
+                    map["gpu_utilization_threshold"] = self.gpuUtilizationThreshold!
+                }
+                if self.scaleDownEnabled != nil {
+                    map["scale_down_enabled"] = self.scaleDownEnabled!
+                }
+                if self.unneededDuration != nil {
+                    map["unneeded_duration"] = self.unneededDuration!
+                }
+                if self.utilizationThreshold != nil {
+                    map["utilization_threshold"] = self.utilizationThreshold!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["gpu_utilization_threshold"] as? String {
+                    self.gpuUtilizationThreshold = value
+                }
+                if let value = dict["scale_down_enabled"] as? Bool {
+                    self.scaleDownEnabled = value
+                }
+                if let value = dict["unneeded_duration"] as? String {
+                    self.unneededDuration = value
+                }
+                if let value = dict["utilization_threshold"] as? String {
+                    self.utilizationThreshold = value
+                }
+            }
+        }
         public var eipBandwidth: Int64?
 
         public var eipInternetChargeType: String?
@@ -35379,6 +35676,12 @@ public class ModifyClusterNodePoolRequest : Tea.TeaModel {
         public var maxInstances: Int64?
 
         public var minInstances: Int64?
+
+        public var priorityPolicy: String?
+
+        public var scalingConfig: ModifyClusterNodePoolRequest.AutoScaling.ScalingConfig?
+
+        public var scalingConfigEnabled: Bool?
 
         public var type: String?
 
@@ -35392,6 +35695,7 @@ public class ModifyClusterNodePoolRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.scalingConfig?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -35413,6 +35717,15 @@ public class ModifyClusterNodePoolRequest : Tea.TeaModel {
             }
             if self.minInstances != nil {
                 map["min_instances"] = self.minInstances!
+            }
+            if self.priorityPolicy != nil {
+                map["priority_policy"] = self.priorityPolicy!
+            }
+            if self.scalingConfig != nil {
+                map["scaling_config"] = self.scalingConfig?.toMap()
+            }
+            if self.scalingConfigEnabled != nil {
+                map["scaling_config_enabled"] = self.scalingConfigEnabled!
             }
             if self.type != nil {
                 map["type"] = self.type!
@@ -35439,6 +35752,17 @@ public class ModifyClusterNodePoolRequest : Tea.TeaModel {
             }
             if let value = dict["min_instances"] as? Int64 {
                 self.minInstances = value
+            }
+            if let value = dict["priority_policy"] as? String {
+                self.priorityPolicy = value
+            }
+            if let value = dict["scaling_config"] as? [String: Any?] {
+                var model = ModifyClusterNodePoolRequest.AutoScaling.ScalingConfig()
+                model.fromMap(value)
+                self.scalingConfig = model
+            }
+            if let value = dict["scaling_config_enabled"] as? Bool {
+                self.scalingConfigEnabled = value
             }
             if let value = dict["type"] as? String {
                 self.type = value
