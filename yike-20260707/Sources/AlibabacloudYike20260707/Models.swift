@@ -2593,6 +2593,206 @@ public class CreateProjectResponse : Tea.TeaModel {
     }
 }
 
+public class CreateStoryboardRequest : Tea.TeaModel {
+    public var aspectRatio: String?
+
+    public var customParams: String?
+
+    public var language: String?
+
+    public var name: String?
+
+    public var resolution: String?
+
+    public var scriptType: String?
+
+    public var scriptUrl: String?
+
+    public var storyboardType: String?
+
+    public var style: String?
+
+    public var userData: String?
+
+    public var videoModel: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aspectRatio != nil {
+            map["AspectRatio"] = self.aspectRatio!
+        }
+        if self.customParams != nil {
+            map["CustomParams"] = self.customParams!
+        }
+        if self.language != nil {
+            map["Language"] = self.language!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.resolution != nil {
+            map["Resolution"] = self.resolution!
+        }
+        if self.scriptType != nil {
+            map["ScriptType"] = self.scriptType!
+        }
+        if self.scriptUrl != nil {
+            map["ScriptUrl"] = self.scriptUrl!
+        }
+        if self.storyboardType != nil {
+            map["StoryboardType"] = self.storyboardType!
+        }
+        if self.style != nil {
+            map["Style"] = self.style!
+        }
+        if self.userData != nil {
+            map["UserData"] = self.userData!
+        }
+        if self.videoModel != nil {
+            map["VideoModel"] = self.videoModel!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AspectRatio"] as? String {
+            self.aspectRatio = value
+        }
+        if let value = dict["CustomParams"] as? String {
+            self.customParams = value
+        }
+        if let value = dict["Language"] as? String {
+            self.language = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["Resolution"] as? String {
+            self.resolution = value
+        }
+        if let value = dict["ScriptType"] as? String {
+            self.scriptType = value
+        }
+        if let value = dict["ScriptUrl"] as? String {
+            self.scriptUrl = value
+        }
+        if let value = dict["StoryboardType"] as? String {
+            self.storyboardType = value
+        }
+        if let value = dict["Style"] as? String {
+            self.style = value
+        }
+        if let value = dict["UserData"] as? String {
+            self.userData = value
+        }
+        if let value = dict["VideoModel"] as? String {
+            self.videoModel = value
+        }
+    }
+}
+
+public class CreateStoryboardResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var storyboardId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.storyboardId != nil {
+            map["StoryboardId"] = self.storyboardId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["StoryboardId"] as? String {
+            self.storyboardId = value
+        }
+    }
+}
+
+public class CreateStoryboardResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateStoryboardResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateStoryboardResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateUploadMediaRequest : Tea.TeaModel {
     public var credentialType: String?
 
@@ -3823,6 +4023,8 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
 
         public var status: String?
 
+        public var usage: String?
+
         public var userData: String?
 
         public var version: String?
@@ -3859,6 +4061,9 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["Status"] = self.status!
             }
+            if self.usage != nil {
+                map["Usage"] = self.usage!
+            }
             if self.userData != nil {
                 map["UserData"] = self.userData!
             }
@@ -3887,6 +4092,9 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             }
             if let value = dict["Status"] as? String {
                 self.status = value
+            }
+            if let value = dict["Usage"] as? String {
+                self.usage = value
             }
             if let value = dict["UserData"] as? String {
                 self.userData = value
@@ -6631,7 +6839,7 @@ public class GetProjectResponse : Tea.TeaModel {
     }
 }
 
-public class GetRemakeScriptJobRequest : Tea.TeaModel {
+public class GetStoryboardTaskStatusRequest : Tea.TeaModel {
     public var jobId: String?
 
     public override init() {
@@ -6662,19 +6870,15 @@ public class GetRemakeScriptJobRequest : Tea.TeaModel {
     }
 }
 
-public class GetRemakeScriptJobResponseBody : Tea.TeaModel {
-    public class Job : Tea.TeaModel {
-        public var errorCode: String?
+public class GetStoryboardTaskStatusResponseBody : Tea.TeaModel {
+    public class Artifacts : Tea.TeaModel {
+        public var assetId: String?
 
-        public var errorMessage: String?
-
-        public var jobId: String?
-
-        public var result: String?
+        public var name: String?
 
         public var status: String?
 
-        public var userData: String?
+        public var type: String?
 
         public override init() {
             super.init()
@@ -6690,14 +6894,88 @@ public class GetRemakeScriptJobResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.errorCode != nil {
-                map["ErrorCode"] = self.errorCode!
+            if self.assetId != nil {
+                map["AssetId"] = self.assetId!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AssetId"] as? String {
+                self.assetId = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+        }
+    }
+    public class Tasks : Tea.TeaModel {
+        public var batchJobId: String?
+
+        public var bizType: String?
+
+        public var createdAt: String?
+
+        public var errorMessage: String?
+
+        public var objectId: String?
+
+        public var result: String?
+
+        public var status: String?
+
+        public var storyboardId: String?
+
+        public var subType: String?
+
+        public var taskId: String?
+
+        public var updatedAt: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.batchJobId != nil {
+                map["BatchJobId"] = self.batchJobId!
+            }
+            if self.bizType != nil {
+                map["BizType"] = self.bizType!
+            }
+            if self.createdAt != nil {
+                map["CreatedAt"] = self.createdAt!
             }
             if self.errorMessage != nil {
                 map["ErrorMessage"] = self.errorMessage!
             }
-            if self.jobId != nil {
-                map["JobId"] = self.jobId!
+            if self.objectId != nil {
+                map["ObjectId"] = self.objectId!
             }
             if self.result != nil {
                 map["Result"] = self.result!
@@ -6705,22 +6983,37 @@ public class GetRemakeScriptJobResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["Status"] = self.status!
             }
-            if self.userData != nil {
-                map["UserData"] = self.userData!
+            if self.storyboardId != nil {
+                map["StoryboardId"] = self.storyboardId!
+            }
+            if self.subType != nil {
+                map["SubType"] = self.subType!
+            }
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            if self.updatedAt != nil {
+                map["UpdatedAt"] = self.updatedAt!
             }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["ErrorCode"] as? String {
-                self.errorCode = value
+            if let value = dict["BatchJobId"] as? String {
+                self.batchJobId = value
+            }
+            if let value = dict["BizType"] as? String {
+                self.bizType = value
+            }
+            if let value = dict["CreatedAt"] as? String {
+                self.createdAt = value
             }
             if let value = dict["ErrorMessage"] as? String {
                 self.errorMessage = value
             }
-            if let value = dict["JobId"] as? String {
-                self.jobId = value
+            if let value = dict["ObjectId"] as? String {
+                self.objectId = value
             }
             if let value = dict["Result"] as? String {
                 self.result = value
@@ -6728,14 +7021,27 @@ public class GetRemakeScriptJobResponseBody : Tea.TeaModel {
             if let value = dict["Status"] as? String {
                 self.status = value
             }
-            if let value = dict["UserData"] as? String {
-                self.userData = value
+            if let value = dict["StoryboardId"] as? String {
+                self.storyboardId = value
+            }
+            if let value = dict["SubType"] as? String {
+                self.subType = value
+            }
+            if let value = dict["TaskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["UpdatedAt"] as? String {
+                self.updatedAt = value
             }
         }
     }
-    public var job: GetRemakeScriptJobResponseBody.Job?
+    public var artifacts: [GetStoryboardTaskStatusResponseBody.Artifacts]?
+
+    public var jobId: String?
 
     public var requestId: String?
+
+    public var tasks: [GetStoryboardTaskStatusResponseBody.Tasks]?
 
     public override init() {
         super.init()
@@ -6747,39 +7053,76 @@ public class GetRemakeScriptJobResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
-        try self.job?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.job != nil {
-            map["Job"] = self.job?.toMap()
+        if self.artifacts != nil {
+            var tmp : [Any] = []
+            for k in self.artifacts! {
+                tmp.append(k.toMap())
+            }
+            map["Artifacts"] = tmp
+        }
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.tasks != nil {
+            var tmp : [Any] = []
+            for k in self.tasks! {
+                tmp.append(k.toMap())
+            }
+            map["Tasks"] = tmp
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["Job"] as? [String: Any?] {
-            var model = GetRemakeScriptJobResponseBody.Job()
-            model.fromMap(value)
-            self.job = model
+        if let value = dict["Artifacts"] as? [Any?] {
+            var tmp : [GetStoryboardTaskStatusResponseBody.Artifacts] = []
+            for v in value {
+                if v != nil {
+                    var model = GetStoryboardTaskStatusResponseBody.Artifacts()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.artifacts = tmp
+        }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
         }
+        if let value = dict["Tasks"] as? [Any?] {
+            var tmp : [GetStoryboardTaskStatusResponseBody.Tasks] = []
+            for v in value {
+                if v != nil {
+                    var model = GetStoryboardTaskStatusResponseBody.Tasks()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tasks = tmp
+        }
     }
 }
 
-public class GetRemakeScriptJobResponse : Tea.TeaModel {
+public class GetStoryboardTaskStatusResponse : Tea.TeaModel {
     public var headers: [String: String]?
 
     public var statusCode: Int32?
 
-    public var body: GetRemakeScriptJobResponseBody?
+    public var body: GetStoryboardTaskStatusResponseBody?
 
     public override init() {
         super.init()
@@ -6817,7 +7160,7 @@ public class GetRemakeScriptJobResponse : Tea.TeaModel {
             self.statusCode = value
         }
         if let value = dict["body"] as? [String: Any?] {
-            var model = GetRemakeScriptJobResponseBody()
+            var model = GetStoryboardTaskStatusResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -7923,7 +8266,7 @@ public class GetVideoGenerationJobResponse : Tea.TeaModel {
     }
 }
 
-public class GetVideoRemakeJobRequest : Tea.TeaModel {
+public class GetVideoRemakeRenderJobRequest : Tea.TeaModel {
     public var jobId: String?
 
     public override init() {
@@ -7954,12 +8297,60 @@ public class GetVideoRemakeJobRequest : Tea.TeaModel {
     }
 }
 
-public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
+public class GetVideoRemakeRenderJobResponseBody : Tea.TeaModel {
     public class Job : Tea.TeaModel {
         public class JobResult : Tea.TeaModel {
-            public var aiResult: String?
+            public class Output : Tea.TeaModel {
+                public var editingProjectId: String?
 
-            public var script: String?
+                public var language: String?
+
+                public var mediaUrl: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.editingProjectId != nil {
+                        map["EditingProjectId"] = self.editingProjectId!
+                    }
+                    if self.language != nil {
+                        map["Language"] = self.language!
+                    }
+                    if self.mediaUrl != nil {
+                        map["MediaUrl"] = self.mediaUrl!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["EditingProjectId"] as? String {
+                        self.editingProjectId = value
+                    }
+                    if let value = dict["Language"] as? String {
+                        self.language = value
+                    }
+                    if let value = dict["MediaUrl"] as? String {
+                        self.mediaUrl = value
+                    }
+                }
+            }
+            public var comprehensionResult: String?
+
+            public var output: GetVideoRemakeRenderJobResponseBody.Job.JobResult.Output?
+
+            public var scriptResult: String?
 
             public override init() {
                 super.init()
@@ -7971,26 +8362,35 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.output?.validate()
             }
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
-                if self.aiResult != nil {
-                    map["AiResult"] = self.aiResult!
+                if self.comprehensionResult != nil {
+                    map["ComprehensionResult"] = self.comprehensionResult!
                 }
-                if self.script != nil {
-                    map["Script"] = self.script!
+                if self.output != nil {
+                    map["Output"] = self.output?.toMap()
+                }
+                if self.scriptResult != nil {
+                    map["ScriptResult"] = self.scriptResult!
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
-                if let value = dict["AiResult"] as? String {
-                    self.aiResult = value
+                if let value = dict["ComprehensionResult"] as? String {
+                    self.comprehensionResult = value
                 }
-                if let value = dict["Script"] as? String {
-                    self.script = value
+                if let value = dict["Output"] as? [String: Any?] {
+                    var model = GetVideoRemakeRenderJobResponseBody.Job.JobResult.Output()
+                    model.fromMap(value)
+                    self.output = model
+                }
+                if let value = dict["ScriptResult"] as? String {
+                    self.scriptResult = value
                 }
             }
         }
@@ -8000,9 +8400,11 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
 
         public var jobId: String?
 
-        public var jobResult: GetVideoRemakeJobResponseBody.Job.JobResult?
+        public var jobResult: GetVideoRemakeRenderJobResponseBody.Job.JobResult?
 
-        public var mediaIds: [String]?
+        public var remakeType: String?
+
+        public var stage: String?
 
         public var status: String?
 
@@ -8035,8 +8437,11 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
             if self.jobResult != nil {
                 map["JobResult"] = self.jobResult?.toMap()
             }
-            if self.mediaIds != nil {
-                map["MediaIds"] = self.mediaIds!
+            if self.remakeType != nil {
+                map["RemakeType"] = self.remakeType!
+            }
+            if self.stage != nil {
+                map["Stage"] = self.stage!
             }
             if self.status != nil {
                 map["Status"] = self.status!
@@ -8059,12 +8464,15 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
                 self.jobId = value
             }
             if let value = dict["JobResult"] as? [String: Any?] {
-                var model = GetVideoRemakeJobResponseBody.Job.JobResult()
+                var model = GetVideoRemakeRenderJobResponseBody.Job.JobResult()
                 model.fromMap(value)
                 self.jobResult = model
             }
-            if let value = dict["MediaIds"] as? [String] {
-                self.mediaIds = value
+            if let value = dict["RemakeType"] as? String {
+                self.remakeType = value
+            }
+            if let value = dict["Stage"] as? String {
+                self.stage = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
@@ -8074,7 +8482,7 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
             }
         }
     }
-    public var job: GetVideoRemakeJobResponseBody.Job?
+    public var job: GetVideoRemakeRenderJobResponseBody.Job?
 
     public var requestId: String?
 
@@ -8105,7 +8513,7 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
         if let value = dict["Job"] as? [String: Any?] {
-            var model = GetVideoRemakeJobResponseBody.Job()
+            var model = GetVideoRemakeRenderJobResponseBody.Job()
             model.fromMap(value)
             self.job = model
         }
@@ -8115,12 +8523,12 @@ public class GetVideoRemakeJobResponseBody : Tea.TeaModel {
     }
 }
 
-public class GetVideoRemakeJobResponse : Tea.TeaModel {
+public class GetVideoRemakeRenderJobResponse : Tea.TeaModel {
     public var headers: [String: String]?
 
     public var statusCode: Int32?
 
-    public var body: GetVideoRemakeJobResponseBody?
+    public var body: GetVideoRemakeRenderJobResponseBody?
 
     public override init() {
         super.init()
@@ -8158,216 +8566,7 @@ public class GetVideoRemakeJobResponse : Tea.TeaModel {
             self.statusCode = value
         }
         if let value = dict["body"] as? [String: Any?] {
-            var model = GetVideoRemakeJobResponseBody()
-            model.fromMap(value)
-            self.body = model
-        }
-    }
-}
-
-public class GetVideoRenderJobRequest : Tea.TeaModel {
-    public var jobId: String?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.jobId != nil {
-            map["JobId"] = self.jobId!
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["JobId"] as? String {
-            self.jobId = value
-        }
-    }
-}
-
-public class GetVideoRenderJobResponseBody : Tea.TeaModel {
-    public class Job : Tea.TeaModel {
-        public var editingProjectId: String?
-
-        public var errorCode: String?
-
-        public var errorMessage: String?
-
-        public var jobId: String?
-
-        public var language: String?
-
-        public var result: String?
-
-        public var status: String?
-
-        public var userData: String?
-
-        public override init() {
-            super.init()
-        }
-
-        public init(_ dict: [String: Any]) {
-            super.init()
-            self.fromMap(dict)
-        }
-
-        public override func validate() throws -> Void {
-        }
-
-        public override func toMap() -> [String : Any] {
-            var map = super.toMap()
-            if self.editingProjectId != nil {
-                map["EditingProjectId"] = self.editingProjectId!
-            }
-            if self.errorCode != nil {
-                map["ErrorCode"] = self.errorCode!
-            }
-            if self.errorMessage != nil {
-                map["ErrorMessage"] = self.errorMessage!
-            }
-            if self.jobId != nil {
-                map["JobId"] = self.jobId!
-            }
-            if self.language != nil {
-                map["Language"] = self.language!
-            }
-            if self.result != nil {
-                map["Result"] = self.result!
-            }
-            if self.status != nil {
-                map["Status"] = self.status!
-            }
-            if self.userData != nil {
-                map["UserData"] = self.userData!
-            }
-            return map
-        }
-
-        public override func fromMap(_ dict: [String: Any?]?) -> Void {
-            guard let dict else { return }
-            if let value = dict["EditingProjectId"] as? String {
-                self.editingProjectId = value
-            }
-            if let value = dict["ErrorCode"] as? String {
-                self.errorCode = value
-            }
-            if let value = dict["ErrorMessage"] as? String {
-                self.errorMessage = value
-            }
-            if let value = dict["JobId"] as? String {
-                self.jobId = value
-            }
-            if let value = dict["Language"] as? String {
-                self.language = value
-            }
-            if let value = dict["Result"] as? String {
-                self.result = value
-            }
-            if let value = dict["Status"] as? String {
-                self.status = value
-            }
-            if let value = dict["UserData"] as? String {
-                self.userData = value
-            }
-        }
-    }
-    public var job: GetVideoRenderJobResponseBody.Job?
-
-    public var requestId: String?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-        try self.job?.validate()
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.job != nil {
-            map["Job"] = self.job?.toMap()
-        }
-        if self.requestId != nil {
-            map["RequestId"] = self.requestId!
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["Job"] as? [String: Any?] {
-            var model = GetVideoRenderJobResponseBody.Job()
-            model.fromMap(value)
-            self.job = model
-        }
-        if let value = dict["RequestId"] as? String {
-            self.requestId = value
-        }
-    }
-}
-
-public class GetVideoRenderJobResponse : Tea.TeaModel {
-    public var headers: [String: String]?
-
-    public var statusCode: Int32?
-
-    public var body: GetVideoRenderJobResponseBody?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-        try self.body?.validate()
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.headers != nil {
-            map["headers"] = self.headers!
-        }
-        if self.statusCode != nil {
-            map["statusCode"] = self.statusCode!
-        }
-        if self.body != nil {
-            map["body"] = self.body?.toMap()
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["headers"] as? [String: String] {
-            self.headers = value
-        }
-        if let value = dict["statusCode"] as? Int32 {
-            self.statusCode = value
-        }
-        if let value = dict["body"] as? [String: Any?] {
-            var model = GetVideoRenderJobResponseBody()
+            var model = GetVideoRemakeRenderJobResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -11305,6 +11504,8 @@ public class SearchMediaResponse : Tea.TeaModel {
 public class SubmitAIAppJobRequest : Tea.TeaModel {
     public var appId: String?
 
+    public var appVersion: String?
+
     public var clientToken: String?
 
     public var inputs: String?
@@ -11328,6 +11529,9 @@ public class SubmitAIAppJobRequest : Tea.TeaModel {
         if self.appId != nil {
             map["AppId"] = self.appId!
         }
+        if self.appVersion != nil {
+            map["AppVersion"] = self.appVersion!
+        }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
@@ -11344,6 +11548,9 @@ public class SubmitAIAppJobRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AppId"] as? String {
             self.appId = value
+        }
+        if let value = dict["AppVersion"] as? String {
+            self.appVersion = value
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
@@ -11950,12 +12157,26 @@ public class SubmitMediaComprehensionJobResponse : Tea.TeaModel {
     }
 }
 
-public class SubmitRemakeScriptJobRequest : Tea.TeaModel {
-    public var remakeParams: String?
+public class SubmitStoryboardScriptGenerateRequest : Tea.TeaModel {
+    public var avatarPortrait: String?
 
-    public var remakeType: String?
+    public var durationTargetSeconds: String?
 
-    public var userData: String?
+    public var enableAvatar: String?
+
+    public var overwriteShots: Bool?
+
+    public var scriptParams: String?
+
+    public var scriptType: String?
+
+    public var storyboardId: String?
+
+    public var textContent: String?
+
+    public var textType: String?
+
+    public var userMaterials: String?
 
     public override init() {
         super.init()
@@ -11971,35 +12192,75 @@ public class SubmitRemakeScriptJobRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.remakeParams != nil {
-            map["RemakeParams"] = self.remakeParams!
+        if self.avatarPortrait != nil {
+            map["AvatarPortrait"] = self.avatarPortrait!
         }
-        if self.remakeType != nil {
-            map["RemakeType"] = self.remakeType!
+        if self.durationTargetSeconds != nil {
+            map["DurationTargetSeconds"] = self.durationTargetSeconds!
         }
-        if self.userData != nil {
-            map["UserData"] = self.userData!
+        if self.enableAvatar != nil {
+            map["EnableAvatar"] = self.enableAvatar!
+        }
+        if self.overwriteShots != nil {
+            map["OverwriteShots"] = self.overwriteShots!
+        }
+        if self.scriptParams != nil {
+            map["ScriptParams"] = self.scriptParams!
+        }
+        if self.scriptType != nil {
+            map["ScriptType"] = self.scriptType!
+        }
+        if self.storyboardId != nil {
+            map["StoryboardId"] = self.storyboardId!
+        }
+        if self.textContent != nil {
+            map["TextContent"] = self.textContent!
+        }
+        if self.textType != nil {
+            map["TextType"] = self.textType!
+        }
+        if self.userMaterials != nil {
+            map["UserMaterials"] = self.userMaterials!
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["RemakeParams"] as? String {
-            self.remakeParams = value
+        if let value = dict["AvatarPortrait"] as? String {
+            self.avatarPortrait = value
         }
-        if let value = dict["RemakeType"] as? String {
-            self.remakeType = value
+        if let value = dict["DurationTargetSeconds"] as? String {
+            self.durationTargetSeconds = value
         }
-        if let value = dict["UserData"] as? String {
-            self.userData = value
+        if let value = dict["EnableAvatar"] as? String {
+            self.enableAvatar = value
+        }
+        if let value = dict["OverwriteShots"] as? Bool {
+            self.overwriteShots = value
+        }
+        if let value = dict["ScriptParams"] as? String {
+            self.scriptParams = value
+        }
+        if let value = dict["ScriptType"] as? String {
+            self.scriptType = value
+        }
+        if let value = dict["StoryboardId"] as? String {
+            self.storyboardId = value
+        }
+        if let value = dict["TextContent"] as? String {
+            self.textContent = value
+        }
+        if let value = dict["TextType"] as? String {
+            self.textType = value
+        }
+        if let value = dict["UserMaterials"] as? String {
+            self.userMaterials = value
         }
     }
 }
 
-public class SubmitRemakeScriptJobResponseBody : Tea.TeaModel {
-    public var errorCode: String?
-
+public class SubmitStoryboardScriptGenerateResponseBody : Tea.TeaModel {
     public var jobId: String?
 
     public var requestId: String?
@@ -12018,9 +12279,6 @@ public class SubmitRemakeScriptJobResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.errorCode != nil {
-            map["ErrorCode"] = self.errorCode!
-        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
@@ -12032,9 +12290,6 @@ public class SubmitRemakeScriptJobResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["ErrorCode"] as? String {
-            self.errorCode = value
-        }
         if let value = dict["JobId"] as? String {
             self.jobId = value
         }
@@ -12044,12 +12299,12 @@ public class SubmitRemakeScriptJobResponseBody : Tea.TeaModel {
     }
 }
 
-public class SubmitRemakeScriptJobResponse : Tea.TeaModel {
+public class SubmitStoryboardScriptGenerateResponse : Tea.TeaModel {
     public var headers: [String: String]?
 
     public var statusCode: Int32?
 
-    public var body: SubmitRemakeScriptJobResponseBody?
+    public var body: SubmitStoryboardScriptGenerateResponseBody?
 
     public override init() {
         super.init()
@@ -12087,7 +12342,7 @@ public class SubmitRemakeScriptJobResponse : Tea.TeaModel {
             self.statusCode = value
         }
         if let value = dict["body"] as? [String: Any?] {
-            var model = SubmitRemakeScriptJobResponseBody()
+            var model = SubmitStoryboardScriptGenerateResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -12790,10 +13045,14 @@ public class SubmitVideoGenerationJobResponse : Tea.TeaModel {
     }
 }
 
-public class SubmitVideoRemakeJobRequest : Tea.TeaModel {
+public class SubmitVideoRemakeRenderJobRequest : Tea.TeaModel {
     public var input: String?
 
     public var remakeParams: String?
+
+    public var remakeType: String?
+
+    public var renderParams: String?
 
     public var userData: String?
 
@@ -12817,6 +13076,12 @@ public class SubmitVideoRemakeJobRequest : Tea.TeaModel {
         if self.remakeParams != nil {
             map["RemakeParams"] = self.remakeParams!
         }
+        if self.remakeType != nil {
+            map["RemakeType"] = self.remakeType!
+        }
+        if self.renderParams != nil {
+            map["RenderParams"] = self.renderParams!
+        }
         if self.userData != nil {
             map["UserData"] = self.userData!
         }
@@ -12831,15 +13096,19 @@ public class SubmitVideoRemakeJobRequest : Tea.TeaModel {
         if let value = dict["RemakeParams"] as? String {
             self.remakeParams = value
         }
+        if let value = dict["RemakeType"] as? String {
+            self.remakeType = value
+        }
+        if let value = dict["RenderParams"] as? String {
+            self.renderParams = value
+        }
         if let value = dict["UserData"] as? String {
             self.userData = value
         }
     }
 }
 
-public class SubmitVideoRemakeJobResponseBody : Tea.TeaModel {
-    public var errorCode: String?
-
+public class SubmitVideoRemakeRenderJobResponseBody : Tea.TeaModel {
     public var jobId: String?
 
     public var requestId: String?
@@ -12858,9 +13127,6 @@ public class SubmitVideoRemakeJobResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.errorCode != nil {
-            map["ErrorCode"] = self.errorCode!
-        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
@@ -12872,9 +13138,6 @@ public class SubmitVideoRemakeJobResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["ErrorCode"] as? String {
-            self.errorCode = value
-        }
         if let value = dict["JobId"] as? String {
             self.jobId = value
         }
@@ -12884,12 +13147,12 @@ public class SubmitVideoRemakeJobResponseBody : Tea.TeaModel {
     }
 }
 
-public class SubmitVideoRemakeJobResponse : Tea.TeaModel {
+public class SubmitVideoRemakeRenderJobResponse : Tea.TeaModel {
     public var headers: [String: String]?
 
     public var statusCode: Int32?
 
-    public var body: SubmitVideoRemakeJobResponseBody?
+    public var body: SubmitVideoRemakeRenderJobResponseBody?
 
     public override init() {
         super.init()
@@ -12927,151 +13190,7 @@ public class SubmitVideoRemakeJobResponse : Tea.TeaModel {
             self.statusCode = value
         }
         if let value = dict["body"] as? [String: Any?] {
-            var model = SubmitVideoRemakeJobResponseBody()
-            model.fromMap(value)
-            self.body = model
-        }
-    }
-}
-
-public class SubmitVideoRenderJobRequest : Tea.TeaModel {
-    public var script: String?
-
-    public var settings: String?
-
-    public var userData: String?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.script != nil {
-            map["Script"] = self.script!
-        }
-        if self.settings != nil {
-            map["Settings"] = self.settings!
-        }
-        if self.userData != nil {
-            map["UserData"] = self.userData!
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["Script"] as? String {
-            self.script = value
-        }
-        if let value = dict["Settings"] as? String {
-            self.settings = value
-        }
-        if let value = dict["UserData"] as? String {
-            self.userData = value
-        }
-    }
-}
-
-public class SubmitVideoRenderJobResponseBody : Tea.TeaModel {
-    public var errorCode: String?
-
-    public var jobId: String?
-
-    public var requestId: String?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.errorCode != nil {
-            map["ErrorCode"] = self.errorCode!
-        }
-        if self.jobId != nil {
-            map["JobId"] = self.jobId!
-        }
-        if self.requestId != nil {
-            map["RequestId"] = self.requestId!
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["ErrorCode"] as? String {
-            self.errorCode = value
-        }
-        if let value = dict["JobId"] as? String {
-            self.jobId = value
-        }
-        if let value = dict["RequestId"] as? String {
-            self.requestId = value
-        }
-    }
-}
-
-public class SubmitVideoRenderJobResponse : Tea.TeaModel {
-    public var headers: [String: String]?
-
-    public var statusCode: Int32?
-
-    public var body: SubmitVideoRenderJobResponseBody?
-
-    public override init() {
-        super.init()
-    }
-
-    public init(_ dict: [String: Any]) {
-        super.init()
-        self.fromMap(dict)
-    }
-
-    public override func validate() throws -> Void {
-        try self.body?.validate()
-    }
-
-    public override func toMap() -> [String : Any] {
-        var map = super.toMap()
-        if self.headers != nil {
-            map["headers"] = self.headers!
-        }
-        if self.statusCode != nil {
-            map["statusCode"] = self.statusCode!
-        }
-        if self.body != nil {
-            map["body"] = self.body?.toMap()
-        }
-        return map
-    }
-
-    public override func fromMap(_ dict: [String: Any?]?) -> Void {
-        guard let dict else { return }
-        if let value = dict["headers"] as? [String: String] {
-            self.headers = value
-        }
-        if let value = dict["statusCode"] as? Int32 {
-            self.statusCode = value
-        }
-        if let value = dict["body"] as? [String: Any?] {
-            var model = SubmitVideoRenderJobResponseBody()
+            var model = SubmitVideoRemakeRenderJobResponseBody()
             model.fromMap(value)
             self.body = model
         }

@@ -318,6 +318,67 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createStoryboardWithOptions(_ request: CreateStoryboardRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateStoryboardResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aspectRatio)) {
+            query["AspectRatio"] = request.aspectRatio ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customParams)) {
+            query["CustomParams"] = request.customParams ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.language)) {
+            query["Language"] = request.language ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.name)) {
+            query["Name"] = request.name ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resolution)) {
+            query["Resolution"] = request.resolution ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scriptType)) {
+            query["ScriptType"] = request.scriptType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scriptUrl)) {
+            query["ScriptUrl"] = request.scriptUrl ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardType)) {
+            query["StoryboardType"] = request.storyboardType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.style)) {
+            query["Style"] = request.style ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userData)) {
+            query["UserData"] = request.userData ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.videoModel)) {
+            query["VideoModel"] = request.videoModel ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateStoryboard",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateStoryboardResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createStoryboard(_ request: CreateStoryboardRequest) async throws -> CreateStoryboardResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createStoryboardWithOptions(request as! CreateStoryboardRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func createUploadMediaWithOptions(_ request: CreateUploadMediaRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateUploadMediaResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -852,7 +913,7 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getRemakeScriptJobWithOptions(_ request: GetRemakeScriptJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetRemakeScriptJobResponse {
+    public func getStoryboardTaskStatusWithOptions(_ request: GetStoryboardTaskStatusRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetStoryboardTaskStatusResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.jobId)) {
@@ -862,7 +923,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "GetRemakeScriptJob",
+            "action": "GetStoryboardTaskStatus",
             "version": "2026-07-07",
             "protocol": "HTTPS",
             "pathname": "/",
@@ -873,13 +934,13 @@ open class Client : AlibabacloudOpenApi.Client {
             "bodyType": "json"
         ])
         var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(GetRemakeScriptJobResponse(), tmp)
+        return Tea.TeaConverter.fromMap(GetStoryboardTaskStatusResponse(), tmp)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getRemakeScriptJob(_ request: GetRemakeScriptJobRequest) async throws -> GetRemakeScriptJobResponse {
+    public func getStoryboardTaskStatus(_ request: GetStoryboardTaskStatusRequest) async throws -> GetStoryboardTaskStatusResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await getRemakeScriptJobWithOptions(request as! GetRemakeScriptJobRequest, runtime as! TeaUtils.RuntimeOptions)
+        return try await getStoryboardTaskStatusWithOptions(request as! GetStoryboardTaskStatusRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1010,7 +1071,7 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getVideoRemakeJobWithOptions(_ request: GetVideoRemakeJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetVideoRemakeJobResponse {
+    public func getVideoRemakeRenderJobWithOptions(_ request: GetVideoRemakeRenderJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetVideoRemakeRenderJobResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.jobId)) {
@@ -1020,7 +1081,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "GetVideoRemakeJob",
+            "action": "GetVideoRemakeRenderJob",
             "version": "2026-07-07",
             "protocol": "HTTPS",
             "pathname": "/",
@@ -1031,44 +1092,13 @@ open class Client : AlibabacloudOpenApi.Client {
             "bodyType": "json"
         ])
         var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(GetVideoRemakeJobResponse(), tmp)
+        return Tea.TeaConverter.fromMap(GetVideoRemakeRenderJobResponse(), tmp)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getVideoRemakeJob(_ request: GetVideoRemakeJobRequest) async throws -> GetVideoRemakeJobResponse {
+    public func getVideoRemakeRenderJob(_ request: GetVideoRemakeRenderJobRequest) async throws -> GetVideoRemakeRenderJobResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await getVideoRemakeJobWithOptions(request as! GetVideoRemakeJobRequest, runtime as! TeaUtils.RuntimeOptions)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getVideoRenderJobWithOptions(_ request: GetVideoRenderJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetVideoRenderJobResponse {
-        try TeaUtils.Client.validateModel(request)
-        var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.jobId)) {
-            query["JobId"] = request.jobId ?? "";
-        }
-        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
-        ])
-        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "GetVideoRenderJob",
-            "version": "2026-07-07",
-            "protocol": "HTTPS",
-            "pathname": "/",
-            "method": "POST",
-            "authType": "AK",
-            "style": "RPC",
-            "reqBodyType": "formData",
-            "bodyType": "json"
-        ])
-        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(GetVideoRenderJobResponse(), tmp)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func getVideoRenderJob(_ request: GetVideoRenderJobRequest) async throws -> GetVideoRenderJobResponse {
-        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await getVideoRenderJobWithOptions(request as! GetVideoRenderJobRequest, runtime as! TeaUtils.RuntimeOptions)
+        return try await getVideoRemakeRenderJobWithOptions(request as! GetVideoRemakeRenderJobRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1518,6 +1548,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.appId)) {
             query["AppId"] = request.appId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.appVersion)) {
+            query["AppVersion"] = request.appVersion ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
@@ -1698,23 +1731,44 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitRemakeScriptJobWithOptions(_ request: SubmitRemakeScriptJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitRemakeScriptJobResponse {
+    public func submitStoryboardScriptGenerateWithOptions(_ request: SubmitStoryboardScriptGenerateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitStoryboardScriptGenerateResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.remakeParams)) {
-            query["RemakeParams"] = request.remakeParams ?? "";
+        if (!TeaUtils.Client.isUnset(request.avatarPortrait)) {
+            query["AvatarPortrait"] = request.avatarPortrait ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.remakeType)) {
-            query["RemakeType"] = request.remakeType ?? "";
+        if (!TeaUtils.Client.isUnset(request.durationTargetSeconds)) {
+            query["DurationTargetSeconds"] = request.durationTargetSeconds ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.userData)) {
-            query["UserData"] = request.userData ?? "";
+        if (!TeaUtils.Client.isUnset(request.enableAvatar)) {
+            query["EnableAvatar"] = request.enableAvatar ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.overwriteShots)) {
+            query["OverwriteShots"] = request.overwriteShots!;
+        }
+        if (!TeaUtils.Client.isUnset(request.scriptParams)) {
+            query["ScriptParams"] = request.scriptParams ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scriptType)) {
+            query["ScriptType"] = request.scriptType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.textContent)) {
+            query["TextContent"] = request.textContent ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.textType)) {
+            query["TextType"] = request.textType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userMaterials)) {
+            query["UserMaterials"] = request.userMaterials ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "SubmitRemakeScriptJob",
+            "action": "SubmitStoryboardScriptGenerate",
             "version": "2026-07-07",
             "protocol": "HTTPS",
             "pathname": "/",
@@ -1725,13 +1779,13 @@ open class Client : AlibabacloudOpenApi.Client {
             "bodyType": "json"
         ])
         var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(SubmitRemakeScriptJobResponse(), tmp)
+        return Tea.TeaConverter.fromMap(SubmitStoryboardScriptGenerateResponse(), tmp)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitRemakeScriptJob(_ request: SubmitRemakeScriptJobRequest) async throws -> SubmitRemakeScriptJobResponse {
+    public func submitStoryboardScriptGenerate(_ request: SubmitStoryboardScriptGenerateRequest) async throws -> SubmitStoryboardScriptGenerateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await submitRemakeScriptJobWithOptions(request as! SubmitRemakeScriptJobRequest, runtime as! TeaUtils.RuntimeOptions)
+        return try await submitStoryboardScriptGenerateWithOptions(request as! SubmitStoryboardScriptGenerateRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1937,7 +1991,7 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitVideoRemakeJobWithOptions(_ request: SubmitVideoRemakeJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitVideoRemakeJobResponse {
+    public func submitVideoRemakeRenderJobWithOptions(_ request: SubmitVideoRemakeRenderJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitVideoRemakeRenderJobResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.input)) {
@@ -1946,6 +2000,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.remakeParams)) {
             query["RemakeParams"] = request.remakeParams ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.remakeType)) {
+            query["RemakeType"] = request.remakeType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.renderParams)) {
+            query["RenderParams"] = request.renderParams ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.userData)) {
             query["UserData"] = request.userData ?? "";
         }
@@ -1953,7 +2013,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "SubmitVideoRemakeJob",
+            "action": "SubmitVideoRemakeRenderJob",
             "version": "2026-07-07",
             "protocol": "HTTPS",
             "pathname": "/",
@@ -1964,50 +2024,13 @@ open class Client : AlibabacloudOpenApi.Client {
             "bodyType": "json"
         ])
         var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(SubmitVideoRemakeJobResponse(), tmp)
+        return Tea.TeaConverter.fromMap(SubmitVideoRemakeRenderJobResponse(), tmp)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitVideoRemakeJob(_ request: SubmitVideoRemakeJobRequest) async throws -> SubmitVideoRemakeJobResponse {
+    public func submitVideoRemakeRenderJob(_ request: SubmitVideoRemakeRenderJobRequest) async throws -> SubmitVideoRemakeRenderJobResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await submitVideoRemakeJobWithOptions(request as! SubmitVideoRemakeJobRequest, runtime as! TeaUtils.RuntimeOptions)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitVideoRenderJobWithOptions(_ request: SubmitVideoRenderJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitVideoRenderJobResponse {
-        try TeaUtils.Client.validateModel(request)
-        var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.script)) {
-            query["Script"] = request.script ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.settings)) {
-            query["Settings"] = request.settings ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.userData)) {
-            query["UserData"] = request.userData ?? "";
-        }
-        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
-        ])
-        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "SubmitVideoRenderJob",
-            "version": "2026-07-07",
-            "protocol": "HTTPS",
-            "pathname": "/",
-            "method": "POST",
-            "authType": "AK",
-            "style": "RPC",
-            "reqBodyType": "formData",
-            "bodyType": "json"
-        ])
-        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(SubmitVideoRenderJobResponse(), tmp)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func submitVideoRenderJob(_ request: SubmitVideoRenderJobRequest) async throws -> SubmitVideoRenderJobResponse {
-        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        return try await submitVideoRenderJobWithOptions(request as! SubmitVideoRenderJobRequest, runtime as! TeaUtils.RuntimeOptions)
+        return try await submitVideoRemakeRenderJobWithOptions(request as! SubmitVideoRemakeRenderJobRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
