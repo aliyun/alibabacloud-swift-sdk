@@ -500,6 +500,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.reservedShrink)) {
             query["Reserved"] = request.reservedShrink ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.searchEngine)) {
+            query["SearchEngine"] = request.searchEngine ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.urlScopeDomains)) {
             query["UrlScopeDomains"] = request.urlScopeDomains ?? "";
         }

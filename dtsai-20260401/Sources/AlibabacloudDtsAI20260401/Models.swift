@@ -1813,6 +1813,8 @@ public class WebSearchRequest : Tea.TeaModel {
 
     public var reserved: [String: Any]?
 
+    public var searchEngine: String?
+
     public var urlScopeDomains: String?
 
     public var urlScopeMode: String?
@@ -1846,6 +1848,9 @@ public class WebSearchRequest : Tea.TeaModel {
         if self.reserved != nil {
             map["Reserved"] = self.reserved!
         }
+        if self.searchEngine != nil {
+            map["SearchEngine"] = self.searchEngine!
+        }
         if self.urlScopeDomains != nil {
             map["UrlScopeDomains"] = self.urlScopeDomains!
         }
@@ -1872,6 +1877,9 @@ public class WebSearchRequest : Tea.TeaModel {
         if let value = dict["Reserved"] as? [String: Any] {
             self.reserved = value
         }
+        if let value = dict["SearchEngine"] as? String {
+            self.searchEngine = value
+        }
         if let value = dict["UrlScopeDomains"] as? String {
             self.urlScopeDomains = value
         }
@@ -1891,6 +1899,8 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
     public var regionId: String?
 
     public var reservedShrink: String?
+
+    public var searchEngine: String?
 
     public var urlScopeDomains: String?
 
@@ -1925,6 +1935,9 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
         if self.reservedShrink != nil {
             map["Reserved"] = self.reservedShrink!
         }
+        if self.searchEngine != nil {
+            map["SearchEngine"] = self.searchEngine!
+        }
         if self.urlScopeDomains != nil {
             map["UrlScopeDomains"] = self.urlScopeDomains!
         }
@@ -1950,6 +1963,9 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Reserved"] as? String {
             self.reservedShrink = value
+        }
+        if let value = dict["SearchEngine"] as? String {
+            self.searchEngine = value
         }
         if let value = dict["UrlScopeDomains"] as? String {
             self.urlScopeDomains = value
