@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -17915,6 +17916,8 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
 
     public var encryptPrivateKey: String?
 
+    public var instanceId: String?
+
     public var key: String?
 
     public var name: String?
@@ -17952,6 +17955,9 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
         }
         if self.encryptPrivateKey != nil {
             map["EncryptPrivateKey"] = self.encryptPrivateKey!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
         }
         if self.key != nil {
             map["Key"] = self.key!
@@ -17992,6 +17998,9 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
         if let value = dict["EncryptPrivateKey"] as? String {
             self.encryptPrivateKey = value
         }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
         if let value = dict["Key"] as? String {
             self.key = value
         }
@@ -18030,6 +18039,10 @@ public class UploadUserCertificateResponseBody : Tea.TeaModel {
 
     public var resourceId: String?
 
+    public var uploadInstanceId: Int64?
+
+    public var uploadInstanceInstanceId: String?
+
     public override init() {
         super.init()
     }
@@ -18053,6 +18066,12 @@ public class UploadUserCertificateResponseBody : Tea.TeaModel {
         if self.resourceId != nil {
             map["ResourceId"] = self.resourceId!
         }
+        if self.uploadInstanceId != nil {
+            map["UploadInstanceId"] = self.uploadInstanceId!
+        }
+        if self.uploadInstanceInstanceId != nil {
+            map["UploadInstanceInstanceId"] = self.uploadInstanceInstanceId!
+        }
         return map
     }
 
@@ -18066,6 +18085,12 @@ public class UploadUserCertificateResponseBody : Tea.TeaModel {
         }
         if let value = dict["ResourceId"] as? String {
             self.resourceId = value
+        }
+        if let value = dict["UploadInstanceId"] as? Int64 {
+            self.uploadInstanceId = value
+        }
+        if let value = dict["UploadInstanceInstanceId"] as? String {
+            self.uploadInstanceInstanceId = value
         }
     }
 }
