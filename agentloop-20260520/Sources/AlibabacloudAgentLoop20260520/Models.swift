@@ -6405,6 +6405,8 @@ public class CreatePipelineRequest : Tea.TeaModel {
 
             public var filter: String?
 
+            public var version: String?
+
             public override init() {
                 super.init()
             }
@@ -6425,6 +6427,9 @@ public class CreatePipelineRequest : Tea.TeaModel {
                 if self.filter != nil {
                     map["filter"] = self.filter!
                 }
+                if self.version != nil {
+                    map["version"] = self.version!
+                }
                 return map
             }
 
@@ -6435,6 +6440,9 @@ public class CreatePipelineRequest : Tea.TeaModel {
                 }
                 if let value = dict["filter"] as? String {
                     self.filter = value
+                }
+                if let value = dict["version"] as? String {
+                    self.version = value
                 }
             }
         }
@@ -14158,6 +14166,8 @@ public class GetPipelineResponseBody : Tea.TeaModel {
 
             public var filter: String?
 
+            public var version: String?
+
             public override init() {
                 super.init()
             }
@@ -14178,6 +14188,9 @@ public class GetPipelineResponseBody : Tea.TeaModel {
                 if self.filter != nil {
                     map["filter"] = self.filter!
                 }
+                if self.version != nil {
+                    map["version"] = self.version!
+                }
                 return map
             }
 
@@ -14188,6 +14201,9 @@ public class GetPipelineResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["filter"] as? String {
                     self.filter = value
+                }
+                if let value = dict["version"] as? String {
+                    self.version = value
                 }
             }
         }
@@ -20906,6 +20922,8 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
 
                 public var filter: String?
 
+                public var version: String?
+
                 public override init() {
                     super.init()
                 }
@@ -20926,6 +20944,9 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
                     if self.filter != nil {
                         map["filter"] = self.filter!
                     }
+                    if self.version != nil {
+                        map["version"] = self.version!
+                    }
                     return map
                 }
 
@@ -20936,6 +20957,9 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["filter"] as? String {
                         self.filter = value
+                    }
+                    if let value = dict["version"] as? String {
+                        self.version = value
                     }
                 }
             }
@@ -22076,6 +22100,8 @@ public class PreviewPipelineRequest : Tea.TeaModel {
 
             public var filter: String?
 
+            public var version: String?
+
             public override init() {
                 super.init()
             }
@@ -22096,6 +22122,9 @@ public class PreviewPipelineRequest : Tea.TeaModel {
                 if self.filter != nil {
                     map["filter"] = self.filter!
                 }
+                if self.version != nil {
+                    map["version"] = self.version!
+                }
                 return map
             }
 
@@ -22106,6 +22135,9 @@ public class PreviewPipelineRequest : Tea.TeaModel {
                 }
                 if let value = dict["filter"] as? String {
                     self.filter = value
+                }
+                if let value = dict["version"] as? String {
+                    self.version = value
                 }
             }
         }
@@ -27784,6 +27816,8 @@ public class UpdatePipelineRequest : Tea.TeaModel {
 
             public var filter: String?
 
+            public var version: String?
+
             public override init() {
                 super.init()
             }
@@ -27804,6 +27838,9 @@ public class UpdatePipelineRequest : Tea.TeaModel {
                 if self.filter != nil {
                     map["filter"] = self.filter!
                 }
+                if self.version != nil {
+                    map["version"] = self.version!
+                }
                 return map
             }
 
@@ -27814,6 +27851,9 @@ public class UpdatePipelineRequest : Tea.TeaModel {
                 }
                 if let value = dict["filter"] as? String {
                     self.filter = value
+                }
+                if let value = dict["version"] as? String {
+                    self.version = value
                 }
             }
         }
