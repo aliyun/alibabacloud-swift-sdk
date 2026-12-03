@@ -4387,6 +4387,8 @@ public class ChangeResourceGroupResponse : Tea.TeaModel {
 }
 
 public class ChatappBindWabaRequest : Tea.TeaModel {
+    public var currency: String?
+
     public var ownerId: Int64?
 
     public var resourceOwnerAccount: String?
@@ -4409,6 +4411,9 @@ public class ChatappBindWabaRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.currency != nil {
+            map["Currency"] = self.currency!
+        }
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
         }
@@ -4426,6 +4431,9 @@ public class ChatappBindWabaRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Currency"] as? String {
+            self.currency = value
+        }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
         }
@@ -29196,6 +29204,8 @@ public class ListChatappMessageRequest : Tea.TeaModel {
 
     public var groupMessageId: String?
 
+    public var messageItem: String?
+
     public var messageStatus: String?
 
     public var ownerId: Int64?
@@ -29253,6 +29263,9 @@ public class ListChatappMessageRequest : Tea.TeaModel {
         if self.groupMessageId != nil {
             map["GroupMessageId"] = self.groupMessageId!
         }
+        if self.messageItem != nil {
+            map["MessageItem"] = self.messageItem!
+        }
         if self.messageStatus != nil {
             map["MessageStatus"] = self.messageStatus!
         }
@@ -29309,6 +29322,9 @@ public class ListChatappMessageRequest : Tea.TeaModel {
         if let value = dict["GroupMessageId"] as? String {
             self.groupMessageId = value
         }
+        if let value = dict["MessageItem"] as? String {
+            self.messageItem = value
+        }
         if let value = dict["MessageStatus"] as? String {
             self.messageStatus = value
         }
@@ -29357,6 +29373,8 @@ public class ListChatappMessageShrinkRequest : Tea.TeaModel {
     public var eventAction: String?
 
     public var groupMessageId: String?
+
+    public var messageItem: String?
 
     public var messageStatus: String?
 
@@ -29414,6 +29432,9 @@ public class ListChatappMessageShrinkRequest : Tea.TeaModel {
         if self.groupMessageId != nil {
             map["GroupMessageId"] = self.groupMessageId!
         }
+        if self.messageItem != nil {
+            map["MessageItem"] = self.messageItem!
+        }
         if self.messageStatus != nil {
             map["MessageStatus"] = self.messageStatus!
         }
@@ -29469,6 +29490,9 @@ public class ListChatappMessageShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["GroupMessageId"] as? String {
             self.groupMessageId = value
+        }
+        if let value = dict["MessageItem"] as? String {
+            self.messageItem = value
         }
         if let value = dict["MessageStatus"] as? String {
             self.messageStatus = value
@@ -40376,6 +40400,8 @@ public class QueryChatappBindWabaResponseBody : Tea.TeaModel {
 
         public var businessName: String?
 
+        public var canSyncTemplate: Bool?
+
         public var currency: String?
 
         public var id: String?
@@ -40416,6 +40442,9 @@ public class QueryChatappBindWabaResponseBody : Tea.TeaModel {
             if self.businessName != nil {
                 map["BusinessName"] = self.businessName!
             }
+            if self.canSyncTemplate != nil {
+                map["CanSyncTemplate"] = self.canSyncTemplate!
+            }
             if self.currency != nil {
                 map["Currency"] = self.currency!
             }
@@ -40453,6 +40482,9 @@ public class QueryChatappBindWabaResponseBody : Tea.TeaModel {
             }
             if let value = dict["BusinessName"] as? String {
                 self.businessName = value
+            }
+            if let value = dict["CanSyncTemplate"] as? Bool {
+                self.canSyncTemplate = value
             }
             if let value = dict["Currency"] as? String {
                 self.currency = value
@@ -51508,6 +51540,8 @@ public class WhatsappCallRequest : Tea.TeaModel {
 
     public var ownerId: Int64?
 
+    public var recipientType: String?
+
     public var resourceOwnerAccount: String?
 
     public var resourceOwnerId: Int64?
@@ -51546,6 +51580,9 @@ public class WhatsappCallRequest : Tea.TeaModel {
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
         }
+        if self.recipientType != nil {
+            map["RecipientType"] = self.recipientType!
+        }
         if self.resourceOwnerAccount != nil {
             map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
         }
@@ -51578,6 +51615,9 @@ public class WhatsappCallRequest : Tea.TeaModel {
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
         }
+        if let value = dict["RecipientType"] as? String {
+            self.recipientType = value
+        }
         if let value = dict["ResourceOwnerAccount"] as? String {
             self.resourceOwnerAccount = value
         }
@@ -51605,6 +51645,8 @@ public class WhatsappCallShrinkRequest : Tea.TeaModel {
     public var custSpaceId: String?
 
     public var ownerId: Int64?
+
+    public var recipientType: String?
 
     public var resourceOwnerAccount: String?
 
@@ -51643,6 +51685,9 @@ public class WhatsappCallShrinkRequest : Tea.TeaModel {
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
         }
+        if self.recipientType != nil {
+            map["RecipientType"] = self.recipientType!
+        }
         if self.resourceOwnerAccount != nil {
             map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
         }
@@ -51674,6 +51719,9 @@ public class WhatsappCallShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
+        }
+        if let value = dict["RecipientType"] as? String {
+            self.recipientType = value
         }
         if let value = dict["ResourceOwnerAccount"] as? String {
             self.resourceOwnerAccount = value

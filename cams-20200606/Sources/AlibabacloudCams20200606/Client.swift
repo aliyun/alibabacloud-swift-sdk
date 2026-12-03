@@ -802,6 +802,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func chatappBindWabaWithOptions(_ request: ChatappBindWabaRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ChatappBindWabaResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.currency)) {
+            query["Currency"] = request.currency ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.ownerId)) {
             query["OwnerId"] = request.ownerId!;
         }
@@ -5149,6 +5152,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.groupMessageId)) {
             query["GroupMessageId"] = request.groupMessageId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.messageItem)) {
+            query["MessageItem"] = request.messageItem ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.messageStatus)) {
             query["MessageStatus"] = request.messageStatus ?? "";
         }
@@ -8853,6 +8859,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.ownerId)) {
             query["OwnerId"] = request.ownerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.recipientType)) {
+            query["RecipientType"] = request.recipientType ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.resourceOwnerAccount)) {
             query["ResourceOwnerAccount"] = request.resourceOwnerAccount ?? "";
