@@ -1874,6 +1874,8 @@ public class CreateModuleVersionResponse : Tea.TeaModel {
 
 public class CreateParameterSetRequest : Tea.TeaModel {
     public class Parameters : Tea.TeaModel {
+        public var description_: String?
+
         public var name: String?
 
         public var secret: Bool?
@@ -1898,6 +1900,9 @@ public class CreateParameterSetRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.description_ != nil {
+                map["description"] = self.description_!
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -1918,6 +1923,9 @@ public class CreateParameterSetRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["description"] as? String {
+                self.description_ = value
+            }
             if let value = dict["name"] as? String {
                 self.name = value
             }
@@ -8190,6 +8198,119 @@ public class GetModuleVersionResponse : Tea.TeaModel {
     }
 }
 
+public class GetModuleVersionCodeRequest : Tea.TeaModel {
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+    }
+}
+
+public class GetModuleVersionCodeResponseBody : Tea.TeaModel {
+    public var downloadUrl: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.downloadUrl != nil {
+            map["downloadUrl"] = self.downloadUrl!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["downloadUrl"] as? String {
+            self.downloadUrl = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetModuleVersionCodeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetModuleVersionCodeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetModuleVersionCodeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetParameterSetRequest : Tea.TeaModel {
 
     public override init() {
@@ -8217,6 +8338,8 @@ public class GetParameterSetRequest : Tea.TeaModel {
 public class GetParameterSetResponseBody : Tea.TeaModel {
     public class ParameterSet : Tea.TeaModel {
         public class Parameters : Tea.TeaModel {
+            public var description_: String?
+
             public var name: String?
 
             public var secret: Bool?
@@ -8241,6 +8364,9 @@ public class GetParameterSetResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.description_ != nil {
+                    map["description"] = self.description_!
+                }
                 if self.name != nil {
                     map["name"] = self.name!
                 }
@@ -8261,6 +8387,9 @@ public class GetParameterSetResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["description"] as? String {
+                    self.description_ = value
+                }
                 if let value = dict["name"] as? String {
                     self.name = value
                 }
@@ -11036,6 +11165,12 @@ public class GetStackDeploymentsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var codeSource: String?
+
+        public var codeSourcePath: String?
+
+        public var codeVersion: String?
+
         public var config: GetStackDeploymentsResponseBody.Deployments.Config?
 
         public var configVersion: String?
@@ -11083,6 +11218,15 @@ public class GetStackDeploymentsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.codeSource != nil {
+                map["codeSource"] = self.codeSource!
+            }
+            if self.codeSourcePath != nil {
+                map["codeSourcePath"] = self.codeSourcePath!
+            }
+            if self.codeVersion != nil {
+                map["codeVersion"] = self.codeVersion!
+            }
             if self.config != nil {
                 map["config"] = self.config?.toMap()
             }
@@ -11148,6 +11292,15 @@ public class GetStackDeploymentsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["codeSource"] as? String {
+                self.codeSource = value
+            }
+            if let value = dict["codeSourcePath"] as? String {
+                self.codeSourcePath = value
+            }
+            if let value = dict["codeVersion"] as? String {
+                self.codeVersion = value
+            }
             if let value = dict["config"] as? [String: Any?] {
                 var model = GetStackDeploymentsResponseBody.Deployments.Config()
                 model.fromMap(value)
@@ -15849,6 +16002,8 @@ public class ListParameterSetsRequest : Tea.TeaModel {
 public class ListParameterSetsResponseBody : Tea.TeaModel {
     public class ParameterSets : Tea.TeaModel {
         public class Parameters : Tea.TeaModel {
+            public var description_: String?
+
             public var name: String?
 
             public var secret: Bool?
@@ -15873,6 +16028,9 @@ public class ListParameterSetsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.description_ != nil {
+                    map["description"] = self.description_!
+                }
                 if self.name != nil {
                     map["name"] = self.name!
                 }
@@ -15893,6 +16051,9 @@ public class ListParameterSetsResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["description"] as? String {
+                    self.description_ = value
+                }
                 if let value = dict["name"] as? String {
                     self.name = value
                 }
@@ -23399,6 +23560,8 @@ public class UpdateModuleAttributeResponse : Tea.TeaModel {
 
 public class UpdateParameterSetAttributeRequest : Tea.TeaModel {
     public class Parameters : Tea.TeaModel {
+        public var description_: String?
+
         public var name: String?
 
         public var secret: Bool?
@@ -23423,6 +23586,9 @@ public class UpdateParameterSetAttributeRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.description_ != nil {
+                map["description"] = self.description_!
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -23443,6 +23609,9 @@ public class UpdateParameterSetAttributeRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["description"] as? String {
+                self.description_ = value
+            }
             if let value = dict["name"] as? String {
                 self.name = value
             }
