@@ -9469,6 +9469,8 @@ public class CreateScalingGroupRequest : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var instanceStartFailurePolicy: String?
+
     public var launchTemplateId: String?
 
     public var launchTemplateOverrides: [CreateScalingGroupRequest.LaunchTemplateOverrides]?
@@ -9611,6 +9613,9 @@ public class CreateScalingGroupRequest : Tea.TeaModel {
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
+        }
+        if self.instanceStartFailurePolicy != nil {
+            map["InstanceStartFailurePolicy"] = self.instanceStartFailurePolicy!
         }
         if self.launchTemplateId != nil {
             map["LaunchTemplateId"] = self.launchTemplateId!
@@ -9812,6 +9817,9 @@ public class CreateScalingGroupRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["InstanceStartFailurePolicy"] as? String {
+            self.instanceStartFailurePolicy = value
         }
         if let value = dict["LaunchTemplateId"] as? String {
             self.launchTemplateId = value
@@ -26858,6 +26866,8 @@ public class DescribeScalingGroupsResponseBody : Tea.TeaModel {
 
         public var initCapacity: Int32?
 
+        public var instanceStartFailurePolicy: String?
+
         public var isElasticStrengthInAlarm: Bool?
 
         public var launchTemplateId: String?
@@ -27040,6 +27050,9 @@ public class DescribeScalingGroupsResponseBody : Tea.TeaModel {
             }
             if self.initCapacity != nil {
                 map["InitCapacity"] = self.initCapacity!
+            }
+            if self.instanceStartFailurePolicy != nil {
+                map["InstanceStartFailurePolicy"] = self.instanceStartFailurePolicy!
             }
             if self.isElasticStrengthInAlarm != nil {
                 map["IsElasticStrengthInAlarm"] = self.isElasticStrengthInAlarm!
@@ -27291,6 +27304,9 @@ public class DescribeScalingGroupsResponseBody : Tea.TeaModel {
             }
             if let value = dict["InitCapacity"] as? Int32 {
                 self.initCapacity = value
+            }
+            if let value = dict["InstanceStartFailurePolicy"] as? String {
+                self.instanceStartFailurePolicy = value
             }
             if let value = dict["IsElasticStrengthInAlarm"] as? Bool {
                 self.isElasticStrengthInAlarm = value
@@ -39878,6 +39894,8 @@ public class ModifyScalingGroupRequest : Tea.TeaModel {
 
     public var healthCheckTypes: [String]?
 
+    public var instanceStartFailurePolicy: String?
+
     public var launchTemplateId: String?
 
     public var launchTemplateOverrides: [ModifyScalingGroupRequest.LaunchTemplateOverrides]?
@@ -39981,6 +39999,9 @@ public class ModifyScalingGroupRequest : Tea.TeaModel {
         }
         if self.healthCheckTypes != nil {
             map["HealthCheckTypes"] = self.healthCheckTypes!
+        }
+        if self.instanceStartFailurePolicy != nil {
+            map["InstanceStartFailurePolicy"] = self.instanceStartFailurePolicy!
         }
         if self.launchTemplateId != nil {
             map["LaunchTemplateId"] = self.launchTemplateId!
@@ -40103,6 +40124,9 @@ public class ModifyScalingGroupRequest : Tea.TeaModel {
         }
         if let value = dict["HealthCheckTypes"] as? [String] {
             self.healthCheckTypes = value
+        }
+        if let value = dict["InstanceStartFailurePolicy"] as? String {
+            self.instanceStartFailurePolicy = value
         }
         if let value = dict["LaunchTemplateId"] as? String {
             self.launchTemplateId = value
