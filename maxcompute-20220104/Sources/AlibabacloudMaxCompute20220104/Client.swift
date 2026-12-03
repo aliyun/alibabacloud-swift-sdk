@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "MaxCompute"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
         self._endpointMap = [
             "ap-northeast-1": "maxcompute.aliyuncs.com",
@@ -104,6 +108,124 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await applyComputeQuotaPlanWithOptions(nickname as! String, planName as! String, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func cancelAgentChatWithOptions(_ request: CancelAgentChatRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> CancelAgentChatResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.agentType)) {
+            body["agentType"] = request.agentType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.conversationId)) {
+            body["conversationId"] = request.conversationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedTurnId)) {
+            body["expectedTurnId"] = request.expectedTurnId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CancelAgentChat",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/chat/cancel",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CancelAgentChatResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func cancelAgentChat(_ request: CancelAgentChatRequest) async throws -> CancelAgentChatResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await cancelAgentChatWithOptions(request as! CancelAgentChatRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func chatSseWithOptions(_ request: ChatSseRequest, _ headers: ChatSseHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> ChatSseResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.agentType)) {
+            query["agentType"] = request.agentType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.analysisMode)) {
+            query["analysisMode"] = request.analysisMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.analysisRunId)) {
+            query["analysisRunId"] = request.analysisRunId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.chatId)) {
+            query["chatId"] = request.chatId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.commandId)) {
+            query["commandId"] = request.commandId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dashboardContext)) {
+            query["dashboardContext"] = request.dashboardContext ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.projectName)) {
+            query["projectName"] = request.projectName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.projectSchemaModel)) {
+            query["projectSchemaModel"] = request.projectSchemaModel ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.prompt)) {
+            query["prompt"] = request.prompt ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reportOnCompletion)) {
+            query["reportOnCompletion"] = request.reportOnCompletion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.schemaName)) {
+            query["schemaName"] = request.schemaName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.semanticPackId)) {
+            query["semanticPackId"] = request.semanticPackId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.source)) {
+            query["source"] = request.source ?? "";
+        }
+        var realHeaders: [String: String] = [:]
+        if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders ?? [:]
+        }
+        if (!TeaUtils.Client.isUnset(headers.akProven)) {
+            realHeaders["AkProven"] = TeaUtils.Client.toJSONString(headers.akProven);
+        }
+        if (!TeaUtils.Client.isUnset(headers.xAcsAcceptLanguage)) {
+            realHeaders["x-acs-accept-language"] = TeaUtils.Client.toJSONString(headers.xAcsAcceptLanguage);
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": realHeaders as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ChatSse",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/chat/sse",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "string"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ChatSseResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func chatSse(_ request: ChatSseRequest) async throws -> ChatSseResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: ChatSseHeaders = ChatSseHeaders([:])
+        return try await chatSseWithOptions(request as! ChatSseRequest, headers as! ChatSseHeaders, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -858,6 +980,45 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getConversationMessagesWithOptions(_ conversationId: String, _ request: GetConversationMessagesRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetConversationMessagesResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["maxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["nextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.refreshRuns)) {
+            query["refreshRuns"] = request.refreshRuns!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetConversationMessages",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/conversations/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(conversationId)) + "/messages",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetConversationMessagesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getConversationMessages(_ conversationId: String, _ request: GetConversationMessagesRequest) async throws -> GetConversationMessagesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getConversationMessagesWithOptions(conversationId as! String, request as! GetConversationMessagesRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getJobInfoWithOptions(_ instanceId: String, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetJobInfoResponse {
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String]
@@ -1115,6 +1276,45 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMmsNetworkBandwidthWithOptions(_ request: GetMmsNetworkBandwidthRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetMmsNetworkBandwidthResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            query["endTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.networklink)) {
+            query["networklink"] = request.networklink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            query["startTime"] = request.startTime!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetMmsNetworkBandwidth",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/mms/observation/networkBandwidth",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetMmsNetworkBandwidthResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMmsNetworkBandwidth(_ request: GetMmsNetworkBandwidthRequest) async throws -> GetMmsNetworkBandwidthResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getMmsNetworkBandwidthWithOptions(request as! GetMmsNetworkBandwidthRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getMmsPartitionWithOptions(_ sourceId: String, _ partitionId: String, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetMmsPartitionResponse {
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String]
@@ -1253,6 +1453,42 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await getPackageWithOptions(projectName as! String, packageName as! String, request as! GetPackageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getProgressWithOptions(_ request: GetProgressRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetProgressResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.pageNum)) {
+            query["pageNum"] = request.pageNum!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["pageSize"] = request.pageSize!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetProgress",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/mms/observation/progress",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetProgressResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getProgress(_ request: GetProgressRequest) async throws -> GetProgressResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getProgressWithOptions(request as! GetProgressRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1623,6 +1859,45 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSpeedWithOptions(_ request: GetSpeedRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetSpeedResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.end)) {
+            query["end"] = request.end ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.interval)) {
+            query["interval"] = request.interval ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.start)) {
+            query["start"] = request.start ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetSpeed",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/mms/observation/speed",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetSpeedResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSpeed(_ request: GetSpeedRequest) async throws -> GetSpeedResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getSpeedWithOptions(request as! GetSpeedRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getStorageAmountSummaryWithOptions(_ request: GetStorageAmountSummaryRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetStorageAmountSummaryResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1851,6 +2126,57 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listArtifactsWithOptions(_ request: ListArtifactsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListArtifactsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.archived)) {
+            query["archived"] = request.archived!;
+        }
+        if (!TeaUtils.Client.isUnset(request.conversationId)) {
+            query["conversationId"] = request.conversationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.managedOnly)) {
+            query["managedOnly"] = request.managedOnly!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["maxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["nextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.search)) {
+            query["search"] = request.search ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.type)) {
+            query["type"] = request.type ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListArtifacts",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/artifacts",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListArtifactsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listArtifacts(_ request: ListArtifactsRequest) async throws -> ListArtifactsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await listArtifactsWithOptions(request as! ListArtifactsRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listComputeMetricsByInstanceWithOptions(_ request: ListComputeMetricsByInstanceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListComputeMetricsByInstanceResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -1992,6 +2318,54 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await listComputeQuotaPlanWithOptions(nickname as! String, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listConversationsWithOptions(_ request: ListConversationsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListConversationsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.agentType)) {
+            query["agentType"] = request.agentType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.conversationId)) {
+            query["conversationId"] = request.conversationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.keyword)) {
+            query["keyword"] = request.keyword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["maxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["nextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["status"] = request.status ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListConversations",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/conversations",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListConversationsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listConversations(_ request: ListConversationsRequest) async throws -> ListConversationsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await listConversationsWithOptions(request as! ListConversationsRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -3346,33 +3720,6 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func listTunnelQuotaTimerWithOptions(_ nickname: String, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTunnelQuotaTimerResponse {
-        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "headers": headers as! [String: String]
-        ])
-        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "ListTunnelQuotaTimer",
-            "version": "2022-01-04",
-            "protocol": "HTTPS",
-            "pathname": "/api/v1/tunnel/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(nickname)) + "/timers",
-            "method": "GET",
-            "authType": "AK",
-            "style": "ROA",
-            "reqBodyType": "json",
-            "bodyType": "json"
-        ])
-        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(ListTunnelQuotaTimerResponse(), tmp)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func listTunnelQuotaTimer(_ nickname: String) async throws -> ListTunnelQuotaTimerResponse {
-        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        var headers: [String: String] = [:]
-        return try await listTunnelQuotaTimerWithOptions(nickname as! String, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listUsersWithOptions(_ request: ListUsersRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListUsersResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -3433,6 +3780,120 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await listUsersByRoleWithOptions(projectName as! String, roleName as! String, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryDataAnalysisGraphWithOptions(_ request: QueryDataAnalysisGraphRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryDataAnalysisGraphResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.datasourceId)) {
+            body["datasourceId"] = request.datasourceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.datasourceName)) {
+            body["datasourceName"] = request.datasourceName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.datasourceType)) {
+            body["datasourceType"] = request.datasourceType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.direction)) {
+            body["direction"] = request.direction ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domain)) {
+            body["domain"] = request.domain ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domainRootsOnly)) {
+            body["domainRootsOnly"] = request.domainRootsOnly!;
+        }
+        if (!TeaUtils.Client.isUnset(request.hops)) {
+            body["hops"] = request.hops!;
+        }
+        if (!TeaUtils.Client.isUnset(request.key)) {
+            body["key"] = request.key ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.label)) {
+            body["label"] = request.label ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.limit)) {
+            body["limit"] = request.limit!;
+        }
+        if (!TeaUtils.Client.isUnset(request.matchMode)) {
+            body["matchMode"] = request.matchMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxEdges)) {
+            body["maxEdges"] = request.maxEdges!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxNodes)) {
+            body["maxNodes"] = request.maxNodes!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxTaskRoots)) {
+            body["maxTaskRoots"] = request.maxTaskRoots!;
+        }
+        if (!TeaUtils.Client.isUnset(request.operation)) {
+            body["operation"] = request.operation ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.page)) {
+            body["page"] = request.page!;
+        }
+        if (!TeaUtils.Client.isUnset(request.query)) {
+            body["query"] = request.query ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.relationType)) {
+            body["relationType"] = request.relationType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scope)) {
+            body["scope"] = request.scope ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.size)) {
+            body["size"] = request.size!;
+        }
+        if (!TeaUtils.Client.isUnset(request.skeleton)) {
+            body["skeleton"] = request.skeleton!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceKey)) {
+            body["sourceKey"] = request.sourceKey ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetKey)) {
+            body["targetKey"] = request.targetKey ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.taskRoots)) {
+            body["taskRoots"] = request.taskRoots!;
+        }
+        if (!TeaUtils.Client.isUnset(request.usageFilter)) {
+            body["usageFilter"] = request.usageFilter!;
+        }
+        if (!TeaUtils.Client.isUnset(request.view)) {
+            body["view"] = request.view ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.zone)) {
+            body["zone"] = request.zone ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.zoneMode)) {
+            body["zoneMode"] = request.zoneMode ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryDataAnalysisGraph",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/data-graphs/global-graph",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryDataAnalysisGraphResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryDataAnalysisGraph(_ request: QueryDataAnalysisGraphRequest) async throws -> QueryDataAnalysisGraphResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await queryDataAnalysisGraphWithOptions(request as! QueryDataAnalysisGraphRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -3699,6 +4160,60 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await queryTunnelMetricDetailWithOptions(metric as! String, request as! QueryTunnelMetricDetailRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func respondAgentActionWithOptions(_ request: RespondAgentActionRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> RespondAgentActionResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.actionId)) {
+            body["actionId"] = request.actionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.actionKind)) {
+            body["actionKind"] = request.actionKind ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.agentType)) {
+            body["agentType"] = request.agentType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.conversationId)) {
+            body["conversationId"] = request.conversationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.decision)) {
+            body["decision"] = request.decision ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.freeText)) {
+            body["freeText"] = request.freeText ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.optionIds)) {
+            body["optionIds"] = request.optionIds ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.responseText)) {
+            body["responseText"] = request.responseText ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RespondAgentAction",
+            "version": "2022-01-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/ai/chat/respond",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RespondAgentActionResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func respondAgentAction(_ request: RespondAgentActionRequest) async throws -> RespondAgentActionResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await respondAgentActionWithOptions(request as! RespondAgentActionRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -4689,40 +5204,6 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await updateQuotaScheduleWithOptions(nickname as! String, request as! UpdateQuotaScheduleRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func updateTunnelQuotaTimerWithOptions(_ nickname: String, _ request: UpdateTunnelQuotaTimerRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateTunnelQuotaTimerResponse {
-        try TeaUtils.Client.validateModel(request)
-        var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.timezone)) {
-            query["timezone"] = request.timezone ?? "";
-        }
-        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "headers": headers as! [String: String],
-            "query": AlibabaCloudOpenApiUtil.Client.query(query),
-            "body": TeaUtils.Client.toArray(request.body)
-        ])
-        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
-            "action": "UpdateTunnelQuotaTimer",
-            "version": "2022-01-04",
-            "protocol": "HTTPS",
-            "pathname": "/api/v1/tunnel/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(nickname)) + "/timers",
-            "method": "PUT",
-            "authType": "AK",
-            "style": "ROA",
-            "reqBodyType": "json",
-            "bodyType": "json"
-        ])
-        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
-        return Tea.TeaConverter.fromMap(UpdateTunnelQuotaTimerResponse(), tmp)
-    }
-
-    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func updateTunnelQuotaTimer(_ nickname: String, _ request: UpdateTunnelQuotaTimerRequest) async throws -> UpdateTunnelQuotaTimerResponse {
-        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
-        var headers: [String: String] = [:]
-        return try await updateTunnelQuotaTimerWithOptions(nickname as! String, request as! UpdateTunnelQuotaTimerRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
