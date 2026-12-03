@@ -6892,6 +6892,8 @@ public class CreateImageBuildRequest : Tea.TeaModel {
 
     public var imageBuildJobName: String?
 
+    public var imageBuildJobTags: [String: Any]?
+
     public var overwriteImageTag: Bool?
 
     public var regionId: String?
@@ -6938,6 +6940,9 @@ public class CreateImageBuildRequest : Tea.TeaModel {
         if self.imageBuildJobName != nil {
             map["ImageBuildJobName"] = self.imageBuildJobName!
         }
+        if self.imageBuildJobTags != nil {
+            map["ImageBuildJobTags"] = self.imageBuildJobTags!
+        }
         if self.overwriteImageTag != nil {
             map["OverwriteImageTag"] = self.overwriteImageTag!
         }
@@ -6979,6 +6984,9 @@ public class CreateImageBuildRequest : Tea.TeaModel {
         }
         if let value = dict["ImageBuildJobName"] as? String {
             self.imageBuildJobName = value
+        }
+        if let value = dict["ImageBuildJobTags"] as? [String: Any] {
+            self.imageBuildJobTags = value
         }
         if let value = dict["OverwriteImageTag"] as? Bool {
             self.overwriteImageTag = value
@@ -15176,6 +15184,693 @@ public class GetImageResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetImageResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetImageBuildRequest : Tea.TeaModel {
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+    }
+}
+
+public class GetImageBuildResponseBody : Tea.TeaModel {
+    public class BuildConfig : Tea.TeaModel {
+        public class DataSources : Tea.TeaModel {
+            public var dataSourceId: String?
+
+            public var dataSourceVersion: String?
+
+            public var mountAccess: String?
+
+            public var mountPath: String?
+
+            public var options: String?
+
+            public var uri: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.dataSourceId != nil {
+                    map["DataSourceId"] = self.dataSourceId!
+                }
+                if self.dataSourceVersion != nil {
+                    map["DataSourceVersion"] = self.dataSourceVersion!
+                }
+                if self.mountAccess != nil {
+                    map["MountAccess"] = self.mountAccess!
+                }
+                if self.mountPath != nil {
+                    map["MountPath"] = self.mountPath!
+                }
+                if self.options != nil {
+                    map["Options"] = self.options!
+                }
+                if self.uri != nil {
+                    map["Uri"] = self.uri!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DataSourceId"] as? String {
+                    self.dataSourceId = value
+                }
+                if let value = dict["DataSourceVersion"] as? String {
+                    self.dataSourceVersion = value
+                }
+                if let value = dict["MountAccess"] as? String {
+                    self.mountAccess = value
+                }
+                if let value = dict["MountPath"] as? String {
+                    self.mountPath = value
+                }
+                if let value = dict["Options"] as? String {
+                    self.options = value
+                }
+                if let value = dict["Uri"] as? String {
+                    self.uri = value
+                }
+            }
+        }
+        public var buildType: String?
+
+        public var dataSources: [GetImageBuildResponseBody.BuildConfig.DataSources]?
+
+        public var dockerfile: String?
+
+        public var dockerfilePath: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.buildType != nil {
+                map["BuildType"] = self.buildType!
+            }
+            if self.dataSources != nil {
+                var tmp : [Any] = []
+                for k in self.dataSources! {
+                    tmp.append(k.toMap())
+                }
+                map["DataSources"] = tmp
+            }
+            if self.dockerfile != nil {
+                map["Dockerfile"] = self.dockerfile!
+            }
+            if self.dockerfilePath != nil {
+                map["DockerfilePath"] = self.dockerfilePath!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BuildType"] as? String {
+                self.buildType = value
+            }
+            if let value = dict["DataSources"] as? [Any?] {
+                var tmp : [GetImageBuildResponseBody.BuildConfig.DataSources] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetImageBuildResponseBody.BuildConfig.DataSources()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.dataSources = tmp
+            }
+            if let value = dict["Dockerfile"] as? String {
+                self.dockerfile = value
+            }
+            if let value = dict["DockerfilePath"] as? String {
+                self.dockerfilePath = value
+            }
+        }
+    }
+    public class Image : Tea.TeaModel {
+        public class Labels : Tea.TeaModel {
+            public var key: String?
+
+            public var value: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.key != nil {
+                    map["Key"] = self.key!
+                }
+                if self.value != nil {
+                    map["Value"] = self.value!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Key"] as? String {
+                    self.key = value
+                }
+                if let value = dict["Value"] as? String {
+                    self.value = value
+                }
+            }
+        }
+        public var description_: String?
+
+        public var labels: [GetImageBuildResponseBody.Image.Labels]?
+
+        public var name: String?
+
+        public var uri: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.description_ != nil {
+                map["Description"] = self.description_!
+            }
+            if self.labels != nil {
+                var tmp : [Any] = []
+                for k in self.labels! {
+                    tmp.append(k.toMap())
+                }
+                map["Labels"] = tmp
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.uri != nil {
+                map["Uri"] = self.uri!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Description"] as? String {
+                self.description_ = value
+            }
+            if let value = dict["Labels"] as? [Any?] {
+                var tmp : [GetImageBuildResponseBody.Image.Labels] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetImageBuildResponseBody.Image.Labels()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.labels = tmp
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["Uri"] as? String {
+                self.uri = value
+            }
+        }
+    }
+    public class Resource : Tea.TeaModel {
+        public class ResourceConfig : Tea.TeaModel {
+            public var CPU: String?
+
+            public var memory: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.CPU != nil {
+                    map["CPU"] = self.CPU!
+                }
+                if self.memory != nil {
+                    map["Memory"] = self.memory!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CPU"] as? String {
+                    self.CPU = value
+                }
+                if let value = dict["Memory"] as? String {
+                    self.memory = value
+                }
+            }
+        }
+        public var ecsSpec: String?
+
+        public var resourceConfig: GetImageBuildResponseBody.Resource.ResourceConfig?
+
+        public var resourceId: String?
+
+        public var resourceType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.resourceConfig?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.ecsSpec != nil {
+                map["EcsSpec"] = self.ecsSpec!
+            }
+            if self.resourceConfig != nil {
+                map["ResourceConfig"] = self.resourceConfig?.toMap()
+            }
+            if self.resourceId != nil {
+                map["ResourceId"] = self.resourceId!
+            }
+            if self.resourceType != nil {
+                map["ResourceType"] = self.resourceType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EcsSpec"] as? String {
+                self.ecsSpec = value
+            }
+            if let value = dict["ResourceConfig"] as? [String: Any?] {
+                var model = GetImageBuildResponseBody.Resource.ResourceConfig()
+                model.fromMap(value)
+                self.resourceConfig = model
+            }
+            if let value = dict["ResourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["ResourceType"] as? String {
+                self.resourceType = value
+            }
+        }
+    }
+    public class TargetRegistry : Tea.TeaModel {
+        public var instanceId: String?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.instanceId != nil {
+                map["InstanceId"] = self.instanceId!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["InstanceId"] as? String {
+                self.instanceId = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+        }
+    }
+    public class UserVpc : Tea.TeaModel {
+        public var defaultRoute: String?
+
+        public var extendedCidrs: [String]?
+
+        public var securityGroupId: String?
+
+        public var switchId: String?
+
+        public var vpcId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.defaultRoute != nil {
+                map["DefaultRoute"] = self.defaultRoute!
+            }
+            if self.extendedCidrs != nil {
+                map["ExtendedCidrs"] = self.extendedCidrs!
+            }
+            if self.securityGroupId != nil {
+                map["SecurityGroupId"] = self.securityGroupId!
+            }
+            if self.switchId != nil {
+                map["SwitchId"] = self.switchId!
+            }
+            if self.vpcId != nil {
+                map["VpcId"] = self.vpcId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DefaultRoute"] as? String {
+                self.defaultRoute = value
+            }
+            if let value = dict["ExtendedCidrs"] as? [String] {
+                self.extendedCidrs = value
+            }
+            if let value = dict["SecurityGroupId"] as? String {
+                self.securityGroupId = value
+            }
+            if let value = dict["SwitchId"] as? String {
+                self.switchId = value
+            }
+            if let value = dict["VpcId"] as? String {
+                self.vpcId = value
+            }
+        }
+    }
+    public var accessibility: String?
+
+    public var buildConfig: GetImageBuildResponseBody.BuildConfig?
+
+    public var creator: String?
+
+    public var gmtCreateTime: String?
+
+    public var gmtModifiedTime: String?
+
+    public var image: GetImageBuildResponseBody.Image?
+
+    public var imageBuildId: String?
+
+    public var imageBuildJobId: String?
+
+    public var imageBuildJobName: String?
+
+    public var imageBuildJobTags: [String: Any]?
+
+    public var imageId: String?
+
+    public var overwriteImageTag: Bool?
+
+    public var requestId: String?
+
+    public var resource: GetImageBuildResponseBody.Resource?
+
+    public var targetRegistry: GetImageBuildResponseBody.TargetRegistry?
+
+    public var userVpc: GetImageBuildResponseBody.UserVpc?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.buildConfig?.validate()
+        try self.image?.validate()
+        try self.resource?.validate()
+        try self.targetRegistry?.validate()
+        try self.userVpc?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessibility != nil {
+            map["Accessibility"] = self.accessibility!
+        }
+        if self.buildConfig != nil {
+            map["BuildConfig"] = self.buildConfig?.toMap()
+        }
+        if self.creator != nil {
+            map["Creator"] = self.creator!
+        }
+        if self.gmtCreateTime != nil {
+            map["GmtCreateTime"] = self.gmtCreateTime!
+        }
+        if self.gmtModifiedTime != nil {
+            map["GmtModifiedTime"] = self.gmtModifiedTime!
+        }
+        if self.image != nil {
+            map["Image"] = self.image?.toMap()
+        }
+        if self.imageBuildId != nil {
+            map["ImageBuildId"] = self.imageBuildId!
+        }
+        if self.imageBuildJobId != nil {
+            map["ImageBuildJobId"] = self.imageBuildJobId!
+        }
+        if self.imageBuildJobName != nil {
+            map["ImageBuildJobName"] = self.imageBuildJobName!
+        }
+        if self.imageBuildJobTags != nil {
+            map["ImageBuildJobTags"] = self.imageBuildJobTags!
+        }
+        if self.imageId != nil {
+            map["ImageId"] = self.imageId!
+        }
+        if self.overwriteImageTag != nil {
+            map["OverwriteImageTag"] = self.overwriteImageTag!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.resource != nil {
+            map["Resource"] = self.resource?.toMap()
+        }
+        if self.targetRegistry != nil {
+            map["TargetRegistry"] = self.targetRegistry?.toMap()
+        }
+        if self.userVpc != nil {
+            map["UserVpc"] = self.userVpc?.toMap()
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Accessibility"] as? String {
+            self.accessibility = value
+        }
+        if let value = dict["BuildConfig"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody.BuildConfig()
+            model.fromMap(value)
+            self.buildConfig = model
+        }
+        if let value = dict["Creator"] as? String {
+            self.creator = value
+        }
+        if let value = dict["GmtCreateTime"] as? String {
+            self.gmtCreateTime = value
+        }
+        if let value = dict["GmtModifiedTime"] as? String {
+            self.gmtModifiedTime = value
+        }
+        if let value = dict["Image"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody.Image()
+            model.fromMap(value)
+            self.image = model
+        }
+        if let value = dict["ImageBuildId"] as? String {
+            self.imageBuildId = value
+        }
+        if let value = dict["ImageBuildJobId"] as? String {
+            self.imageBuildJobId = value
+        }
+        if let value = dict["ImageBuildJobName"] as? String {
+            self.imageBuildJobName = value
+        }
+        if let value = dict["ImageBuildJobTags"] as? [String: Any] {
+            self.imageBuildJobTags = value
+        }
+        if let value = dict["ImageId"] as? String {
+            self.imageId = value
+        }
+        if let value = dict["OverwriteImageTag"] as? Bool {
+            self.overwriteImageTag = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Resource"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody.Resource()
+            model.fromMap(value)
+            self.resource = model
+        }
+        if let value = dict["TargetRegistry"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody.TargetRegistry()
+            model.fromMap(value)
+            self.targetRegistry = model
+        }
+        if let value = dict["UserVpc"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody.UserVpc()
+            model.fromMap(value)
+            self.userVpc = model
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class GetImageBuildResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetImageBuildResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetImageBuildResponseBody()
             model.fromMap(value)
             self.body = model
         }

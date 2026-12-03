@@ -835,6 +835,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.imageBuildJobName)) {
             body["ImageBuildJobName"] = request.imageBuildJobName ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.imageBuildJobTags)) {
+            body["ImageBuildJobTags"] = request.imageBuildJobTags ?? [:];
+        }
         if (!TeaUtils.Client.isUnset(request.overwriteImageTag)) {
             body["OverwriteImageTag"] = request.overwriteImageTag!;
         }
@@ -2546,6 +2549,34 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await getImageWithOptions(ImageId as! String, request as! GetImageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getImageBuildWithOptions(_ ImageBuildId: String, _ request: GetImageBuildRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetImageBuildResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetImageBuild",
+            "version": "2021-02-04",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/imagebuilds/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(ImageBuildId)),
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetImageBuildResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getImageBuild(_ ImageBuildId: String, _ request: GetImageBuildRequest) async throws -> GetImageBuildResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getImageBuildWithOptions(ImageBuildId as! String, request as! GetImageBuildRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
