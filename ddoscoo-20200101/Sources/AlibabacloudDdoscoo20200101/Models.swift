@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -28169,6 +28170,8 @@ public class DescribeWebPreciseAccessRuleResponseBody : Tea.TeaModel {
             }
             public var action: String?
 
+            public var caseInsensitive: Bool?
+
             public var conditionList: [DescribeWebPreciseAccessRuleResponseBody.PreciseAccessConfigList.RuleList.ConditionList]?
 
             public var expirePeriod: Int64?
@@ -28196,6 +28199,9 @@ public class DescribeWebPreciseAccessRuleResponseBody : Tea.TeaModel {
                 if self.action != nil {
                     map["Action"] = self.action!
                 }
+                if self.caseInsensitive != nil {
+                    map["CaseInsensitive"] = self.caseInsensitive!
+                }
                 if self.conditionList != nil {
                     var tmp : [Any] = []
                     for k in self.conditionList! {
@@ -28222,6 +28228,9 @@ public class DescribeWebPreciseAccessRuleResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["Action"] as? String {
                     self.action = value
+                }
+                if let value = dict["CaseInsensitive"] as? Bool {
+                    self.caseInsensitive = value
                 }
                 if let value = dict["ConditionList"] as? [Any?] {
                     var tmp : [DescribeWebPreciseAccessRuleResponseBody.PreciseAccessConfigList.RuleList.ConditionList] = []
