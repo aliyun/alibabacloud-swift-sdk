@@ -10935,6 +10935,70 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func invokeDesktopServiceWithOptions(_ serviceCode: String, _ request: InvokeDesktopServiceRequest, _ headers: InvokeDesktopServiceHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> InvokeDesktopServiceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.accountId)) {
+            query["accountId"] = request.accountId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.contentType)) {
+            query["contentType"] = request.contentType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.headerJson)) {
+            query["headerJson"] = request.headerJson ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.host)) {
+            query["host"] = request.host ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.method)) {
+            query["method"] = request.method ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.paramJson)) {
+            query["paramJson"] = request.paramJson ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.path)) {
+            query["path"] = request.path ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sandboxId)) {
+            query["sandboxId"] = request.sandboxId ?? "";
+        }
+        var realHeaders: [String: String] = [:]
+        if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders ?? [:]
+        }
+        if (!TeaUtils.Client.isUnset(headers.agentIdentityToken)) {
+            realHeaders["Agent-Identity-Token"] = TeaUtils.Client.toJSONString(headers.agentIdentityToken);
+        }
+        if (!TeaUtils.Client.isUnset(headers.agentProofToken)) {
+            realHeaders["Agent-Proof-Token"] = TeaUtils.Client.toJSONString(headers.agentProofToken);
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": realHeaders as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "InvokeDesktopService",
+            "version": "2023-04-26",
+            "protocol": "HTTPS",
+            "pathname": "/ai/v1/desktop/service/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(serviceCode)) + "/invoke",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "none"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(InvokeDesktopServiceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func invokeDesktopService(_ serviceCode: String, _ request: InvokeDesktopServiceRequest) async throws -> InvokeDesktopServiceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: InvokeDesktopServiceHeaders = InvokeDesktopServiceHeaders([:])
+        return try await invokeDesktopServiceWithOptions(serviceCode as! String, request as! InvokeDesktopServiceRequest, headers as! InvokeDesktopServiceHeaders, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func invokePageWithOptions(_ request: InvokePageRequest, _ tmpHeader: InvokePageHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> InvokePageResponse {
         try TeaUtils.Client.validateModel(request)
         var headers: InvokePageShrinkHeaders = InvokePageShrinkHeaders([:])
@@ -11014,6 +11078,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(headers.accountContextShrink)) {
             realHeaders["AccountContext"] = TeaUtils.Client.toJSONString(headers.accountContextShrink);
+        }
+        if (!TeaUtils.Client.isUnset(headers.agentIdentityToken)) {
+            realHeaders["Agent-Identity-Token"] = TeaUtils.Client.toJSONString(headers.agentIdentityToken);
+        }
+        if (!TeaUtils.Client.isUnset(headers.agentProofToken)) {
+            realHeaders["Agent-Proof-Token"] = TeaUtils.Client.toJSONString(headers.agentProofToken);
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": realHeaders as! [String: String],

@@ -86750,6 +86750,179 @@ public class InvokeContainerResponse : Tea.TeaModel {
     }
 }
 
+public class InvokeDesktopServiceHeaders : Tea.TeaModel {
+    public var commonHeaders: [String: String]?
+
+    public var agentIdentityToken: String?
+
+    public var agentProofToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonHeaders != nil {
+            map["commonHeaders"] = self.commonHeaders!
+        }
+        if self.agentIdentityToken != nil {
+            map["Agent-Identity-Token"] = self.agentIdentityToken!
+        }
+        if self.agentProofToken != nil {
+            map["Agent-Proof-Token"] = self.agentProofToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["commonHeaders"] as? [String: String] {
+            self.commonHeaders = value
+        }
+        if let value = dict["Agent-Identity-Token"] as? String {
+            self.agentIdentityToken = value
+        }
+        if let value = dict["Agent-Proof-Token"] as? String {
+            self.agentProofToken = value
+        }
+    }
+}
+
+public class InvokeDesktopServiceRequest : Tea.TeaModel {
+    public var accountId: String?
+
+    public var contentType: String?
+
+    public var headerJson: String?
+
+    public var host: String?
+
+    public var method: String?
+
+    public var paramJson: String?
+
+    public var path: String?
+
+    public var sandboxId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accountId != nil {
+            map["accountId"] = self.accountId!
+        }
+        if self.contentType != nil {
+            map["contentType"] = self.contentType!
+        }
+        if self.headerJson != nil {
+            map["headerJson"] = self.headerJson!
+        }
+        if self.host != nil {
+            map["host"] = self.host!
+        }
+        if self.method != nil {
+            map["method"] = self.method!
+        }
+        if self.paramJson != nil {
+            map["paramJson"] = self.paramJson!
+        }
+        if self.path != nil {
+            map["path"] = self.path!
+        }
+        if self.sandboxId != nil {
+            map["sandboxId"] = self.sandboxId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["accountId"] as? String {
+            self.accountId = value
+        }
+        if let value = dict["contentType"] as? String {
+            self.contentType = value
+        }
+        if let value = dict["headerJson"] as? String {
+            self.headerJson = value
+        }
+        if let value = dict["host"] as? String {
+            self.host = value
+        }
+        if let value = dict["method"] as? String {
+            self.method = value
+        }
+        if let value = dict["paramJson"] as? String {
+            self.paramJson = value
+        }
+        if let value = dict["path"] as? String {
+            self.path = value
+        }
+        if let value = dict["sandboxId"] as? String {
+            self.sandboxId = value
+        }
+    }
+}
+
+public class InvokeDesktopServiceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+    }
+}
+
 public class InvokePageHeaders : Tea.TeaModel {
     public class AccountContext : Tea.TeaModel {
         public var accountId: String?
@@ -87080,6 +87253,10 @@ public class InvokeSkillHeaders : Tea.TeaModel {
 
     public var accountContext: InvokeSkillHeaders.AccountContext?
 
+    public var agentIdentityToken: String?
+
+    public var agentProofToken: String?
+
     public override init() {
         super.init()
     }
@@ -87101,6 +87278,12 @@ public class InvokeSkillHeaders : Tea.TeaModel {
         if self.accountContext != nil {
             map["AccountContext"] = self.accountContext?.toMap()
         }
+        if self.agentIdentityToken != nil {
+            map["Agent-Identity-Token"] = self.agentIdentityToken!
+        }
+        if self.agentProofToken != nil {
+            map["Agent-Proof-Token"] = self.agentProofToken!
+        }
         return map
     }
 
@@ -87114,6 +87297,12 @@ public class InvokeSkillHeaders : Tea.TeaModel {
             model.fromMap(value)
             self.accountContext = model
         }
+        if let value = dict["Agent-Identity-Token"] as? String {
+            self.agentIdentityToken = value
+        }
+        if let value = dict["Agent-Proof-Token"] as? String {
+            self.agentProofToken = value
+        }
     }
 }
 
@@ -87121,6 +87310,10 @@ public class InvokeSkillShrinkHeaders : Tea.TeaModel {
     public var commonHeaders: [String: String]?
 
     public var accountContextShrink: String?
+
+    public var agentIdentityToken: String?
+
+    public var agentProofToken: String?
 
     public override init() {
         super.init()
@@ -87142,6 +87335,12 @@ public class InvokeSkillShrinkHeaders : Tea.TeaModel {
         if self.accountContextShrink != nil {
             map["AccountContext"] = self.accountContextShrink!
         }
+        if self.agentIdentityToken != nil {
+            map["Agent-Identity-Token"] = self.agentIdentityToken!
+        }
+        if self.agentProofToken != nil {
+            map["Agent-Proof-Token"] = self.agentProofToken!
+        }
         return map
     }
 
@@ -87152,6 +87351,12 @@ public class InvokeSkillShrinkHeaders : Tea.TeaModel {
         }
         if let value = dict["AccountContext"] as? String {
             self.accountContextShrink = value
+        }
+        if let value = dict["Agent-Identity-Token"] as? String {
+            self.agentIdentityToken = value
+        }
+        if let value = dict["Agent-Proof-Token"] as? String {
+            self.agentProofToken = value
         }
     }
 }
