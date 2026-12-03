@@ -12546,6 +12546,8 @@ public class DescribeDataFlowTasksResponseBody : Tea.TeaModel {
 
                 public var remainTime: Int64?
 
+                public var scanFinished: Bool?
+
                 public override init() {
                     super.init()
                 }
@@ -12584,6 +12586,9 @@ public class DescribeDataFlowTasksResponseBody : Tea.TeaModel {
                     if self.remainTime != nil {
                         map["RemainTime"] = self.remainTime!
                     }
+                    if self.scanFinished != nil {
+                        map["ScanFinished"] = self.scanFinished!
+                    }
                     return map
                 }
 
@@ -12612,6 +12617,9 @@ public class DescribeDataFlowTasksResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["RemainTime"] as? Int64 {
                         self.remainTime = value
+                    }
+                    if let value = dict["ScanFinished"] as? Bool {
+                        self.scanFinished = value
                     }
                 }
             }
@@ -19064,6 +19072,639 @@ public class DescribeNfsAclResponse : Tea.TeaModel {
     }
 }
 
+public class DescribePriceRequest : Tea.TeaModel {
+    public var capacity: Int64?
+
+    public var dryRun: Bool?
+
+    public var enableLifecycleRules: Bool?
+
+    public var enableRecycleBin: Bool?
+
+    public var encryptType: Int32?
+
+    public var fileSystemType: String?
+
+    public var hpnZone: String?
+
+    public var protocolType: String?
+
+    public var regionId: String?
+
+    public var storageType: String?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.capacity != nil {
+            map["Capacity"] = self.capacity!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
+        if self.enableLifecycleRules != nil {
+            map["EnableLifecycleRules"] = self.enableLifecycleRules!
+        }
+        if self.enableRecycleBin != nil {
+            map["EnableRecycleBin"] = self.enableRecycleBin!
+        }
+        if self.encryptType != nil {
+            map["EncryptType"] = self.encryptType!
+        }
+        if self.fileSystemType != nil {
+            map["FileSystemType"] = self.fileSystemType!
+        }
+        if self.hpnZone != nil {
+            map["HpnZone"] = self.hpnZone!
+        }
+        if self.protocolType != nil {
+            map["ProtocolType"] = self.protocolType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.storageType != nil {
+            map["StorageType"] = self.storageType!
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Capacity"] as? Int64 {
+            self.capacity = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
+        if let value = dict["EnableLifecycleRules"] as? Bool {
+            self.enableLifecycleRules = value
+        }
+        if let value = dict["EnableRecycleBin"] as? Bool {
+            self.enableRecycleBin = value
+        }
+        if let value = dict["EncryptType"] as? Int32 {
+            self.encryptType = value
+        }
+        if let value = dict["FileSystemType"] as? String {
+            self.fileSystemType = value
+        }
+        if let value = dict["HpnZone"] as? String {
+            self.hpnZone = value
+        }
+        if let value = dict["ProtocolType"] as? String {
+            self.protocolType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["StorageType"] as? String {
+            self.storageType = value
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class DescribePriceResponseBody : Tea.TeaModel {
+    public class Price : Tea.TeaModel {
+        public class Order : Tea.TeaModel {
+            public class OrderLines : Tea.TeaModel {
+                public class OrderLines : Tea.TeaModel {
+                    public class ModuleInstance : Tea.TeaModel {
+                        public class ModuleInstance : Tea.TeaModel {
+                            public var discountFee: Double?
+
+                            public var finalUnitFee: String?
+
+                            public var moduleCode: String?
+
+                            public var moduleName: String?
+
+                            public var originUnitFee: String?
+
+                            public var payFee: Double?
+
+                            public var priceUnit: String?
+
+                            public var totalProductFee: Double?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.discountFee != nil {
+                                    map["DiscountFee"] = self.discountFee!
+                                }
+                                if self.finalUnitFee != nil {
+                                    map["FinalUnitFee"] = self.finalUnitFee!
+                                }
+                                if self.moduleCode != nil {
+                                    map["ModuleCode"] = self.moduleCode!
+                                }
+                                if self.moduleName != nil {
+                                    map["ModuleName"] = self.moduleName!
+                                }
+                                if self.originUnitFee != nil {
+                                    map["OriginUnitFee"] = self.originUnitFee!
+                                }
+                                if self.payFee != nil {
+                                    map["PayFee"] = self.payFee!
+                                }
+                                if self.priceUnit != nil {
+                                    map["PriceUnit"] = self.priceUnit!
+                                }
+                                if self.totalProductFee != nil {
+                                    map["TotalProductFee"] = self.totalProductFee!
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["DiscountFee"] as? Double {
+                                    self.discountFee = value
+                                }
+                                if let value = dict["FinalUnitFee"] as? String {
+                                    self.finalUnitFee = value
+                                }
+                                if let value = dict["ModuleCode"] as? String {
+                                    self.moduleCode = value
+                                }
+                                if let value = dict["ModuleName"] as? String {
+                                    self.moduleName = value
+                                }
+                                if let value = dict["OriginUnitFee"] as? String {
+                                    self.originUnitFee = value
+                                }
+                                if let value = dict["PayFee"] as? Double {
+                                    self.payFee = value
+                                }
+                                if let value = dict["PriceUnit"] as? String {
+                                    self.priceUnit = value
+                                }
+                                if let value = dict["TotalProductFee"] as? Double {
+                                    self.totalProductFee = value
+                                }
+                            }
+                        }
+                        public var moduleInstance: [DescribePriceResponseBody.Price.Order.OrderLines.OrderLines.ModuleInstance.ModuleInstance]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.moduleInstance != nil {
+                                var tmp : [Any] = []
+                                for k in self.moduleInstance! {
+                                    tmp.append(k.toMap())
+                                }
+                                map["ModuleInstance"] = tmp
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["ModuleInstance"] as? [Any?] {
+                                var tmp : [DescribePriceResponseBody.Price.Order.OrderLines.OrderLines.ModuleInstance.ModuleInstance] = []
+                                for v in value {
+                                    if v != nil {
+                                        var model = DescribePriceResponseBody.Price.Order.OrderLines.OrderLines.ModuleInstance.ModuleInstance()
+                                        if v != nil {
+                                            model.fromMap(v as? [String: Any?])
+                                        }
+                                        tmp.append(model)
+                                    }
+                                }
+                                self.moduleInstance = tmp
+                            }
+                        }
+                    }
+                    public var chargeType: String?
+
+                    public var commodityCode: String?
+
+                    public var commodityName: String?
+
+                    public var discountPrice: Double?
+
+                    public var moduleInstance: DescribePriceResponseBody.Price.Order.OrderLines.OrderLines.ModuleInstance?
+
+                    public var totalCostPrice: Double?
+
+                    public var totalPrice: Double?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.moduleInstance?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.chargeType != nil {
+                            map["ChargeType"] = self.chargeType!
+                        }
+                        if self.commodityCode != nil {
+                            map["CommodityCode"] = self.commodityCode!
+                        }
+                        if self.commodityName != nil {
+                            map["CommodityName"] = self.commodityName!
+                        }
+                        if self.discountPrice != nil {
+                            map["DiscountPrice"] = self.discountPrice!
+                        }
+                        if self.moduleInstance != nil {
+                            map["ModuleInstance"] = self.moduleInstance?.toMap()
+                        }
+                        if self.totalCostPrice != nil {
+                            map["TotalCostPrice"] = self.totalCostPrice!
+                        }
+                        if self.totalPrice != nil {
+                            map["TotalPrice"] = self.totalPrice!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["ChargeType"] as? String {
+                            self.chargeType = value
+                        }
+                        if let value = dict["CommodityCode"] as? String {
+                            self.commodityCode = value
+                        }
+                        if let value = dict["CommodityName"] as? String {
+                            self.commodityName = value
+                        }
+                        if let value = dict["DiscountPrice"] as? Double {
+                            self.discountPrice = value
+                        }
+                        if let value = dict["ModuleInstance"] as? [String: Any?] {
+                            var model = DescribePriceResponseBody.Price.Order.OrderLines.OrderLines.ModuleInstance()
+                            model.fromMap(value)
+                            self.moduleInstance = model
+                        }
+                        if let value = dict["TotalCostPrice"] as? Double {
+                            self.totalCostPrice = value
+                        }
+                        if let value = dict["TotalPrice"] as? Double {
+                            self.totalPrice = value
+                        }
+                    }
+                }
+                public var orderLines: [DescribePriceResponseBody.Price.Order.OrderLines.OrderLines]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.orderLines != nil {
+                        var tmp : [Any] = []
+                        for k in self.orderLines! {
+                            tmp.append(k.toMap())
+                        }
+                        map["OrderLines"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["OrderLines"] as? [Any?] {
+                        var tmp : [DescribePriceResponseBody.Price.Order.OrderLines.OrderLines] = []
+                        for v in value {
+                            if v != nil {
+                                var model = DescribePriceResponseBody.Price.Order.OrderLines.OrderLines()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.orderLines = tmp
+                    }
+                }
+            }
+            public var currency: String?
+
+            public var orderLines: DescribePriceResponseBody.Price.Order.OrderLines?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.orderLines?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.currency != nil {
+                    map["Currency"] = self.currency!
+                }
+                if self.orderLines != nil {
+                    map["OrderLines"] = self.orderLines?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Currency"] as? String {
+                    self.currency = value
+                }
+                if let value = dict["OrderLines"] as? [String: Any?] {
+                    var model = DescribePriceResponseBody.Price.Order.OrderLines()
+                    model.fromMap(value)
+                    self.orderLines = model
+                }
+            }
+        }
+        public class Rules : Tea.TeaModel {
+            public class Rules : Tea.TeaModel {
+                public var name: String?
+
+                public var ruleDescId: Int64?
+
+                public var title: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.ruleDescId != nil {
+                        map["RuleDescId"] = self.ruleDescId!
+                    }
+                    if self.title != nil {
+                        map["Title"] = self.title!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["RuleDescId"] as? Int64 {
+                        self.ruleDescId = value
+                    }
+                    if let value = dict["Title"] as? String {
+                        self.title = value
+                    }
+                }
+            }
+            public var rules: [DescribePriceResponseBody.Price.Rules.Rules]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.rules != nil {
+                    var tmp : [Any] = []
+                    for k in self.rules! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Rules"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Rules"] as? [Any?] {
+                    var tmp : [DescribePriceResponseBody.Price.Rules.Rules] = []
+                    for v in value {
+                        if v != nil {
+                            var model = DescribePriceResponseBody.Price.Rules.Rules()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.rules = tmp
+                }
+            }
+        }
+        public var order: DescribePriceResponseBody.Price.Order?
+
+        public var rules: DescribePriceResponseBody.Price.Rules?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.order?.validate()
+            try self.rules?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.order != nil {
+                map["Order"] = self.order?.toMap()
+            }
+            if self.rules != nil {
+                map["Rules"] = self.rules?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Order"] as? [String: Any?] {
+                var model = DescribePriceResponseBody.Price.Order()
+                model.fromMap(value)
+                self.order = model
+            }
+            if let value = dict["Rules"] as? [String: Any?] {
+                var model = DescribePriceResponseBody.Price.Rules()
+                model.fromMap(value)
+                self.rules = model
+            }
+        }
+    }
+    public var price: DescribePriceResponseBody.Price?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.price?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.price != nil {
+            map["Price"] = self.price?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Price"] as? [String: Any?] {
+            var model = DescribePriceResponseBody.Price()
+            model.fromMap(value)
+            self.price = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribePriceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribePriceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribePriceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeProtocolMountTargetRequest : Tea.TeaModel {
     public class Filters : Tea.TeaModel {
         public var key: String?
@@ -20585,6 +21226,1202 @@ public class DescribeSnapshotsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DescribeSnapshotsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeSpecificationsRequest : Tea.TeaModel {
+    public var fileSystemType: String?
+
+    public var protocolType: String?
+
+    public var regionId: String?
+
+    public var storageType: String?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.fileSystemType != nil {
+            map["FileSystemType"] = self.fileSystemType!
+        }
+        if self.protocolType != nil {
+            map["ProtocolType"] = self.protocolType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.storageType != nil {
+            map["StorageType"] = self.storageType!
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["FileSystemType"] as? String {
+            self.fileSystemType = value
+        }
+        if let value = dict["ProtocolType"] as? String {
+            self.protocolType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["StorageType"] as? String {
+            self.storageType = value
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class DescribeSpecificationsResponseBody : Tea.TeaModel {
+    public class Specifications : Tea.TeaModel {
+        public class Specification : Tea.TeaModel {
+            public class Specification : Tea.TeaModel {
+                public class Invisible : Tea.TeaModel {
+                    public class Invisible : Tea.TeaModel {
+                        public class Condition : Tea.TeaModel {
+                            public class Condition : Tea.TeaModel {
+                                public var conditionName: String?
+
+                                public var conditionOption: String?
+
+                                public override init() {
+                                    super.init()
+                                }
+
+                                public init(_ dict: [String: Any]) {
+                                    super.init()
+                                    self.fromMap(dict)
+                                }
+
+                                public override func validate() throws -> Void {
+                                }
+
+                                public override func toMap() -> [String : Any] {
+                                    var map = super.toMap()
+                                    if self.conditionName != nil {
+                                        map["ConditionName"] = self.conditionName!
+                                    }
+                                    if self.conditionOption != nil {
+                                        map["ConditionOption"] = self.conditionOption!
+                                    }
+                                    return map
+                                }
+
+                                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                    guard let dict else { return }
+                                    if let value = dict["ConditionName"] as? String {
+                                        self.conditionName = value
+                                    }
+                                    if let value = dict["ConditionOption"] as? String {
+                                        self.conditionOption = value
+                                    }
+                                }
+                            }
+                            public var condition: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible.Condition.Condition]?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.condition != nil {
+                                    var tmp : [Any] = []
+                                    for k in self.condition! {
+                                        tmp.append(k.toMap())
+                                    }
+                                    map["Condition"] = tmp
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["Condition"] as? [Any?] {
+                                    var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible.Condition.Condition] = []
+                                    for v in value {
+                                        if v != nil {
+                                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible.Condition.Condition()
+                                            if v != nil {
+                                                model.fromMap(v as? [String: Any?])
+                                            }
+                                            tmp.append(model)
+                                        }
+                                    }
+                                    self.condition = tmp
+                                }
+                            }
+                        }
+                        public var condition: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible.Condition?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                            try self.condition?.validate()
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.condition != nil {
+                                map["Condition"] = self.condition?.toMap()
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Condition"] as? [String: Any?] {
+                                var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible.Condition()
+                                model.fromMap(value)
+                                self.condition = model
+                            }
+                        }
+                    }
+                    public var invisible: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.invisible != nil {
+                            var tmp : [Any] = []
+                            for k in self.invisible! {
+                                tmp.append(k.toMap())
+                            }
+                            map["Invisible"] = tmp
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Invisible"] as? [Any?] {
+                            var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible] = []
+                            for v in value {
+                                if v != nil {
+                                    var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible.Invisible()
+                                    if v != nil {
+                                        model.fromMap(v as? [String: Any?])
+                                    }
+                                    tmp.append(model)
+                                }
+                            }
+                            self.invisible = tmp
+                        }
+                    }
+                }
+                public class Key : Tea.TeaModel {
+                    public class Option : Tea.TeaModel {
+                        public var option: [String]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.option != nil {
+                                map["Option"] = self.option!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Option"] as? [String] {
+                                self.option = value
+                            }
+                        }
+                    }
+                    public var name: String?
+
+                    public var option: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Key.Option?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.option?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.option != nil {
+                            map["Option"] = self.option?.toMap()
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Option"] as? [String: Any?] {
+                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Key.Option()
+                            model.fromMap(value)
+                            self.option = model
+                        }
+                    }
+                }
+                public class Override_ : Tea.TeaModel {
+                    public class Override_ : Tea.TeaModel {
+                        public class Condition : Tea.TeaModel {
+                            public class Condition : Tea.TeaModel {
+                                public var conditionName: String?
+
+                                public var conditionOption: String?
+
+                                public override init() {
+                                    super.init()
+                                }
+
+                                public init(_ dict: [String: Any]) {
+                                    super.init()
+                                    self.fromMap(dict)
+                                }
+
+                                public override func validate() throws -> Void {
+                                }
+
+                                public override func toMap() -> [String : Any] {
+                                    var map = super.toMap()
+                                    if self.conditionName != nil {
+                                        map["ConditionName"] = self.conditionName!
+                                    }
+                                    if self.conditionOption != nil {
+                                        map["ConditionOption"] = self.conditionOption!
+                                    }
+                                    return map
+                                }
+
+                                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                    guard let dict else { return }
+                                    if let value = dict["ConditionName"] as? String {
+                                        self.conditionName = value
+                                    }
+                                    if let value = dict["ConditionOption"] as? String {
+                                        self.conditionOption = value
+                                    }
+                                }
+                            }
+                            public var condition: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Condition.Condition]?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.condition != nil {
+                                    var tmp : [Any] = []
+                                    for k in self.condition! {
+                                        tmp.append(k.toMap())
+                                    }
+                                    map["Condition"] = tmp
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["Condition"] as? [Any?] {
+                                    var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Condition.Condition] = []
+                                    for v in value {
+                                        if v != nil {
+                                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Condition.Condition()
+                                            if v != nil {
+                                                model.fromMap(v as? [String: Any?])
+                                            }
+                                            tmp.append(model)
+                                        }
+                                    }
+                                    self.condition = tmp
+                                }
+                            }
+                        }
+                        public class Option : Tea.TeaModel {
+                            public var option: [String]?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.option != nil {
+                                    map["Option"] = self.option!
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["Option"] as? [String] {
+                                    self.option = value
+                                }
+                            }
+                        }
+                        public var condition: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Condition?
+
+                        public var option: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Option?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                            try self.condition?.validate()
+                            try self.option?.validate()
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.condition != nil {
+                                map["Condition"] = self.condition?.toMap()
+                            }
+                            if self.option != nil {
+                                map["Option"] = self.option?.toMap()
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Condition"] as? [String: Any?] {
+                                var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Condition()
+                                model.fromMap(value)
+                                self.condition = model
+                            }
+                            if let value = dict["Option"] as? [String: Any?] {
+                                var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_.Option()
+                                model.fromMap(value)
+                                self.option = model
+                            }
+                        }
+                    }
+                    public var override_: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.override_ != nil {
+                            var tmp : [Any] = []
+                            for k in self.override_! {
+                                tmp.append(k.toMap())
+                            }
+                            map["Override"] = tmp
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Override"] as? [Any?] {
+                            var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_] = []
+                            for v in value {
+                                if v != nil {
+                                    var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_.Override_()
+                                    if v != nil {
+                                        model.fromMap(v as? [String: Any?])
+                                    }
+                                    tmp.append(model)
+                                }
+                            }
+                            self.override_ = tmp
+                        }
+                    }
+                }
+                public class Relation : Tea.TeaModel {
+                    public class Relation : Tea.TeaModel {
+                        public class RelationShip : Tea.TeaModel {
+                            public class RelationShip : Tea.TeaModel {
+                                public class Value : Tea.TeaModel {
+                                    public var value: [String]?
+
+                                    public override init() {
+                                        super.init()
+                                    }
+
+                                    public init(_ dict: [String: Any]) {
+                                        super.init()
+                                        self.fromMap(dict)
+                                    }
+
+                                    public override func validate() throws -> Void {
+                                    }
+
+                                    public override func toMap() -> [String : Any] {
+                                        var map = super.toMap()
+                                        if self.value != nil {
+                                            map["Value"] = self.value!
+                                        }
+                                        return map
+                                    }
+
+                                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                        guard let dict else { return }
+                                        if let value = dict["Value"] as? [String] {
+                                            self.value = value
+                                        }
+                                    }
+                                }
+                                public var key: String?
+
+                                public var value: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip.RelationShip.Value?
+
+                                public override init() {
+                                    super.init()
+                                }
+
+                                public init(_ dict: [String: Any]) {
+                                    super.init()
+                                    self.fromMap(dict)
+                                }
+
+                                public override func validate() throws -> Void {
+                                    try self.value?.validate()
+                                }
+
+                                public override func toMap() -> [String : Any] {
+                                    var map = super.toMap()
+                                    if self.key != nil {
+                                        map["Key"] = self.key!
+                                    }
+                                    if self.value != nil {
+                                        map["Value"] = self.value?.toMap()
+                                    }
+                                    return map
+                                }
+
+                                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                    guard let dict else { return }
+                                    if let value = dict["Key"] as? String {
+                                        self.key = value
+                                    }
+                                    if let value = dict["Value"] as? [String: Any?] {
+                                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip.RelationShip.Value()
+                                        model.fromMap(value)
+                                        self.value = model
+                                    }
+                                }
+                            }
+                            public var relationShip: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip.RelationShip]?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.relationShip != nil {
+                                    var tmp : [Any] = []
+                                    for k in self.relationShip! {
+                                        tmp.append(k.toMap())
+                                    }
+                                    map["RelationShip"] = tmp
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["RelationShip"] as? [Any?] {
+                                    var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip.RelationShip] = []
+                                    for v in value {
+                                        if v != nil {
+                                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip.RelationShip()
+                                            if v != nil {
+                                                model.fromMap(v as? [String: Any?])
+                                            }
+                                            tmp.append(model)
+                                        }
+                                    }
+                                    self.relationShip = tmp
+                                }
+                            }
+                        }
+                        public var relationName: String?
+
+                        public var relationShip: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                            try self.relationShip?.validate()
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.relationName != nil {
+                                map["RelationName"] = self.relationName!
+                            }
+                            if self.relationShip != nil {
+                                map["RelationShip"] = self.relationShip?.toMap()
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["RelationName"] as? String {
+                                self.relationName = value
+                            }
+                            if let value = dict["RelationShip"] as? [String: Any?] {
+                                var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation.RelationShip()
+                                model.fromMap(value)
+                                self.relationShip = model
+                            }
+                        }
+                    }
+                    public var relation: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.relation != nil {
+                            var tmp : [Any] = []
+                            for k in self.relation! {
+                                tmp.append(k.toMap())
+                            }
+                            map["Relation"] = tmp
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Relation"] as? [Any?] {
+                            var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation] = []
+                            for v in value {
+                                if v != nil {
+                                    var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation.Relation()
+                                    if v != nil {
+                                        model.fromMap(v as? [String: Any?])
+                                    }
+                                    tmp.append(model)
+                                }
+                            }
+                            self.relation = tmp
+                        }
+                    }
+                }
+                public class Value : Tea.TeaModel {
+                    public class Definition : Tea.TeaModel {
+                        public class Definition : Tea.TeaModel {
+                            public class Parameter : Tea.TeaModel {
+                                public class Parameter : Tea.TeaModel {
+                                    public var parameterName: String?
+
+                                    public var value: Int64?
+
+                                    public override init() {
+                                        super.init()
+                                    }
+
+                                    public init(_ dict: [String: Any]) {
+                                        super.init()
+                                        self.fromMap(dict)
+                                    }
+
+                                    public override func validate() throws -> Void {
+                                    }
+
+                                    public override func toMap() -> [String : Any] {
+                                        var map = super.toMap()
+                                        if self.parameterName != nil {
+                                            map["ParameterName"] = self.parameterName!
+                                        }
+                                        if self.value != nil {
+                                            map["Value"] = self.value!
+                                        }
+                                        return map
+                                    }
+
+                                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                        guard let dict else { return }
+                                        if let value = dict["ParameterName"] as? String {
+                                            self.parameterName = value
+                                        }
+                                        if let value = dict["Value"] as? Int64 {
+                                            self.value = value
+                                        }
+                                    }
+                                }
+                                public var parameter: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition.Parameter.Parameter]?
+
+                                public override init() {
+                                    super.init()
+                                }
+
+                                public init(_ dict: [String: Any]) {
+                                    super.init()
+                                    self.fromMap(dict)
+                                }
+
+                                public override func validate() throws -> Void {
+                                }
+
+                                public override func toMap() -> [String : Any] {
+                                    var map = super.toMap()
+                                    if self.parameter != nil {
+                                        var tmp : [Any] = []
+                                        for k in self.parameter! {
+                                            tmp.append(k.toMap())
+                                        }
+                                        map["Parameter"] = tmp
+                                    }
+                                    return map
+                                }
+
+                                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                    guard let dict else { return }
+                                    if let value = dict["Parameter"] as? [Any?] {
+                                        var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition.Parameter.Parameter] = []
+                                        for v in value {
+                                            if v != nil {
+                                                var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition.Parameter.Parameter()
+                                                if v != nil {
+                                                    model.fromMap(v as? [String: Any?])
+                                                }
+                                                tmp.append(model)
+                                            }
+                                        }
+                                        self.parameter = tmp
+                                    }
+                                }
+                            }
+                            public var optionName: String?
+
+                            public var parameter: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition.Parameter?
+
+                            public override init() {
+                                super.init()
+                            }
+
+                            public init(_ dict: [String: Any]) {
+                                super.init()
+                                self.fromMap(dict)
+                            }
+
+                            public override func validate() throws -> Void {
+                                try self.parameter?.validate()
+                            }
+
+                            public override func toMap() -> [String : Any] {
+                                var map = super.toMap()
+                                if self.optionName != nil {
+                                    map["OptionName"] = self.optionName!
+                                }
+                                if self.parameter != nil {
+                                    map["Parameter"] = self.parameter?.toMap()
+                                }
+                                return map
+                            }
+
+                            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                                guard let dict else { return }
+                                if let value = dict["OptionName"] as? String {
+                                    self.optionName = value
+                                }
+                                if let value = dict["Parameter"] as? [String: Any?] {
+                                    var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition.Parameter()
+                                    model.fromMap(value)
+                                    self.parameter = model
+                                }
+                            }
+                        }
+                        public var definition: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.definition != nil {
+                                var tmp : [Any] = []
+                                for k in self.definition! {
+                                    tmp.append(k.toMap())
+                                }
+                                map["Definition"] = tmp
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Definition"] as? [Any?] {
+                                var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition] = []
+                                for v in value {
+                                    if v != nil {
+                                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition.Definition()
+                                        if v != nil {
+                                            model.fromMap(v as? [String: Any?])
+                                        }
+                                        tmp.append(model)
+                                    }
+                                }
+                                self.definition = tmp
+                            }
+                        }
+                    }
+                    public class Option : Tea.TeaModel {
+                        public var option: [String]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.option != nil {
+                                map["Option"] = self.option!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Option"] as? [String] {
+                                self.option = value
+                            }
+                        }
+                    }
+                    public var definition: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition?
+
+                    public var name: String?
+
+                    public var option: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Option?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.definition?.validate()
+                        try self.option?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.definition != nil {
+                            map["Definition"] = self.definition?.toMap()
+                        }
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.option != nil {
+                            map["Option"] = self.option?.toMap()
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Definition"] as? [String: Any?] {
+                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Definition()
+                            model.fromMap(value)
+                            self.definition = model
+                        }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Option"] as? [String: Any?] {
+                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value.Option()
+                            model.fromMap(value)
+                            self.option = model
+                        }
+                    }
+                }
+                public var invisible: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible?
+
+                public var key: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Key?
+
+                public var name: String?
+
+                public var override_: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_?
+
+                public var relation: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation?
+
+                public var value: DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.invisible?.validate()
+                    try self.key?.validate()
+                    try self.override_?.validate()
+                    try self.relation?.validate()
+                    try self.value?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.invisible != nil {
+                        map["Invisible"] = self.invisible?.toMap()
+                    }
+                    if self.key != nil {
+                        map["Key"] = self.key?.toMap()
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.override_ != nil {
+                        map["Override"] = self.override_?.toMap()
+                    }
+                    if self.relation != nil {
+                        map["Relation"] = self.relation?.toMap()
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Invisible"] as? [String: Any?] {
+                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Invisible()
+                        model.fromMap(value)
+                        self.invisible = model
+                    }
+                    if let value = dict["Key"] as? [String: Any?] {
+                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Key()
+                        model.fromMap(value)
+                        self.key = model
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Override"] as? [String: Any?] {
+                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Override_()
+                        model.fromMap(value)
+                        self.override_ = model
+                    }
+                    if let value = dict["Relation"] as? [String: Any?] {
+                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Relation()
+                        model.fromMap(value)
+                        self.relation = model
+                    }
+                    if let value = dict["Value"] as? [String: Any?] {
+                        var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification.Value()
+                        model.fromMap(value)
+                        self.value = model
+                    }
+                }
+            }
+            public var specification: [DescribeSpecificationsResponseBody.Specifications.Specification.Specification]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.specification != nil {
+                    var tmp : [Any] = []
+                    for k in self.specification! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Specification"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Specification"] as? [Any?] {
+                    var tmp : [DescribeSpecificationsResponseBody.Specifications.Specification.Specification] = []
+                    for v in value {
+                        if v != nil {
+                            var model = DescribeSpecificationsResponseBody.Specifications.Specification.Specification()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.specification = tmp
+                }
+            }
+        }
+        public var specification: DescribeSpecificationsResponseBody.Specifications.Specification?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.specification?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.specification != nil {
+                map["Specification"] = self.specification?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Specification"] as? [String: Any?] {
+                var model = DescribeSpecificationsResponseBody.Specifications.Specification()
+                model.fromMap(value)
+                self.specification = model
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var specifications: DescribeSpecificationsResponseBody.Specifications?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.specifications?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.specifications != nil {
+            map["Specifications"] = self.specifications?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Specifications"] as? [String: Any?] {
+            var model = DescribeSpecificationsResponseBody.Specifications()
+            model.fromMap(value)
+            self.specifications = model
+        }
+    }
+}
+
+public class DescribeSpecificationsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeSpecificationsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeSpecificationsResponseBody()
             model.fromMap(value)
             self.body = model
         }
