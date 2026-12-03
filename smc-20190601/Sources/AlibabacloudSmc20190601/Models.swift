@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1061,6 +1062,8 @@ public class CreateReplicationJobRequest : Tea.TeaModel {
 
     public var jobType: Int32?
 
+    public var launchParameters: String?
+
     public var launchTemplateId: String?
 
     public var launchTemplateVersion: String?
@@ -1160,6 +1163,9 @@ public class CreateReplicationJobRequest : Tea.TeaModel {
         }
         if self.jobType != nil {
             map["JobType"] = self.jobType!
+        }
+        if self.launchParameters != nil {
+            map["LaunchParameters"] = self.launchParameters!
         }
         if self.launchTemplateId != nil {
             map["LaunchTemplateId"] = self.launchTemplateId!
@@ -1287,6 +1293,9 @@ public class CreateReplicationJobRequest : Tea.TeaModel {
         }
         if let value = dict["JobType"] as? Int32 {
             self.jobType = value
+        }
+        if let value = dict["LaunchParameters"] as? String {
+            self.launchParameters = value
         }
         if let value = dict["LaunchTemplateId"] as? String {
             self.launchTemplateId = value
@@ -3086,6 +3095,104 @@ public class DescribeReplicationJobsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class LaunchCheckInstances : Tea.TeaModel {
+                public class LaunchCheckInstance : Tea.TeaModel {
+                    public var checkInstanceId: String?
+
+                    public var checkStatus: String?
+
+                    public var checkTime: String?
+
+                    public var errorInfo: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.checkInstanceId != nil {
+                            map["CheckInstanceId"] = self.checkInstanceId!
+                        }
+                        if self.checkStatus != nil {
+                            map["CheckStatus"] = self.checkStatus!
+                        }
+                        if self.checkTime != nil {
+                            map["CheckTime"] = self.checkTime!
+                        }
+                        if self.errorInfo != nil {
+                            map["ErrorInfo"] = self.errorInfo!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["CheckInstanceId"] as? String {
+                            self.checkInstanceId = value
+                        }
+                        if let value = dict["CheckStatus"] as? String {
+                            self.checkStatus = value
+                        }
+                        if let value = dict["CheckTime"] as? String {
+                            self.checkTime = value
+                        }
+                        if let value = dict["ErrorInfo"] as? String {
+                            self.errorInfo = value
+                        }
+                    }
+                }
+                public var launchCheckInstance: [DescribeReplicationJobsResponseBody.ReplicationJobs.ReplicationJob.LaunchCheckInstances.LaunchCheckInstance]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.launchCheckInstance != nil {
+                        var tmp : [Any] = []
+                        for k in self.launchCheckInstance! {
+                            tmp.append(k.toMap())
+                        }
+                        map["LaunchCheckInstance"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["LaunchCheckInstance"] as? [Any?] {
+                        var tmp : [DescribeReplicationJobsResponseBody.ReplicationJobs.ReplicationJob.LaunchCheckInstances.LaunchCheckInstance] = []
+                        for v in value {
+                            if v != nil {
+                                var model = DescribeReplicationJobsResponseBody.ReplicationJobs.ReplicationJob.LaunchCheckInstances.LaunchCheckInstance()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.launchCheckInstance = tmp
+                    }
+                }
+            }
             public class ReplicationJobRuns : Tea.TeaModel {
                 public class ReplicationJobRun : Tea.TeaModel {
                     public var endTime: String?
@@ -3392,6 +3499,8 @@ public class DescribeReplicationJobsResponseBody : Tea.TeaModel {
 
             public var jobType: Int32?
 
+            public var launchCheckInstances: DescribeReplicationJobsResponseBody.ReplicationJobs.ReplicationJob.LaunchCheckInstances?
+
             public var launchTemplateId: String?
 
             public var launchTemplateVersion: String?
@@ -3456,6 +3565,7 @@ public class DescribeReplicationJobsResponseBody : Tea.TeaModel {
             public override func validate() throws -> Void {
                 try self.dataDisks?.validate()
                 try self.disks?.validate()
+                try self.launchCheckInstances?.validate()
                 try self.replicationJobRuns?.validate()
                 try self.systemDiskParts?.validate()
                 try self.tags?.validate()
@@ -3516,6 +3626,9 @@ public class DescribeReplicationJobsResponseBody : Tea.TeaModel {
                 }
                 if self.jobType != nil {
                     map["JobType"] = self.jobType!
+                }
+                if self.launchCheckInstances != nil {
+                    map["LaunchCheckInstances"] = self.launchCheckInstances?.toMap()
                 }
                 if self.launchTemplateId != nil {
                     map["LaunchTemplateId"] = self.launchTemplateId!
@@ -3657,6 +3770,11 @@ public class DescribeReplicationJobsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["JobType"] as? Int32 {
                     self.jobType = value
+                }
+                if let value = dict["LaunchCheckInstances"] as? [String: Any?] {
+                    var model = DescribeReplicationJobsResponseBody.ReplicationJobs.ReplicationJob.LaunchCheckInstances()
+                    model.fromMap(value)
+                    self.launchCheckInstances = model
                 }
                 if let value = dict["LaunchTemplateId"] as? String {
                     self.launchTemplateId = value
@@ -6861,6 +6979,8 @@ public class ModifyReplicationJobAttributeRequest : Tea.TeaModel {
 
     public var jobId: String?
 
+    public var launchParameters: String?
+
     public var launchTemplateId: String?
 
     public var launchTemplateVersion: String?
@@ -6941,6 +7061,9 @@ public class ModifyReplicationJobAttributeRequest : Tea.TeaModel {
         }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
+        }
+        if self.launchParameters != nil {
+            map["LaunchParameters"] = self.launchParameters!
         }
         if self.launchTemplateId != nil {
             map["LaunchTemplateId"] = self.launchTemplateId!
@@ -7038,6 +7161,9 @@ public class ModifyReplicationJobAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["JobId"] as? String {
             self.jobId = value
+        }
+        if let value = dict["LaunchParameters"] as? String {
+            self.launchParameters = value
         }
         if let value = dict["LaunchTemplateId"] as? String {
             self.launchTemplateId = value

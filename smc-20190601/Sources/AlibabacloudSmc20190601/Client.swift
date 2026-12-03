@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "smc"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "central"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("smc", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -212,6 +216,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.jobType)) {
             query["JobType"] = request.jobType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.launchParameters)) {
+            query["LaunchParameters"] = request.launchParameters ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.launchTemplateId)) {
             query["LaunchTemplateId"] = request.launchTemplateId ?? "";
@@ -925,6 +932,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.jobId)) {
             query["JobId"] = request.jobId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.launchParameters)) {
+            query["LaunchParameters"] = request.launchParameters ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.launchTemplateId)) {
             query["LaunchTemplateId"] = request.launchTemplateId ?? "";
