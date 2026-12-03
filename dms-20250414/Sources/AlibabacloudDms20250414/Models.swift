@@ -9712,6 +9712,8 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
         }
     }
     public class ExecutionConfig : Tea.TeaModel {
+        public var clarificationTendency: Double?
+
         public var forbiddenAppendDataSource: Bool?
 
         public var skipAskHuman: Bool?
@@ -9736,6 +9738,9 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.clarificationTendency != nil {
+                map["ClarificationTendency"] = self.clarificationTendency!
+            }
             if self.forbiddenAppendDataSource != nil {
                 map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
             }
@@ -9756,6 +9761,9 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["ClarificationTendency"] as? Double {
+                self.clarificationTendency = value
+            }
             if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                 self.forbiddenAppendDataSource = value
             }
@@ -10386,6 +10394,8 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
             }
         }
         public class ExecutionConfig : Tea.TeaModel {
+            public var clarificationTendency: Double?
+
             public var forbiddenAppendDataSource: Bool?
 
             public var skipAskHuman: Bool?
@@ -10410,6 +10420,9 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.clarificationTendency != nil {
+                    map["ClarificationTendency"] = self.clarificationTendency!
+                }
                 if self.forbiddenAppendDataSource != nil {
                     map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
                 }
@@ -10430,6 +10443,9 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["ClarificationTendency"] as? Double {
+                    self.clarificationTendency = value
+                }
                 if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                     self.forbiddenAppendDataSource = value
                 }
@@ -16723,6 +16739,8 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
             }
         }
         public class ExecutionConfig : Tea.TeaModel {
+            public var clarificationTendency: Double?
+
             public var forbiddenAppendDataSource: Bool?
 
             public var skipAskHuman: Bool?
@@ -16747,6 +16765,9 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.clarificationTendency != nil {
+                    map["ClarificationTendency"] = self.clarificationTendency!
+                }
                 if self.forbiddenAppendDataSource != nil {
                     map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
                 }
@@ -16767,6 +16788,9 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["ClarificationTendency"] as? Double {
+                    self.clarificationTendency = value
+                }
                 if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                     self.forbiddenAppendDataSource = value
                 }
@@ -30449,6 +30473,8 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
                 }
             }
             public class ExecutionConfig : Tea.TeaModel {
+                public var clarificationTendency: Double?
+
                 public var forbiddenAppendDataSource: Bool?
 
                 public var skipAskHuman: Bool?
@@ -30473,6 +30499,9 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.clarificationTendency != nil {
+                        map["ClarificationTendency"] = self.clarificationTendency!
+                    }
                     if self.forbiddenAppendDataSource != nil {
                         map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
                     }
@@ -30493,6 +30522,9 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["ClarificationTendency"] as? Double {
+                        self.clarificationTendency = value
+                    }
                     if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                         self.forbiddenAppendDataSource = value
                     }
@@ -38300,6 +38332,8 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
         }
     }
     public class ExecutionConfig : Tea.TeaModel {
+        public var clarificationTendency: Double?
+
         public var forbiddenAppendDataSource: Bool?
 
         public var skipAskHuman: Bool?
@@ -38324,6 +38358,9 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.clarificationTendency != nil {
+                map["ClarificationTendency"] = self.clarificationTendency!
+            }
             if self.forbiddenAppendDataSource != nil {
                 map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
             }
@@ -38344,6 +38381,9 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["ClarificationTendency"] as? Double {
+                self.clarificationTendency = value
+            }
             if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                 self.forbiddenAppendDataSource = value
             }
@@ -38958,6 +38998,8 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
             }
         }
         public class ExecutionConfig : Tea.TeaModel {
+            public var clarificationTendency: Double?
+
             public var forbiddenAppendDataSource: Bool?
 
             public var skipAskHuman: Bool?
@@ -38982,6 +39024,9 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.clarificationTendency != nil {
+                    map["ClarificationTendency"] = self.clarificationTendency!
+                }
                 if self.forbiddenAppendDataSource != nil {
                     map["ForbiddenAppendDataSource"] = self.forbiddenAppendDataSource!
                 }
@@ -39002,6 +39047,9 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["ClarificationTendency"] as? Double {
+                    self.clarificationTendency = value
+                }
                 if let value = dict["ForbiddenAppendDataSource"] as? Bool {
                     self.forbiddenAppendDataSource = value
                 }
