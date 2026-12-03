@@ -1630,6 +1630,111 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listCallDetailRecordsWithOptions(_ tmpReq: ListCallDetailRecordsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListCallDetailRecordsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListCallDetailRecordsShrinkRequest = ListCallDetailRecordsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.dispositionCodes)) {
+            request.dispositionCodesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.dispositionCodes, "DispositionCodes", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.dispositionReasons)) {
+            request.dispositionReasonsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.dispositionReasons, "DispositionReasons", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.labelSearch)) {
+            request.labelSearchShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.labelSearch, "LabelSearch", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.sessionIds)) {
+            request.sessionIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.sessionIds, "SessionIds", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.accessChannelId)) {
+            query["AccessChannelId"] = request.accessChannelId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.accessChannelType)) {
+            query["AccessChannelType"] = request.accessChannelType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.callee)) {
+            query["Callee"] = request.callee ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.caller)) {
+            query["Caller"] = request.caller ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.caseId)) {
+            query["CaseId"] = request.caseId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dispositionCodesShrink)) {
+            query["DispositionCodes"] = request.dispositionCodesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dispositionReasonsShrink)) {
+            query["DispositionReasons"] = request.dispositionReasonsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.draftVersion)) {
+            query["DraftVersion"] = request.draftVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            query["EndTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.includeTranscripts)) {
+            query["IncludeTranscripts"] = request.includeTranscripts!;
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.labelSearchShrink)) {
+            query["LabelSearch"] = request.labelSearchShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxTalkTurns)) {
+            query["MaxTalkTurns"] = request.maxTalkTurns!;
+        }
+        if (!TeaUtils.Client.isUnset(request.minTalkTurns)) {
+            query["MinTalkTurns"] = request.minTalkTurns!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNumber)) {
+            query["PageNumber"] = request.pageNumber!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.productCode)) {
+            query["ProductCode"] = request.productCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scriptId)) {
+            query["ScriptId"] = request.scriptId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sessionIdsShrink)) {
+            query["SessionIds"] = request.sessionIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            query["StartTime"] = request.startTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.taskCompleted)) {
+            query["TaskCompleted"] = request.taskCompleted!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListCallDetailRecords",
+            "version": "2025-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListCallDetailRecordsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listCallDetailRecords(_ request: ListCallDetailRecordsRequest) async throws -> ListCallDetailRecordsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listCallDetailRecordsWithOptions(request as! ListCallDetailRecordsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listCampaignsWithOptions(_ request: ListCampaignsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListCampaignsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]

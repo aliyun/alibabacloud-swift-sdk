@@ -12072,6 +12072,1003 @@ public class ListAsrModelsResponse : Tea.TeaModel {
     }
 }
 
+public class ListCallDetailRecordsRequest : Tea.TeaModel {
+    public var accessChannelId: String?
+
+    public var accessChannelType: String?
+
+    public var callee: String?
+
+    public var caller: String?
+
+    public var caseId: String?
+
+    public var dispositionCodes: [String]?
+
+    public var dispositionReasons: [String]?
+
+    public var draftVersion: Bool?
+
+    public var endTime: Int64?
+
+    public var includeTranscripts: Bool?
+
+    public var instanceId: String?
+
+    public var labelSearch: [String: String]?
+
+    public var maxTalkTurns: Int64?
+
+    public var minTalkTurns: Int64?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var productCode: String?
+
+    public var scriptId: String?
+
+    public var sessionIds: [String]?
+
+    public var startTime: Int64?
+
+    public var taskCompleted: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessChannelId != nil {
+            map["AccessChannelId"] = self.accessChannelId!
+        }
+        if self.accessChannelType != nil {
+            map["AccessChannelType"] = self.accessChannelType!
+        }
+        if self.callee != nil {
+            map["Callee"] = self.callee!
+        }
+        if self.caller != nil {
+            map["Caller"] = self.caller!
+        }
+        if self.caseId != nil {
+            map["CaseId"] = self.caseId!
+        }
+        if self.dispositionCodes != nil {
+            map["DispositionCodes"] = self.dispositionCodes!
+        }
+        if self.dispositionReasons != nil {
+            map["DispositionReasons"] = self.dispositionReasons!
+        }
+        if self.draftVersion != nil {
+            map["DraftVersion"] = self.draftVersion!
+        }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
+        if self.includeTranscripts != nil {
+            map["IncludeTranscripts"] = self.includeTranscripts!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.labelSearch != nil {
+            map["LabelSearch"] = self.labelSearch!
+        }
+        if self.maxTalkTurns != nil {
+            map["MaxTalkTurns"] = self.maxTalkTurns!
+        }
+        if self.minTalkTurns != nil {
+            map["MinTalkTurns"] = self.minTalkTurns!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.productCode != nil {
+            map["ProductCode"] = self.productCode!
+        }
+        if self.scriptId != nil {
+            map["ScriptId"] = self.scriptId!
+        }
+        if self.sessionIds != nil {
+            map["SessionIds"] = self.sessionIds!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
+        }
+        if self.taskCompleted != nil {
+            map["TaskCompleted"] = self.taskCompleted!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessChannelId"] as? String {
+            self.accessChannelId = value
+        }
+        if let value = dict["AccessChannelType"] as? String {
+            self.accessChannelType = value
+        }
+        if let value = dict["Callee"] as? String {
+            self.callee = value
+        }
+        if let value = dict["Caller"] as? String {
+            self.caller = value
+        }
+        if let value = dict["CaseId"] as? String {
+            self.caseId = value
+        }
+        if let value = dict["DispositionCodes"] as? [String] {
+            self.dispositionCodes = value
+        }
+        if let value = dict["DispositionReasons"] as? [String] {
+            self.dispositionReasons = value
+        }
+        if let value = dict["DraftVersion"] as? Bool {
+            self.draftVersion = value
+        }
+        if let value = dict["EndTime"] as? Int64 {
+            self.endTime = value
+        }
+        if let value = dict["IncludeTranscripts"] as? Bool {
+            self.includeTranscripts = value
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["LabelSearch"] as? [String: String] {
+            self.labelSearch = value
+        }
+        if let value = dict["MaxTalkTurns"] as? Int64 {
+            self.maxTalkTurns = value
+        }
+        if let value = dict["MinTalkTurns"] as? Int64 {
+            self.minTalkTurns = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ProductCode"] as? String {
+            self.productCode = value
+        }
+        if let value = dict["ScriptId"] as? String {
+            self.scriptId = value
+        }
+        if let value = dict["SessionIds"] as? [String] {
+            self.sessionIds = value
+        }
+        if let value = dict["StartTime"] as? Int64 {
+            self.startTime = value
+        }
+        if let value = dict["TaskCompleted"] as? Bool {
+            self.taskCompleted = value
+        }
+    }
+}
+
+public class ListCallDetailRecordsShrinkRequest : Tea.TeaModel {
+    public var accessChannelId: String?
+
+    public var accessChannelType: String?
+
+    public var callee: String?
+
+    public var caller: String?
+
+    public var caseId: String?
+
+    public var dispositionCodesShrink: String?
+
+    public var dispositionReasonsShrink: String?
+
+    public var draftVersion: Bool?
+
+    public var endTime: Int64?
+
+    public var includeTranscripts: Bool?
+
+    public var instanceId: String?
+
+    public var labelSearchShrink: String?
+
+    public var maxTalkTurns: Int64?
+
+    public var minTalkTurns: Int64?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var productCode: String?
+
+    public var scriptId: String?
+
+    public var sessionIdsShrink: String?
+
+    public var startTime: Int64?
+
+    public var taskCompleted: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessChannelId != nil {
+            map["AccessChannelId"] = self.accessChannelId!
+        }
+        if self.accessChannelType != nil {
+            map["AccessChannelType"] = self.accessChannelType!
+        }
+        if self.callee != nil {
+            map["Callee"] = self.callee!
+        }
+        if self.caller != nil {
+            map["Caller"] = self.caller!
+        }
+        if self.caseId != nil {
+            map["CaseId"] = self.caseId!
+        }
+        if self.dispositionCodesShrink != nil {
+            map["DispositionCodes"] = self.dispositionCodesShrink!
+        }
+        if self.dispositionReasonsShrink != nil {
+            map["DispositionReasons"] = self.dispositionReasonsShrink!
+        }
+        if self.draftVersion != nil {
+            map["DraftVersion"] = self.draftVersion!
+        }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
+        if self.includeTranscripts != nil {
+            map["IncludeTranscripts"] = self.includeTranscripts!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.labelSearchShrink != nil {
+            map["LabelSearch"] = self.labelSearchShrink!
+        }
+        if self.maxTalkTurns != nil {
+            map["MaxTalkTurns"] = self.maxTalkTurns!
+        }
+        if self.minTalkTurns != nil {
+            map["MinTalkTurns"] = self.minTalkTurns!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.productCode != nil {
+            map["ProductCode"] = self.productCode!
+        }
+        if self.scriptId != nil {
+            map["ScriptId"] = self.scriptId!
+        }
+        if self.sessionIdsShrink != nil {
+            map["SessionIds"] = self.sessionIdsShrink!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
+        }
+        if self.taskCompleted != nil {
+            map["TaskCompleted"] = self.taskCompleted!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessChannelId"] as? String {
+            self.accessChannelId = value
+        }
+        if let value = dict["AccessChannelType"] as? String {
+            self.accessChannelType = value
+        }
+        if let value = dict["Callee"] as? String {
+            self.callee = value
+        }
+        if let value = dict["Caller"] as? String {
+            self.caller = value
+        }
+        if let value = dict["CaseId"] as? String {
+            self.caseId = value
+        }
+        if let value = dict["DispositionCodes"] as? String {
+            self.dispositionCodesShrink = value
+        }
+        if let value = dict["DispositionReasons"] as? String {
+            self.dispositionReasonsShrink = value
+        }
+        if let value = dict["DraftVersion"] as? Bool {
+            self.draftVersion = value
+        }
+        if let value = dict["EndTime"] as? Int64 {
+            self.endTime = value
+        }
+        if let value = dict["IncludeTranscripts"] as? Bool {
+            self.includeTranscripts = value
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["LabelSearch"] as? String {
+            self.labelSearchShrink = value
+        }
+        if let value = dict["MaxTalkTurns"] as? Int64 {
+            self.maxTalkTurns = value
+        }
+        if let value = dict["MinTalkTurns"] as? Int64 {
+            self.minTalkTurns = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ProductCode"] as? String {
+            self.productCode = value
+        }
+        if let value = dict["ScriptId"] as? String {
+            self.scriptId = value
+        }
+        if let value = dict["SessionIds"] as? String {
+            self.sessionIdsShrink = value
+        }
+        if let value = dict["StartTime"] as? Int64 {
+            self.startTime = value
+        }
+        if let value = dict["TaskCompleted"] as? Bool {
+            self.taskCompleted = value
+        }
+    }
+}
+
+public class ListCallDetailRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public class Labels : Tea.TeaModel {
+                public var candidateValues: [String]?
+
+                public var collected: Bool?
+
+                public var description_: String?
+
+                public var matchedValue: String?
+
+                public var name: String?
+
+                public var system: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.candidateValues != nil {
+                        map["CandidateValues"] = self.candidateValues!
+                    }
+                    if self.collected != nil {
+                        map["Collected"] = self.collected!
+                    }
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.matchedValue != nil {
+                        map["MatchedValue"] = self.matchedValue!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.system != nil {
+                        map["System"] = self.system!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CandidateValues"] as? [String] {
+                        self.candidateValues = value
+                    }
+                    if let value = dict["Collected"] as? Bool {
+                        self.collected = value
+                    }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["MatchedValue"] as? String {
+                        self.matchedValue = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["System"] as? Bool {
+                        self.system = value
+                    }
+                }
+            }
+            public class SystemCallVariables : Tea.TeaModel {
+                public var callType: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.callType != nil {
+                        map["CallType"] = self.callType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CallType"] as? String {
+                        self.callType = value
+                    }
+                }
+            }
+            public class Transcripts : Tea.TeaModel {
+                public var answer: String?
+
+                public var beginTime: Int64?
+
+                public var endTime: Int64?
+
+                public var eventTime: Int64?
+
+                public var interrupted: Bool?
+
+                public var role: String?
+
+                public var sessionId: String?
+
+                public var streamId: String?
+
+                public var utterance: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.answer != nil {
+                        map["Answer"] = self.answer!
+                    }
+                    if self.beginTime != nil {
+                        map["BeginTime"] = self.beginTime!
+                    }
+                    if self.endTime != nil {
+                        map["EndTime"] = self.endTime!
+                    }
+                    if self.eventTime != nil {
+                        map["EventTime"] = self.eventTime!
+                    }
+                    if self.interrupted != nil {
+                        map["Interrupted"] = self.interrupted!
+                    }
+                    if self.role != nil {
+                        map["Role"] = self.role!
+                    }
+                    if self.sessionId != nil {
+                        map["SessionId"] = self.sessionId!
+                    }
+                    if self.streamId != nil {
+                        map["StreamId"] = self.streamId!
+                    }
+                    if self.utterance != nil {
+                        map["Utterance"] = self.utterance!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Answer"] as? String {
+                        self.answer = value
+                    }
+                    if let value = dict["BeginTime"] as? Int64 {
+                        self.beginTime = value
+                    }
+                    if let value = dict["EndTime"] as? Int64 {
+                        self.endTime = value
+                    }
+                    if let value = dict["EventTime"] as? Int64 {
+                        self.eventTime = value
+                    }
+                    if let value = dict["Interrupted"] as? Bool {
+                        self.interrupted = value
+                    }
+                    if let value = dict["Role"] as? String {
+                        self.role = value
+                    }
+                    if let value = dict["SessionId"] as? String {
+                        self.sessionId = value
+                    }
+                    if let value = dict["StreamId"] as? String {
+                        self.streamId = value
+                    }
+                    if let value = dict["Utterance"] as? String {
+                        self.utterance = value
+                    }
+                }
+            }
+            public var accessChannelId: String?
+
+            public var accessChannelType: String?
+
+            public var callee: String?
+
+            public var caller: String?
+
+            public var caseId: String?
+
+            public var dispositionCode: String?
+
+            public var dispositionReason: String?
+
+            public var draftVersion: Bool?
+
+            public var duration: Int64?
+
+            public var endTime: Int64?
+
+            public var labels: [ListCallDetailRecordsResponseBody.Data.List.Labels]?
+
+            public var releaseInitiator: String?
+
+            public var sessionId: String?
+
+            public var startTime: Int64?
+
+            public var systemCallVariables: ListCallDetailRecordsResponseBody.Data.List.SystemCallVariables?
+
+            public var talkTime: Int64?
+
+            public var talkTurns: Int64?
+
+            public var taskCompleted: Bool?
+
+            public var transcripts: [ListCallDetailRecordsResponseBody.Data.List.Transcripts]?
+
+            public var transferTarget: String?
+
+            public var transferType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.systemCallVariables?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.accessChannelId != nil {
+                    map["AccessChannelId"] = self.accessChannelId!
+                }
+                if self.accessChannelType != nil {
+                    map["AccessChannelType"] = self.accessChannelType!
+                }
+                if self.callee != nil {
+                    map["Callee"] = self.callee!
+                }
+                if self.caller != nil {
+                    map["Caller"] = self.caller!
+                }
+                if self.caseId != nil {
+                    map["CaseId"] = self.caseId!
+                }
+                if self.dispositionCode != nil {
+                    map["DispositionCode"] = self.dispositionCode!
+                }
+                if self.dispositionReason != nil {
+                    map["DispositionReason"] = self.dispositionReason!
+                }
+                if self.draftVersion != nil {
+                    map["DraftVersion"] = self.draftVersion!
+                }
+                if self.duration != nil {
+                    map["Duration"] = self.duration!
+                }
+                if self.endTime != nil {
+                    map["EndTime"] = self.endTime!
+                }
+                if self.labels != nil {
+                    var tmp : [Any] = []
+                    for k in self.labels! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Labels"] = tmp
+                }
+                if self.releaseInitiator != nil {
+                    map["ReleaseInitiator"] = self.releaseInitiator!
+                }
+                if self.sessionId != nil {
+                    map["SessionId"] = self.sessionId!
+                }
+                if self.startTime != nil {
+                    map["StartTime"] = self.startTime!
+                }
+                if self.systemCallVariables != nil {
+                    map["SystemCallVariables"] = self.systemCallVariables?.toMap()
+                }
+                if self.talkTime != nil {
+                    map["TalkTime"] = self.talkTime!
+                }
+                if self.talkTurns != nil {
+                    map["TalkTurns"] = self.talkTurns!
+                }
+                if self.taskCompleted != nil {
+                    map["TaskCompleted"] = self.taskCompleted!
+                }
+                if self.transcripts != nil {
+                    var tmp : [Any] = []
+                    for k in self.transcripts! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Transcripts"] = tmp
+                }
+                if self.transferTarget != nil {
+                    map["TransferTarget"] = self.transferTarget!
+                }
+                if self.transferType != nil {
+                    map["TransferType"] = self.transferType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AccessChannelId"] as? String {
+                    self.accessChannelId = value
+                }
+                if let value = dict["AccessChannelType"] as? String {
+                    self.accessChannelType = value
+                }
+                if let value = dict["Callee"] as? String {
+                    self.callee = value
+                }
+                if let value = dict["Caller"] as? String {
+                    self.caller = value
+                }
+                if let value = dict["CaseId"] as? String {
+                    self.caseId = value
+                }
+                if let value = dict["DispositionCode"] as? String {
+                    self.dispositionCode = value
+                }
+                if let value = dict["DispositionReason"] as? String {
+                    self.dispositionReason = value
+                }
+                if let value = dict["DraftVersion"] as? Bool {
+                    self.draftVersion = value
+                }
+                if let value = dict["Duration"] as? Int64 {
+                    self.duration = value
+                }
+                if let value = dict["EndTime"] as? Int64 {
+                    self.endTime = value
+                }
+                if let value = dict["Labels"] as? [Any?] {
+                    var tmp : [ListCallDetailRecordsResponseBody.Data.List.Labels] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListCallDetailRecordsResponseBody.Data.List.Labels()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.labels = tmp
+                }
+                if let value = dict["ReleaseInitiator"] as? String {
+                    self.releaseInitiator = value
+                }
+                if let value = dict["SessionId"] as? String {
+                    self.sessionId = value
+                }
+                if let value = dict["StartTime"] as? Int64 {
+                    self.startTime = value
+                }
+                if let value = dict["SystemCallVariables"] as? [String: Any?] {
+                    var model = ListCallDetailRecordsResponseBody.Data.List.SystemCallVariables()
+                    model.fromMap(value)
+                    self.systemCallVariables = model
+                }
+                if let value = dict["TalkTime"] as? Int64 {
+                    self.talkTime = value
+                }
+                if let value = dict["TalkTurns"] as? Int64 {
+                    self.talkTurns = value
+                }
+                if let value = dict["TaskCompleted"] as? Bool {
+                    self.taskCompleted = value
+                }
+                if let value = dict["Transcripts"] as? [Any?] {
+                    var tmp : [ListCallDetailRecordsResponseBody.Data.List.Transcripts] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListCallDetailRecordsResponseBody.Data.List.Transcripts()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.transcripts = tmp
+                }
+                if let value = dict["TransferTarget"] as? String {
+                    self.transferTarget = value
+                }
+                if let value = dict["TransferType"] as? String {
+                    self.transferType = value
+                }
+            }
+        }
+        public var list: [ListCallDetailRecordsResponseBody.Data.List]?
+
+        public var pageNumber: Int32?
+
+        public var pageSize: Int32?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNumber != nil {
+                map["PageNumber"] = self.pageNumber!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [ListCallDetailRecordsResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListCallDetailRecordsResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNumber"] as? Int32 {
+                self.pageNumber = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: ListCallDetailRecordsResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var params: [String]?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.params != nil {
+            map["Params"] = self.params!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = ListCallDetailRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["Params"] as? [String] {
+            self.params = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListCallDetailRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListCallDetailRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListCallDetailRecordsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListCampaignsRequest : Tea.TeaModel {
     public var actualStartTimeFrom: String?
 
