@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1201,6 +1202,8 @@ public class CreateInstanceV1Request : Tea.TeaModel {
 
         public var localStorageInstanceType: String?
 
+        public var nodeGroupName: String?
+
         public var residentNodeNumber: Int32?
 
         public var specType: String?
@@ -1208,6 +1211,14 @@ public class CreateInstanceV1Request : Tea.TeaModel {
         public var storagePerformanceLevel: String?
 
         public var storageSize: Int32?
+
+        public var walDiskNumber: Int32?
+
+        public var walStoragePerformanceLevel: String?
+
+        public var walStorageSize: Int32?
+
+        public var warehouseType: String?
 
         public var zoneId: String?
 
@@ -1234,6 +1245,9 @@ public class CreateInstanceV1Request : Tea.TeaModel {
             if self.localStorageInstanceType != nil {
                 map["localStorageInstanceType"] = self.localStorageInstanceType!
             }
+            if self.nodeGroupName != nil {
+                map["nodeGroupName"] = self.nodeGroupName!
+            }
             if self.residentNodeNumber != nil {
                 map["residentNodeNumber"] = self.residentNodeNumber!
             }
@@ -1245,6 +1259,18 @@ public class CreateInstanceV1Request : Tea.TeaModel {
             }
             if self.storageSize != nil {
                 map["storageSize"] = self.storageSize!
+            }
+            if self.walDiskNumber != nil {
+                map["walDiskNumber"] = self.walDiskNumber!
+            }
+            if self.walStoragePerformanceLevel != nil {
+                map["walStoragePerformanceLevel"] = self.walStoragePerformanceLevel!
+            }
+            if self.walStorageSize != nil {
+                map["walStorageSize"] = self.walStorageSize!
+            }
+            if self.warehouseType != nil {
+                map["warehouseType"] = self.warehouseType!
             }
             if self.zoneId != nil {
                 map["zoneId"] = self.zoneId!
@@ -1263,6 +1289,9 @@ public class CreateInstanceV1Request : Tea.TeaModel {
             if let value = dict["localStorageInstanceType"] as? String {
                 self.localStorageInstanceType = value
             }
+            if let value = dict["nodeGroupName"] as? String {
+                self.nodeGroupName = value
+            }
             if let value = dict["residentNodeNumber"] as? Int32 {
                 self.residentNodeNumber = value
             }
@@ -1274,6 +1303,18 @@ public class CreateInstanceV1Request : Tea.TeaModel {
             }
             if let value = dict["storageSize"] as? Int32 {
                 self.storageSize = value
+            }
+            if let value = dict["walDiskNumber"] as? Int32 {
+                self.walDiskNumber = value
+            }
+            if let value = dict["walStoragePerformanceLevel"] as? String {
+                self.walStoragePerformanceLevel = value
+            }
+            if let value = dict["walStorageSize"] as? Int32 {
+                self.walStorageSize = value
+            }
+            if let value = dict["warehouseType"] as? String {
+                self.warehouseType = value
             }
             if let value = dict["zoneId"] as? String {
                 self.zoneId = value
@@ -6348,6 +6389,36 @@ public class DescribeInstancesShrinkRequest : Tea.TeaModel {
 
 public class DescribeInstancesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class StorageVolumes : Tea.TeaModel {
+            public var name: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+            }
+        }
         public class Tags : Tea.TeaModel {
             public var key: String?
 
@@ -6496,6 +6567,8 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
 
         public var sgId: String?
 
+        public var storageVolumes: [DescribeInstancesResponseBody.Data.StorageVolumes]?
+
         public var tags: [DescribeInstancesResponseBody.Data.Tags]?
 
         public var vSwitches: [DescribeInstancesResponseBody.Data.VSwitches]?
@@ -6615,6 +6688,13 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
             }
             if self.sgId != nil {
                 map["SgId"] = self.sgId!
+            }
+            if self.storageVolumes != nil {
+                var tmp : [Any] = []
+                for k in self.storageVolumes! {
+                    tmp.append(k.toMap())
+                }
+                map["StorageVolumes"] = tmp
             }
             if self.tags != nil {
                 var tmp : [Any] = []
@@ -6739,6 +6819,19 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["SgId"] as? String {
                 self.sgId = value
+            }
+            if let value = dict["StorageVolumes"] as? [Any?] {
+                var tmp : [DescribeInstancesResponseBody.Data.StorageVolumes] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeInstancesResponseBody.Data.StorageVolumes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.storageVolumes = tmp
             }
             if let value = dict["Tags"] as? [Any?] {
                 var tmp : [DescribeInstancesResponseBody.Data.Tags] = []
@@ -6960,6 +7053,8 @@ public class DescribeNodeGroupsRequest : Tea.TeaModel {
     }
     public var clusterId: String?
 
+    public var includeStorageVolumeIds: Bool?
+
     public var pageNumber: Int32?
 
     public var pageSize: Int32?
@@ -6992,6 +7087,9 @@ public class DescribeNodeGroupsRequest : Tea.TeaModel {
         var map = super.toMap()
         if self.clusterId != nil {
             map["ClusterId"] = self.clusterId!
+        }
+        if self.includeStorageVolumeIds != nil {
+            map["IncludeStorageVolumeIds"] = self.includeStorageVolumeIds!
         }
         if self.pageNumber != nil {
             map["PageNumber"] = self.pageNumber!
@@ -7028,6 +7126,9 @@ public class DescribeNodeGroupsRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ClusterId"] as? String {
             self.clusterId = value
+        }
+        if let value = dict["IncludeStorageVolumeIds"] as? Bool {
+            self.includeStorageVolumeIds = value
         }
         if let value = dict["PageNumber"] as? Int32 {
             self.pageNumber = value
@@ -7136,6 +7237,82 @@ public class DescribeNodeGroupsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class PreferredScaleOutZone : Tea.TeaModel {
+            public var vswId: String?
+
+            public var zoneId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.vswId != nil {
+                    map["vswId"] = self.vswId!
+                }
+                if self.zoneId != nil {
+                    map["zoneId"] = self.zoneId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["vswId"] as? String {
+                    self.vswId = value
+                }
+                if let value = dict["zoneId"] as? String {
+                    self.zoneId = value
+                }
+            }
+        }
+        public class ScaleOutZones : Tea.TeaModel {
+            public var vswId: String?
+
+            public var zoneId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.vswId != nil {
+                    map["vswId"] = self.vswId!
+                }
+                if self.zoneId != nil {
+                    map["zoneId"] = self.zoneId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["vswId"] as? String {
+                    self.vswId = value
+                }
+                if let value = dict["zoneId"] as? String {
+                    self.zoneId = value
+                }
+            }
+        }
         public var accountStatus: String?
 
         public var architecture: String?
@@ -7200,7 +7377,25 @@ public class DescribeNodeGroupsResponseBody : Tea.TeaModel {
 
         public var targetElasticNodeNumber: Int32?
 
+        public var walDiskNumber: Int32?
+
+        public var walStoragePerformanceLevel: String?
+
+        public var walStorageSize: Int32?
+
         public var zoneId: String?
+
+        public var dataStorageVolumeId: String?
+
+        public var managedKvStorage: Bool?
+
+        public var preferredScaleOutZone: DescribeNodeGroupsResponseBody.Data.PreferredScaleOutZone?
+
+        public var scaleOutZones: [DescribeNodeGroupsResponseBody.Data.ScaleOutZones]?
+
+        public var walStorageVolumeId: String?
+
+        public var warehouseType: String?
 
         public override init() {
             super.init()
@@ -7212,6 +7407,7 @@ public class DescribeNodeGroupsResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.preferredScaleOutZone?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -7320,8 +7516,39 @@ public class DescribeNodeGroupsResponseBody : Tea.TeaModel {
             if self.targetElasticNodeNumber != nil {
                 map["TargetElasticNodeNumber"] = self.targetElasticNodeNumber!
             }
+            if self.walDiskNumber != nil {
+                map["WalDiskNumber"] = self.walDiskNumber!
+            }
+            if self.walStoragePerformanceLevel != nil {
+                map["WalStoragePerformanceLevel"] = self.walStoragePerformanceLevel!
+            }
+            if self.walStorageSize != nil {
+                map["WalStorageSize"] = self.walStorageSize!
+            }
             if self.zoneId != nil {
                 map["ZoneId"] = self.zoneId!
+            }
+            if self.dataStorageVolumeId != nil {
+                map["dataStorageVolumeId"] = self.dataStorageVolumeId!
+            }
+            if self.managedKvStorage != nil {
+                map["managedKvStorage"] = self.managedKvStorage!
+            }
+            if self.preferredScaleOutZone != nil {
+                map["preferredScaleOutZone"] = self.preferredScaleOutZone?.toMap()
+            }
+            if self.scaleOutZones != nil {
+                var tmp : [Any] = []
+                for k in self.scaleOutZones! {
+                    tmp.append(k.toMap())
+                }
+                map["scaleOutZones"] = tmp
+            }
+            if self.walStorageVolumeId != nil {
+                map["walStorageVolumeId"] = self.walStorageVolumeId!
+            }
+            if self.warehouseType != nil {
+                map["warehouseType"] = self.warehouseType!
             }
             return map
         }
@@ -7444,8 +7671,47 @@ public class DescribeNodeGroupsResponseBody : Tea.TeaModel {
             if let value = dict["TargetElasticNodeNumber"] as? Int32 {
                 self.targetElasticNodeNumber = value
             }
+            if let value = dict["WalDiskNumber"] as? Int32 {
+                self.walDiskNumber = value
+            }
+            if let value = dict["WalStoragePerformanceLevel"] as? String {
+                self.walStoragePerformanceLevel = value
+            }
+            if let value = dict["WalStorageSize"] as? Int32 {
+                self.walStorageSize = value
+            }
             if let value = dict["ZoneId"] as? String {
                 self.zoneId = value
+            }
+            if let value = dict["dataStorageVolumeId"] as? String {
+                self.dataStorageVolumeId = value
+            }
+            if let value = dict["managedKvStorage"] as? Bool {
+                self.managedKvStorage = value
+            }
+            if let value = dict["preferredScaleOutZone"] as? [String: Any?] {
+                var model = DescribeNodeGroupsResponseBody.Data.PreferredScaleOutZone()
+                model.fromMap(value)
+                self.preferredScaleOutZone = model
+            }
+            if let value = dict["scaleOutZones"] as? [Any?] {
+                var tmp : [DescribeNodeGroupsResponseBody.Data.ScaleOutZones] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeNodeGroupsResponseBody.Data.ScaleOutZones()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.scaleOutZones = tmp
+            }
+            if let value = dict["walStorageVolumeId"] as? String {
+                self.walStorageVolumeId = value
+            }
+            if let value = dict["warehouseType"] as? String {
+                self.warehouseType = value
             }
         }
     }
@@ -10460,6 +10726,60 @@ public class GetInstanceFeatureGateRequest : Tea.TeaModel {
 
 public class GetInstanceFeatureGateResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ManagedKvVolumeSets : Tea.TeaModel {
+            public var dataVolume: String?
+
+            public var setId: String?
+
+            public var walVolume: String?
+
+            public var warehouseName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.dataVolume != nil {
+                    map["dataVolume"] = self.dataVolume!
+                }
+                if self.setId != nil {
+                    map["setId"] = self.setId!
+                }
+                if self.walVolume != nil {
+                    map["walVolume"] = self.walVolume!
+                }
+                if self.warehouseName != nil {
+                    map["warehouseName"] = self.warehouseName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["dataVolume"] as? String {
+                    self.dataVolume = value
+                }
+                if let value = dict["setId"] as? String {
+                    self.setId = value
+                }
+                if let value = dict["walVolume"] as? String {
+                    self.walVolume = value
+                }
+                if let value = dict["warehouseName"] as? String {
+                    self.warehouseName = value
+                }
+            }
+        }
         public var consoleControlRestart: Bool?
 
         public var enableManageMv: Bool?
@@ -10500,11 +10820,25 @@ public class GetInstanceFeatureGateResponseBody : Tea.TeaModel {
 
         public var useComputeNode: Bool?
 
+        public var kvComputeGroupUnavailableReason: String?
+
+        public var managedKvVolumeSets: [GetInstanceFeatureGateResponseBody.Data.ManagedKvVolumeSets]?
+
+        public var multimodalComputeGroupUnavailableReason: String?
+
         public var supportCompactionService: Bool?
 
         public var supportCompactionServiceWhiteList: Bool?
 
+        public var supportKvComputeGroup: Bool?
+
         public var supportLoadBasedAutoScaling: Bool?
+
+        public var supportMultimodalComputeGroup: Bool?
+
+        public var supportSplitKvDisks: Bool?
+
+        public var supportedWarehouseTypes: [String]?
 
         public override init() {
             super.init()
@@ -10580,14 +10914,39 @@ public class GetInstanceFeatureGateResponseBody : Tea.TeaModel {
             if self.useComputeNode != nil {
                 map["UseComputeNode"] = self.useComputeNode!
             }
+            if self.kvComputeGroupUnavailableReason != nil {
+                map["kvComputeGroupUnavailableReason"] = self.kvComputeGroupUnavailableReason!
+            }
+            if self.managedKvVolumeSets != nil {
+                var tmp : [Any] = []
+                for k in self.managedKvVolumeSets! {
+                    tmp.append(k.toMap())
+                }
+                map["managedKvVolumeSets"] = tmp
+            }
+            if self.multimodalComputeGroupUnavailableReason != nil {
+                map["multimodalComputeGroupUnavailableReason"] = self.multimodalComputeGroupUnavailableReason!
+            }
             if self.supportCompactionService != nil {
                 map["supportCompactionService"] = self.supportCompactionService!
             }
             if self.supportCompactionServiceWhiteList != nil {
                 map["supportCompactionServiceWhiteList"] = self.supportCompactionServiceWhiteList!
             }
+            if self.supportKvComputeGroup != nil {
+                map["supportKvComputeGroup"] = self.supportKvComputeGroup!
+            }
             if self.supportLoadBasedAutoScaling != nil {
                 map["supportLoadBasedAutoScaling"] = self.supportLoadBasedAutoScaling!
+            }
+            if self.supportMultimodalComputeGroup != nil {
+                map["supportMultimodalComputeGroup"] = self.supportMultimodalComputeGroup!
+            }
+            if self.supportSplitKvDisks != nil {
+                map["supportSplitKvDisks"] = self.supportSplitKvDisks!
+            }
+            if self.supportedWarehouseTypes != nil {
+                map["supportedWarehouseTypes"] = self.supportedWarehouseTypes!
             }
             return map
         }
@@ -10654,14 +11013,45 @@ public class GetInstanceFeatureGateResponseBody : Tea.TeaModel {
             if let value = dict["UseComputeNode"] as? Bool {
                 self.useComputeNode = value
             }
+            if let value = dict["kvComputeGroupUnavailableReason"] as? String {
+                self.kvComputeGroupUnavailableReason = value
+            }
+            if let value = dict["managedKvVolumeSets"] as? [Any?] {
+                var tmp : [GetInstanceFeatureGateResponseBody.Data.ManagedKvVolumeSets] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetInstanceFeatureGateResponseBody.Data.ManagedKvVolumeSets()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.managedKvVolumeSets = tmp
+            }
+            if let value = dict["multimodalComputeGroupUnavailableReason"] as? String {
+                self.multimodalComputeGroupUnavailableReason = value
+            }
             if let value = dict["supportCompactionService"] as? Bool {
                 self.supportCompactionService = value
             }
             if let value = dict["supportCompactionServiceWhiteList"] as? Bool {
                 self.supportCompactionServiceWhiteList = value
             }
+            if let value = dict["supportKvComputeGroup"] as? Bool {
+                self.supportKvComputeGroup = value
+            }
             if let value = dict["supportLoadBasedAutoScaling"] as? Bool {
                 self.supportLoadBasedAutoScaling = value
+            }
+            if let value = dict["supportMultimodalComputeGroup"] as? Bool {
+                self.supportMultimodalComputeGroup = value
+            }
+            if let value = dict["supportSplitKvDisks"] as? Bool {
+                self.supportSplitKvDisks = value
+            }
+            if let value = dict["supportedWarehouseTypes"] as? [String] {
+                self.supportedWarehouseTypes = value
             }
         }
     }
@@ -12958,6 +13348,8 @@ public class ModifyCuPreCheckResponse : Tea.TeaModel {
 public class ModifyDiskNumberRequest : Tea.TeaModel {
     public var autoPay: Bool?
 
+    public var diskRole: String?
+
     public var fastMode: Bool?
 
     public var instanceId: String?
@@ -12985,6 +13377,9 @@ public class ModifyDiskNumberRequest : Tea.TeaModel {
         if self.autoPay != nil {
             map["AutoPay"] = self.autoPay!
         }
+        if self.diskRole != nil {
+            map["DiskRole"] = self.diskRole!
+        }
         if self.fastMode != nil {
             map["FastMode"] = self.fastMode!
         }
@@ -13007,6 +13402,9 @@ public class ModifyDiskNumberRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AutoPay"] as? Bool {
             self.autoPay = value
+        }
+        if let value = dict["DiskRole"] as? String {
+            self.diskRole = value
         }
         if let value = dict["FastMode"] as? Bool {
             self.fastMode = value
@@ -13350,6 +13748,8 @@ public class ModifyDiskPerformanceLevelResponse : Tea.TeaModel {
 public class ModifyDiskSizeRequest : Tea.TeaModel {
     public var autoPay: Bool?
 
+    public var diskRole: String?
+
     public var fastMode: Bool?
 
     public var instanceId: String?
@@ -13359,6 +13759,8 @@ public class ModifyDiskSizeRequest : Tea.TeaModel {
     public var promotionOptionNo: String?
 
     public var target: Int32?
+
+    public var walTarget: Int32?
 
     public override init() {
         super.init()
@@ -13377,6 +13779,9 @@ public class ModifyDiskSizeRequest : Tea.TeaModel {
         if self.autoPay != nil {
             map["AutoPay"] = self.autoPay!
         }
+        if self.diskRole != nil {
+            map["DiskRole"] = self.diskRole!
+        }
         if self.fastMode != nil {
             map["FastMode"] = self.fastMode!
         }
@@ -13392,6 +13797,9 @@ public class ModifyDiskSizeRequest : Tea.TeaModel {
         if self.target != nil {
             map["Target"] = self.target!
         }
+        if self.walTarget != nil {
+            map["WalTarget"] = self.walTarget!
+        }
         return map
     }
 
@@ -13399,6 +13807,9 @@ public class ModifyDiskSizeRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AutoPay"] as? Bool {
             self.autoPay = value
+        }
+        if let value = dict["DiskRole"] as? String {
+            self.diskRole = value
         }
         if let value = dict["FastMode"] as? Bool {
             self.fastMode = value
@@ -13414,6 +13825,9 @@ public class ModifyDiskSizeRequest : Tea.TeaModel {
         }
         if let value = dict["Target"] as? Int32 {
             self.target = value
+        }
+        if let value = dict["WalTarget"] as? Int32 {
+            self.walTarget = value
         }
     }
 }
@@ -17820,6 +18234,8 @@ public class QueryModifyCuPriceResponse : Tea.TeaModel {
 }
 
 public class QueryModifyDiskNumberPriceRequest : Tea.TeaModel {
+    public var diskRole: String?
+
     public var instanceId: String?
 
     public var nodeGroupId: String?
@@ -17842,6 +18258,9 @@ public class QueryModifyDiskNumberPriceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.diskRole != nil {
+            map["DiskRole"] = self.diskRole!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -17859,6 +18278,9 @@ public class QueryModifyDiskNumberPriceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DiskRole"] as? String {
+            self.diskRole = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -18888,6 +19310,8 @@ public class QueryModifyDiskPerformanceLevelPriceResponse : Tea.TeaModel {
 }
 
 public class QueryModifyDiskSizePriceRequest : Tea.TeaModel {
+    public var diskRole: String?
+
     public var instanceId: String?
 
     public var nodeGroupId: String?
@@ -18895,6 +19319,8 @@ public class QueryModifyDiskSizePriceRequest : Tea.TeaModel {
     public var promotionOptionNo: String?
 
     public var target: Int32?
+
+    public var walTarget: Int32?
 
     public override init() {
         super.init()
@@ -18910,6 +19336,9 @@ public class QueryModifyDiskSizePriceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.diskRole != nil {
+            map["DiskRole"] = self.diskRole!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -18922,11 +19351,17 @@ public class QueryModifyDiskSizePriceRequest : Tea.TeaModel {
         if self.target != nil {
             map["Target"] = self.target!
         }
+        if self.walTarget != nil {
+            map["WalTarget"] = self.walTarget!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DiskRole"] as? String {
+            self.diskRole = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -18938,6 +19373,9 @@ public class QueryModifyDiskSizePriceRequest : Tea.TeaModel {
         }
         if let value = dict["Target"] as? Int32 {
             self.target = value
+        }
+        if let value = dict["WalTarget"] as? Int32 {
+            self.walTarget = value
         }
     }
 }
@@ -21067,7 +21505,11 @@ public class QueryPriceV1Request : Tea.TeaModel {
 
         public var diskNumber: Int32?
 
+        public var diskType: String?
+
         public var localStorageInstanceType: String?
+
+        public var nodeGroupName: String?
 
         public var residentNodeNumber: Int32?
 
@@ -21076,6 +21518,14 @@ public class QueryPriceV1Request : Tea.TeaModel {
         public var storagePerformanceLevel: String?
 
         public var storageSize: Int32?
+
+        public var walDiskNumber: Int32?
+
+        public var walStoragePerformanceLevel: String?
+
+        public var walStorageSize: Int32?
+
+        public var warehouseType: String?
 
         public override init() {
             super.init()
@@ -21097,8 +21547,14 @@ public class QueryPriceV1Request : Tea.TeaModel {
             if self.diskNumber != nil {
                 map["diskNumber"] = self.diskNumber!
             }
+            if self.diskType != nil {
+                map["diskType"] = self.diskType!
+            }
             if self.localStorageInstanceType != nil {
                 map["localStorageInstanceType"] = self.localStorageInstanceType!
+            }
+            if self.nodeGroupName != nil {
+                map["nodeGroupName"] = self.nodeGroupName!
             }
             if self.residentNodeNumber != nil {
                 map["residentNodeNumber"] = self.residentNodeNumber!
@@ -21112,6 +21568,18 @@ public class QueryPriceV1Request : Tea.TeaModel {
             if self.storageSize != nil {
                 map["storageSize"] = self.storageSize!
             }
+            if self.walDiskNumber != nil {
+                map["walDiskNumber"] = self.walDiskNumber!
+            }
+            if self.walStoragePerformanceLevel != nil {
+                map["walStoragePerformanceLevel"] = self.walStoragePerformanceLevel!
+            }
+            if self.walStorageSize != nil {
+                map["walStorageSize"] = self.walStorageSize!
+            }
+            if self.warehouseType != nil {
+                map["warehouseType"] = self.warehouseType!
+            }
             return map
         }
 
@@ -21123,8 +21591,14 @@ public class QueryPriceV1Request : Tea.TeaModel {
             if let value = dict["diskNumber"] as? Int32 {
                 self.diskNumber = value
             }
+            if let value = dict["diskType"] as? String {
+                self.diskType = value
+            }
             if let value = dict["localStorageInstanceType"] as? String {
                 self.localStorageInstanceType = value
+            }
+            if let value = dict["nodeGroupName"] as? String {
+                self.nodeGroupName = value
             }
             if let value = dict["residentNodeNumber"] as? Int32 {
                 self.residentNodeNumber = value
@@ -21137,6 +21611,18 @@ public class QueryPriceV1Request : Tea.TeaModel {
             }
             if let value = dict["storageSize"] as? Int32 {
                 self.storageSize = value
+            }
+            if let value = dict["walDiskNumber"] as? Int32 {
+                self.walDiskNumber = value
+            }
+            if let value = dict["walStoragePerformanceLevel"] as? String {
+                self.walStoragePerformanceLevel = value
+            }
+            if let value = dict["walStorageSize"] as? Int32 {
+                self.walStorageSize = value
+            }
+            if let value = dict["warehouseType"] as? String {
+                self.warehouseType = value
             }
         }
     }

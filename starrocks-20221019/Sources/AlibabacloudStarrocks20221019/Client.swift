@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "starrocks"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("starrocks", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -1079,6 +1083,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clusterId)) {
             query["ClusterId"] = request.clusterId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.includeStorageVolumeIds)) {
+            query["IncludeStorageVolumeIds"] = request.includeStorageVolumeIds!;
+        }
         if (!TeaUtils.Client.isUnset(request.pageNumber)) {
             query["PageNumber"] = request.pageNumber!;
         }
@@ -1819,6 +1826,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.autoPay)) {
             query["AutoPay"] = request.autoPay!;
         }
+        if (!TeaUtils.Client.isUnset(request.diskRole)) {
+            query["DiskRole"] = request.diskRole ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.fastMode)) {
             query["FastMode"] = request.fastMode!;
         }
@@ -1912,6 +1922,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.autoPay)) {
             query["AutoPay"] = request.autoPay!;
         }
+        if (!TeaUtils.Client.isUnset(request.diskRole)) {
+            query["DiskRole"] = request.diskRole ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.fastMode)) {
             query["FastMode"] = request.fastMode!;
         }
@@ -1926,6 +1939,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.target)) {
             query["Target"] = request.target!;
+        }
+        if (!TeaUtils.Client.isUnset(request.walTarget)) {
+            query["WalTarget"] = request.walTarget!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
@@ -2611,6 +2627,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func queryModifyDiskNumberPriceWithOptions(_ request: QueryModifyDiskNumberPriceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryModifyDiskNumberPriceResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.diskRole)) {
+            query["DiskRole"] = request.diskRole ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.instanceId)) {
             query["InstanceId"] = request.instanceId ?? "";
         }
@@ -2695,6 +2714,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func queryModifyDiskSizePriceWithOptions(_ request: QueryModifyDiskSizePriceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryModifyDiskSizePriceResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.diskRole)) {
+            query["DiskRole"] = request.diskRole ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.instanceId)) {
             query["InstanceId"] = request.instanceId ?? "";
         }
@@ -2706,6 +2728,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.target)) {
             query["Target"] = request.target!;
+        }
+        if (!TeaUtils.Client.isUnset(request.walTarget)) {
+            query["WalTarget"] = request.walTarget!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
