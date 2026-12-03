@@ -3333,6 +3333,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func sendRCSWithOptions(_ request: SendRCSRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SendRCSResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fallbackStrategy)) {
+            query["FallbackStrategy"] = request.fallbackStrategy ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.outId)) {
             query["OutId"] = request.outId ?? "";
         }

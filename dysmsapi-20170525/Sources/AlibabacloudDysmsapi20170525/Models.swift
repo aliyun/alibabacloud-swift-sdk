@@ -19261,6 +19261,8 @@ public class SendLogisticsSmsResponse : Tea.TeaModel {
 }
 
 public class SendRCSRequest : Tea.TeaModel {
+    public var fallbackStrategy: String?
+
     public var outId: String?
 
     public var phoneNumbers: String?
@@ -19285,6 +19287,9 @@ public class SendRCSRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.fallbackStrategy != nil {
+            map["FallbackStrategy"] = self.fallbackStrategy!
+        }
         if self.outId != nil {
             map["OutId"] = self.outId!
         }
@@ -19305,6 +19310,9 @@ public class SendRCSRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["FallbackStrategy"] as? String {
+            self.fallbackStrategy = value
+        }
         if let value = dict["OutId"] as? String {
             self.outId = value
         }
