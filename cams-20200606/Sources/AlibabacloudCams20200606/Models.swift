@@ -6675,6 +6675,8 @@ public class CreateChatFlowRequest : Tea.TeaModel {
 
     public var lifeCycleExtendDataV2: [String: Any]?
 
+    public var mode: String?
+
     public var ownerId: Int64?
 
     public var remark: String?
@@ -6720,6 +6722,9 @@ public class CreateChatFlowRequest : Tea.TeaModel {
         if self.lifeCycleExtendDataV2 != nil {
             map["LifeCycleExtendDataV2"] = self.lifeCycleExtendDataV2!
         }
+        if self.mode != nil {
+            map["Mode"] = self.mode!
+        }
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
         }
@@ -6761,6 +6766,9 @@ public class CreateChatFlowRequest : Tea.TeaModel {
         if let value = dict["LifeCycleExtendDataV2"] as? [String: Any] {
             self.lifeCycleExtendDataV2 = value
         }
+        if let value = dict["Mode"] as? String {
+            self.mode = value
+        }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
         }
@@ -6793,6 +6801,8 @@ public class CreateChatFlowShrinkRequest : Tea.TeaModel {
     public var lifeCycleExtendDataShrink: String?
 
     public var lifeCycleExtendDataV2Shrink: String?
+
+    public var mode: String?
 
     public var ownerId: Int64?
 
@@ -6839,6 +6849,9 @@ public class CreateChatFlowShrinkRequest : Tea.TeaModel {
         if self.lifeCycleExtendDataV2Shrink != nil {
             map["LifeCycleExtendDataV2"] = self.lifeCycleExtendDataV2Shrink!
         }
+        if self.mode != nil {
+            map["Mode"] = self.mode!
+        }
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
         }
@@ -6879,6 +6892,9 @@ public class CreateChatFlowShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["LifeCycleExtendDataV2"] as? String {
             self.lifeCycleExtendDataV2Shrink = value
+        }
+        if let value = dict["Mode"] as? String {
+            self.mode = value
         }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
@@ -7042,6 +7058,8 @@ public class CreateChatFlowByImportRequest : Tea.TeaModel {
 
     public var resourceOwnerId: Int64?
 
+    public var templateId: Int64?
+
     public var title: String?
 
     public override init() {
@@ -7079,6 +7097,9 @@ public class CreateChatFlowByImportRequest : Tea.TeaModel {
         if self.resourceOwnerId != nil {
             map["ResourceOwnerId"] = self.resourceOwnerId!
         }
+        if self.templateId != nil {
+            map["TemplateId"] = self.templateId!
+        }
         if self.title != nil {
             map["Title"] = self.title!
         }
@@ -7108,6 +7129,9 @@ public class CreateChatFlowByImportRequest : Tea.TeaModel {
         if let value = dict["ResourceOwnerId"] as? Int64 {
             self.resourceOwnerId = value
         }
+        if let value = dict["TemplateId"] as? Int64 {
+            self.templateId = value
+        }
         if let value = dict["Title"] as? String {
             self.title = value
         }
@@ -7128,6 +7152,8 @@ public class CreateChatFlowByImportShrinkRequest : Tea.TeaModel {
     public var resourceOwnerAccount: String?
 
     public var resourceOwnerId: Int64?
+
+    public var templateId: Int64?
 
     public var title: String?
 
@@ -7166,6 +7192,9 @@ public class CreateChatFlowByImportShrinkRequest : Tea.TeaModel {
         if self.resourceOwnerId != nil {
             map["ResourceOwnerId"] = self.resourceOwnerId!
         }
+        if self.templateId != nil {
+            map["TemplateId"] = self.templateId!
+        }
         if self.title != nil {
             map["Title"] = self.title!
         }
@@ -7194,6 +7223,9 @@ public class CreateChatFlowByImportShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceOwnerId"] as? Int64 {
             self.resourceOwnerId = value
+        }
+        if let value = dict["TemplateId"] as? Int64 {
+            self.templateId = value
         }
         if let value = dict["Title"] as? String {
             self.title = value
