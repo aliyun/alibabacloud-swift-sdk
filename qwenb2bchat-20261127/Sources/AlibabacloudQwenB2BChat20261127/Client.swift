@@ -159,6 +159,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.openBenefits)) {
             body["openBenefits"] = request.openBenefits!;
         }
+        if (!TeaUtils.Client.isUnset(request.tenantName)) {
+            body["tenantName"] = request.tenantName ?? "";
+        }
         var realHeaders: [String: String] = [:]
         if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders ?? [:]

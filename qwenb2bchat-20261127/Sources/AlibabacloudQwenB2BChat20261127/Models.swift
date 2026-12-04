@@ -1468,6 +1468,8 @@ public class OpenServiceHeaders : Tea.TeaModel {
 public class OpenServiceRequest : Tea.TeaModel {
     public var openBenefits: Bool?
 
+    public var tenantName: String?
+
     public override init() {
         super.init()
     }
@@ -1485,6 +1487,9 @@ public class OpenServiceRequest : Tea.TeaModel {
         if self.openBenefits != nil {
             map["openBenefits"] = self.openBenefits!
         }
+        if self.tenantName != nil {
+            map["tenantName"] = self.tenantName!
+        }
         return map
     }
 
@@ -1492,6 +1497,9 @@ public class OpenServiceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["openBenefits"] as? Bool {
             self.openBenefits = value
+        }
+        if let value = dict["tenantName"] as? String {
+            self.tenantName = value
         }
     }
 }
