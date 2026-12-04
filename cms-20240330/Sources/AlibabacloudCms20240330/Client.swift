@@ -2303,6 +2303,34 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteEntityPortraitWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ dimension: String, _ docSlug: String, _ request: DeleteEntityPortraitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteEntityPortraitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteEntityPortrait",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(dimension)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(docSlug)),
+            "method": "DELETE",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteEntityPortraitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteEntityPortrait(_ workspace: String, _ entityType: String, _ entityId: String, _ dimension: String, _ docSlug: String, _ request: DeleteEntityPortraitRequest) async throws -> DeleteEntityPortraitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await deleteEntityPortraitWithOptions(workspace as! String, entityType as! String, entityId as! String, dimension as! String, docSlug as! String, request as! DeleteEntityPortraitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func deleteEntityStoreWithOptions(_ workspaceName: String, _ request: DeleteEntityStoreRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteEntityStoreResponse {
         try TeaUtils.Client.validateModel(request)
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
@@ -3826,6 +3854,109 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await getDeliveryTaskWithOptions(taskId as! String, request as! GetDeliveryTaskRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortraitWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetEntityPortraitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dims)) {
+            query["dims"] = request.dims ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetEntityPortrait",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetEntityPortraitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortrait(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitRequest) async throws -> GetEntityPortraitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getEntityPortraitWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! GetEntityPortraitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortraitGraphWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitGraphRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetEntityPortraitGraphResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dimension)) {
+            query["dimension"] = request.dimension ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.factType)) {
+            query["factType"] = request.factType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.limit)) {
+            query["limit"] = request.limit!;
+        }
+        if (!TeaUtils.Client.isUnset(request.q)) {
+            query["q"] = request.q ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetEntityPortraitGraph",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait/graph",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetEntityPortraitGraphResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortraitGraph(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitGraphRequest) async throws -> GetEntityPortraitGraphResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getEntityPortraitGraphWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! GetEntityPortraitGraphRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortraitStatusWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitStatusRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetEntityPortraitStatusResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetEntityPortraitStatus",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait/status",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetEntityPortraitStatusResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getEntityPortraitStatus(_ workspace: String, _ entityType: String, _ entityId: String, _ request: GetEntityPortraitStatusRequest) async throws -> GetEntityPortraitStatusResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getEntityPortraitStatusWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! GetEntityPortraitStatusRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -7095,6 +7226,96 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryEntityPortraitWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: QueryEntityPortraitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryEntityPortraitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dimension)) {
+            body["dimension"] = request.dimension ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lookbackDays)) {
+            body["lookbackDays"] = request.lookbackDays!;
+        }
+        if (!TeaUtils.Client.isUnset(request.needRawEvidence)) {
+            body["needRawEvidence"] = request.needRawEvidence!;
+        }
+        if (!TeaUtils.Client.isUnset(request.strictTimeFilter)) {
+            body["strictTimeFilter"] = request.strictTimeFilter!;
+        }
+        if (!TeaUtils.Client.isUnset(request.symptom)) {
+            body["symptom"] = request.symptom ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tokenBudget)) {
+            body["tokenBudget"] = request.tokenBudget!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryEntityPortrait",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait/query",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryEntityPortraitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryEntityPortrait(_ workspace: String, _ entityType: String, _ entityId: String, _ request: QueryEntityPortraitRequest) async throws -> QueryEntityPortraitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await queryEntityPortraitWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! QueryEntityPortraitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func reflectEntityPortraitWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: ReflectEntityPortraitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ReflectEntityPortraitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dimension)) {
+            body["dimension"] = request.dimension ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxTokens)) {
+            body["maxTokens"] = request.maxTokens!;
+        }
+        if (!TeaUtils.Client.isUnset(request.question)) {
+            body["question"] = request.question ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseSchema)) {
+            body["responseSchema"] = request.responseSchema ?? [:];
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ReflectEntityPortrait",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait/reflect",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ReflectEntityPortraitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func reflectEntityPortrait(_ workspace: String, _ entityType: String, _ entityId: String, _ request: ReflectEntityPortraitRequest) async throws -> ReflectEntityPortraitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await reflectEntityPortraitWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! ReflectEntityPortraitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func resendVerifyActivateWithOptions(_ contactId: String, _ request: ResendVerifyActivateRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ResendVerifyActivateResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -8752,5 +8973,59 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await viewOncallScheduleWithOptions(oncallScheduleId as! String, request as! ViewOncallScheduleRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func writeEntityPortraitWithOptions(_ workspace: String, _ entityType: String, _ entityId: String, _ request: WriteEntityPortraitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> WriteEntityPortraitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            body["content"] = request.content ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dimension)) {
+            body["dimension"] = request.dimension ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.docSlug)) {
+            body["docSlug"] = request.docSlug ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.kind)) {
+            body["kind"] = request.kind ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.occurredAt)) {
+            body["occurredAt"] = request.occurredAt ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.source)) {
+            body["source"] = request.source ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.syncIngest)) {
+            body["syncIngest"] = request.syncIngest!;
+        }
+        if (!TeaUtils.Client.isUnset(request.title)) {
+            body["title"] = request.title ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "WriteEntityPortrait",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/v1/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/entities/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityType)) + "/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(entityId)) + "/portrait",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(WriteEntityPortraitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func writeEntityPortrait(_ workspace: String, _ entityType: String, _ entityId: String, _ request: WriteEntityPortraitRequest) async throws -> WriteEntityPortraitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await writeEntityPortraitWithOptions(workspace as! String, entityType as! String, entityId as! String, request as! WriteEntityPortraitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 }
