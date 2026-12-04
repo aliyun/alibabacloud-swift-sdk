@@ -14450,6 +14450,8 @@ public class DescribeAclCheckResponseBody : Tea.TeaModel {
 
             public var errorMessage: String?
 
+            public var processEndTime: Int64?
+
             public var processStatus: String?
 
             public var recommendOptions: [DescribeAclCheckResponseBody.CheckRecord.Acls.RecommendOptions]?
@@ -14484,6 +14486,9 @@ public class DescribeAclCheckResponseBody : Tea.TeaModel {
                 if self.errorMessage != nil {
                     map["ErrorMessage"] = self.errorMessage!
                 }
+                if self.processEndTime != nil {
+                    map["ProcessEndTime"] = self.processEndTime!
+                }
                 if self.processStatus != nil {
                     map["ProcessStatus"] = self.processStatus!
                 }
@@ -14515,6 +14520,9 @@ public class DescribeAclCheckResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ErrorMessage"] as? String {
                     self.errorMessage = value
+                }
+                if let value = dict["ProcessEndTime"] as? Int64 {
+                    self.processEndTime = value
                 }
                 if let value = dict["ProcessStatus"] as? String {
                     self.processStatus = value
@@ -14953,6 +14961,8 @@ public class DescribeAclChecksResponseBody : Tea.TeaModel {
 
             public var checkType: String?
 
+            public var errorMessage: String?
+
             public var lastCheckTime: String?
 
             public var level: String?
@@ -14988,6 +14998,9 @@ public class DescribeAclChecksResponseBody : Tea.TeaModel {
                 if self.checkType != nil {
                     map["CheckType"] = self.checkType!
                 }
+                if self.errorMessage != nil {
+                    map["ErrorMessage"] = self.errorMessage!
+                }
                 if self.lastCheckTime != nil {
                     map["LastCheckTime"] = self.lastCheckTime!
                 }
@@ -15016,6 +15029,9 @@ public class DescribeAclChecksResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["CheckType"] as? String {
                     self.checkType = value
+                }
+                if let value = dict["ErrorMessage"] as? String {
+                    self.errorMessage = value
                 }
                 if let value = dict["LastCheckTime"] as? String {
                     self.lastCheckTime = value
