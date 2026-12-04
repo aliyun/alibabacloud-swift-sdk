@@ -3076,6 +3076,8 @@ public class DeleteScalingRuleRequest : Tea.TeaModel {
 
     public var triggerType: String?
 
+    public var schemaVersion: Int32?
+
     public override init() {
         super.init()
     }
@@ -3102,6 +3104,9 @@ public class DeleteScalingRuleRequest : Tea.TeaModel {
         if self.triggerType != nil {
             map["TriggerType"] = self.triggerType!
         }
+        if self.schemaVersion != nil {
+            map["schemaVersion"] = self.schemaVersion!
+        }
         return map
     }
 
@@ -3118,6 +3123,9 @@ public class DeleteScalingRuleRequest : Tea.TeaModel {
         }
         if let value = dict["TriggerType"] as? String {
             self.triggerType = value
+        }
+        if let value = dict["schemaVersion"] as? Int32 {
+            self.schemaVersion = value
         }
     }
 }
@@ -9493,6 +9501,12 @@ public class DescribeSystemTimezoneResponse : Tea.TeaModel {
 public class DescribeTimeTriggerScalingRulesRequest : Tea.TeaModel {
     public var nodeGroupId: String?
 
+    public var instanceId: String?
+
+    public var previewRule: String?
+
+    public var schemaVersion: Int32?
+
     public override init() {
         super.init()
     }
@@ -9510,6 +9524,15 @@ public class DescribeTimeTriggerScalingRulesRequest : Tea.TeaModel {
         if self.nodeGroupId != nil {
             map["NodeGroupId"] = self.nodeGroupId!
         }
+        if self.instanceId != nil {
+            map["instanceId"] = self.instanceId!
+        }
+        if self.previewRule != nil {
+            map["previewRule"] = self.previewRule!
+        }
+        if self.schemaVersion != nil {
+            map["schemaVersion"] = self.schemaVersion!
+        }
         return map
     }
 
@@ -9517,6 +9540,15 @@ public class DescribeTimeTriggerScalingRulesRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["NodeGroupId"] as? String {
             self.nodeGroupId = value
+        }
+        if let value = dict["instanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["previewRule"] as? String {
+            self.previewRule = value
+        }
+        if let value = dict["schemaVersion"] as? Int32 {
+            self.schemaVersion = value
         }
     }
 }
@@ -9711,6 +9743,198 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Schedule : Tea.TeaModel {
+            public class Duration : Tea.TeaModel {
+                public var unit: String?
+
+                public var value: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.unit != nil {
+                        map["unit"] = self.unit!
+                    }
+                    if self.value != nil {
+                        map["value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["unit"] as? String {
+                        self.unit = value
+                    }
+                    if let value = dict["value"] as? Int64 {
+                        self.value = value
+                    }
+                }
+            }
+            public class Start : Tea.TeaModel {
+                public var date: String?
+
+                public var dayOfMonth: Int32?
+
+                public var daysOfMonth: [Int32]?
+
+                public var fromMonthEnd: Int32?
+
+                public var fromMonthEnds: [Int32]?
+
+                public var offset: String?
+
+                public var time: String?
+
+                public var weekday: Int32?
+
+                public var weekdays: [Int32]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.date != nil {
+                        map["date"] = self.date!
+                    }
+                    if self.dayOfMonth != nil {
+                        map["dayOfMonth"] = self.dayOfMonth!
+                    }
+                    if self.daysOfMonth != nil {
+                        map["daysOfMonth"] = self.daysOfMonth!
+                    }
+                    if self.fromMonthEnd != nil {
+                        map["fromMonthEnd"] = self.fromMonthEnd!
+                    }
+                    if self.fromMonthEnds != nil {
+                        map["fromMonthEnds"] = self.fromMonthEnds!
+                    }
+                    if self.offset != nil {
+                        map["offset"] = self.offset!
+                    }
+                    if self.time != nil {
+                        map["time"] = self.time!
+                    }
+                    if self.weekday != nil {
+                        map["weekday"] = self.weekday!
+                    }
+                    if self.weekdays != nil {
+                        map["weekdays"] = self.weekdays!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["date"] as? String {
+                        self.date = value
+                    }
+                    if let value = dict["dayOfMonth"] as? Int32 {
+                        self.dayOfMonth = value
+                    }
+                    if let value = dict["daysOfMonth"] as? [Int32] {
+                        self.daysOfMonth = value
+                    }
+                    if let value = dict["fromMonthEnd"] as? Int32 {
+                        self.fromMonthEnd = value
+                    }
+                    if let value = dict["fromMonthEnds"] as? [Int32] {
+                        self.fromMonthEnds = value
+                    }
+                    if let value = dict["offset"] as? String {
+                        self.offset = value
+                    }
+                    if let value = dict["time"] as? String {
+                        self.time = value
+                    }
+                    if let value = dict["weekday"] as? Int32 {
+                        self.weekday = value
+                    }
+                    if let value = dict["weekdays"] as? [Int32] {
+                        self.weekdays = value
+                    }
+                }
+            }
+            public var duration: DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule.Duration?
+
+            public var frequency: String?
+
+            public var start: DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule.Start?
+
+            public var timeZone: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.duration?.validate()
+                try self.start?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.duration != nil {
+                    map["duration"] = self.duration?.toMap()
+                }
+                if self.frequency != nil {
+                    map["frequency"] = self.frequency!
+                }
+                if self.start != nil {
+                    map["start"] = self.start?.toMap()
+                }
+                if self.timeZone != nil {
+                    map["timeZone"] = self.timeZone!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["duration"] as? [String: Any?] {
+                    var model = DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule.Duration()
+                    model.fromMap(value)
+                    self.duration = model
+                }
+                if let value = dict["frequency"] as? String {
+                    self.frequency = value
+                }
+                if let value = dict["start"] as? [String: Any?] {
+                    var model = DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule.Start()
+                    model.fromMap(value)
+                    self.start = model
+                }
+                if let value = dict["timeZone"] as? String {
+                    self.timeZone = value
+                }
+            }
+        }
         public var nodeNumber: String?
 
         public var scalingInRule: DescribeTimeTriggerScalingRulesResponseBody.Data.ScalingInRule?
@@ -9722,6 +9946,18 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
         public var scalingRuleName: String?
 
         public var status: String?
+
+        public var currentWindowEnd: String?
+
+        public var currentWindowStart: String?
+
+        public var nextWindowEnd: String?
+
+        public var nextWindowStart: String?
+
+        public var schedule: DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule?
+
+        public var schemaVersion: Int32?
 
         public override init() {
             super.init()
@@ -9735,6 +9971,7 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.scalingInRule?.validate()
             try self.scalingOutRule?.validate()
+            try self.schedule?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -9756,6 +9993,24 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
             }
             if self.status != nil {
                 map["Status"] = self.status!
+            }
+            if self.currentWindowEnd != nil {
+                map["currentWindowEnd"] = self.currentWindowEnd!
+            }
+            if self.currentWindowStart != nil {
+                map["currentWindowStart"] = self.currentWindowStart!
+            }
+            if self.nextWindowEnd != nil {
+                map["nextWindowEnd"] = self.nextWindowEnd!
+            }
+            if self.nextWindowStart != nil {
+                map["nextWindowStart"] = self.nextWindowStart!
+            }
+            if self.schedule != nil {
+                map["schedule"] = self.schedule?.toMap()
+            }
+            if self.schemaVersion != nil {
+                map["schemaVersion"] = self.schemaVersion!
             }
             return map
         }
@@ -9784,6 +10039,64 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
             if let value = dict["Status"] as? String {
                 self.status = value
             }
+            if let value = dict["currentWindowEnd"] as? String {
+                self.currentWindowEnd = value
+            }
+            if let value = dict["currentWindowStart"] as? String {
+                self.currentWindowStart = value
+            }
+            if let value = dict["nextWindowEnd"] as? String {
+                self.nextWindowEnd = value
+            }
+            if let value = dict["nextWindowStart"] as? String {
+                self.nextWindowStart = value
+            }
+            if let value = dict["schedule"] as? [String: Any?] {
+                var model = DescribeTimeTriggerScalingRulesResponseBody.Data.Schedule()
+                model.fromMap(value)
+                self.schedule = model
+            }
+            if let value = dict["schemaVersion"] as? Int32 {
+                self.schemaVersion = value
+            }
+        }
+    }
+    public class PreviewWindows : Tea.TeaModel {
+        public var end: String?
+
+        public var start: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.end != nil {
+                map["end"] = self.end!
+            }
+            if self.start != nil {
+                map["start"] = self.start!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["end"] as? String {
+                self.end = value
+            }
+            if let value = dict["start"] as? String {
+                self.start = value
+            }
         }
     }
     public var accessDeniedDetail: String?
@@ -9799,6 +10112,8 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
     public var requestId: String?
 
     public var success: Bool?
+
+    public var previewWindows: [DescribeTimeTriggerScalingRulesResponseBody.PreviewWindows]?
 
     public override init() {
         super.init()
@@ -9839,6 +10154,13 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
         if self.success != nil {
             map["Success"] = self.success!
         }
+        if self.previewWindows != nil {
+            var tmp : [Any] = []
+            for k in self.previewWindows! {
+                tmp.append(k.toMap())
+            }
+            map["previewWindows"] = tmp
+        }
         return map
     }
 
@@ -9874,6 +10196,19 @@ public class DescribeTimeTriggerScalingRulesResponseBody : Tea.TeaModel {
         }
         if let value = dict["Success"] as? Bool {
             self.success = value
+        }
+        if let value = dict["previewWindows"] as? [Any?] {
+            var tmp : [DescribeTimeTriggerScalingRulesResponseBody.PreviewWindows] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeTimeTriggerScalingRulesResponseBody.PreviewWindows()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.previewWindows = tmp
         }
     }
 }

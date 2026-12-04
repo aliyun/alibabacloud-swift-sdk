@@ -610,6 +610,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.triggerType)) {
             query["TriggerType"] = request.triggerType ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.schemaVersion)) {
+            query["schemaVersion"] = request.schemaVersion!;
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -1243,6 +1246,15 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.nodeGroupId)) {
             query["NodeGroupId"] = request.nodeGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["instanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.previewRule)) {
+            query["previewRule"] = request.previewRule ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.schemaVersion)) {
+            query["schemaVersion"] = request.schemaVersion!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
