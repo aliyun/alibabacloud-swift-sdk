@@ -6630,6 +6630,8 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var enableLakehouse: Bool?
+
     public var encryptionKey: String?
 
     public var engine: String?
@@ -6798,6 +6800,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
+        }
+        if self.enableLakehouse != nil {
+            map["EnableLakehouse"] = self.enableLakehouse!
         }
         if self.encryptionKey != nil {
             map["EncryptionKey"] = self.encryptionKey!
@@ -6996,6 +7001,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
+        }
+        if let value = dict["EnableLakehouse"] as? Bool {
+            self.enableLakehouse = value
         }
         if let value = dict["EncryptionKey"] as? String {
             self.encryptionKey = value
@@ -7212,6 +7220,8 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var enableLakehouse: Bool?
+
     public var encryptionKey: String?
 
     public var engine: String?
@@ -7379,6 +7389,9 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
+        }
+        if self.enableLakehouse != nil {
+            map["EnableLakehouse"] = self.enableLakehouse!
         }
         if self.encryptionKey != nil {
             map["EncryptionKey"] = self.encryptionKey!
@@ -7577,6 +7590,9 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
+        }
+        if let value = dict["EnableLakehouse"] as? Bool {
+            self.enableLakehouse = value
         }
         if let value = dict["EncryptionKey"] as? String {
             self.encryptionKey = value
@@ -31570,6 +31586,8 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
 
             public var coldDataEnabled: Bool?
 
+            public var coldDataType: String?
+
             public var collation: String?
 
             public var compressionMode: String?
@@ -31791,6 +31809,9 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
                 }
                 if self.coldDataEnabled != nil {
                     map["ColdDataEnabled"] = self.coldDataEnabled!
+                }
+                if self.coldDataType != nil {
+                    map["ColdDataType"] = self.coldDataType!
                 }
                 if self.collation != nil {
                     map["Collation"] = self.collation!
@@ -32080,6 +32101,9 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ColdDataEnabled"] as? Bool {
                     self.coldDataEnabled = value
+                }
+                if let value = dict["ColdDataType"] as? String {
+                    self.coldDataType = value
                 }
                 if let value = dict["Collation"] as? String {
                     self.collation = value
@@ -39209,6 +39233,8 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
 
             public var coldDataEnabled: Bool?
 
+            public var coldDataType: String?
+
             public var connectionMode: String?
 
             public var connectionString: String?
@@ -39348,6 +39374,9 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
                 }
                 if self.coldDataEnabled != nil {
                     map["ColdDataEnabled"] = self.coldDataEnabled!
+                }
+                if self.coldDataType != nil {
+                    map["ColdDataType"] = self.coldDataType!
                 }
                 if self.connectionMode != nil {
                     map["ConnectionMode"] = self.connectionMode!
@@ -39530,6 +39559,9 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ColdDataEnabled"] as? Bool {
                     self.coldDataEnabled = value
+                }
+                if let value = dict["ColdDataType"] as? String {
+                    self.coldDataType = value
                 }
                 if let value = dict["ConnectionMode"] as? String {
                     self.connectionMode = value
@@ -69699,6 +69731,8 @@ public class DescribeRCVClusterResponseBody : Tea.TeaModel {
 
         public var dashboardPublicEndpointExpireTime: String?
 
+        public var dashboardPublicSourceCidrIps: String?
+
         public var dashboardUsername: String?
 
         public var dashboardVpcEndpoint: String?
@@ -69727,6 +69761,9 @@ public class DescribeRCVClusterResponseBody : Tea.TeaModel {
             if self.dashboardPublicEndpointExpireTime != nil {
                 map["DashboardPublicEndpointExpireTime"] = self.dashboardPublicEndpointExpireTime!
             }
+            if self.dashboardPublicSourceCidrIps != nil {
+                map["DashboardPublicSourceCidrIps"] = self.dashboardPublicSourceCidrIps!
+            }
             if self.dashboardUsername != nil {
                 map["DashboardUsername"] = self.dashboardUsername!
             }
@@ -69749,6 +69786,9 @@ public class DescribeRCVClusterResponseBody : Tea.TeaModel {
             }
             if let value = dict["DashboardPublicEndpointExpireTime"] as? String {
                 self.dashboardPublicEndpointExpireTime = value
+            }
+            if let value = dict["DashboardPublicSourceCidrIps"] as? String {
+                self.dashboardPublicSourceCidrIps = value
             }
             if let value = dict["DashboardUsername"] as? String {
                 self.dashboardUsername = value
@@ -82760,6 +82800,8 @@ public class ListRCVClustersResponseBody : Tea.TeaModel {
 
             public var dashboardPublicEndpointExpireTime: String?
 
+            public var dashboardPublicSourceCidrIps: String?
+
             public var dashboardUsername: String?
 
             public var dashboardVpcEndpoint: String?
@@ -82788,6 +82830,9 @@ public class ListRCVClustersResponseBody : Tea.TeaModel {
                 if self.dashboardPublicEndpointExpireTime != nil {
                     map["DashboardPublicEndpointExpireTime"] = self.dashboardPublicEndpointExpireTime!
                 }
+                if self.dashboardPublicSourceCidrIps != nil {
+                    map["DashboardPublicSourceCidrIps"] = self.dashboardPublicSourceCidrIps!
+                }
                 if self.dashboardUsername != nil {
                     map["DashboardUsername"] = self.dashboardUsername!
                 }
@@ -82810,6 +82855,9 @@ public class ListRCVClustersResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DashboardPublicEndpointExpireTime"] as? String {
                     self.dashboardPublicEndpointExpireTime = value
+                }
+                if let value = dict["DashboardPublicSourceCidrIps"] as? String {
+                    self.dashboardPublicSourceCidrIps = value
                 }
                 if let value = dict["DashboardUsername"] as? String {
                     self.dashboardUsername = value
@@ -111717,6 +111765,134 @@ public class SwitchReplicationLinkResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SwitchReplicationLinkResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SwitchToPrimaryInstanceRequest : Tea.TeaModel {
+    public var DBInstanceId: String?
+
+    public var effectiveTime: String?
+
+    public var forceSwitch: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.effectiveTime != nil {
+            map["EffectiveTime"] = self.effectiveTime!
+        }
+        if self.forceSwitch != nil {
+            map["ForceSwitch"] = self.forceSwitch!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["EffectiveTime"] as? String {
+            self.effectiveTime = value
+        }
+        if let value = dict["ForceSwitch"] as? Bool {
+            self.forceSwitch = value
+        }
+    }
+}
+
+public class SwitchToPrimaryInstanceResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class SwitchToPrimaryInstanceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SwitchToPrimaryInstanceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SwitchToPrimaryInstanceResponseBody()
             model.fromMap(value)
             self.body = model
         }
