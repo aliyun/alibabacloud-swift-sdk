@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -79,6 +80,10 @@ public class AddUserToVpcEndpointServiceRequest : Tea.TeaModel {
 public class AddUserToVpcEndpointServiceResponseBody : Tea.TeaModel {
     public var requestId: String?
 
+    public var userARN: String?
+
+    public var userId: Int64?
+
     public override init() {
         super.init()
     }
@@ -96,6 +101,12 @@ public class AddUserToVpcEndpointServiceResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.userARN != nil {
+            map["userARN"] = self.userARN!
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
         return map
     }
 
@@ -103,6 +114,12 @@ public class AddUserToVpcEndpointServiceResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["userARN"] as? String {
+            self.userARN = value
+        }
+        if let value = dict["userId"] as? Int64 {
+            self.userId = value
         }
     }
 }
@@ -5474,6 +5491,8 @@ public class ListVpcEndpointServiceUsersRequest : Tea.TeaModel {
 
     public var serviceId: String?
 
+    public var userARN: String?
+
     public var userId: Int64?
 
     public var userListType: String?
@@ -5504,6 +5523,9 @@ public class ListVpcEndpointServiceUsersRequest : Tea.TeaModel {
         if self.serviceId != nil {
             map["ServiceId"] = self.serviceId!
         }
+        if self.userARN != nil {
+            map["UserARN"] = self.userARN!
+        }
         if self.userId != nil {
             map["UserId"] = self.userId!
         }
@@ -5526,6 +5548,9 @@ public class ListVpcEndpointServiceUsersRequest : Tea.TeaModel {
         }
         if let value = dict["ServiceId"] as? String {
             self.serviceId = value
+        }
+        if let value = dict["UserARN"] as? String {
+            self.userARN = value
         }
         if let value = dict["UserId"] as? Int64 {
             self.userId = value
@@ -5607,6 +5632,8 @@ public class ListVpcEndpointServiceUsersResponseBody : Tea.TeaModel {
 
     public var userARNs: [ListVpcEndpointServiceUsersResponseBody.UserARNs]?
 
+    public var userListType: String?
+
     public var users: [ListVpcEndpointServiceUsersResponseBody.Users]?
 
     public override init() {
@@ -5641,6 +5668,9 @@ public class ListVpcEndpointServiceUsersResponseBody : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["UserARNs"] = tmp
+        }
+        if self.userListType != nil {
+            map["UserListType"] = self.userListType!
         }
         if self.users != nil {
             var tmp : [Any] = []
@@ -5678,6 +5708,9 @@ public class ListVpcEndpointServiceUsersResponseBody : Tea.TeaModel {
                 }
             }
             self.userARNs = tmp
+        }
+        if let value = dict["UserListType"] as? String {
+            self.userListType = value
         }
         if let value = dict["Users"] as? [Any?] {
             var tmp : [ListVpcEndpointServiceUsersResponseBody.Users] = []
