@@ -18280,6 +18280,10 @@ public class ListDetectionRulesResponseBody : Tea.TeaModel {
 
         public var detectionRuleStatus: String?
 
+        public var detectionRuleTemplateId: String?
+
+        public var detectionRuleTemplateVersion: String?
+
         public var detectionRuleType: String?
 
         public var entityMappings: [ListDetectionRulesResponseBody.DetectionRules.EntityMappings]?
@@ -18386,6 +18390,12 @@ public class ListDetectionRulesResponseBody : Tea.TeaModel {
             }
             if self.detectionRuleStatus != nil {
                 map["DetectionRuleStatus"] = self.detectionRuleStatus!
+            }
+            if self.detectionRuleTemplateId != nil {
+                map["DetectionRuleTemplateId"] = self.detectionRuleTemplateId!
+            }
+            if self.detectionRuleTemplateVersion != nil {
+                map["DetectionRuleTemplateVersion"] = self.detectionRuleTemplateVersion!
             }
             if self.detectionRuleType != nil {
                 map["DetectionRuleType"] = self.detectionRuleType!
@@ -18503,6 +18513,12 @@ public class ListDetectionRulesResponseBody : Tea.TeaModel {
             }
             if let value = dict["DetectionRuleStatus"] as? String {
                 self.detectionRuleStatus = value
+            }
+            if let value = dict["DetectionRuleTemplateId"] as? String {
+                self.detectionRuleTemplateId = value
+            }
+            if let value = dict["DetectionRuleTemplateVersion"] as? String {
+                self.detectionRuleTemplateVersion = value
             }
             if let value = dict["DetectionRuleType"] as? String {
                 self.detectionRuleType = value
@@ -28989,6 +29005,10 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
 
     public var detectionRuleStatus: String?
 
+    public var detectionRuleTemplateId: String?
+
+    public var detectionRuleTemplateVersion: String?
+
     public var detectionRuleType: String?
 
     public var entityMappings: String?
@@ -29008,6 +29028,8 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
     public var playbookUuid: String?
 
     public var regionId: String?
+
+    public var roleFor: Int64?
 
     public var scheduleBeginTime: Int64?
 
@@ -29092,6 +29114,12 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
         if self.detectionRuleStatus != nil {
             map["DetectionRuleStatus"] = self.detectionRuleStatus!
         }
+        if self.detectionRuleTemplateId != nil {
+            map["DetectionRuleTemplateId"] = self.detectionRuleTemplateId!
+        }
+        if self.detectionRuleTemplateVersion != nil {
+            map["DetectionRuleTemplateVersion"] = self.detectionRuleTemplateVersion!
+        }
         if self.detectionRuleType != nil {
             map["DetectionRuleType"] = self.detectionRuleType!
         }
@@ -29121,6 +29149,9 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
         }
         if self.scheduleBeginTime != nil {
             map["ScheduleBeginTime"] = self.scheduleBeginTime!
@@ -29202,6 +29233,12 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
         if let value = dict["DetectionRuleStatus"] as? String {
             self.detectionRuleStatus = value
         }
+        if let value = dict["DetectionRuleTemplateId"] as? String {
+            self.detectionRuleTemplateId = value
+        }
+        if let value = dict["DetectionRuleTemplateVersion"] as? String {
+            self.detectionRuleTemplateVersion = value
+        }
         if let value = dict["DetectionRuleType"] as? String {
             self.detectionRuleType = value
         }
@@ -29231,6 +29268,9 @@ public class UpdateDetectionRuleRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["RoleFor"] as? Int64 {
+            self.roleFor = value
         }
         if let value = dict["ScheduleBeginTime"] as? Int64 {
             self.scheduleBeginTime = value
