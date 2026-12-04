@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -802,6 +803,36 @@ public class CacheInfo : Tea.TeaModel {
 }
 
 public class CacheService : Tea.TeaModel {
+    public class Settings : Tea.TeaModel {
+        public var supportMetadataCache: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.supportMetadataCache != nil {
+                map["SupportMetadataCache"] = self.supportMetadataCache!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["SupportMetadataCache"] as? Bool {
+                self.supportMetadataCache = value
+            }
+        }
+    }
     public var cacheInfos: [CacheInfo]?
 
     public var cacheServiceId: String?
@@ -818,9 +849,11 @@ public class CacheService : Tea.TeaModel {
 
     public var quotaId: String?
 
+    public var settings: CacheService.Settings?
+
     public var status: String?
 
-    public var supportRDMA: String?
+    public var supportRDMA: Bool?
 
     public var supportedClientQuotaIds: [String]?
 
@@ -840,6 +873,7 @@ public class CacheService : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.settings?.validate()
         try self.userVpc?.validate()
     }
 
@@ -872,6 +906,9 @@ public class CacheService : Tea.TeaModel {
         }
         if self.quotaId != nil {
             map["QuotaId"] = self.quotaId!
+        }
+        if self.settings != nil {
+            map["Settings"] = self.settings?.toMap()
         }
         if self.status != nil {
             map["Status"] = self.status!
@@ -930,10 +967,15 @@ public class CacheService : Tea.TeaModel {
         if let value = dict["QuotaId"] as? String {
             self.quotaId = value
         }
+        if let value = dict["Settings"] as? [String: Any?] {
+            var model = CacheService.Settings()
+            model.fromMap(value)
+            self.settings = model
+        }
         if let value = dict["Status"] as? String {
             self.status = value
         }
-        if let value = dict["SupportRDMA"] as? String {
+        if let value = dict["SupportRDMA"] as? Bool {
             self.supportRDMA = value
         }
         if let value = dict["SupportedClientQuotaIds"] as? [String] {
@@ -2221,6 +2263,8 @@ public class GPUMetric : Tea.TeaModel {
 
     public var model: String?
 
+    public var podNum: Int32?
+
     public var status: Int64?
 
     public var usageRate: Double?
@@ -2245,6 +2289,9 @@ public class GPUMetric : Tea.TeaModel {
         if self.model != nil {
             map["Model"] = self.model!
         }
+        if self.podNum != nil {
+            map["PodNum"] = self.podNum!
+        }
         if self.status != nil {
             map["Status"] = self.status!
         }
@@ -2261,6 +2308,9 @@ public class GPUMetric : Tea.TeaModel {
         }
         if let value = dict["Model"] as? String {
             self.model = value
+        }
+        if let value = dict["PodNum"] as? Int32 {
+            self.podNum = value
         }
         if let value = dict["Status"] as? Int64 {
             self.status = value
@@ -3746,11 +3796,19 @@ public class NodeGPUMetric : Tea.TeaModel {
 
     public var GPUType: String?
 
+    public var hyperNodeName: String?
+
+    public var hyperNodeType: String?
+
     public var memoryUtil: Double?
 
     public var nodeId: String?
 
+    public var nodeName: String?
+
     public var nodeType: String?
+
+    public var podNum: Int32?
 
     public var totalMemory: Double?
 
@@ -3786,14 +3844,26 @@ public class NodeGPUMetric : Tea.TeaModel {
         if self.GPUType != nil {
             map["GPUType"] = self.GPUType!
         }
+        if self.hyperNodeName != nil {
+            map["HyperNodeName"] = self.hyperNodeName!
+        }
+        if self.hyperNodeType != nil {
+            map["HyperNodeType"] = self.hyperNodeType!
+        }
         if self.memoryUtil != nil {
             map["MemoryUtil"] = self.memoryUtil!
         }
         if self.nodeId != nil {
             map["NodeId"] = self.nodeId!
         }
+        if self.nodeName != nil {
+            map["NodeName"] = self.nodeName!
+        }
         if self.nodeType != nil {
             map["NodeType"] = self.nodeType!
+        }
+        if self.podNum != nil {
+            map["PodNum"] = self.podNum!
         }
         if self.totalMemory != nil {
             map["TotalMemory"] = self.totalMemory!
@@ -3828,14 +3898,26 @@ public class NodeGPUMetric : Tea.TeaModel {
         if let value = dict["GPUType"] as? String {
             self.GPUType = value
         }
+        if let value = dict["HyperNodeName"] as? String {
+            self.hyperNodeName = value
+        }
+        if let value = dict["HyperNodeType"] as? String {
+            self.hyperNodeType = value
+        }
         if let value = dict["MemoryUtil"] as? Double {
             self.memoryUtil = value
         }
         if let value = dict["NodeId"] as? String {
             self.nodeId = value
         }
+        if let value = dict["NodeName"] as? String {
+            self.nodeName = value
+        }
         if let value = dict["NodeType"] as? String {
             self.nodeType = value
+        }
+        if let value = dict["PodNum"] as? Int32 {
+            self.podNum = value
         }
         if let value = dict["TotalMemory"] as? Double {
             self.totalMemory = value
@@ -17160,6 +17242,8 @@ public class ListNodeTypesRequest : Tea.TeaModel {
 }
 
 public class ListNodeTypesResponseBody : Tea.TeaModel {
+    public var hyperNodeTypes: [NodeType]?
+
     public var nodeTypes: [NodeType]?
 
     public var requestId: String?
@@ -17180,6 +17264,13 @@ public class ListNodeTypesResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.hyperNodeTypes != nil {
+            var tmp : [Any] = []
+            for k in self.hyperNodeTypes! {
+                tmp.append(k.toMap())
+            }
+            map["HyperNodeTypes"] = tmp
+        }
         if self.nodeTypes != nil {
             var tmp : [Any] = []
             for k in self.nodeTypes! {
@@ -17202,6 +17293,19 @@ public class ListNodeTypesResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["HyperNodeTypes"] as? [Any?] {
+            var tmp : [NodeType] = []
+            for v in value {
+                if v != nil {
+                    var model = NodeType()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.hyperNodeTypes = tmp
+        }
         if let value = dict["NodeTypes"] as? [Any?] {
             var tmp : [NodeType] = []
             for v in value {
@@ -19333,6 +19437,407 @@ public class ListResourceGroupsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListResourceGroupsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListStorageAccessPointsRequest : Tea.TeaModel {
+    public var accessPointName: String?
+
+    public var fileSystemId: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var roleArn: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessPointName != nil {
+            map["AccessPointName"] = self.accessPointName!
+        }
+        if self.fileSystemId != nil {
+            map["FileSystemId"] = self.fileSystemId!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.roleArn != nil {
+            map["RoleArn"] = self.roleArn!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessPointName"] as? String {
+            self.accessPointName = value
+        }
+        if let value = dict["FileSystemId"] as? String {
+            self.fileSystemId = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RoleArn"] as? String {
+            self.roleArn = value
+        }
+    }
+}
+
+public class ListStorageAccessPointsResponseBody : Tea.TeaModel {
+    public class AccessPoints : Tea.TeaModel {
+        public class RootDirectory : Tea.TeaModel {
+            public var rootPath: String?
+
+            public var rootPathStatus: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.rootPath != nil {
+                    map["RootPath"] = self.rootPath!
+                }
+                if self.rootPathStatus != nil {
+                    map["RootPathStatus"] = self.rootPathStatus!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["RootPath"] as? String {
+                    self.rootPath = value
+                }
+                if let value = dict["RootPathStatus"] as? String {
+                    self.rootPathStatus = value
+                }
+            }
+        }
+        public class Tags : Tea.TeaModel {
+            public var key: String?
+
+            public var value: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.key != nil {
+                    map["Key"] = self.key!
+                }
+                if self.value != nil {
+                    map["Value"] = self.value!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Key"] as? String {
+                    self.key = value
+                }
+                if let value = dict["Value"] as? String {
+                    self.value = value
+                }
+            }
+        }
+        public var ARN: String?
+
+        public var accessPointArn: String?
+
+        public var accessPointId: String?
+
+        public var canWrite: Bool?
+
+        public var createTime: String?
+
+        public var description_: String?
+
+        public var fileSystemId: String?
+
+        public var modifyTime: String?
+
+        public var regionId: String?
+
+        public var rootDirectory: ListStorageAccessPointsResponseBody.AccessPoints.RootDirectory?
+
+        public var status: String?
+
+        public var tags: [ListStorageAccessPointsResponseBody.AccessPoints.Tags]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.rootDirectory?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.ARN != nil {
+                map["ARN"] = self.ARN!
+            }
+            if self.accessPointArn != nil {
+                map["AccessPointArn"] = self.accessPointArn!
+            }
+            if self.accessPointId != nil {
+                map["AccessPointId"] = self.accessPointId!
+            }
+            if self.canWrite != nil {
+                map["CanWrite"] = self.canWrite!
+            }
+            if self.createTime != nil {
+                map["CreateTime"] = self.createTime!
+            }
+            if self.description_ != nil {
+                map["Description"] = self.description_!
+            }
+            if self.fileSystemId != nil {
+                map["FileSystemId"] = self.fileSystemId!
+            }
+            if self.modifyTime != nil {
+                map["ModifyTime"] = self.modifyTime!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.rootDirectory != nil {
+                map["RootDirectory"] = self.rootDirectory?.toMap()
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tags != nil {
+                var tmp : [Any] = []
+                for k in self.tags! {
+                    tmp.append(k.toMap())
+                }
+                map["Tags"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ARN"] as? String {
+                self.ARN = value
+            }
+            if let value = dict["AccessPointArn"] as? String {
+                self.accessPointArn = value
+            }
+            if let value = dict["AccessPointId"] as? String {
+                self.accessPointId = value
+            }
+            if let value = dict["CanWrite"] as? Bool {
+                self.canWrite = value
+            }
+            if let value = dict["CreateTime"] as? String {
+                self.createTime = value
+            }
+            if let value = dict["Description"] as? String {
+                self.description_ = value
+            }
+            if let value = dict["FileSystemId"] as? String {
+                self.fileSystemId = value
+            }
+            if let value = dict["ModifyTime"] as? String {
+                self.modifyTime = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["RootDirectory"] as? [String: Any?] {
+                var model = ListStorageAccessPointsResponseBody.AccessPoints.RootDirectory()
+                model.fromMap(value)
+                self.rootDirectory = model
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["Tags"] as? [Any?] {
+                var tmp : [ListStorageAccessPointsResponseBody.AccessPoints.Tags] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListStorageAccessPointsResponseBody.AccessPoints.Tags()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.tags = tmp
+            }
+        }
+    }
+    public var accessPoints: [ListStorageAccessPointsResponseBody.AccessPoints]?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessPoints != nil {
+            var tmp : [Any] = []
+            for k in self.accessPoints! {
+                tmp.append(k.toMap())
+            }
+            map["AccessPoints"] = tmp
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessPoints"] as? [Any?] {
+            var tmp : [ListStorageAccessPointsResponseBody.AccessPoints] = []
+            for v in value {
+                if v != nil {
+                    var model = ListStorageAccessPointsResponseBody.AccessPoints()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.accessPoints = tmp
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalCount"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListStorageAccessPointsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListStorageAccessPointsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListStorageAccessPointsResponseBody()
             model.fromMap(value)
             self.body = model
         }
