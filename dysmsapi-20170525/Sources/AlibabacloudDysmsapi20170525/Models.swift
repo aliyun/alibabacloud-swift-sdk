@@ -8675,6 +8675,8 @@ public class GetSmsSignResponseBody : Tea.TeaModel {
 
         public var operatorCompleteTime: String?
 
+        public var productType: String?
+
         public var registerStatus: Int32?
 
         public var registerStatusReasons: [GetSmsSignResponseBody.SignIspRegisterDetailList.RegisterStatusReasons]?
@@ -8699,6 +8701,9 @@ public class GetSmsSignResponseBody : Tea.TeaModel {
             if self.operatorCompleteTime != nil {
                 map["OperatorCompleteTime"] = self.operatorCompleteTime!
             }
+            if self.productType != nil {
+                map["ProductType"] = self.productType!
+            }
             if self.registerStatus != nil {
                 map["RegisterStatus"] = self.registerStatus!
             }
@@ -8719,6 +8724,9 @@ public class GetSmsSignResponseBody : Tea.TeaModel {
             }
             if let value = dict["OperatorCompleteTime"] as? String {
                 self.operatorCompleteTime = value
+            }
+            if let value = dict["ProductType"] as? String {
+                self.productType = value
             }
             if let value = dict["RegisterStatus"] as? Int32 {
                 self.registerStatus = value
@@ -13561,6 +13569,507 @@ public class QueryRCSMobileCapableTaskResultResponse : Tea.TeaModel {
     }
 }
 
+public class QueryRCSSendRecordsRequest : Tea.TeaModel {
+    public var bizId: Int64?
+
+    public var currentPage: Int64?
+
+    public var pageSize: Int64?
+
+    public var phoneNumber: String?
+
+    public var rcsId: String?
+
+    public var readStatus: String?
+
+    public var sendStatus: String?
+
+    public var sendTimeEnd: String?
+
+    public var sendTimeStart: String?
+
+    public var sendType: String?
+
+    public var signName: String?
+
+    public var templateCode: String?
+
+    public var templateFormat: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.currentPage != nil {
+            map["CurrentPage"] = self.currentPage!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.phoneNumber != nil {
+            map["PhoneNumber"] = self.phoneNumber!
+        }
+        if self.rcsId != nil {
+            map["RcsId"] = self.rcsId!
+        }
+        if self.readStatus != nil {
+            map["ReadStatus"] = self.readStatus!
+        }
+        if self.sendStatus != nil {
+            map["SendStatus"] = self.sendStatus!
+        }
+        if self.sendTimeEnd != nil {
+            map["SendTimeEnd"] = self.sendTimeEnd!
+        }
+        if self.sendTimeStart != nil {
+            map["SendTimeStart"] = self.sendTimeStart!
+        }
+        if self.sendType != nil {
+            map["SendType"] = self.sendType!
+        }
+        if self.signName != nil {
+            map["SignName"] = self.signName!
+        }
+        if self.templateCode != nil {
+            map["TemplateCode"] = self.templateCode!
+        }
+        if self.templateFormat != nil {
+            map["TemplateFormat"] = self.templateFormat!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? Int64 {
+            self.bizId = value
+        }
+        if let value = dict["CurrentPage"] as? Int64 {
+            self.currentPage = value
+        }
+        if let value = dict["PageSize"] as? Int64 {
+            self.pageSize = value
+        }
+        if let value = dict["PhoneNumber"] as? String {
+            self.phoneNumber = value
+        }
+        if let value = dict["RcsId"] as? String {
+            self.rcsId = value
+        }
+        if let value = dict["ReadStatus"] as? String {
+            self.readStatus = value
+        }
+        if let value = dict["SendStatus"] as? String {
+            self.sendStatus = value
+        }
+        if let value = dict["SendTimeEnd"] as? String {
+            self.sendTimeEnd = value
+        }
+        if let value = dict["SendTimeStart"] as? String {
+            self.sendTimeStart = value
+        }
+        if let value = dict["SendType"] as? String {
+            self.sendType = value
+        }
+        if let value = dict["SignName"] as? String {
+            self.signName = value
+        }
+        if let value = dict["TemplateCode"] as? String {
+            self.templateCode = value
+        }
+        if let value = dict["TemplateFormat"] as? String {
+            self.templateFormat = value
+        }
+    }
+}
+
+public class QueryRCSSendRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public var bizId: Int64?
+
+            public var content: String?
+
+            public var errCode: String?
+
+            public var fallbackBizId: String?
+
+            public var fallbackStatus: String?
+
+            public var fallbackType: String?
+
+            public var inReplyToRcsId: String?
+
+            public var outId: String?
+
+            public var phoneNumber: String?
+
+            public var rcsId: String?
+
+            public var rcsSize: Int64?
+
+            public var rcsTemplateCode: String?
+
+            public var rcsTemplateFormat: String?
+
+            public var readStatus: String?
+
+            public var readTime: String?
+
+            public var reportTime: String?
+
+            public var sendStatus: String?
+
+            public var sendTime: String?
+
+            public var sendType: String?
+
+            public var signName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizId != nil {
+                    map["BizId"] = self.bizId!
+                }
+                if self.content != nil {
+                    map["Content"] = self.content!
+                }
+                if self.errCode != nil {
+                    map["ErrCode"] = self.errCode!
+                }
+                if self.fallbackBizId != nil {
+                    map["FallbackBizId"] = self.fallbackBizId!
+                }
+                if self.fallbackStatus != nil {
+                    map["FallbackStatus"] = self.fallbackStatus!
+                }
+                if self.fallbackType != nil {
+                    map["FallbackType"] = self.fallbackType!
+                }
+                if self.inReplyToRcsId != nil {
+                    map["InReplyToRcsId"] = self.inReplyToRcsId!
+                }
+                if self.outId != nil {
+                    map["OutId"] = self.outId!
+                }
+                if self.phoneNumber != nil {
+                    map["PhoneNumber"] = self.phoneNumber!
+                }
+                if self.rcsId != nil {
+                    map["RcsId"] = self.rcsId!
+                }
+                if self.rcsSize != nil {
+                    map["RcsSize"] = self.rcsSize!
+                }
+                if self.rcsTemplateCode != nil {
+                    map["RcsTemplateCode"] = self.rcsTemplateCode!
+                }
+                if self.rcsTemplateFormat != nil {
+                    map["RcsTemplateFormat"] = self.rcsTemplateFormat!
+                }
+                if self.readStatus != nil {
+                    map["ReadStatus"] = self.readStatus!
+                }
+                if self.readTime != nil {
+                    map["ReadTime"] = self.readTime!
+                }
+                if self.reportTime != nil {
+                    map["ReportTime"] = self.reportTime!
+                }
+                if self.sendStatus != nil {
+                    map["SendStatus"] = self.sendStatus!
+                }
+                if self.sendTime != nil {
+                    map["SendTime"] = self.sendTime!
+                }
+                if self.sendType != nil {
+                    map["SendType"] = self.sendType!
+                }
+                if self.signName != nil {
+                    map["SignName"] = self.signName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizId"] as? Int64 {
+                    self.bizId = value
+                }
+                if let value = dict["Content"] as? String {
+                    self.content = value
+                }
+                if let value = dict["ErrCode"] as? String {
+                    self.errCode = value
+                }
+                if let value = dict["FallbackBizId"] as? String {
+                    self.fallbackBizId = value
+                }
+                if let value = dict["FallbackStatus"] as? String {
+                    self.fallbackStatus = value
+                }
+                if let value = dict["FallbackType"] as? String {
+                    self.fallbackType = value
+                }
+                if let value = dict["InReplyToRcsId"] as? String {
+                    self.inReplyToRcsId = value
+                }
+                if let value = dict["OutId"] as? String {
+                    self.outId = value
+                }
+                if let value = dict["PhoneNumber"] as? String {
+                    self.phoneNumber = value
+                }
+                if let value = dict["RcsId"] as? String {
+                    self.rcsId = value
+                }
+                if let value = dict["RcsSize"] as? Int64 {
+                    self.rcsSize = value
+                }
+                if let value = dict["RcsTemplateCode"] as? String {
+                    self.rcsTemplateCode = value
+                }
+                if let value = dict["RcsTemplateFormat"] as? String {
+                    self.rcsTemplateFormat = value
+                }
+                if let value = dict["ReadStatus"] as? String {
+                    self.readStatus = value
+                }
+                if let value = dict["ReadTime"] as? String {
+                    self.readTime = value
+                }
+                if let value = dict["ReportTime"] as? String {
+                    self.reportTime = value
+                }
+                if let value = dict["SendStatus"] as? String {
+                    self.sendStatus = value
+                }
+                if let value = dict["SendTime"] as? String {
+                    self.sendTime = value
+                }
+                if let value = dict["SendType"] as? String {
+                    self.sendType = value
+                }
+                if let value = dict["SignName"] as? String {
+                    self.signName = value
+                }
+            }
+        }
+        public var list: [QueryRCSSendRecordsResponseBody.Data.List]?
+
+        public var pageNo: Int64?
+
+        public var pageSize: Int64?
+
+        public var total: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNo != nil {
+                map["PageNo"] = self.pageNo!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [QueryRCSSendRecordsResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = QueryRCSSendRecordsResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNo"] as? Int64 {
+                self.pageNo = value
+            }
+            if let value = dict["PageSize"] as? Int64 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: QueryRCSSendRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = QueryRCSSendRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class QueryRCSSendRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: QueryRCSSendRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = QueryRCSSendRecordsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class QueryRCSTemplateRequest : Tea.TeaModel {
     public var templateCode: String?
 
@@ -13707,6 +14216,379 @@ public class QueryRCSTemplateResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = QueryRCSTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class QueryRCSUpRecordsRequest : Tea.TeaModel {
+    public var currentPage: Int64?
+
+    public var inReplyToRcsId: String?
+
+    public var pageSize: Int64?
+
+    public var phoneNumber: String?
+
+    public var sendTimeEnd: String?
+
+    public var sendTimeStart: String?
+
+    public var signName: String?
+
+    public var templateCode: String?
+
+    public var upType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.currentPage != nil {
+            map["CurrentPage"] = self.currentPage!
+        }
+        if self.inReplyToRcsId != nil {
+            map["InReplyToRcsId"] = self.inReplyToRcsId!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.phoneNumber != nil {
+            map["PhoneNumber"] = self.phoneNumber!
+        }
+        if self.sendTimeEnd != nil {
+            map["SendTimeEnd"] = self.sendTimeEnd!
+        }
+        if self.sendTimeStart != nil {
+            map["SendTimeStart"] = self.sendTimeStart!
+        }
+        if self.signName != nil {
+            map["SignName"] = self.signName!
+        }
+        if self.templateCode != nil {
+            map["TemplateCode"] = self.templateCode!
+        }
+        if self.upType != nil {
+            map["UpType"] = self.upType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CurrentPage"] as? Int64 {
+            self.currentPage = value
+        }
+        if let value = dict["InReplyToRcsId"] as? String {
+            self.inReplyToRcsId = value
+        }
+        if let value = dict["PageSize"] as? Int64 {
+            self.pageSize = value
+        }
+        if let value = dict["PhoneNumber"] as? String {
+            self.phoneNumber = value
+        }
+        if let value = dict["SendTimeEnd"] as? String {
+            self.sendTimeEnd = value
+        }
+        if let value = dict["SendTimeStart"] as? String {
+            self.sendTimeStart = value
+        }
+        if let value = dict["SignName"] as? String {
+            self.signName = value
+        }
+        if let value = dict["TemplateCode"] as? String {
+            self.templateCode = value
+        }
+        if let value = dict["UpType"] as? String {
+            self.upType = value
+        }
+    }
+}
+
+public class QueryRCSUpRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public var content: String?
+
+            public var inReplyToRcsId: String?
+
+            public var phoneNumber: String?
+
+            public var rcsId: String?
+
+            public var sendTime: String?
+
+            public var signName: String?
+
+            public var templateCode: String?
+
+            public var upType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.content != nil {
+                    map["Content"] = self.content!
+                }
+                if self.inReplyToRcsId != nil {
+                    map["InReplyToRcsId"] = self.inReplyToRcsId!
+                }
+                if self.phoneNumber != nil {
+                    map["PhoneNumber"] = self.phoneNumber!
+                }
+                if self.rcsId != nil {
+                    map["RcsId"] = self.rcsId!
+                }
+                if self.sendTime != nil {
+                    map["SendTime"] = self.sendTime!
+                }
+                if self.signName != nil {
+                    map["SignName"] = self.signName!
+                }
+                if self.templateCode != nil {
+                    map["TemplateCode"] = self.templateCode!
+                }
+                if self.upType != nil {
+                    map["UpType"] = self.upType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Content"] as? String {
+                    self.content = value
+                }
+                if let value = dict["InReplyToRcsId"] as? String {
+                    self.inReplyToRcsId = value
+                }
+                if let value = dict["PhoneNumber"] as? String {
+                    self.phoneNumber = value
+                }
+                if let value = dict["RcsId"] as? String {
+                    self.rcsId = value
+                }
+                if let value = dict["SendTime"] as? String {
+                    self.sendTime = value
+                }
+                if let value = dict["SignName"] as? String {
+                    self.signName = value
+                }
+                if let value = dict["TemplateCode"] as? String {
+                    self.templateCode = value
+                }
+                if let value = dict["UpType"] as? String {
+                    self.upType = value
+                }
+            }
+        }
+        public var list: [QueryRCSUpRecordsResponseBody.Data.List]?
+
+        public var pageNo: Int64?
+
+        public var pageSize: Int64?
+
+        public var total: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNo != nil {
+                map["PageNo"] = self.pageNo!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [QueryRCSUpRecordsResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = QueryRCSUpRecordsResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNo"] as? Int64 {
+                self.pageNo = value
+            }
+            if let value = dict["PageSize"] as? Int64 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: QueryRCSUpRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = QueryRCSUpRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class QueryRCSUpRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: QueryRCSUpRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = QueryRCSUpRecordsResponseBody()
             model.fromMap(value)
             self.body = model
         }
