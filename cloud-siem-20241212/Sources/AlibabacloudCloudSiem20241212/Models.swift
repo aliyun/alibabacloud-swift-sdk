@@ -9855,9 +9855,13 @@ public class GetDetectionStatisticResponseBody : Tea.TeaModel {
 
         public var detectionRuleTestCount: Int32?
 
+        public var entityAggregationRuleCount: Int32?
+
         public var graphComputeRuleCount: Int32?
 
         public var passthroughRuleCount: Int32?
+
+        public var scheduleRuleCount: Int32?
 
         public var windowRuleCount: Int32?
 
@@ -9887,11 +9891,17 @@ public class GetDetectionStatisticResponseBody : Tea.TeaModel {
             if self.detectionRuleTestCount != nil {
                 map["DetectionRuleTestCount"] = self.detectionRuleTestCount!
             }
+            if self.entityAggregationRuleCount != nil {
+                map["EntityAggregationRuleCount"] = self.entityAggregationRuleCount!
+            }
             if self.graphComputeRuleCount != nil {
                 map["GraphComputeRuleCount"] = self.graphComputeRuleCount!
             }
             if self.passthroughRuleCount != nil {
                 map["PassthroughRuleCount"] = self.passthroughRuleCount!
+            }
+            if self.scheduleRuleCount != nil {
+                map["ScheduleRuleCount"] = self.scheduleRuleCount!
             }
             if self.windowRuleCount != nil {
                 map["WindowRuleCount"] = self.windowRuleCount!
@@ -9913,11 +9923,17 @@ public class GetDetectionStatisticResponseBody : Tea.TeaModel {
             if let value = dict["DetectionRuleTestCount"] as? Int32 {
                 self.detectionRuleTestCount = value
             }
+            if let value = dict["EntityAggregationRuleCount"] as? Int32 {
+                self.entityAggregationRuleCount = value
+            }
             if let value = dict["GraphComputeRuleCount"] as? Int32 {
                 self.graphComputeRuleCount = value
             }
             if let value = dict["PassthroughRuleCount"] as? Int32 {
                 self.passthroughRuleCount = value
+            }
+            if let value = dict["ScheduleRuleCount"] as? Int32 {
+                self.scheduleRuleCount = value
             }
             if let value = dict["WindowRuleCount"] as? Int32 {
                 self.windowRuleCount = value
