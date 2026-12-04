@@ -5109,9 +5109,99 @@ public class CreatePocFunctionResponse : Tea.TeaModel {
 }
 
 public class CreatePostpaidInstanceRequest : Tea.TeaModel {
+    public class SaleSpec : Tea.TeaModel {
+        public var logService: Bool?
+
+        public var logStorage: Double?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.logService != nil {
+                map["LogService"] = self.logService!
+            }
+            if self.logStorage != nil {
+                map["LogStorage"] = self.logStorage!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["LogService"] as? Bool {
+                self.logService = value
+            }
+            if let value = dict["LogStorage"] as? Double {
+                self.logStorage = value
+            }
+        }
+    }
     public var regionId: String?
 
     public var resourceManagerResourceGroupId: String?
+
+    public var saleSpec: CreatePostpaidInstanceRequest.SaleSpec?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.saleSpec?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceManagerResourceGroupId != nil {
+            map["ResourceManagerResourceGroupId"] = self.resourceManagerResourceGroupId!
+        }
+        if self.saleSpec != nil {
+            map["SaleSpec"] = self.saleSpec?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceManagerResourceGroupId"] as? String {
+            self.resourceManagerResourceGroupId = value
+        }
+        if let value = dict["SaleSpec"] as? [String: Any?] {
+            var model = CreatePostpaidInstanceRequest.SaleSpec()
+            model.fromMap(value)
+            self.saleSpec = model
+        }
+    }
+}
+
+public class CreatePostpaidInstanceShrinkRequest : Tea.TeaModel {
+    public var regionId: String?
+
+    public var resourceManagerResourceGroupId: String?
+
+    public var saleSpecShrink: String?
 
     public override init() {
         super.init()
@@ -5133,6 +5223,9 @@ public class CreatePostpaidInstanceRequest : Tea.TeaModel {
         if self.resourceManagerResourceGroupId != nil {
             map["ResourceManagerResourceGroupId"] = self.resourceManagerResourceGroupId!
         }
+        if self.saleSpecShrink != nil {
+            map["SaleSpec"] = self.saleSpecShrink!
+        }
         return map
     }
 
@@ -5143,6 +5236,9 @@ public class CreatePostpaidInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceManagerResourceGroupId"] as? String {
             self.resourceManagerResourceGroupId = value
+        }
+        if let value = dict["SaleSpec"] as? String {
+            self.saleSpecShrink = value
         }
     }
 }
@@ -22009,6 +22105,8 @@ public class DescribeCommonLogFieldsResponseBody : Tea.TeaModel {
 
         public var logKey: String?
 
+        public var logKeyStatus: Int32?
+
         public var status: Bool?
 
         public override init() {
@@ -22034,6 +22132,9 @@ public class DescribeCommonLogFieldsResponseBody : Tea.TeaModel {
             if self.logKey != nil {
                 map["LogKey"] = self.logKey!
             }
+            if self.logKeyStatus != nil {
+                map["LogKeyStatus"] = self.logKeyStatus!
+            }
             if self.status != nil {
                 map["Status"] = self.status!
             }
@@ -22050,6 +22151,9 @@ public class DescribeCommonLogFieldsResponseBody : Tea.TeaModel {
             }
             if let value = dict["LogKey"] as? String {
                 self.logKey = value
+            }
+            if let value = dict["LogKeyStatus"] as? Int32 {
+                self.logKeyStatus = value
             }
             if let value = dict["Status"] as? Bool {
                 self.status = value
