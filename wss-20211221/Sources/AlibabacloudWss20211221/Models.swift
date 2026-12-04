@@ -766,9 +766,13 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
         }
         public var agentType: String?
 
+        public var batchId: String?
+
         public var callStatus: String?
 
         public var callTime: String?
+
+        public var callType: String?
 
         public var firstTokenLatencyMs: Int64?
 
@@ -787,6 +791,8 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
         public var pointsBreakdown: DescribeAICallDetailsResponseBody.CallDetails.PointsBreakdown?
 
         public var requestId: String?
+
+        public var upstreamRequestId: String?
 
         public var wyId: String?
 
@@ -808,11 +814,17 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
             if self.agentType != nil {
                 map["AgentType"] = self.agentType!
             }
+            if self.batchId != nil {
+                map["BatchId"] = self.batchId!
+            }
             if self.callStatus != nil {
                 map["CallStatus"] = self.callStatus!
             }
             if self.callTime != nil {
                 map["CallTime"] = self.callTime!
+            }
+            if self.callType != nil {
+                map["CallType"] = self.callType!
             }
             if self.firstTokenLatencyMs != nil {
                 map["FirstTokenLatencyMs"] = self.firstTokenLatencyMs!
@@ -841,6 +853,9 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
             if self.requestId != nil {
                 map["RequestId"] = self.requestId!
             }
+            if self.upstreamRequestId != nil {
+                map["UpstreamRequestId"] = self.upstreamRequestId!
+            }
             if self.wyId != nil {
                 map["WyId"] = self.wyId!
             }
@@ -852,11 +867,17 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
             if let value = dict["AgentType"] as? String {
                 self.agentType = value
             }
+            if let value = dict["BatchId"] as? String {
+                self.batchId = value
+            }
             if let value = dict["CallStatus"] as? String {
                 self.callStatus = value
             }
             if let value = dict["CallTime"] as? String {
                 self.callTime = value
+            }
+            if let value = dict["CallType"] as? String {
+                self.callType = value
             }
             if let value = dict["FirstTokenLatencyMs"] as? Int64 {
                 self.firstTokenLatencyMs = value
@@ -886,6 +907,9 @@ public class DescribeAICallDetailsResponseBody : Tea.TeaModel {
             }
             if let value = dict["RequestId"] as? String {
                 self.requestId = value
+            }
+            if let value = dict["UpstreamRequestId"] as? String {
+                self.upstreamRequestId = value
             }
             if let value = dict["WyId"] as? String {
                 self.wyId = value
