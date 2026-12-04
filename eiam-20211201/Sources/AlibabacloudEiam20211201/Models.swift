@@ -5548,6 +5548,8 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
 
     public var applicableScope: CreateCloudPermissionTemplateRequest.ApplicableScope?
 
+    public var approvalExemptStatus: String?
+
     public var clientToken: String?
 
     public var cloudAccountId: String?
@@ -5582,6 +5584,9 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
         }
         if self.applicableScope != nil {
             map["ApplicableScope"] = self.applicableScope?.toMap()
+        }
+        if self.approvalExemptStatus != nil {
+            map["ApprovalExemptStatus"] = self.approvalExemptStatus!
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
@@ -5620,6 +5625,9 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
             var model = CreateCloudPermissionTemplateRequest.ApplicableScope()
             model.fromMap(value)
             self.applicableScope = model
+        }
+        if let value = dict["ApprovalExemptStatus"] as? String {
+            self.approvalExemptStatus = value
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
@@ -29197,6 +29205,36 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class CloudAccountOwner : Tea.TeaModel {
+            public var userIds: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.userIds != nil {
+                    map["UserIds"] = self.userIds!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["UserIds"] as? [String] {
+                    self.userIds = value
+                }
+            }
+        }
         public class CloudAccountProviderConfig : Tea.TeaModel {
             public var audience: String?
 
@@ -29299,6 +29337,8 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
 
         public var cloudAccountName: String?
 
+        public var cloudAccountOwner: GetCloudAccountResponseBody.CloudAccount.CloudAccountOwner?
+
         public var cloudAccountProviderConfig: GetCloudAccountResponseBody.CloudAccount.CloudAccountProviderConfig?
 
         public var cloudAccountProviderName: String?
@@ -29334,6 +29374,7 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.cloudAccountHealthCheckResult?.validate()
+            try self.cloudAccountOwner?.validate()
             try self.cloudAccountProviderConfig?.validate()
             try self.privilegeHostingError?.validate()
         }
@@ -29354,6 +29395,9 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
             }
             if self.cloudAccountName != nil {
                 map["CloudAccountName"] = self.cloudAccountName!
+            }
+            if self.cloudAccountOwner != nil {
+                map["CloudAccountOwner"] = self.cloudAccountOwner?.toMap()
             }
             if self.cloudAccountProviderConfig != nil {
                 map["CloudAccountProviderConfig"] = self.cloudAccountProviderConfig?.toMap()
@@ -29412,6 +29456,11 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
             }
             if let value = dict["CloudAccountName"] as? String {
                 self.cloudAccountName = value
+            }
+            if let value = dict["CloudAccountOwner"] as? [String: Any?] {
+                var model = GetCloudAccountResponseBody.CloudAccount.CloudAccountOwner()
+                model.fromMap(value)
+                self.cloudAccountOwner = model
             }
             if let value = dict["CloudAccountProviderConfig"] as? [String: Any?] {
                 var model = GetCloudAccountResponseBody.CloudAccount.CloudAccountProviderConfig()
@@ -30414,6 +30463,8 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
 
         public var applicableScope: GetCloudPermissionTemplateResponseBody.CloudPermissionTemplate.ApplicableScope?
 
+        public var approvalExemptStatus: String?
+
         public var cloudAccountId: String?
 
         public var cloudPermissionTemplateCreator: GetCloudPermissionTemplateResponseBody.CloudPermissionTemplate.CloudPermissionTemplateCreator?
@@ -30470,6 +30521,9 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
             }
             if self.applicableScope != nil {
                 map["ApplicableScope"] = self.applicableScope?.toMap()
+            }
+            if self.approvalExemptStatus != nil {
+                map["ApprovalExemptStatus"] = self.approvalExemptStatus!
             }
             if self.cloudAccountId != nil {
                 map["CloudAccountId"] = self.cloudAccountId!
@@ -30534,6 +30588,9 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
                 var model = GetCloudPermissionTemplateResponseBody.CloudPermissionTemplate.ApplicableScope()
                 model.fromMap(value)
                 self.applicableScope = model
+            }
+            if let value = dict["ApprovalExemptStatus"] as? String {
+                self.approvalExemptStatus = value
             }
             if let value = dict["CloudAccountId"] as? String {
                 self.cloudAccountId = value
@@ -34454,6 +34511,8 @@ public class GetIdentityProviderRequest : Tea.TeaModel {
 public class GetIdentityProviderResponseBody : Tea.TeaModel {
     public class IdentityProviderDetail : Tea.TeaModel {
         public class DingtalkAppConfig : Tea.TeaModel {
+            public var agentId: String?
+
             public var appKey: String?
 
             public var appSecret: String?
@@ -34482,6 +34541,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.agentId != nil {
+                    map["AgentId"] = self.agentId!
+                }
                 if self.appKey != nil {
                     map["AppKey"] = self.appKey!
                 }
@@ -34508,6 +34570,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["AgentId"] as? String {
+                    self.agentId = value
+                }
                 if let value = dict["AppKey"] as? String {
                     self.appKey = value
                 }
@@ -54231,6 +54296,8 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
 
         public var applicableScope: ListCloudPermissionTemplatesResponseBody.CloudPermissionTemplates.ApplicableScope?
 
+        public var approvalExemptStatus: String?
+
         public var cloudAccountId: String?
 
         public var cloudPermissionTemplateCreator: ListCloudPermissionTemplatesResponseBody.CloudPermissionTemplates.CloudPermissionTemplateCreator?
@@ -54287,6 +54354,9 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
             }
             if self.applicableScope != nil {
                 map["ApplicableScope"] = self.applicableScope?.toMap()
+            }
+            if self.approvalExemptStatus != nil {
+                map["ApprovalExemptStatus"] = self.approvalExemptStatus!
             }
             if self.cloudAccountId != nil {
                 map["CloudAccountId"] = self.cloudAccountId!
@@ -54351,6 +54421,9 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
                 var model = ListCloudPermissionTemplatesResponseBody.CloudPermissionTemplates.ApplicableScope()
                 model.fromMap(value)
                 self.applicableScope = model
+            }
+            if let value = dict["ApprovalExemptStatus"] as? String {
+                self.approvalExemptStatus = value
             }
             if let value = dict["CloudAccountId"] as? String {
                 self.cloudAccountId = value
@@ -61616,6 +61689,8 @@ public class ListGroupsForUserResponse : Tea.TeaModel {
 public class ListIdentityProvidersRequest : Tea.TeaModel {
     public var direction: String?
 
+    public var identityProviderType: String?
+
     public var instanceId: String?
 
     public var pageNumber: Int64?
@@ -61639,6 +61714,9 @@ public class ListIdentityProvidersRequest : Tea.TeaModel {
         if self.direction != nil {
             map["Direction"] = self.direction!
         }
+        if self.identityProviderType != nil {
+            map["IdentityProviderType"] = self.identityProviderType!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -61655,6 +61733,9 @@ public class ListIdentityProvidersRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Direction"] as? String {
             self.direction = value
+        }
+        if let value = dict["IdentityProviderType"] as? String {
+            self.identityProviderType = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -82854,11 +82935,43 @@ public class UpdateBrandResponse : Tea.TeaModel {
 }
 
 public class UpdateCloudAccountRequest : Tea.TeaModel {
+    public class CloudAccountOwner : Tea.TeaModel {
+        public var userIds: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.userIds != nil {
+                map["UserIds"] = self.userIds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["UserIds"] as? [String] {
+                self.userIds = value
+            }
+        }
+    }
     public var clientToken: String?
 
     public var cloudAccountId: String?
 
     public var cloudAccountName: String?
+
+    public var cloudAccountOwner: UpdateCloudAccountRequest.CloudAccountOwner?
 
     public var instanceId: String?
 
@@ -82872,6 +82985,7 @@ public class UpdateCloudAccountRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.cloudAccountOwner?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -82884,6 +82998,9 @@ public class UpdateCloudAccountRequest : Tea.TeaModel {
         }
         if self.cloudAccountName != nil {
             map["CloudAccountName"] = self.cloudAccountName!
+        }
+        if self.cloudAccountOwner != nil {
+            map["CloudAccountOwner"] = self.cloudAccountOwner?.toMap()
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -82901,6 +83018,11 @@ public class UpdateCloudAccountRequest : Tea.TeaModel {
         }
         if let value = dict["CloudAccountName"] as? String {
             self.cloudAccountName = value
+        }
+        if let value = dict["CloudAccountOwner"] as? [String: Any?] {
+            var model = UpdateCloudAccountRequest.CloudAccountOwner()
+            model.fromMap(value)
+            self.cloudAccountOwner = model
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -83358,6 +83480,8 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
 
     public var applicableScope: UpdateCloudPermissionTemplateRequest.ApplicableScope?
 
+    public var approvalExemptStatus: String?
+
     public var clientToken: String?
 
     public var cloudAccountId: String?
@@ -83392,6 +83516,9 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
         }
         if self.applicableScope != nil {
             map["ApplicableScope"] = self.applicableScope?.toMap()
+        }
+        if self.approvalExemptStatus != nil {
+            map["ApprovalExemptStatus"] = self.approvalExemptStatus!
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
@@ -83430,6 +83557,9 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
             var model = UpdateCloudPermissionTemplateRequest.ApplicableScope()
             model.fromMap(value)
             self.applicableScope = model
+        }
+        if let value = dict["ApprovalExemptStatus"] as? String {
+            self.approvalExemptStatus = value
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
@@ -86338,6 +86468,8 @@ public class UpdateGroupDescriptionResponse : Tea.TeaModel {
 
 public class UpdateIdentityProviderRequest : Tea.TeaModel {
     public class DingtalkAppConfig : Tea.TeaModel {
+        public var agentId: String?
+
         public var appKey: String?
 
         public var appSecret: String?
@@ -86362,6 +86494,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.appKey != nil {
                 map["AppKey"] = self.appKey!
             }
@@ -86382,6 +86517,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["AppKey"] as? String {
                 self.appKey = value
             }
