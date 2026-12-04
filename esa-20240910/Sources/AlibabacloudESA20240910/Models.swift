@@ -68565,6 +68565,8 @@ public class ListCacheRulesResponse : Tea.TeaModel {
 }
 
 public class ListCasCertificatesRequest : Tea.TeaModel {
+    public var domainName: String?
+
     public var pageNumber: Int64?
 
     public var pageSize: Int64?
@@ -68587,6 +68589,9 @@ public class ListCasCertificatesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.domainName != nil {
+            map["DomainName"] = self.domainName!
+        }
         if self.pageNumber != nil {
             map["PageNumber"] = self.pageNumber!
         }
@@ -68604,6 +68609,9 @@ public class ListCasCertificatesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DomainName"] as? String {
+            self.domainName = value
+        }
         if let value = dict["PageNumber"] as? Int64 {
             self.pageNumber = value
         }

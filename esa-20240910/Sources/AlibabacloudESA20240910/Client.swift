@@ -11114,6 +11114,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listCasCertificatesWithOptions(_ request: ListCasCertificatesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListCasCertificatesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.domainName)) {
+            query["DomainName"] = request.domainName ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.pageNumber)) {
             query["PageNumber"] = request.pageNumber!;
         }
