@@ -1081,8 +1081,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createMobileAgentPackageWithOptions(_ request: CreateMobileAgentPackageRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateMobileAgentPackageResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createMobileAgentPackageWithOptions(_ tmpReq: CreateMobileAgentPackageRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateMobileAgentPackageResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateMobileAgentPackageShrinkRequest = CreateMobileAgentPackageShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.displayConfig)) {
+            request.displayConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.displayConfig, "DisplayConfig", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.amount)) {
             query["Amount"] = request.amount ?? "";
@@ -1102,11 +1107,17 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.channelCookie)) {
             query["ChannelCookie"] = request.channelCookie ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.cloudPhoneType)) {
+            query["CloudPhoneType"] = request.cloudPhoneType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.creditAmount)) {
             query["CreditAmount"] = request.creditAmount ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.creditConfig)) {
             query["CreditConfig"] = request.creditConfig ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.displayConfigShrink)) {
+            query["DisplayConfig"] = request.displayConfigShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.imageId)) {
             query["ImageId"] = request.imageId ?? "";
@@ -1134,6 +1145,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.tag)) {
             query["Tag"] = request.tag ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.zoneId)) {
+            query["ZoneId"] = request.zoneId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -1930,6 +1944,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.tag)) {
             query["Tag"] = request.tag ?? [];
         }
+        if (!TeaUtils.Client.isUnset(request.zoneId)) {
+            query["ZoneId"] = request.zoneId ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -2363,6 +2380,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.taskIds)) {
             query["TaskIds"] = request.taskIds ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.userDiskIds)) {
+            query["UserDiskIds"] = request.userDiskIds ?? [];
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -4518,8 +4538,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func modifyJVSInstanceWithOptions(_ request: ModifyJVSInstanceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyJVSInstanceResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func modifyJVSInstanceWithOptions(_ tmpReq: ModifyJVSInstanceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyJVSInstanceResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ModifyJVSInstanceShrinkRequest = ModifyJVSInstanceShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.displayConfig)) {
+            request.displayConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.displayConfig, "DisplayConfig", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.agentVersion)) {
             query["AgentVersion"] = request.agentVersion ?? "";
@@ -4529,6 +4554,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.creditConfig)) {
             query["CreditConfig"] = request.creditConfig ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.displayConfigShrink)) {
+            query["DisplayConfig"] = request.displayConfigShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.imageId)) {
             query["ImageId"] = request.imageId ?? "";

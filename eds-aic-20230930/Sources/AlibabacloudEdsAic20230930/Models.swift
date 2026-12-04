@@ -6065,6 +6065,52 @@ public class CreateKeyPairResponse : Tea.TeaModel {
 }
 
 public class CreateMobileAgentPackageRequest : Tea.TeaModel {
+    public class DisplayConfig : Tea.TeaModel {
+        public var dpi: Int32?
+
+        public var resolutionHeight: Int32?
+
+        public var resolutionWidth: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dpi != nil {
+                map["Dpi"] = self.dpi!
+            }
+            if self.resolutionHeight != nil {
+                map["ResolutionHeight"] = self.resolutionHeight!
+            }
+            if self.resolutionWidth != nil {
+                map["ResolutionWidth"] = self.resolutionWidth!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Dpi"] as? Int32 {
+                self.dpi = value
+            }
+            if let value = dict["ResolutionHeight"] as? Int32 {
+                self.resolutionHeight = value
+            }
+            if let value = dict["ResolutionWidth"] as? Int32 {
+                self.resolutionWidth = value
+            }
+        }
+    }
     public class Tag : Tea.TeaModel {
         public var key: String?
 
@@ -6115,9 +6161,13 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
 
     public var channelCookie: String?
 
+    public var cloudPhoneType: String?
+
     public var creditAmount: String?
 
     public var creditConfig: String?
+
+    public var displayConfig: CreateMobileAgentPackageRequest.DisplayConfig?
 
     public var imageId: String?
 
@@ -6137,6 +6187,8 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
 
     public var tag: [CreateMobileAgentPackageRequest.Tag]?
 
+    public var zoneId: String?
+
     public override init() {
         super.init()
     }
@@ -6147,6 +6199,7 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.displayConfig?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -6169,11 +6222,17 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
         if self.channelCookie != nil {
             map["ChannelCookie"] = self.channelCookie!
         }
+        if self.cloudPhoneType != nil {
+            map["CloudPhoneType"] = self.cloudPhoneType!
+        }
         if self.creditAmount != nil {
             map["CreditAmount"] = self.creditAmount!
         }
         if self.creditConfig != nil {
             map["CreditConfig"] = self.creditConfig!
+        }
+        if self.displayConfig != nil {
+            map["DisplayConfig"] = self.displayConfig?.toMap()
         }
         if self.imageId != nil {
             map["ImageId"] = self.imageId!
@@ -6206,6 +6265,9 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
             }
             map["Tag"] = tmp
         }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
         return map
     }
 
@@ -6229,11 +6291,19 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
         if let value = dict["ChannelCookie"] as? String {
             self.channelCookie = value
         }
+        if let value = dict["CloudPhoneType"] as? String {
+            self.cloudPhoneType = value
+        }
         if let value = dict["CreditAmount"] as? String {
             self.creditAmount = value
         }
         if let value = dict["CreditConfig"] as? String {
             self.creditConfig = value
+        }
+        if let value = dict["DisplayConfig"] as? [String: Any?] {
+            var model = CreateMobileAgentPackageRequest.DisplayConfig()
+            model.fromMap(value)
+            self.displayConfig = model
         }
         if let value = dict["ImageId"] as? String {
             self.imageId = value
@@ -6271,6 +6341,244 @@ public class CreateMobileAgentPackageRequest : Tea.TeaModel {
                 }
             }
             self.tag = tmp
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class CreateMobileAgentPackageShrinkRequest : Tea.TeaModel {
+    public class Tag : Tea.TeaModel {
+        public var key: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.key != nil {
+                map["Key"] = self.key!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Key"] as? String {
+                self.key = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public var amount: String?
+
+    public var autoPay: Bool?
+
+    public var autoRenew: Bool?
+
+    public var bandwidthPackageId: String?
+
+    public var bizRegionId: String?
+
+    public var channelCookie: String?
+
+    public var cloudPhoneType: String?
+
+    public var creditAmount: String?
+
+    public var creditConfig: String?
+
+    public var displayConfigShrink: String?
+
+    public var imageId: String?
+
+    public var instanceName: String?
+
+    public var mobileAgentPackageSpec: String?
+
+    public var packageSpecId: Int64?
+
+    public var paidCallbackUrl: String?
+
+    public var period: Int32?
+
+    public var periodUnit: String?
+
+    public var promotionId: String?
+
+    public var tag: [CreateMobileAgentPackageShrinkRequest.Tag]?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.amount != nil {
+            map["Amount"] = self.amount!
+        }
+        if self.autoPay != nil {
+            map["AutoPay"] = self.autoPay!
+        }
+        if self.autoRenew != nil {
+            map["AutoRenew"] = self.autoRenew!
+        }
+        if self.bandwidthPackageId != nil {
+            map["BandwidthPackageId"] = self.bandwidthPackageId!
+        }
+        if self.bizRegionId != nil {
+            map["BizRegionId"] = self.bizRegionId!
+        }
+        if self.channelCookie != nil {
+            map["ChannelCookie"] = self.channelCookie!
+        }
+        if self.cloudPhoneType != nil {
+            map["CloudPhoneType"] = self.cloudPhoneType!
+        }
+        if self.creditAmount != nil {
+            map["CreditAmount"] = self.creditAmount!
+        }
+        if self.creditConfig != nil {
+            map["CreditConfig"] = self.creditConfig!
+        }
+        if self.displayConfigShrink != nil {
+            map["DisplayConfig"] = self.displayConfigShrink!
+        }
+        if self.imageId != nil {
+            map["ImageId"] = self.imageId!
+        }
+        if self.instanceName != nil {
+            map["InstanceName"] = self.instanceName!
+        }
+        if self.mobileAgentPackageSpec != nil {
+            map["MobileAgentPackageSpec"] = self.mobileAgentPackageSpec!
+        }
+        if self.packageSpecId != nil {
+            map["PackageSpecId"] = self.packageSpecId!
+        }
+        if self.paidCallbackUrl != nil {
+            map["PaidCallbackUrl"] = self.paidCallbackUrl!
+        }
+        if self.period != nil {
+            map["Period"] = self.period!
+        }
+        if self.periodUnit != nil {
+            map["PeriodUnit"] = self.periodUnit!
+        }
+        if self.promotionId != nil {
+            map["PromotionId"] = self.promotionId!
+        }
+        if self.tag != nil {
+            var tmp : [Any] = []
+            for k in self.tag! {
+                tmp.append(k.toMap())
+            }
+            map["Tag"] = tmp
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Amount"] as? String {
+            self.amount = value
+        }
+        if let value = dict["AutoPay"] as? Bool {
+            self.autoPay = value
+        }
+        if let value = dict["AutoRenew"] as? Bool {
+            self.autoRenew = value
+        }
+        if let value = dict["BandwidthPackageId"] as? String {
+            self.bandwidthPackageId = value
+        }
+        if let value = dict["BizRegionId"] as? String {
+            self.bizRegionId = value
+        }
+        if let value = dict["ChannelCookie"] as? String {
+            self.channelCookie = value
+        }
+        if let value = dict["CloudPhoneType"] as? String {
+            self.cloudPhoneType = value
+        }
+        if let value = dict["CreditAmount"] as? String {
+            self.creditAmount = value
+        }
+        if let value = dict["CreditConfig"] as? String {
+            self.creditConfig = value
+        }
+        if let value = dict["DisplayConfig"] as? String {
+            self.displayConfigShrink = value
+        }
+        if let value = dict["ImageId"] as? String {
+            self.imageId = value
+        }
+        if let value = dict["InstanceName"] as? String {
+            self.instanceName = value
+        }
+        if let value = dict["MobileAgentPackageSpec"] as? String {
+            self.mobileAgentPackageSpec = value
+        }
+        if let value = dict["PackageSpecId"] as? Int64 {
+            self.packageSpecId = value
+        }
+        if let value = dict["PaidCallbackUrl"] as? String {
+            self.paidCallbackUrl = value
+        }
+        if let value = dict["Period"] as? Int32 {
+            self.period = value
+        }
+        if let value = dict["PeriodUnit"] as? String {
+            self.periodUnit = value
+        }
+        if let value = dict["PromotionId"] as? String {
+            self.promotionId = value
+        }
+        if let value = dict["Tag"] as? [Any?] {
+            var tmp : [CreateMobileAgentPackageShrinkRequest.Tag] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateMobileAgentPackageShrinkRequest.Tag()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tag = tmp
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
         }
     }
 }
@@ -10896,6 +11204,8 @@ public class DescribeAndroidInstancesRequest : Tea.TeaModel {
 
     public var tag: [DescribeAndroidInstancesRequest.Tag]?
 
+    public var zoneId: String?
+
     public override init() {
         super.init()
     }
@@ -10983,6 +11293,9 @@ public class DescribeAndroidInstancesRequest : Tea.TeaModel {
             }
             map["Tag"] = tmp
         }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
         return map
     }
 
@@ -11066,6 +11379,9 @@ public class DescribeAndroidInstancesRequest : Tea.TeaModel {
                 }
             }
             self.tag = tmp
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
         }
     }
 }
@@ -11358,6 +11674,8 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
 
         public var cpu: String?
 
+        public var diskStatus: String?
+
         public var disks: [DescribeAndroidInstancesResponseBody.InstanceModel.Disks]?
 
         public var displayConfig: DescribeAndroidInstancesResponseBody.InstanceModel.DisplayConfig?
@@ -11425,6 +11743,8 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
         public var tags: [DescribeAndroidInstancesResponseBody.InstanceModel.Tags]?
 
         public var upBandwidthLimit: Int32?
+
+        public var userDiskId: String?
 
         public var vSwitchId: String?
 
@@ -11501,6 +11821,9 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
             }
             if self.cpu != nil {
                 map["Cpu"] = self.cpu!
+            }
+            if self.diskStatus != nil {
+                map["DiskStatus"] = self.diskStatus!
             }
             if self.disks != nil {
                 var tmp : [Any] = []
@@ -11612,6 +11935,9 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
             if self.upBandwidthLimit != nil {
                 map["UpBandwidthLimit"] = self.upBandwidthLimit!
             }
+            if self.userDiskId != nil {
+                map["UserDiskId"] = self.userDiskId!
+            }
             if self.vSwitchId != nil {
                 map["VSwitchId"] = self.vSwitchId!
             }
@@ -11685,6 +12011,9 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["Cpu"] as? String {
                 self.cpu = value
+            }
+            if let value = dict["DiskStatus"] as? String {
+                self.diskStatus = value
             }
             if let value = dict["Disks"] as? [Any?] {
                 var tmp : [DescribeAndroidInstancesResponseBody.InstanceModel.Disks] = []
@@ -11811,6 +12140,9 @@ public class DescribeAndroidInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["UpBandwidthLimit"] as? Int32 {
                 self.upBandwidthLimit = value
+            }
+            if let value = dict["UserDiskId"] as? String {
+                self.userDiskId = value
             }
             if let value = dict["VSwitchId"] as? String {
                 self.vSwitchId = value
@@ -15376,6 +15708,8 @@ public class DescribeCreditDetailRequest : Tea.TeaModel {
 
     public var taskIds: [String]?
 
+    public var userDiskIds: [String]?
+
     public override init() {
         super.init()
     }
@@ -15420,6 +15754,9 @@ public class DescribeCreditDetailRequest : Tea.TeaModel {
         if self.taskIds != nil {
             map["TaskIds"] = self.taskIds!
         }
+        if self.userDiskIds != nil {
+            map["UserDiskIds"] = self.userDiskIds!
+        }
         return map
     }
 
@@ -15454,6 +15791,9 @@ public class DescribeCreditDetailRequest : Tea.TeaModel {
         }
         if let value = dict["TaskIds"] as? [String] {
             self.taskIds = value
+        }
+        if let value = dict["UserDiskIds"] as? [String] {
+            self.userDiskIds = value
         }
     }
 }
@@ -15494,6 +15834,8 @@ public class DescribeCreditDetailResponseBody : Tea.TeaModel {
             public var totalTokens: Int64?
 
             public var ttftMs: Int64?
+
+            public var userDiskId: String?
 
             public override init() {
                 super.init()
@@ -15560,6 +15902,9 @@ public class DescribeCreditDetailResponseBody : Tea.TeaModel {
                 if self.ttftMs != nil {
                     map["TtftMs"] = self.ttftMs!
                 }
+                if self.userDiskId != nil {
+                    map["UserDiskId"] = self.userDiskId!
+                }
                 return map
             }
 
@@ -15615,6 +15960,9 @@ public class DescribeCreditDetailResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["TtftMs"] as? Int64 {
                     self.ttftMs = value
+                }
+                if let value = dict["UserDiskId"] as? String {
+                    self.userDiskId = value
                 }
             }
         }
@@ -18616,6 +18964,52 @@ public class DescribeJVSInstanceResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class DisplayConfig : Tea.TeaModel {
+            public var dpi: Int32?
+
+            public var resolutionHeight: Int32?
+
+            public var resolutionWidth: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.dpi != nil {
+                    map["Dpi"] = self.dpi!
+                }
+                if self.resolutionHeight != nil {
+                    map["ResolutionHeight"] = self.resolutionHeight!
+                }
+                if self.resolutionWidth != nil {
+                    map["ResolutionWidth"] = self.resolutionWidth!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Dpi"] as? Int32 {
+                    self.dpi = value
+                }
+                if let value = dict["ResolutionHeight"] as? Int32 {
+                    self.resolutionHeight = value
+                }
+                if let value = dict["ResolutionWidth"] as? Int32 {
+                    self.resolutionWidth = value
+                }
+            }
+        }
         public class InstalledSkills : Tea.TeaModel {
             public var description_: String?
 
@@ -18730,6 +19124,8 @@ public class DescribeJVSInstanceResponseBody : Tea.TeaModel {
 
         public var creditConfig: [DescribeJVSInstanceResponseBody.Data.CreditConfig]?
 
+        public var displayConfig: DescribeJVSInstanceResponseBody.Data.DisplayConfig?
+
         public var expireTime: String?
 
         public var installedSkills: [DescribeJVSInstanceResponseBody.Data.InstalledSkills]?
@@ -18757,6 +19153,7 @@ public class DescribeJVSInstanceResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.agentVersion?.validate()
+            try self.displayConfig?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -18773,6 +19170,9 @@ public class DescribeJVSInstanceResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["CreditConfig"] = tmp
+            }
+            if self.displayConfig != nil {
+                map["DisplayConfig"] = self.displayConfig?.toMap()
             }
             if self.expireTime != nil {
                 map["ExpireTime"] = self.expireTime!
@@ -18831,6 +19231,11 @@ public class DescribeJVSInstanceResponseBody : Tea.TeaModel {
                     }
                 }
                 self.creditConfig = tmp
+            }
+            if let value = dict["DisplayConfig"] as? [String: Any?] {
+                var model = DescribeJVSInstanceResponseBody.Data.DisplayConfig()
+                model.fromMap(value)
+                self.displayConfig = model
             }
             if let value = dict["ExpireTime"] as? String {
                 self.expireTime = value
@@ -29567,11 +29972,193 @@ public class ModifyJVSInstanceRequest : Tea.TeaModel {
             }
         }
     }
+    public class DisplayConfig : Tea.TeaModel {
+        public var dpi: Int32?
+
+        public var resolutionHeight: Int32?
+
+        public var resolutionWidth: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dpi != nil {
+                map["Dpi"] = self.dpi!
+            }
+            if self.resolutionHeight != nil {
+                map["ResolutionHeight"] = self.resolutionHeight!
+            }
+            if self.resolutionWidth != nil {
+                map["ResolutionWidth"] = self.resolutionWidth!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Dpi"] as? Int32 {
+                self.dpi = value
+            }
+            if let value = dict["ResolutionHeight"] as? Int32 {
+                self.resolutionHeight = value
+            }
+            if let value = dict["ResolutionWidth"] as? Int32 {
+                self.resolutionWidth = value
+            }
+        }
+    }
     public var agentVersion: String?
 
     public var applyToAll: Bool?
 
     public var creditConfig: [ModifyJVSInstanceRequest.CreditConfig]?
+
+    public var displayConfig: ModifyJVSInstanceRequest.DisplayConfig?
+
+    public var imageId: String?
+
+    public var instanceIds: [String]?
+
+    public var instanceName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.displayConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentVersion != nil {
+            map["AgentVersion"] = self.agentVersion!
+        }
+        if self.applyToAll != nil {
+            map["ApplyToAll"] = self.applyToAll!
+        }
+        if self.creditConfig != nil {
+            var tmp : [Any] = []
+            for k in self.creditConfig! {
+                tmp.append(k.toMap())
+            }
+            map["CreditConfig"] = tmp
+        }
+        if self.displayConfig != nil {
+            map["DisplayConfig"] = self.displayConfig?.toMap()
+        }
+        if self.imageId != nil {
+            map["ImageId"] = self.imageId!
+        }
+        if self.instanceIds != nil {
+            map["InstanceIds"] = self.instanceIds!
+        }
+        if self.instanceName != nil {
+            map["InstanceName"] = self.instanceName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AgentVersion"] as? String {
+            self.agentVersion = value
+        }
+        if let value = dict["ApplyToAll"] as? Bool {
+            self.applyToAll = value
+        }
+        if let value = dict["CreditConfig"] as? [Any?] {
+            var tmp : [ModifyJVSInstanceRequest.CreditConfig] = []
+            for v in value {
+                if v != nil {
+                    var model = ModifyJVSInstanceRequest.CreditConfig()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.creditConfig = tmp
+        }
+        if let value = dict["DisplayConfig"] as? [String: Any?] {
+            var model = ModifyJVSInstanceRequest.DisplayConfig()
+            model.fromMap(value)
+            self.displayConfig = model
+        }
+        if let value = dict["ImageId"] as? String {
+            self.imageId = value
+        }
+        if let value = dict["InstanceIds"] as? [String] {
+            self.instanceIds = value
+        }
+        if let value = dict["InstanceName"] as? String {
+            self.instanceName = value
+        }
+    }
+}
+
+public class ModifyJVSInstanceShrinkRequest : Tea.TeaModel {
+    public class CreditConfig : Tea.TeaModel {
+        public var creditLimit: Int64?
+
+        public var limitPeriod: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.creditLimit != nil {
+                map["CreditLimit"] = self.creditLimit!
+            }
+            if self.limitPeriod != nil {
+                map["LimitPeriod"] = self.limitPeriod!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CreditLimit"] as? Int64 {
+                self.creditLimit = value
+            }
+            if let value = dict["LimitPeriod"] as? String {
+                self.limitPeriod = value
+            }
+        }
+    }
+    public var agentVersion: String?
+
+    public var applyToAll: Bool?
+
+    public var creditConfig: [ModifyJVSInstanceShrinkRequest.CreditConfig]?
+
+    public var displayConfigShrink: String?
 
     public var imageId: String?
 
@@ -29606,6 +30193,9 @@ public class ModifyJVSInstanceRequest : Tea.TeaModel {
             }
             map["CreditConfig"] = tmp
         }
+        if self.displayConfigShrink != nil {
+            map["DisplayConfig"] = self.displayConfigShrink!
+        }
         if self.imageId != nil {
             map["ImageId"] = self.imageId!
         }
@@ -29627,10 +30217,10 @@ public class ModifyJVSInstanceRequest : Tea.TeaModel {
             self.applyToAll = value
         }
         if let value = dict["CreditConfig"] as? [Any?] {
-            var tmp : [ModifyJVSInstanceRequest.CreditConfig] = []
+            var tmp : [ModifyJVSInstanceShrinkRequest.CreditConfig] = []
             for v in value {
                 if v != nil {
-                    var model = ModifyJVSInstanceRequest.CreditConfig()
+                    var model = ModifyJVSInstanceShrinkRequest.CreditConfig()
                     if v != nil {
                         model.fromMap(v as? [String: Any?])
                     }
@@ -29638,6 +30228,9 @@ public class ModifyJVSInstanceRequest : Tea.TeaModel {
                 }
             }
             self.creditConfig = tmp
+        }
+        if let value = dict["DisplayConfig"] as? String {
+            self.displayConfigShrink = value
         }
         if let value = dict["ImageId"] as? String {
             self.imageId = value
