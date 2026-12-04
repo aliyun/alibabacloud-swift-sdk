@@ -276,6 +276,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.schema)) {
             body["schema"] = request.schema ?? [:];
         }
+        if (!TeaUtils.Client.isUnset(request.ttlDays)) {
+            body["ttlDays"] = request.ttlDays!;
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
             "query": AlibabaCloudOpenApiUtil.Client.query(query),
@@ -3027,6 +3030,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.schema)) {
             body["schema"] = request.schema ?? [:];
+        }
+        if (!TeaUtils.Client.isUnset(request.ttlDays)) {
+            body["ttlDays"] = request.ttlDays!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],

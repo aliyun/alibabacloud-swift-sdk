@@ -3759,6 +3759,8 @@ public class CreateDatasetRequest : Tea.TeaModel {
 
     public var schema: [String: IndexKey]?
 
+    public var ttlDays: Int32?
+
     public var clientToken: String?
 
     public override init() {
@@ -3788,6 +3790,9 @@ public class CreateDatasetRequest : Tea.TeaModel {
             }
             map["schema"] = tmp
         }
+        if self.ttlDays != nil {
+            map["ttlDays"] = self.ttlDays!
+        }
         if self.clientToken != nil {
             map["clientToken"] = self.clientToken!
         }
@@ -3812,6 +3817,9 @@ public class CreateDatasetRequest : Tea.TeaModel {
                 }
             }
             self.schema = tmp
+        }
+        if let value = dict["ttlDays"] as? Int32 {
+            self.ttlDays = value
         }
         if let value = dict["clientToken"] as? String {
             self.clientToken = value
@@ -11222,6 +11230,8 @@ public class GetDatasetResponseBody : Tea.TeaModel {
 
     public var schema: [String: IndexKey]?
 
+    public var ttlDays: Int32?
+
     public var updateTime: String?
 
     public override init() {
@@ -11269,6 +11279,9 @@ public class GetDatasetResponseBody : Tea.TeaModel {
             }
             map["schema"] = tmp
         }
+        if self.ttlDays != nil {
+            map["ttlDays"] = self.ttlDays!
+        }
         if self.updateTime != nil {
             map["updateTime"] = self.updateTime!
         }
@@ -11311,6 +11324,9 @@ public class GetDatasetResponseBody : Tea.TeaModel {
                 }
             }
             self.schema = tmp
+        }
+        if let value = dict["ttlDays"] as? Int32 {
+            self.ttlDays = value
         }
         if let value = dict["updateTime"] as? String {
             self.updateTime = value
@@ -17368,6 +17384,8 @@ public class ListDatasetsResponseBody : Tea.TeaModel {
 
         public var regionId: String?
 
+        public var ttlDays: Int32?
+
         public var updateTime: String?
 
         public override init() {
@@ -17405,6 +17423,9 @@ public class ListDatasetsResponseBody : Tea.TeaModel {
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
+            if self.ttlDays != nil {
+                map["ttlDays"] = self.ttlDays!
+            }
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
@@ -17433,6 +17454,9 @@ public class ListDatasetsResponseBody : Tea.TeaModel {
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["ttlDays"] as? Int32 {
+                self.ttlDays = value
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
@@ -25362,6 +25386,8 @@ public class UpdateDatasetRequest : Tea.TeaModel {
 
     public var schema: [String: IndexKey]?
 
+    public var ttlDays: Int32?
+
     public var clientToken: String?
 
     public override init() {
@@ -25394,6 +25420,9 @@ public class UpdateDatasetRequest : Tea.TeaModel {
                 tmp[k] = v.toMap()
             }
             map["schema"] = tmp
+        }
+        if self.ttlDays != nil {
+            map["ttlDays"] = self.ttlDays!
         }
         if self.clientToken != nil {
             map["clientToken"] = self.clientToken!
@@ -25429,6 +25458,9 @@ public class UpdateDatasetRequest : Tea.TeaModel {
                 }
             }
             self.schema = tmp
+        }
+        if let value = dict["ttlDays"] as? Int32 {
+            self.ttlDays = value
         }
         if let value = dict["clientToken"] as? String {
             self.clientToken = value
