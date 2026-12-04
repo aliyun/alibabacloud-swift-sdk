@@ -28474,6 +28474,12 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -28490,6 +28496,15 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -28498,6 +28513,15 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -29186,6 +29210,12 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
                 }
             }
             public class Target : Tea.TeaModel {
+                public var licenseKey: String?
+
+                public var regionId: String?
+
+                public var userId: String?
+
                 public var workspace: String?
 
                 public override init() {
@@ -29202,6 +29232,15 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.licenseKey != nil {
+                        map["licenseKey"] = self.licenseKey!
+                    }
+                    if self.regionId != nil {
+                        map["regionId"] = self.regionId!
+                    }
+                    if self.userId != nil {
+                        map["userId"] = self.userId!
+                    }
                     if self.workspace != nil {
                         map["workspace"] = self.workspace!
                     }
@@ -29210,6 +29249,15 @@ public class CreateDataPipelineRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["licenseKey"] as? String {
+                        self.licenseKey = value
+                    }
+                    if let value = dict["regionId"] as? String {
+                        self.regionId = value
+                    }
+                    if let value = dict["userId"] as? String {
+                        self.userId = value
+                    }
                     if let value = dict["workspace"] as? String {
                         self.workspace = value
                     }
@@ -30163,6 +30211,12 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
                         }
                     }
                     public class Target : Tea.TeaModel {
+                        public var licenseKey: String?
+
+                        public var regionId: String?
+
+                        public var userId: String?
+
                         public var workspace: String?
 
                         public override init() {
@@ -30179,6 +30233,15 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func toMap() -> [String : Any] {
                             var map = super.toMap()
+                            if self.licenseKey != nil {
+                                map["licenseKey"] = self.licenseKey!
+                            }
+                            if self.regionId != nil {
+                                map["regionId"] = self.regionId!
+                            }
+                            if self.userId != nil {
+                                map["userId"] = self.userId!
+                            }
                             if self.workspace != nil {
                                 map["workspace"] = self.workspace!
                             }
@@ -30187,6 +30250,15 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func fromMap(_ dict: [String: Any?]?) -> Void {
                             guard let dict else { return }
+                            if let value = dict["licenseKey"] as? String {
+                                self.licenseKey = value
+                            }
+                            if let value = dict["regionId"] as? String {
+                                self.regionId = value
+                            }
+                            if let value = dict["userId"] as? String {
+                                self.userId = value
+                            }
                             if let value = dict["workspace"] as? String {
                                 self.workspace = value
                             }
@@ -30875,6 +30947,12 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -30891,6 +30969,15 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -30899,6 +30986,15 @@ public class CreateDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -46888,6 +46984,12 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
                         }
                     }
                     public class Target : Tea.TeaModel {
+                        public var licenseKey: String?
+
+                        public var regionId: String?
+
+                        public var userId: String?
+
                         public var workspace: String?
 
                         public override init() {
@@ -46904,6 +47006,15 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func toMap() -> [String : Any] {
                             var map = super.toMap()
+                            if self.licenseKey != nil {
+                                map["licenseKey"] = self.licenseKey!
+                            }
+                            if self.regionId != nil {
+                                map["regionId"] = self.regionId!
+                            }
+                            if self.userId != nil {
+                                map["userId"] = self.userId!
+                            }
                             if self.workspace != nil {
                                 map["workspace"] = self.workspace!
                             }
@@ -46912,6 +47023,15 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func fromMap(_ dict: [String: Any?]?) -> Void {
                             guard let dict else { return }
+                            if let value = dict["licenseKey"] as? String {
+                                self.licenseKey = value
+                            }
+                            if let value = dict["regionId"] as? String {
+                                self.regionId = value
+                            }
+                            if let value = dict["userId"] as? String {
+                                self.userId = value
+                            }
                             if let value = dict["workspace"] as? String {
                                 self.workspace = value
                             }
@@ -47600,6 +47720,12 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -47616,6 +47742,15 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -47624,6 +47759,15 @@ public class GetDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -63496,6 +63640,12 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
                         }
                     }
                     public class Target : Tea.TeaModel {
+                        public var licenseKey: String?
+
+                        public var regionId: String?
+
+                        public var userId: String?
+
                         public var workspace: String?
 
                         public override init() {
@@ -63512,6 +63662,15 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
 
                         public override func toMap() -> [String : Any] {
                             var map = super.toMap()
+                            if self.licenseKey != nil {
+                                map["licenseKey"] = self.licenseKey!
+                            }
+                            if self.regionId != nil {
+                                map["regionId"] = self.regionId!
+                            }
+                            if self.userId != nil {
+                                map["userId"] = self.userId!
+                            }
                             if self.workspace != nil {
                                 map["workspace"] = self.workspace!
                             }
@@ -63520,6 +63679,15 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
 
                         public override func fromMap(_ dict: [String: Any?]?) -> Void {
                             guard let dict else { return }
+                            if let value = dict["licenseKey"] as? String {
+                                self.licenseKey = value
+                            }
+                            if let value = dict["regionId"] as? String {
+                                self.regionId = value
+                            }
+                            if let value = dict["userId"] as? String {
+                                self.userId = value
+                            }
                             if let value = dict["workspace"] as? String {
                                 self.workspace = value
                             }
@@ -64208,6 +64376,12 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -64224,6 +64398,15 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -64232,6 +64415,15 @@ public class ListDataPipelinesResponseBody : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -76023,6 +76215,12 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -76039,6 +76237,15 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -76047,6 +76254,15 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -76735,6 +76951,12 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
                 }
             }
             public class Target : Tea.TeaModel {
+                public var licenseKey: String?
+
+                public var regionId: String?
+
+                public var userId: String?
+
                 public var workspace: String?
 
                 public override init() {
@@ -76751,6 +76973,15 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.licenseKey != nil {
+                        map["licenseKey"] = self.licenseKey!
+                    }
+                    if self.regionId != nil {
+                        map["regionId"] = self.regionId!
+                    }
+                    if self.userId != nil {
+                        map["userId"] = self.userId!
+                    }
                     if self.workspace != nil {
                         map["workspace"] = self.workspace!
                     }
@@ -76759,6 +76990,15 @@ public class PreviewDataPipelineRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["licenseKey"] as? String {
+                        self.licenseKey = value
+                    }
+                    if let value = dict["regionId"] as? String {
+                        self.regionId = value
+                    }
+                    if let value = dict["userId"] as? String {
+                        self.userId = value
+                    }
                     if let value = dict["workspace"] as? String {
                         self.workspace = value
                     }
@@ -82470,6 +82710,12 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -82486,6 +82732,15 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -82494,6 +82749,15 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
@@ -83182,6 +83446,12 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
                 }
             }
             public class Target : Tea.TeaModel {
+                public var licenseKey: String?
+
+                public var regionId: String?
+
+                public var userId: String?
+
                 public var workspace: String?
 
                 public override init() {
@@ -83198,6 +83468,15 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.licenseKey != nil {
+                        map["licenseKey"] = self.licenseKey!
+                    }
+                    if self.regionId != nil {
+                        map["regionId"] = self.regionId!
+                    }
+                    if self.userId != nil {
+                        map["userId"] = self.userId!
+                    }
                     if self.workspace != nil {
                         map["workspace"] = self.workspace!
                     }
@@ -83206,6 +83485,15 @@ public class UpdateDataPipelineRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["licenseKey"] as? String {
+                        self.licenseKey = value
+                    }
+                    if let value = dict["regionId"] as? String {
+                        self.regionId = value
+                    }
+                    if let value = dict["userId"] as? String {
+                        self.userId = value
+                    }
                     if let value = dict["workspace"] as? String {
                         self.workspace = value
                     }
@@ -84159,6 +84447,12 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
                         }
                     }
                     public class Target : Tea.TeaModel {
+                        public var licenseKey: String?
+
+                        public var regionId: String?
+
+                        public var userId: String?
+
                         public var workspace: String?
 
                         public override init() {
@@ -84175,6 +84469,15 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func toMap() -> [String : Any] {
                             var map = super.toMap()
+                            if self.licenseKey != nil {
+                                map["licenseKey"] = self.licenseKey!
+                            }
+                            if self.regionId != nil {
+                                map["regionId"] = self.regionId!
+                            }
+                            if self.userId != nil {
+                                map["userId"] = self.userId!
+                            }
                             if self.workspace != nil {
                                 map["workspace"] = self.workspace!
                             }
@@ -84183,6 +84486,15 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
 
                         public override func fromMap(_ dict: [String: Any?]?) -> Void {
                             guard let dict else { return }
+                            if let value = dict["licenseKey"] as? String {
+                                self.licenseKey = value
+                            }
+                            if let value = dict["regionId"] as? String {
+                                self.regionId = value
+                            }
+                            if let value = dict["userId"] as? String {
+                                self.userId = value
+                            }
                             if let value = dict["workspace"] as? String {
                                 self.workspace = value
                             }
@@ -84871,6 +85183,12 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
                     }
                 }
                 public class Target : Tea.TeaModel {
+                    public var licenseKey: String?
+
+                    public var regionId: String?
+
+                    public var userId: String?
+
                     public var workspace: String?
 
                     public override init() {
@@ -84887,6 +85205,15 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.licenseKey != nil {
+                            map["licenseKey"] = self.licenseKey!
+                        }
+                        if self.regionId != nil {
+                            map["regionId"] = self.regionId!
+                        }
+                        if self.userId != nil {
+                            map["userId"] = self.userId!
+                        }
                         if self.workspace != nil {
                             map["workspace"] = self.workspace!
                         }
@@ -84895,6 +85222,15 @@ public class UpdateDataPipelineResponseBody : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["licenseKey"] as? String {
+                            self.licenseKey = value
+                        }
+                        if let value = dict["regionId"] as? String {
+                            self.regionId = value
+                        }
+                        if let value = dict["userId"] as? String {
+                            self.userId = value
+                        }
                         if let value = dict["workspace"] as? String {
                             self.workspace = value
                         }
