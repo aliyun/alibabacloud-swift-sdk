@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import DarabonbaXML
 import AlibabaCloudCredentials
 import TeaFileForm
@@ -1000,6 +1001,8 @@ public class ChangeDomainDkimRecordResponse : Tea.TeaModel {
 public class CheckDisposableRequest : Tea.TeaModel {
     public var email: String?
 
+    public var timeout: Int64?
+
     public override init() {
         super.init()
     }
@@ -1017,6 +1020,9 @@ public class CheckDisposableRequest : Tea.TeaModel {
         if self.email != nil {
             map["Email"] = self.email!
         }
+        if self.timeout != nil {
+            map["Timeout"] = self.timeout!
+        }
         return map
     }
 
@@ -1024,6 +1030,9 @@ public class CheckDisposableRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Email"] as? String {
             self.email = value
+        }
+        if let value = dict["Timeout"] as? Int64 {
+            self.timeout = value
         }
     }
 }
