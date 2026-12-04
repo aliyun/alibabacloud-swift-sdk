@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -799,6 +800,386 @@ public class GetParseProgressResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetParseProgressResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListGlobalDesktopRuleRelRequest : Tea.TeaModel {
+    public var bizRegionId: String?
+
+    public var bound: Bool?
+
+    public var businessChannel: String?
+
+    public var desktopId: String?
+
+    public var desktopName: String?
+
+    public var desktopStatus: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var ruleId: String?
+
+    public var ruleType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizRegionId != nil {
+            map["BizRegionId"] = self.bizRegionId!
+        }
+        if self.bound != nil {
+            map["Bound"] = self.bound!
+        }
+        if self.businessChannel != nil {
+            map["BusinessChannel"] = self.businessChannel!
+        }
+        if self.desktopId != nil {
+            map["DesktopId"] = self.desktopId!
+        }
+        if self.desktopName != nil {
+            map["DesktopName"] = self.desktopName!
+        }
+        if self.desktopStatus != nil {
+            map["DesktopStatus"] = self.desktopStatus!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.ruleId != nil {
+            map["RuleId"] = self.ruleId!
+        }
+        if self.ruleType != nil {
+            map["RuleType"] = self.ruleType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizRegionId"] as? String {
+            self.bizRegionId = value
+        }
+        if let value = dict["Bound"] as? Bool {
+            self.bound = value
+        }
+        if let value = dict["BusinessChannel"] as? String {
+            self.businessChannel = value
+        }
+        if let value = dict["DesktopId"] as? String {
+            self.desktopId = value
+        }
+        if let value = dict["DesktopName"] as? String {
+            self.desktopName = value
+        }
+        if let value = dict["DesktopStatus"] as? String {
+            self.desktopStatus = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RuleId"] as? String {
+            self.ruleId = value
+        }
+        if let value = dict["RuleType"] as? String {
+            self.ruleType = value
+        }
+    }
+}
+
+public class ListGlobalDesktopRuleRelResponseBody : Tea.TeaModel {
+    public class Desktops : Tea.TeaModel {
+        public var bindStatus: String?
+
+        public var canOperate: Bool?
+
+        public var cpu: Int32?
+
+        public var desktopId: String?
+
+        public var desktopName: String?
+
+        public var desktopStatus: String?
+
+        public var gpuMemory: Int32?
+
+        public var memory: Int32?
+
+        public var osType: String?
+
+        public var regionId: String?
+
+        public var resourceGroupId: String?
+
+        public var resourceGroupName: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.bindStatus != nil {
+                map["BindStatus"] = self.bindStatus!
+            }
+            if self.canOperate != nil {
+                map["CanOperate"] = self.canOperate!
+            }
+            if self.cpu != nil {
+                map["Cpu"] = self.cpu!
+            }
+            if self.desktopId != nil {
+                map["DesktopId"] = self.desktopId!
+            }
+            if self.desktopName != nil {
+                map["DesktopName"] = self.desktopName!
+            }
+            if self.desktopStatus != nil {
+                map["DesktopStatus"] = self.desktopStatus!
+            }
+            if self.gpuMemory != nil {
+                map["GpuMemory"] = self.gpuMemory!
+            }
+            if self.memory != nil {
+                map["Memory"] = self.memory!
+            }
+            if self.osType != nil {
+                map["OsType"] = self.osType!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.resourceGroupId != nil {
+                map["ResourceGroupId"] = self.resourceGroupId!
+            }
+            if self.resourceGroupName != nil {
+                map["ResourceGroupName"] = self.resourceGroupName!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BindStatus"] as? String {
+                self.bindStatus = value
+            }
+            if let value = dict["CanOperate"] as? Bool {
+                self.canOperate = value
+            }
+            if let value = dict["Cpu"] as? Int32 {
+                self.cpu = value
+            }
+            if let value = dict["DesktopId"] as? String {
+                self.desktopId = value
+            }
+            if let value = dict["DesktopName"] as? String {
+                self.desktopName = value
+            }
+            if let value = dict["DesktopStatus"] as? String {
+                self.desktopStatus = value
+            }
+            if let value = dict["GpuMemory"] as? Int32 {
+                self.gpuMemory = value
+            }
+            if let value = dict["Memory"] as? Int32 {
+                self.memory = value
+            }
+            if let value = dict["OsType"] as? String {
+                self.osType = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["ResourceGroupId"] as? String {
+                self.resourceGroupId = value
+            }
+            if let value = dict["ResourceGroupName"] as? String {
+                self.resourceGroupName = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var desktops: [ListGlobalDesktopRuleRelResponseBody.Desktops]?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public var totalCount: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.desktops != nil {
+            var tmp : [Any] = []
+            for k in self.desktops! {
+                tmp.append(k.toMap())
+            }
+            map["Desktops"] = tmp
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Desktops"] as? [Any?] {
+            var tmp : [ListGlobalDesktopRuleRelResponseBody.Desktops] = []
+            for v in value {
+                if v != nil {
+                    var model = ListGlobalDesktopRuleRelResponseBody.Desktops()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.desktops = tmp
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["TotalCount"] as? Int64 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListGlobalDesktopRuleRelResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListGlobalDesktopRuleRelResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListGlobalDesktopRuleRelResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -1640,6 +2021,8 @@ public class ListSkillsResponse : Tea.TeaModel {
 public class ListTenantAppRequest : Tea.TeaModel {
     public var keyName: String?
 
+    public var osType: String?
+
     public var pageNumber: Int32?
 
     public var pageSize: Int32?
@@ -1663,6 +2046,9 @@ public class ListTenantAppRequest : Tea.TeaModel {
         if self.keyName != nil {
             map["KeyName"] = self.keyName!
         }
+        if self.osType != nil {
+            map["OsType"] = self.osType!
+        }
         if self.pageNumber != nil {
             map["PageNumber"] = self.pageNumber!
         }
@@ -1679,6 +2065,9 @@ public class ListTenantAppRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["KeyName"] as? String {
             self.keyName = value
+        }
+        if let value = dict["OsType"] as? String {
+            self.osType = value
         }
         if let value = dict["PageNumber"] as? Int32 {
             self.pageNumber = value
@@ -1779,6 +2168,8 @@ public class ListTenantAppResponseBody : Tea.TeaModel {
         public var originAppType: String?
 
         public var originalPrice: Double?
+
+        public var osDistributions: [String]?
 
         public var osType: String?
 
@@ -1978,6 +2369,9 @@ public class ListTenantAppResponseBody : Tea.TeaModel {
             }
             if self.originalPrice != nil {
                 map["OriginalPrice"] = self.originalPrice!
+            }
+            if self.osDistributions != nil {
+                map["OsDistributions"] = self.osDistributions!
             }
             if self.osType != nil {
                 map["OsType"] = self.osType!
@@ -2196,6 +2590,9 @@ public class ListTenantAppResponseBody : Tea.TeaModel {
             }
             if let value = dict["OriginalPrice"] as? Double {
                 self.originalPrice = value
+            }
+            if let value = dict["OsDistributions"] as? [String] {
+                self.osDistributions = value
             }
             if let value = dict["OsType"] as? String {
                 self.osType = value
