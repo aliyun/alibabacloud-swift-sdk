@@ -1270,6 +1270,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.name)) {
             query["Name"] = request.name ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.sharedConcurrencyEnabled)) {
+            query["SharedConcurrencyEnabled"] = request.sharedConcurrencyEnabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sharedHybridConcurrencyEnabled)) {
+            query["SharedHybridConcurrencyEnabled"] = request.sharedHybridConcurrencyEnabled!;
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])

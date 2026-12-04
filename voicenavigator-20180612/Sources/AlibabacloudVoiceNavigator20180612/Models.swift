@@ -2160,6 +2160,8 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var maxAvailableConcurrency: Int64?
+
     public var modifyTime: Int64?
 
     public var modifyUserName: String?
@@ -2169,6 +2171,10 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
     public var nluServiceParamsJson: String?
 
     public var requestId: String?
+
+    public var sharedConcurrencyEnabled: Bool?
+
+    public var sharedHybridConcurrencyEnabled: Bool?
 
     public var status: String?
 
@@ -2205,6 +2211,9 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.maxAvailableConcurrency != nil {
+            map["MaxAvailableConcurrency"] = self.maxAvailableConcurrency!
+        }
         if self.modifyTime != nil {
             map["ModifyTime"] = self.modifyTime!
         }
@@ -2219,6 +2228,12 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.sharedConcurrencyEnabled != nil {
+            map["SharedConcurrencyEnabled"] = self.sharedConcurrencyEnabled!
+        }
+        if self.sharedHybridConcurrencyEnabled != nil {
+            map["SharedHybridConcurrencyEnabled"] = self.sharedHybridConcurrencyEnabled!
         }
         if self.status != nil {
             map["Status"] = self.status!
@@ -2249,6 +2264,9 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
+        if let value = dict["MaxAvailableConcurrency"] as? Int64 {
+            self.maxAvailableConcurrency = value
+        }
         if let value = dict["ModifyTime"] as? Int64 {
             self.modifyTime = value
         }
@@ -2263,6 +2281,12 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["SharedConcurrencyEnabled"] as? Bool {
+            self.sharedConcurrencyEnabled = value
+        }
+        if let value = dict["SharedHybridConcurrencyEnabled"] as? Bool {
+            self.sharedHybridConcurrencyEnabled = value
         }
         if let value = dict["Status"] as? String {
             self.status = value
@@ -6014,6 +6038,8 @@ public class ListInstancesResponseBody : Tea.TeaModel {
 
         public var instanceId: String?
 
+        public var maxAvailableConcurrency: Int64?
+
         public var modifyTime: Int64?
 
         public var modifyUserName: String?
@@ -6023,6 +6049,10 @@ public class ListInstancesResponseBody : Tea.TeaModel {
         public var nluServiceParamsJson: String?
 
         public var numbers: [String]?
+
+        public var sharedConcurrencyEnabled: Bool?
+
+        public var sharedHybridConcurrencyEnabled: Bool?
 
         public var status: String?
 
@@ -6059,6 +6089,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
             if self.instanceId != nil {
                 map["InstanceId"] = self.instanceId!
             }
+            if self.maxAvailableConcurrency != nil {
+                map["MaxAvailableConcurrency"] = self.maxAvailableConcurrency!
+            }
             if self.modifyTime != nil {
                 map["ModifyTime"] = self.modifyTime!
             }
@@ -6073,6 +6106,12 @@ public class ListInstancesResponseBody : Tea.TeaModel {
             }
             if self.numbers != nil {
                 map["Numbers"] = self.numbers!
+            }
+            if self.sharedConcurrencyEnabled != nil {
+                map["SharedConcurrencyEnabled"] = self.sharedConcurrencyEnabled!
+            }
+            if self.sharedHybridConcurrencyEnabled != nil {
+                map["SharedHybridConcurrencyEnabled"] = self.sharedHybridConcurrencyEnabled!
             }
             if self.status != nil {
                 map["Status"] = self.status!
@@ -6103,6 +6142,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
             if let value = dict["InstanceId"] as? String {
                 self.instanceId = value
             }
+            if let value = dict["MaxAvailableConcurrency"] as? Int64 {
+                self.maxAvailableConcurrency = value
+            }
             if let value = dict["ModifyTime"] as? Int64 {
                 self.modifyTime = value
             }
@@ -6117,6 +6159,12 @@ public class ListInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["Numbers"] as? [String] {
                 self.numbers = value
+            }
+            if let value = dict["SharedConcurrencyEnabled"] as? Bool {
+                self.sharedConcurrencyEnabled = value
+            }
+            if let value = dict["SharedHybridConcurrencyEnabled"] as? Bool {
+                self.sharedHybridConcurrencyEnabled = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
@@ -6681,6 +6729,10 @@ public class ModifyInstanceRequest : Tea.TeaModel {
 
     public var name: String?
 
+    public var sharedConcurrencyEnabled: Bool?
+
+    public var sharedHybridConcurrencyEnabled: Bool?
+
     public override init() {
         super.init()
     }
@@ -6707,6 +6759,12 @@ public class ModifyInstanceRequest : Tea.TeaModel {
         if self.name != nil {
             map["Name"] = self.name!
         }
+        if self.sharedConcurrencyEnabled != nil {
+            map["SharedConcurrencyEnabled"] = self.sharedConcurrencyEnabled!
+        }
+        if self.sharedHybridConcurrencyEnabled != nil {
+            map["SharedHybridConcurrencyEnabled"] = self.sharedHybridConcurrencyEnabled!
+        }
         return map
     }
 
@@ -6723,6 +6781,12 @@ public class ModifyInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["Name"] as? String {
             self.name = value
+        }
+        if let value = dict["SharedConcurrencyEnabled"] as? Bool {
+            self.sharedConcurrencyEnabled = value
+        }
+        if let value = dict["SharedHybridConcurrencyEnabled"] as? Bool {
+            self.sharedHybridConcurrencyEnabled = value
         }
     }
 }
