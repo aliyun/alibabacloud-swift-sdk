@@ -17,7 +17,7 @@ English | [简体中文](README-CN.md)
 To integrate `AlibabacloudQwenB2BMed20261201` into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), specify it in your `Cartfile`:
 
 ```ogdl
-github "alibabacloud-sdk-swift/qwenb2bmed-20261201" "1.0.0"
+github "alibabacloud-sdk-swift/qwenb2bmed-20261201" "1.0.1"
 ```
 
 ### Swift Package Manager
@@ -26,7 +26,7 @@ To integrate `AlibabacloudQwenB2BMed20261201` into your Xcode project using [Swi
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/alibabacloud-sdk-swift/qwenb2bmed-20261201.git", from: "1.0.0")
+    .package(url: "https://github.com/alibabacloud-sdk-swift/qwenb2bmed-20261201.git", from: "1.0.1")
 ]
 ```
 

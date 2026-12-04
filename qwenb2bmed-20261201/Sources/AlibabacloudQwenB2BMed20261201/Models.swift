@@ -94,6 +94,274 @@ public class MedicalAgentChatHeaders : Tea.TeaModel {
 }
 
 public class MedicalAgentChatRequest : Tea.TeaModel {
+    public class Communication : Tea.TeaModel {
+        public class UserInfo : Tea.TeaModel {
+            public var deviceId: String?
+
+            public var userId: String?
+
+            public var userIp: String?
+
+            public var userName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.deviceId != nil {
+                    map["deviceId"] = self.deviceId!
+                }
+                if self.userId != nil {
+                    map["userId"] = self.userId!
+                }
+                if self.userIp != nil {
+                    map["userIp"] = self.userIp!
+                }
+                if self.userName != nil {
+                    map["userName"] = self.userName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["deviceId"] as? String {
+                    self.deviceId = value
+                }
+                if let value = dict["userId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["userIp"] as? String {
+                    self.userIp = value
+                }
+                if let value = dict["userName"] as? String {
+                    self.userName = value
+                }
+            }
+        }
+        public var appId: String?
+
+        public var appScene: String?
+
+        public var historyOwner: String?
+
+        public var requestId: String?
+
+        public var sessionId: String?
+
+        public var userInfo: MedicalAgentChatRequest.Communication.UserInfo?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.userInfo?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appId != nil {
+                map["appId"] = self.appId!
+            }
+            if self.appScene != nil {
+                map["appScene"] = self.appScene!
+            }
+            if self.historyOwner != nil {
+                map["historyOwner"] = self.historyOwner!
+            }
+            if self.requestId != nil {
+                map["requestId"] = self.requestId!
+            }
+            if self.sessionId != nil {
+                map["sessionId"] = self.sessionId!
+            }
+            if self.userInfo != nil {
+                map["userInfo"] = self.userInfo?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["appId"] as? String {
+                self.appId = value
+            }
+            if let value = dict["appScene"] as? String {
+                self.appScene = value
+            }
+            if let value = dict["historyOwner"] as? String {
+                self.historyOwner = value
+            }
+            if let value = dict["requestId"] as? String {
+                self.requestId = value
+            }
+            if let value = dict["sessionId"] as? String {
+                self.sessionId = value
+            }
+            if let value = dict["userInfo"] as? [String: Any?] {
+                var model = MedicalAgentChatRequest.Communication.UserInfo()
+                model.fromMap(value)
+                self.userInfo = model
+            }
+        }
+    }
+    public class Data : Tea.TeaModel {
+        public class Messages : Tea.TeaModel {
+            public var content: Any?
+
+            public var role: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.content != nil {
+                    map["content"] = self.content!
+                }
+                if self.role != nil {
+                    map["role"] = self.role!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["content"] as? Any {
+                    self.content = value
+                }
+                if let value = dict["role"] as? String {
+                    self.role = value
+                }
+            }
+        }
+        public var messages: [MedicalAgentChatRequest.Data.Messages]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.messages != nil {
+                var tmp : [Any] = []
+                for k in self.messages! {
+                    tmp.append(k.toMap())
+                }
+                map["messages"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["messages"] as? [Any?] {
+                var tmp : [MedicalAgentChatRequest.Data.Messages] = []
+                for v in value {
+                    if v != nil {
+                        var model = MedicalAgentChatRequest.Data.Messages()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.messages = tmp
+            }
+        }
+    }
+    public class Params : Tea.TeaModel {
+        public var deepthink: String?
+
+        public var directAgent: String?
+
+        public var outputAudio: Bool?
+
+        public var responseStreaming: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.deepthink != nil {
+                map["deepthink"] = self.deepthink!
+            }
+            if self.directAgent != nil {
+                map["directAgent"] = self.directAgent!
+            }
+            if self.outputAudio != nil {
+                map["outputAudio"] = self.outputAudio!
+            }
+            if self.responseStreaming != nil {
+                map["responseStreaming"] = self.responseStreaming!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["deepthink"] as? String {
+                self.deepthink = value
+            }
+            if let value = dict["directAgent"] as? String {
+                self.directAgent = value
+            }
+            if let value = dict["outputAudio"] as? Bool {
+                self.outputAudio = value
+            }
+            if let value = dict["responseStreaming"] as? Bool {
+                self.responseStreaming = value
+            }
+        }
+    }
+    public var communication: MedicalAgentChatRequest.Communication?
+
+    public var data: MedicalAgentChatRequest.Data?
+
+    public var params: MedicalAgentChatRequest.Params?
 
     public override init() {
         super.init()
@@ -105,15 +373,42 @@ public class MedicalAgentChatRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.communication?.validate()
+        try self.data?.validate()
+        try self.params?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.communication != nil {
+            map["communication"] = self.communication?.toMap()
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.params != nil {
+            map["params"] = self.params?.toMap()
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["communication"] as? [String: Any?] {
+            var model = MedicalAgentChatRequest.Communication()
+            model.fromMap(value)
+            self.communication = model
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = MedicalAgentChatRequest.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["params"] as? [String: Any?] {
+            var model = MedicalAgentChatRequest.Params()
+            model.fromMap(value)
+            self.params = model
+        }
     }
 }
 
@@ -867,6 +1162,266 @@ public class MedicalModelInferenceHeaders : Tea.TeaModel {
 }
 
 public class MedicalModelInferenceRequest : Tea.TeaModel {
+    public class Communication : Tea.TeaModel {
+        public class UserInfo : Tea.TeaModel {
+            public var deviceId: String?
+
+            public var userId: String?
+
+            public var userIp: String?
+
+            public var userName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.deviceId != nil {
+                    map["deviceId"] = self.deviceId!
+                }
+                if self.userId != nil {
+                    map["userId"] = self.userId!
+                }
+                if self.userIp != nil {
+                    map["userIp"] = self.userIp!
+                }
+                if self.userName != nil {
+                    map["userName"] = self.userName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["deviceId"] as? String {
+                    self.deviceId = value
+                }
+                if let value = dict["userId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["userIp"] as? String {
+                    self.userIp = value
+                }
+                if let value = dict["userName"] as? String {
+                    self.userName = value
+                }
+            }
+        }
+        public var appId: String?
+
+        public var appScene: String?
+
+        public var historyOwner: String?
+
+        public var requestId: String?
+
+        public var sessionId: String?
+
+        public var userInfo: MedicalModelInferenceRequest.Communication.UserInfo?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.userInfo?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appId != nil {
+                map["appId"] = self.appId!
+            }
+            if self.appScene != nil {
+                map["appScene"] = self.appScene!
+            }
+            if self.historyOwner != nil {
+                map["historyOwner"] = self.historyOwner!
+            }
+            if self.requestId != nil {
+                map["requestId"] = self.requestId!
+            }
+            if self.sessionId != nil {
+                map["sessionId"] = self.sessionId!
+            }
+            if self.userInfo != nil {
+                map["userInfo"] = self.userInfo?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["appId"] as? String {
+                self.appId = value
+            }
+            if let value = dict["appScene"] as? String {
+                self.appScene = value
+            }
+            if let value = dict["historyOwner"] as? String {
+                self.historyOwner = value
+            }
+            if let value = dict["requestId"] as? String {
+                self.requestId = value
+            }
+            if let value = dict["sessionId"] as? String {
+                self.sessionId = value
+            }
+            if let value = dict["userInfo"] as? [String: Any?] {
+                var model = MedicalModelInferenceRequest.Communication.UserInfo()
+                model.fromMap(value)
+                self.userInfo = model
+            }
+        }
+    }
+    public class Data : Tea.TeaModel {
+        public class Messages : Tea.TeaModel {
+            public var content: Any?
+
+            public var role: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.content != nil {
+                    map["content"] = self.content!
+                }
+                if self.role != nil {
+                    map["role"] = self.role!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["content"] as? Any {
+                    self.content = value
+                }
+                if let value = dict["role"] as? String {
+                    self.role = value
+                }
+            }
+        }
+        public var messages: [MedicalModelInferenceRequest.Data.Messages]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.messages != nil {
+                var tmp : [Any] = []
+                for k in self.messages! {
+                    tmp.append(k.toMap())
+                }
+                map["messages"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["messages"] as? [Any?] {
+                var tmp : [MedicalModelInferenceRequest.Data.Messages] = []
+                for v in value {
+                    if v != nil {
+                        var model = MedicalModelInferenceRequest.Data.Messages()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.messages = tmp
+            }
+        }
+    }
+    public class Params : Tea.TeaModel {
+        public var modelName: String?
+
+        public var outputAudio: Bool?
+
+        public var responseStreaming: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.modelName != nil {
+                map["modelName"] = self.modelName!
+            }
+            if self.outputAudio != nil {
+                map["outputAudio"] = self.outputAudio!
+            }
+            if self.responseStreaming != nil {
+                map["responseStreaming"] = self.responseStreaming!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["modelName"] as? String {
+                self.modelName = value
+            }
+            if let value = dict["outputAudio"] as? Bool {
+                self.outputAudio = value
+            }
+            if let value = dict["responseStreaming"] as? Bool {
+                self.responseStreaming = value
+            }
+        }
+    }
+    public var communication: MedicalModelInferenceRequest.Communication?
+
+    public var data: MedicalModelInferenceRequest.Data?
+
+    public var params: MedicalModelInferenceRequest.Params?
 
     public override init() {
         super.init()
@@ -878,15 +1433,42 @@ public class MedicalModelInferenceRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.communication?.validate()
+        try self.data?.validate()
+        try self.params?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.communication != nil {
+            map["communication"] = self.communication?.toMap()
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.params != nil {
+            map["params"] = self.params?.toMap()
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["communication"] as? [String: Any?] {
+            var model = MedicalModelInferenceRequest.Communication()
+            model.fromMap(value)
+            self.communication = model
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = MedicalModelInferenceRequest.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["params"] as? [String: Any?] {
+            var model = MedicalModelInferenceRequest.Params()
+            model.fromMap(value)
+            self.params = model
+        }
     }
 }
 
@@ -1626,6 +2208,8 @@ public class OpenServiceHeaders : Tea.TeaModel {
 public class OpenServiceRequest : Tea.TeaModel {
     public var openBenefits: Bool?
 
+    public var tenantName: String?
+
     public override init() {
         super.init()
     }
@@ -1643,6 +2227,9 @@ public class OpenServiceRequest : Tea.TeaModel {
         if self.openBenefits != nil {
             map["openBenefits"] = self.openBenefits!
         }
+        if self.tenantName != nil {
+            map["tenantName"] = self.tenantName!
+        }
         return map
     }
 
@@ -1650,6 +2237,9 @@ public class OpenServiceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["openBenefits"] as? Bool {
             self.openBenefits = value
+        }
+        if let value = dict["tenantName"] as? String {
+            self.tenantName = value
         }
     }
 }
