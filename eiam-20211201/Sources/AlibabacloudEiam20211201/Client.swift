@@ -852,6 +852,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.applicationOwner)) {
             query["ApplicationOwner"] = request.applicationOwner!;
         }
+        if (!TeaUtils.Client.isUnset(request.applicationSceneType)) {
+            query["ApplicationSceneType"] = request.applicationSceneType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.applicationSourceType)) {
             query["ApplicationSourceType"] = request.applicationSourceType ?? "";
         }

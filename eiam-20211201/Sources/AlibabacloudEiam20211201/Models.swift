@@ -3163,6 +3163,8 @@ public class CreateApplicationRequest : Tea.TeaModel {
 
     public var applicationOwner: CreateApplicationRequest.ApplicationOwner?
 
+    public var applicationSceneType: String?
+
     public var applicationSourceType: String?
 
     public var applicationTemplateId: String?
@@ -3200,6 +3202,9 @@ public class CreateApplicationRequest : Tea.TeaModel {
         }
         if self.applicationOwner != nil {
             map["ApplicationOwner"] = self.applicationOwner?.toMap()
+        }
+        if self.applicationSceneType != nil {
+            map["ApplicationSceneType"] = self.applicationSceneType!
         }
         if self.applicationSourceType != nil {
             map["ApplicationSourceType"] = self.applicationSourceType!
@@ -3241,6 +3246,9 @@ public class CreateApplicationRequest : Tea.TeaModel {
             var model = CreateApplicationRequest.ApplicationOwner()
             model.fromMap(value)
             self.applicationOwner = model
+        }
+        if let value = dict["ApplicationSceneType"] as? String {
+            self.applicationSceneType = value
         }
         if let value = dict["ApplicationSourceType"] as? String {
             self.applicationSourceType = value
@@ -24393,6 +24401,8 @@ public class GetApplicationResponseBody : Tea.TeaModel {
 
         public var applicationOwner: GetApplicationResponseBody.Application.ApplicationOwner?
 
+        public var applicationSceneType: String?
+
         public var applicationSourceType: String?
 
         public var applicationTemplateId: String?
@@ -24469,6 +24479,9 @@ public class GetApplicationResponseBody : Tea.TeaModel {
             }
             if self.applicationOwner != nil {
                 map["ApplicationOwner"] = self.applicationOwner?.toMap()
+            }
+            if self.applicationSceneType != nil {
+                map["ApplicationSceneType"] = self.applicationSceneType!
             }
             if self.applicationSourceType != nil {
                 map["ApplicationSourceType"] = self.applicationSourceType!
@@ -24564,6 +24577,9 @@ public class GetApplicationResponseBody : Tea.TeaModel {
                 var model = GetApplicationResponseBody.Application.ApplicationOwner()
                 model.fromMap(value)
                 self.applicationOwner = model
+            }
+            if let value = dict["ApplicationSceneType"] as? String {
+                self.applicationSceneType = value
             }
             if let value = dict["ApplicationSourceType"] as? String {
                 self.applicationSourceType = value
@@ -38070,6 +38086,8 @@ public class GetInstanceLicenseResponseBody : Tea.TeaModel {
         public class InstanceLicenseDetail : Tea.TeaModel {
             public var conditionalAccessPolicyLicenseStatus: String?
 
+            public var identityGatewayLicenseStatus: String?
+
             public var m2mApplicationLicenseStatus: String?
 
             public var m2mApplicationQuota: Int64?
@@ -38106,6 +38124,9 @@ public class GetInstanceLicenseResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.conditionalAccessPolicyLicenseStatus != nil {
                     map["ConditionalAccessPolicyLicenseStatus"] = self.conditionalAccessPolicyLicenseStatus!
+                }
+                if self.identityGatewayLicenseStatus != nil {
+                    map["IdentityGatewayLicenseStatus"] = self.identityGatewayLicenseStatus!
                 }
                 if self.m2mApplicationLicenseStatus != nil {
                     map["M2mApplicationLicenseStatus"] = self.m2mApplicationLicenseStatus!
@@ -38144,6 +38165,9 @@ public class GetInstanceLicenseResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["ConditionalAccessPolicyLicenseStatus"] as? String {
                     self.conditionalAccessPolicyLicenseStatus = value
+                }
+                if let value = dict["IdentityGatewayLicenseStatus"] as? String {
+                    self.identityGatewayLicenseStatus = value
                 }
                 if let value = dict["M2mApplicationLicenseStatus"] as? String {
                     self.m2mApplicationLicenseStatus = value
@@ -47904,6 +47928,8 @@ public class ListApplicationsResponseBody : Tea.TeaModel {
 
         public var applicationName: String?
 
+        public var applicationSceneType: String?
+
         public var applicationSourceType: String?
 
         public var applicationTemplateId: String?
@@ -47961,6 +47987,9 @@ public class ListApplicationsResponseBody : Tea.TeaModel {
             }
             if self.applicationName != nil {
                 map["ApplicationName"] = self.applicationName!
+            }
+            if self.applicationSceneType != nil {
+                map["ApplicationSceneType"] = self.applicationSceneType!
             }
             if self.applicationSourceType != nil {
                 map["ApplicationSourceType"] = self.applicationSourceType!
@@ -48026,6 +48055,9 @@ public class ListApplicationsResponseBody : Tea.TeaModel {
             }
             if let value = dict["ApplicationName"] as? String {
                 self.applicationName = value
+            }
+            if let value = dict["ApplicationSceneType"] as? String {
+                self.applicationSceneType = value
             }
             if let value = dict["ApplicationSourceType"] as? String {
                 self.applicationSourceType = value
