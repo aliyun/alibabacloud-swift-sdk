@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -11805,6 +11806,8 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
 
             public var nonNormalServers: [GetListenerHealthStatusResponseBody.ListenerHealthStatus.ServerGroupInfos.NonNormalServers]?
 
+            public var serverCount: Int32?
+
             public var serverGroupId: String?
 
             public override init() {
@@ -11834,6 +11837,9 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
                     }
                     map["NonNormalServers"] = tmp
                 }
+                if self.serverCount != nil {
+                    map["ServerCount"] = self.serverCount!
+                }
                 if self.serverGroupId != nil {
                     map["ServerGroupId"] = self.serverGroupId!
                 }
@@ -11860,6 +11866,9 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
                         }
                     }
                     self.nonNormalServers = tmp
+                }
+                if let value = dict["ServerCount"] as? Int32 {
+                    self.serverCount = value
                 }
                 if let value = dict["ServerGroupId"] as? String {
                     self.serverGroupId = value
@@ -12052,6 +12061,8 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
 
             public var nonNormalServers: [GetListenerHealthStatusResponseBody.RuleHealthStatus.ServerGroupInfos.NonNormalServers]?
 
+            public var serverCount: Int64?
+
             public var serverGroupId: String?
 
             public override init() {
@@ -12081,6 +12092,9 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
                     }
                     map["NonNormalServers"] = tmp
                 }
+                if self.serverCount != nil {
+                    map["ServerCount"] = self.serverCount!
+                }
                 if self.serverGroupId != nil {
                     map["ServerGroupId"] = self.serverGroupId!
                 }
@@ -12107,6 +12121,9 @@ public class GetListenerHealthStatusResponseBody : Tea.TeaModel {
                         }
                     }
                     self.nonNormalServers = tmp
+                }
+                if let value = dict["ServerCount"] as? Int64 {
+                    self.serverCount = value
                 }
                 if let value = dict["ServerGroupId"] as? String {
                     self.serverGroupId = value
@@ -16446,6 +16463,152 @@ public class ListLoadBalancersResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ZoneMappings : Tea.TeaModel {
+            public class LoadBalancerAddresses : Tea.TeaModel {
+                public var address: String?
+
+                public var allocationId: String?
+
+                public var eipType: String?
+
+                public var intranetAddress: String?
+
+                public var intranetAddressHcStatus: String?
+
+                public var ipv6Address: String?
+
+                public var ipv6AddressHcStatus: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.address != nil {
+                        map["Address"] = self.address!
+                    }
+                    if self.allocationId != nil {
+                        map["AllocationId"] = self.allocationId!
+                    }
+                    if self.eipType != nil {
+                        map["EipType"] = self.eipType!
+                    }
+                    if self.intranetAddress != nil {
+                        map["IntranetAddress"] = self.intranetAddress!
+                    }
+                    if self.intranetAddressHcStatus != nil {
+                        map["IntranetAddressHcStatus"] = self.intranetAddressHcStatus!
+                    }
+                    if self.ipv6Address != nil {
+                        map["Ipv6Address"] = self.ipv6Address!
+                    }
+                    if self.ipv6AddressHcStatus != nil {
+                        map["Ipv6AddressHcStatus"] = self.ipv6AddressHcStatus!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Address"] as? String {
+                        self.address = value
+                    }
+                    if let value = dict["AllocationId"] as? String {
+                        self.allocationId = value
+                    }
+                    if let value = dict["EipType"] as? String {
+                        self.eipType = value
+                    }
+                    if let value = dict["IntranetAddress"] as? String {
+                        self.intranetAddress = value
+                    }
+                    if let value = dict["IntranetAddressHcStatus"] as? String {
+                        self.intranetAddressHcStatus = value
+                    }
+                    if let value = dict["Ipv6Address"] as? String {
+                        self.ipv6Address = value
+                    }
+                    if let value = dict["Ipv6AddressHcStatus"] as? String {
+                        self.ipv6AddressHcStatus = value
+                    }
+                }
+            }
+            public var loadBalancerAddresses: [ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings.LoadBalancerAddresses]?
+
+            public var status: String?
+
+            public var vSwitchId: String?
+
+            public var zoneId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.loadBalancerAddresses != nil {
+                    var tmp : [Any] = []
+                    for k in self.loadBalancerAddresses! {
+                        tmp.append(k.toMap())
+                    }
+                    map["LoadBalancerAddresses"] = tmp
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.vSwitchId != nil {
+                    map["VSwitchId"] = self.vSwitchId!
+                }
+                if self.zoneId != nil {
+                    map["ZoneId"] = self.zoneId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["LoadBalancerAddresses"] as? [Any?] {
+                    var tmp : [ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings.LoadBalancerAddresses] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings.LoadBalancerAddresses()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.loadBalancerAddresses = tmp
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["VSwitchId"] as? String {
+                    self.vSwitchId = value
+                }
+                if let value = dict["ZoneId"] as? String {
+                    self.zoneId = value
+                }
+            }
+        }
         public var accessLogConfig: ListLoadBalancersResponseBody.LoadBalancers.AccessLogConfig?
 
         public var addressAllocatedMode: String?
@@ -16487,6 +16650,8 @@ public class ListLoadBalancersResponseBody : Tea.TeaModel {
         public var tags: [ListLoadBalancersResponseBody.LoadBalancers.Tags]?
 
         public var vpcId: String?
+
+        public var zoneMappings: [ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings]?
 
         public override init() {
             super.init()
@@ -16576,6 +16741,13 @@ public class ListLoadBalancersResponseBody : Tea.TeaModel {
             }
             if self.vpcId != nil {
                 map["VpcId"] = self.vpcId!
+            }
+            if self.zoneMappings != nil {
+                var tmp : [Any] = []
+                for k in self.zoneMappings! {
+                    tmp.append(k.toMap())
+                }
+                map["ZoneMappings"] = tmp
             }
             return map
         }
@@ -16672,6 +16844,19 @@ public class ListLoadBalancersResponseBody : Tea.TeaModel {
             }
             if let value = dict["VpcId"] as? String {
                 self.vpcId = value
+            }
+            if let value = dict["ZoneMappings"] as? [Any?] {
+                var tmp : [ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListLoadBalancersResponseBody.LoadBalancers.ZoneMappings()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.zoneMappings = tmp
             }
         }
     }
@@ -23624,6 +23809,150 @@ public class UpdateAclAttributeResponse : Tea.TeaModel {
     }
 }
 
+public class UpdateAddressIpVersionRequest : Tea.TeaModel {
+    public var addressIpVersion: String?
+
+    public var clientToken: String?
+
+    public var dryRun: String?
+
+    public var loadBalancerId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.addressIpVersion != nil {
+            map["AddressIpVersion"] = self.addressIpVersion!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AddressIpVersion"] as? String {
+            self.addressIpVersion = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DryRun"] as? String {
+            self.dryRun = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+    }
+}
+
+public class UpdateAddressIpVersionResponseBody : Tea.TeaModel {
+    public var jobId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateAddressIpVersionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateAddressIpVersionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateAddressIpVersionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class UpdateHealthCheckTemplateAttributeRequest : Tea.TeaModel {
     public var clientToken: String?
 
@@ -28884,6 +29213,8 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
 
     public var ipVersionAffinityMode: String?
 
+    public var ipv6Enabled: Bool?
+
     public var scheduler: String?
 
     public var serverGroupId: String?
@@ -28937,6 +29268,9 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
         if self.ipVersionAffinityMode != nil {
             map["IpVersionAffinityMode"] = self.ipVersionAffinityMode!
         }
+        if self.ipv6Enabled != nil {
+            map["Ipv6Enabled"] = self.ipv6Enabled!
+        }
         if self.scheduler != nil {
             map["Scheduler"] = self.scheduler!
         }
@@ -28987,6 +29321,9 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["IpVersionAffinityMode"] as? String {
             self.ipVersionAffinityMode = value
+        }
+        if let value = dict["Ipv6Enabled"] as? Bool {
+            self.ipv6Enabled = value
         }
         if let value = dict["Scheduler"] as? String {
             self.scheduler = value
