@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,42 +9,10 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "VpcIpam"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
-        self._endpointMap = [
-            "us-west-1": "vpcipam.us-west-1.aliyuncs.com",
-            "us-east-1": "vpcipam.us-east-1.aliyuncs.com",
-            "me-east-1": "vpcipam.me-east-1.aliyuncs.com",
-            "me-central-1": "vpcipam.me-central-1.aliyuncs.com",
-            "eu-west-1": "vpcipam.eu-west-1.aliyuncs.com",
-            "eu-central-1": "vpcipam.eu-central-1.aliyuncs.com",
-            "cn-zhangjiakou": "vpcipam.cn-zhangjiakou.aliyuncs.com",
-            "cn-wulanchabu": "vpcipam.cn-wulanchabu.aliyuncs.com",
-            "cn-wuhan-lr": "vpcipam.cn-wuhan-lr.aliyuncs.com",
-            "cn-shenzhen-finance-1": "vpcipam.cn-shenzhen-finance-1.aliyuncs.com",
-            "cn-shenzhen": "vpcipam.cn-shenzhen.aliyuncs.com",
-            "cn-shanghai-finance-1": "vpcipam.cn-shanghai-finance-1.aliyuncs.com",
-            "cn-shanghai": "vpcipam.cn-shanghai.aliyuncs.com",
-            "cn-qingdao": "vpcipam.cn-qingdao.aliyuncs.com",
-            "cn-nanjing": "vpcipam.cn-nanjing.aliyuncs.com",
-            "cn-huhehaote": "vpcipam.cn-huhehaote.aliyuncs.com",
-            "cn-hongkong": "vpcipam.cn-hongkong.aliyuncs.com",
-            "cn-heyuan": "vpcipam.cn-heyuan.aliyuncs.com",
-            "cn-hangzhou-finance": "vpcipam.cn-hangzhou-finance.aliyuncs.com",
-            "cn-hangzhou": "vpcipam.cn-hangzhou.aliyuncs.com",
-            "cn-guangzhou": "vpcipam.cn-guangzhou.aliyuncs.com",
-            "cn-fuzhou": "vpcipam.cn-fuzhou.aliyuncs.com",
-            "cn-chengdu": "vpcipam.cn-chengdu.aliyuncs.com",
-            "cn-beijing-finance-1": "vpcipam.cn-beijing-finance-1.aliyuncs.com",
-            "cn-beijing": "vpcipam.cn-beijing.aliyuncs.com",
-            "ap-southeast-7": "vpcipam.ap-southeast-7.aliyuncs.com",
-            "ap-southeast-6": "vpcipam.ap-southeast-6.aliyuncs.com",
-            "ap-southeast-5": "vpcipam.ap-southeast-5.aliyuncs.com",
-            "ap-southeast-3": "vpcipam.ap-southeast-3.aliyuncs.com",
-            "ap-southeast-2": "vpcipam.ap-southeast-2.aliyuncs.com",
-            "ap-southeast-1": "vpcipam.ap-southeast-1.aliyuncs.com",
-            "ap-northeast-2": "vpcipam.ap-northeast-2.aliyuncs.com",
-            "ap-northeast-1": "vpcipam.ap-northeast-1.aliyuncs.com"
-        ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("vpcipam", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
     }
@@ -573,6 +542,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.tag)) {
             query["Tag"] = request.tag ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.vSwitchConflictDetection)) {
+            query["VSwitchConflictDetection"] = request.vSwitchConflictDetection!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -2119,6 +2091,64 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateIpamResourceCidrWithOptions(_ request: UpdateIpamResourceCidrRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateIpamResourceCidrResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currentIpamScopeId)) {
+            query["CurrentIpamScopeId"] = request.currentIpamScopeId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.destinationIpamScopeId)) {
+            query["DestinationIpamScopeId"] = request.destinationIpamScopeId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
+        }
+        if (!TeaUtils.Client.isUnset(request.ownerAccount)) {
+            query["OwnerAccount"] = request.ownerAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ownerId)) {
+            query["OwnerId"] = request.ownerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resource)) {
+            query["Resource"] = request.resource ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceOwnerAccount)) {
+            query["ResourceOwnerAccount"] = request.resourceOwnerAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
+            query["ResourceOwnerId"] = request.resourceOwnerId!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateIpamResourceCidr",
+            "version": "2023-02-28",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateIpamResourceCidrResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateIpamResourceCidr(_ request: UpdateIpamResourceCidrRequest) async throws -> UpdateIpamResourceCidrResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateIpamResourceCidrWithOptions(request as! UpdateIpamResourceCidrRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func updateIpamResourceDiscoveryWithOptions(_ request: UpdateIpamResourceDiscoveryRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateIpamResourceDiscoveryResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -2215,6 +2245,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.vSwitchConflictDetection)) {
+            query["VSwitchConflictDetection"] = request.vSwitchConflictDetection!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)

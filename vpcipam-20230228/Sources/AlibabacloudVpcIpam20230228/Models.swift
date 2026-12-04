@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1870,6 +1871,8 @@ public class CreateIpamScopeRequest : Tea.TeaModel {
 
     public var tag: [CreateIpamScopeRequest.Tag]?
 
+    public var vSwitchConflictDetection: Bool?
+
     public override init() {
         super.init()
     }
@@ -1927,6 +1930,9 @@ public class CreateIpamScopeRequest : Tea.TeaModel {
             }
             map["Tag"] = tmp
         }
+        if self.vSwitchConflictDetection != nil {
+            map["VSwitchConflictDetection"] = self.vSwitchConflictDetection!
+        }
         return map
     }
 
@@ -1980,6 +1986,9 @@ public class CreateIpamScopeRequest : Tea.TeaModel {
                 }
             }
             self.tag = tmp
+        }
+        if let value = dict["VSwitchConflictDetection"] as? Bool {
+            self.vSwitchConflictDetection = value
         }
     }
 }
@@ -7448,6 +7457,8 @@ public class ListIpamScopesResponseBody : Tea.TeaModel {
 
         public var tags: [ListIpamScopesResponseBody.IpamScopes.Tags]?
 
+        public var vSwitchConflictDetection: Bool?
+
         public override init() {
             super.init()
         }
@@ -7505,6 +7516,9 @@ public class ListIpamScopesResponseBody : Tea.TeaModel {
                 }
                 map["Tags"] = tmp
             }
+            if self.vSwitchConflictDetection != nil {
+                map["VSwitchConflictDetection"] = self.vSwitchConflictDetection!
+            }
             return map
         }
 
@@ -7558,6 +7572,9 @@ public class ListIpamScopesResponseBody : Tea.TeaModel {
                     }
                 }
                 self.tags = tmp
+            }
+            if let value = dict["VSwitchConflictDetection"] as? Bool {
+                self.vSwitchConflictDetection = value
             }
         }
     }
@@ -9875,6 +9892,242 @@ public class UpdateIpamPoolAllocationResponse : Tea.TeaModel {
     }
 }
 
+public class UpdateIpamResourceCidrRequest : Tea.TeaModel {
+    public class Resource : Tea.TeaModel {
+        public var resourceCidr: String?
+
+        public var resourceId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.resourceCidr != nil {
+                map["ResourceCidr"] = self.resourceCidr!
+            }
+            if self.resourceId != nil {
+                map["ResourceId"] = self.resourceId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ResourceCidr"] as? String {
+                self.resourceCidr = value
+            }
+            if let value = dict["ResourceId"] as? String {
+                self.resourceId = value
+            }
+        }
+    }
+    public var clientToken: String?
+
+    public var currentIpamScopeId: String?
+
+    public var destinationIpamScopeId: String?
+
+    public var dryRun: Bool?
+
+    public var ownerAccount: String?
+
+    public var ownerId: Int64?
+
+    public var regionId: String?
+
+    public var resource: [UpdateIpamResourceCidrRequest.Resource]?
+
+    public var resourceOwnerAccount: String?
+
+    public var resourceOwnerId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.currentIpamScopeId != nil {
+            map["CurrentIpamScopeId"] = self.currentIpamScopeId!
+        }
+        if self.destinationIpamScopeId != nil {
+            map["DestinationIpamScopeId"] = self.destinationIpamScopeId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
+        if self.ownerAccount != nil {
+            map["OwnerAccount"] = self.ownerAccount!
+        }
+        if self.ownerId != nil {
+            map["OwnerId"] = self.ownerId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resource != nil {
+            var tmp : [Any] = []
+            for k in self.resource! {
+                tmp.append(k.toMap())
+            }
+            map["Resource"] = tmp
+        }
+        if self.resourceOwnerAccount != nil {
+            map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
+        }
+        if self.resourceOwnerId != nil {
+            map["ResourceOwnerId"] = self.resourceOwnerId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["CurrentIpamScopeId"] as? String {
+            self.currentIpamScopeId = value
+        }
+        if let value = dict["DestinationIpamScopeId"] as? String {
+            self.destinationIpamScopeId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
+        if let value = dict["OwnerAccount"] as? String {
+            self.ownerAccount = value
+        }
+        if let value = dict["OwnerId"] as? Int64 {
+            self.ownerId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Resource"] as? [Any?] {
+            var tmp : [UpdateIpamResourceCidrRequest.Resource] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateIpamResourceCidrRequest.Resource()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.resource = tmp
+        }
+        if let value = dict["ResourceOwnerAccount"] as? String {
+            self.resourceOwnerAccount = value
+        }
+        if let value = dict["ResourceOwnerId"] as? Int64 {
+            self.resourceOwnerId = value
+        }
+    }
+}
+
+public class UpdateIpamResourceCidrResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateIpamResourceCidrResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateIpamResourceCidrResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateIpamResourceCidrResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class UpdateIpamResourceDiscoveryRequest : Tea.TeaModel {
     public var addOperatingRegion: [String]?
 
@@ -10096,6 +10349,8 @@ public class UpdateIpamScopeRequest : Tea.TeaModel {
 
     public var resourceOwnerId: Int64?
 
+    public var vSwitchConflictDetection: Bool?
+
     public override init() {
         super.init()
     }
@@ -10140,6 +10395,9 @@ public class UpdateIpamScopeRequest : Tea.TeaModel {
         if self.resourceOwnerId != nil {
             map["ResourceOwnerId"] = self.resourceOwnerId!
         }
+        if self.vSwitchConflictDetection != nil {
+            map["VSwitchConflictDetection"] = self.vSwitchConflictDetection!
+        }
         return map
     }
 
@@ -10174,6 +10432,9 @@ public class UpdateIpamScopeRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceOwnerId"] as? Int64 {
             self.resourceOwnerId = value
+        }
+        if let value = dict["VSwitchConflictDetection"] as? Bool {
+            self.vSwitchConflictDetection = value
         }
     }
 }
