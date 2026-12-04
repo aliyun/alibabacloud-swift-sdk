@@ -7424,6 +7424,8 @@ public class CreatePolicyGroupResponse : Tea.TeaModel {
 
 public class CreateScheduledTaskRequest : Tea.TeaModel {
     public class RunConfig : Tea.TeaModel {
+        public var agentId: String?
+
         public var extraParams: String?
 
         public var maxSteps: Int32?
@@ -7446,6 +7448,9 @@ public class CreateScheduledTaskRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.extraParams != nil {
                 map["ExtraParams"] = self.extraParams!
             }
@@ -7463,6 +7468,9 @@ public class CreateScheduledTaskRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["ExtraParams"] as? String {
                 self.extraParams = value
             }
@@ -10001,6 +10009,8 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentId: String?
+
         public var artifactCount: Int32?
 
         public var artifacts: [DescribeAgentTaskResponseBody.Tasks.Artifacts]?
@@ -10041,6 +10051,9 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.artifactCount != nil {
                 map["ArtifactCount"] = self.artifactCount!
             }
@@ -10089,6 +10102,9 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["ArtifactCount"] as? Int32 {
                 self.artifactCount = value
             }
@@ -22654,6 +22670,8 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentId: String?
+
         public var artifactCount: Int32?
 
         public var artifacts: [DescribeScheduledTaskExecutionsResponseBody.Executions.Artifacts]?
@@ -22674,9 +22692,13 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
 
         public var scheduledId: String?
 
+        public var sessionId: String?
+
         public var startedAt: String?
 
         public var status: String?
+
+        public var taskDigest: String?
 
         public var taskId: String?
 
@@ -22694,6 +22716,9 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.artifactCount != nil {
                 map["ArtifactCount"] = self.artifactCount!
             }
@@ -22728,11 +22753,17 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
             if self.scheduledId != nil {
                 map["ScheduledId"] = self.scheduledId!
             }
+            if self.sessionId != nil {
+                map["SessionId"] = self.sessionId!
+            }
             if self.startedAt != nil {
                 map["StartedAt"] = self.startedAt!
             }
             if self.status != nil {
                 map["Status"] = self.status!
+            }
+            if self.taskDigest != nil {
+                map["TaskDigest"] = self.taskDigest!
             }
             if self.taskId != nil {
                 map["TaskId"] = self.taskId!
@@ -22742,6 +22773,9 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["ArtifactCount"] as? Int32 {
                 self.artifactCount = value
             }
@@ -22782,11 +22816,17 @@ public class DescribeScheduledTaskExecutionsResponseBody : Tea.TeaModel {
             if let value = dict["ScheduledId"] as? String {
                 self.scheduledId = value
             }
+            if let value = dict["SessionId"] as? String {
+                self.sessionId = value
+            }
             if let value = dict["StartedAt"] as? String {
                 self.startedAt = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
+            }
+            if let value = dict["TaskDigest"] as? String {
+                self.taskDigest = value
             }
             if let value = dict["TaskId"] as? String {
                 self.taskId = value
@@ -23078,6 +23118,8 @@ public class DescribeScheduledTasksResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentId: String?
+
         public var cronExpression: String?
 
         public var gmtCreate: String?
@@ -23123,6 +23165,9 @@ public class DescribeScheduledTasksResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.cronExpression != nil {
                 map["CronExpression"] = self.cronExpression!
             }
@@ -23173,6 +23218,9 @@ public class DescribeScheduledTasksResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["CronExpression"] as? String {
                 self.cronExpression = value
             }
@@ -31152,6 +31200,8 @@ public class ModifyPolicyGroupResponse : Tea.TeaModel {
 
 public class ModifyScheduledTaskRequest : Tea.TeaModel {
     public class RunConfig : Tea.TeaModel {
+        public var agentId: String?
+
         public var extraParams: String?
 
         public var maxSteps: Int32?
@@ -31174,6 +31224,9 @@ public class ModifyScheduledTaskRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
             if self.extraParams != nil {
                 map["ExtraParams"] = self.extraParams!
             }
@@ -31191,6 +31244,9 @@ public class ModifyScheduledTaskRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
             if let value = dict["ExtraParams"] as? String {
                 self.extraParams = value
             }
@@ -34847,6 +34903,10 @@ public class ResumeAgentTaskResponse : Tea.TeaModel {
 
 public class RunAgentTaskRequest : Tea.TeaModel {
     public class RunConfig : Tea.TeaModel {
+        public var agentId: String?
+
+        public var modelId: String?
+
         public var skills: [String]?
 
         public override init() {
@@ -34863,6 +34923,12 @@ public class RunAgentTaskRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentId != nil {
+                map["AgentId"] = self.agentId!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
             if self.skills != nil {
                 map["Skills"] = self.skills!
             }
@@ -34871,6 +34937,12 @@ public class RunAgentTaskRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentId"] as? String {
+                self.agentId = value
+            }
+            if let value = dict["ModelId"] as? String {
+                self.modelId = value
+            }
             if let value = dict["Skills"] as? [String] {
                 self.skills = value
             }
