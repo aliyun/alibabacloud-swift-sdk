@@ -74,9 +74,6 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.title)) {
             body["title"] = request.title ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.uiEnabled)) {
-            body["uiEnabled"] = request.uiEnabled!;
-        }
         var realHeaders: [String: String] = [:]
         if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders ?? [:]
@@ -317,6 +314,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.content)) {
             body["content"] = request.content ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.modelId)) {
+            body["modelId"] = request.modelId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.resume)) {
             body["resume"] = request.resume ?? [];
         }
@@ -401,9 +401,6 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.title)) {
             body["title"] = request.title ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.uiEnabled)) {
-            body["uiEnabled"] = request.uiEnabled!;
         }
         var realHeaders: [String: String] = [:]
         if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {

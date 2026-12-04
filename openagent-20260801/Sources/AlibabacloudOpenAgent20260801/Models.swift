@@ -256,8 +256,6 @@ public class CreateSessionHeaders : Tea.TeaModel {
 public class CreateSessionRequest : Tea.TeaModel {
     public var title: String?
 
-    public var uiEnabled: Bool?
-
     public override init() {
         super.init()
     }
@@ -275,9 +273,6 @@ public class CreateSessionRequest : Tea.TeaModel {
         if self.title != nil {
             map["title"] = self.title!
         }
-        if self.uiEnabled != nil {
-            map["uiEnabled"] = self.uiEnabled!
-        }
         return map
     }
 
@@ -285,9 +280,6 @@ public class CreateSessionRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["title"] as? String {
             self.title = value
-        }
-        if let value = dict["uiEnabled"] as? Bool {
-            self.uiEnabled = value
         }
     }
 }
@@ -301,8 +293,6 @@ public class CreateSessionResponseBody : Tea.TeaModel {
         public var sessionId: String?
 
         public var status: String?
-
-        public var uiEnabled: Bool?
 
         public var updatedAt: String?
 
@@ -332,9 +322,6 @@ public class CreateSessionResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["status"] = self.status!
             }
-            if self.uiEnabled != nil {
-                map["uiEnabled"] = self.uiEnabled!
-            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
             }
@@ -354,9 +341,6 @@ public class CreateSessionResponseBody : Tea.TeaModel {
             }
             if let value = dict["status"] as? String {
                 self.status = value
-            }
-            if let value = dict["uiEnabled"] as? Bool {
-                self.uiEnabled = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -866,6 +850,8 @@ public class GetRunResponseBody : Tea.TeaModel {
                     public class ApiCalls : Tea.TeaModel {
                         public var action: String?
 
+                        public var command: String?
+
                         public var description_: String?
 
                         public override init() {
@@ -885,6 +871,9 @@ public class GetRunResponseBody : Tea.TeaModel {
                             if self.action != nil {
                                 map["action"] = self.action!
                             }
+                            if self.command != nil {
+                                map["command"] = self.command!
+                            }
                             if self.description_ != nil {
                                 map["description"] = self.description_!
                             }
@@ -895,6 +884,9 @@ public class GetRunResponseBody : Tea.TeaModel {
                             guard let dict else { return }
                             if let value = dict["action"] as? String {
                                 self.action = value
+                            }
+                            if let value = dict["command"] as? String {
+                                self.command = value
                             }
                             if let value = dict["description"] as? String {
                                 self.description_ = value
@@ -1326,6 +1318,8 @@ public class GetSessionResponseBody : Tea.TeaModel {
 
         public var lastRunStatus: String?
 
+        public var modelId: String?
+
         public var pinned: Bool?
 
         public var sessionId: String?
@@ -1333,8 +1327,6 @@ public class GetSessionResponseBody : Tea.TeaModel {
         public var status: String?
 
         public var title: String?
-
-        public var uiEnabled: Bool?
 
         public var updatedAt: String?
 
@@ -1361,6 +1353,9 @@ public class GetSessionResponseBody : Tea.TeaModel {
             if self.lastRunStatus != nil {
                 map["lastRunStatus"] = self.lastRunStatus!
             }
+            if self.modelId != nil {
+                map["modelId"] = self.modelId!
+            }
             if self.pinned != nil {
                 map["pinned"] = self.pinned!
             }
@@ -1372,9 +1367,6 @@ public class GetSessionResponseBody : Tea.TeaModel {
             }
             if self.title != nil {
                 map["title"] = self.title!
-            }
-            if self.uiEnabled != nil {
-                map["uiEnabled"] = self.uiEnabled!
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -1393,6 +1385,9 @@ public class GetSessionResponseBody : Tea.TeaModel {
             if let value = dict["lastRunStatus"] as? String {
                 self.lastRunStatus = value
             }
+            if let value = dict["modelId"] as? String {
+                self.modelId = value
+            }
             if let value = dict["pinned"] as? Bool {
                 self.pinned = value
             }
@@ -1404,9 +1399,6 @@ public class GetSessionResponseBody : Tea.TeaModel {
             }
             if let value = dict["title"] as? String {
                 self.title = value
-            }
-            if let value = dict["uiEnabled"] as? Bool {
-                self.uiEnabled = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -1561,6 +1553,117 @@ public class ListMessagesRequest : Tea.TeaModel {
 
 public class ListMessagesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ContextUsage : Tea.TeaModel {
+            public class Version : Tea.TeaModel {
+                public var observation: Int64?
+
+                public var run: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.observation != nil {
+                        map["observation"] = self.observation!
+                    }
+                    if self.run != nil {
+                        map["run"] = self.run!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["observation"] as? Int64 {
+                        self.observation = value
+                    }
+                    if let value = dict["run"] as? Int64 {
+                        self.run = value
+                    }
+                }
+            }
+            public var limit: Int64?
+
+            public var runId: String?
+
+            public var unit: String?
+
+            public var used: Int64?
+
+            public var usedPercentage: Double?
+
+            public var version: ListMessagesResponseBody.Data.ContextUsage.Version?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.version?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.limit != nil {
+                    map["limit"] = self.limit!
+                }
+                if self.runId != nil {
+                    map["runId"] = self.runId!
+                }
+                if self.unit != nil {
+                    map["unit"] = self.unit!
+                }
+                if self.used != nil {
+                    map["used"] = self.used!
+                }
+                if self.usedPercentage != nil {
+                    map["usedPercentage"] = self.usedPercentage!
+                }
+                if self.version != nil {
+                    map["version"] = self.version?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["limit"] as? Int64 {
+                    self.limit = value
+                }
+                if let value = dict["runId"] as? String {
+                    self.runId = value
+                }
+                if let value = dict["unit"] as? String {
+                    self.unit = value
+                }
+                if let value = dict["used"] as? Int64 {
+                    self.used = value
+                }
+                if let value = dict["usedPercentage"] as? Double {
+                    self.usedPercentage = value
+                }
+                if let value = dict["version"] as? [String: Any?] {
+                    var model = ListMessagesResponseBody.Data.ContextUsage.Version()
+                    model.fromMap(value)
+                    self.version = model
+                }
+            }
+        }
         public class Timeline : Tea.TeaModel {
             public class Message : Tea.TeaModel {
                 public class InterruptOutcome : Tea.TeaModel {
@@ -1568,6 +1671,8 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                         public class Data : Tea.TeaModel {
                             public class ApiCalls : Tea.TeaModel {
                                 public var action: String?
+
+                                public var command: String?
 
                                 public var description_: String?
 
@@ -1588,6 +1693,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                                     if self.action != nil {
                                         map["action"] = self.action!
                                     }
+                                    if self.command != nil {
+                                        map["command"] = self.command!
+                                    }
                                     if self.description_ != nil {
                                         map["description"] = self.description_!
                                     }
@@ -1598,6 +1706,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                                     guard let dict else { return }
                                     if let value = dict["action"] as? String {
                                         self.action = value
+                                    }
+                                    if let value = dict["command"] as? String {
+                                        self.command = value
                                     }
                                     if let value = dict["description"] as? String {
                                         self.description_ = value
@@ -2220,6 +2331,8 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var contextUsage: ListMessagesResponseBody.Data.ContextUsage?
+
         public var nextToken: String?
 
         public var sessionId: String?
@@ -2238,10 +2351,14 @@ public class ListMessagesResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.contextUsage?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.contextUsage != nil {
+                map["contextUsage"] = self.contextUsage?.toMap()
+            }
             if self.nextToken != nil {
                 map["nextToken"] = self.nextToken!
             }
@@ -2263,6 +2380,11 @@ public class ListMessagesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["contextUsage"] as? [String: Any?] {
+                var model = ListMessagesResponseBody.Data.ContextUsage()
+                model.fromMap(value)
+                self.contextUsage = model
+            }
             if let value = dict["nextToken"] as? String {
                 self.nextToken = value
             }
@@ -2434,6 +2556,8 @@ public class ListSessionsResponseBody : Tea.TeaModel {
 
             public var lastRunStatus: String?
 
+            public var modelId: String?
+
             public var pinned: Bool?
 
             public var sessionId: String?
@@ -2441,8 +2565,6 @@ public class ListSessionsResponseBody : Tea.TeaModel {
             public var status: String?
 
             public var title: String?
-
-            public var uiEnabled: Bool?
 
             public var updatedAt: String?
 
@@ -2469,6 +2591,9 @@ public class ListSessionsResponseBody : Tea.TeaModel {
                 if self.lastRunStatus != nil {
                     map["lastRunStatus"] = self.lastRunStatus!
                 }
+                if self.modelId != nil {
+                    map["modelId"] = self.modelId!
+                }
                 if self.pinned != nil {
                     map["pinned"] = self.pinned!
                 }
@@ -2480,9 +2605,6 @@ public class ListSessionsResponseBody : Tea.TeaModel {
                 }
                 if self.title != nil {
                     map["title"] = self.title!
-                }
-                if self.uiEnabled != nil {
-                    map["uiEnabled"] = self.uiEnabled!
                 }
                 if self.updatedAt != nil {
                     map["updatedAt"] = self.updatedAt!
@@ -2501,6 +2623,9 @@ public class ListSessionsResponseBody : Tea.TeaModel {
                 if let value = dict["lastRunStatus"] as? String {
                     self.lastRunStatus = value
                 }
+                if let value = dict["modelId"] as? String {
+                    self.modelId = value
+                }
                 if let value = dict["pinned"] as? Bool {
                     self.pinned = value
                 }
@@ -2512,9 +2637,6 @@ public class ListSessionsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["title"] as? String {
                     self.title = value
-                }
-                if let value = dict["uiEnabled"] as? Bool {
-                    self.uiEnabled = value
                 }
                 if let value = dict["updatedAt"] as? String {
                     self.updatedAt = value
@@ -2904,6 +3026,8 @@ public class SendMessageRequest : Tea.TeaModel {
 
     public var content: String?
 
+    public var modelId: String?
+
     public var resume: [SendMessageRequest.Resume]?
 
     public var runId: String?
@@ -2940,6 +3064,9 @@ public class SendMessageRequest : Tea.TeaModel {
         }
         if self.content != nil {
             map["content"] = self.content!
+        }
+        if self.modelId != nil {
+            map["modelId"] = self.modelId!
         }
         if self.resume != nil {
             var tmp : [Any] = []
@@ -2987,6 +3114,9 @@ public class SendMessageRequest : Tea.TeaModel {
         }
         if let value = dict["content"] as? String {
             self.content = value
+        }
+        if let value = dict["modelId"] as? String {
+            self.modelId = value
         }
         if let value = dict["resume"] as? [Any?] {
             var tmp : [SendMessageRequest.Resume] = []
@@ -3294,8 +3424,6 @@ public class UpdateSessionRequest : Tea.TeaModel {
 
     public var title: String?
 
-    public var uiEnabled: Bool?
-
     public override init() {
         super.init()
     }
@@ -3316,9 +3444,6 @@ public class UpdateSessionRequest : Tea.TeaModel {
         if self.title != nil {
             map["title"] = self.title!
         }
-        if self.uiEnabled != nil {
-            map["uiEnabled"] = self.uiEnabled!
-        }
         return map
     }
 
@@ -3329,9 +3454,6 @@ public class UpdateSessionRequest : Tea.TeaModel {
         }
         if let value = dict["title"] as? String {
             self.title = value
-        }
-        if let value = dict["uiEnabled"] as? Bool {
-            self.uiEnabled = value
         }
     }
 }
@@ -3351,8 +3473,6 @@ public class UpdateSessionResponseBody : Tea.TeaModel {
         public var status: String?
 
         public var title: String?
-
-        public var uiEnabled: Bool?
 
         public var updatedAt: String?
 
@@ -3391,9 +3511,6 @@ public class UpdateSessionResponseBody : Tea.TeaModel {
             if self.title != nil {
                 map["title"] = self.title!
             }
-            if self.uiEnabled != nil {
-                map["uiEnabled"] = self.uiEnabled!
-            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
             }
@@ -3422,9 +3539,6 @@ public class UpdateSessionResponseBody : Tea.TeaModel {
             }
             if let value = dict["title"] as? String {
                 self.title = value
-            }
-            if let value = dict["uiEnabled"] as? Bool {
-                self.uiEnabled = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
