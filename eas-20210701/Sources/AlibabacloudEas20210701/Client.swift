@@ -578,6 +578,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.selfManagedResourceOptions)) {
             body["SelfManagedResourceOptions"] = request.selfManagedResourceOptions!;
         }
+        if (!TeaUtils.Client.isUnset(request.systemDiskPerformanceLevel)) {
+            body["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.systemDiskSize)) {
             body["SystemDiskSize"] = request.systemDiskSize!;
         }
@@ -631,6 +634,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.labels)) {
             body["Labels"] = request.labels ?? [:];
+        }
+        if (!TeaUtils.Client.isUnset(request.systemDiskPerformanceLevel)) {
+            body["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.systemDiskSize)) {
             body["SystemDiskSize"] = request.systemDiskSize!;
@@ -3021,6 +3027,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.sort)) {
             query["Sort"] = request.sort ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.systemDiskPerformanceLevel)) {
+            query["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.zone)) {
             query["Zone"] = request.zone ?? "";
         }
@@ -4150,6 +4159,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.action)) {
             body["Action"] = request.action ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.newDiskPerformanceLevel)) {
+            body["NewDiskPerformanceLevel"] = request.newDiskPerformanceLevel ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.newDiskSize)) {
             body["NewDiskSize"] = request.newDiskSize ?? "";

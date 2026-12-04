@@ -1108,6 +1108,8 @@ public class ResourceInstance : Tea.TeaModel {
 
     public var instanceStatus: String?
 
+    public var instanceSystemDiskPerformanceLevel: String?
+
     public var instanceSystemDiskSize: Int32?
 
     public var instanceTenantIp: String?
@@ -1189,6 +1191,9 @@ public class ResourceInstance : Tea.TeaModel {
         }
         if self.instanceStatus != nil {
             map["InstanceStatus"] = self.instanceStatus!
+        }
+        if self.instanceSystemDiskPerformanceLevel != nil {
+            map["InstanceSystemDiskPerformanceLevel"] = self.instanceSystemDiskPerformanceLevel!
         }
         if self.instanceSystemDiskSize != nil {
             map["InstanceSystemDiskSize"] = self.instanceSystemDiskSize!
@@ -1279,6 +1284,9 @@ public class ResourceInstance : Tea.TeaModel {
         }
         if let value = dict["InstanceStatus"] as? String {
             self.instanceStatus = value
+        }
+        if let value = dict["InstanceSystemDiskPerformanceLevel"] as? String {
+            self.instanceSystemDiskPerformanceLevel = value
         }
         if let value = dict["InstanceSystemDiskSize"] as? Int32 {
             self.instanceSystemDiskSize = value
@@ -4305,6 +4313,8 @@ public class CreateResourceRequest : Tea.TeaModel {
 
     public var selfManagedResourceOptions: CreateResourceRequest.SelfManagedResourceOptions?
 
+    public var systemDiskPerformanceLevel: String?
+
     public var systemDiskSize: Int32?
 
     public var usageMode: String?
@@ -4350,6 +4360,9 @@ public class CreateResourceRequest : Tea.TeaModel {
         if self.selfManagedResourceOptions != nil {
             map["SelfManagedResourceOptions"] = self.selfManagedResourceOptions?.toMap()
         }
+        if self.systemDiskPerformanceLevel != nil {
+            map["SystemDiskPerformanceLevel"] = self.systemDiskPerformanceLevel!
+        }
         if self.systemDiskSize != nil {
             map["SystemDiskSize"] = self.systemDiskSize!
         }
@@ -4389,6 +4402,9 @@ public class CreateResourceRequest : Tea.TeaModel {
             var model = CreateResourceRequest.SelfManagedResourceOptions()
             model.fromMap(value)
             self.selfManagedResourceOptions = model
+        }
+        if let value = dict["SystemDiskPerformanceLevel"] as? String {
+            self.systemDiskPerformanceLevel = value
         }
         if let value = dict["SystemDiskSize"] as? Int32 {
             self.systemDiskSize = value
@@ -4534,6 +4550,8 @@ public class CreateResourceInstancesRequest : Tea.TeaModel {
 
     public var labels: [String: String]?
 
+    public var systemDiskPerformanceLevel: String?
+
     public var systemDiskSize: Int32?
 
     public var userData: String?
@@ -4569,6 +4587,9 @@ public class CreateResourceInstancesRequest : Tea.TeaModel {
         if self.labels != nil {
             map["Labels"] = self.labels!
         }
+        if self.systemDiskPerformanceLevel != nil {
+            map["SystemDiskPerformanceLevel"] = self.systemDiskPerformanceLevel!
+        }
         if self.systemDiskSize != nil {
             map["SystemDiskSize"] = self.systemDiskSize!
         }
@@ -4597,6 +4618,9 @@ public class CreateResourceInstancesRequest : Tea.TeaModel {
         }
         if let value = dict["Labels"] as? [String: String] {
             self.labels = value
+        }
+        if let value = dict["SystemDiskPerformanceLevel"] as? String {
+            self.systemDiskPerformanceLevel = value
         }
         if let value = dict["SystemDiskSize"] as? Int32 {
             self.systemDiskSize = value
@@ -17237,6 +17261,8 @@ public class ListResourceInstancesRequest : Tea.TeaModel {
 
     public var sort: String?
 
+    public var systemDiskPerformanceLevel: String?
+
     public var zone: String?
 
     public override init() {
@@ -17286,6 +17312,9 @@ public class ListResourceInstancesRequest : Tea.TeaModel {
         if self.sort != nil {
             map["Sort"] = self.sort!
         }
+        if self.systemDiskPerformanceLevel != nil {
+            map["SystemDiskPerformanceLevel"] = self.systemDiskPerformanceLevel!
+        }
         if self.zone != nil {
             map["Zone"] = self.zone!
         }
@@ -17327,6 +17356,9 @@ public class ListResourceInstancesRequest : Tea.TeaModel {
         if let value = dict["Sort"] as? String {
             self.sort = value
         }
+        if let value = dict["SystemDiskPerformanceLevel"] as? String {
+            self.systemDiskPerformanceLevel = value
+        }
         if let value = dict["Zone"] as? String {
             self.zone = value
         }
@@ -17355,6 +17387,8 @@ public class ListResourceInstancesShrinkRequest : Tea.TeaModel {
     public var pageSize: Int32?
 
     public var sort: String?
+
+    public var systemDiskPerformanceLevel: String?
 
     public var zone: String?
 
@@ -17405,6 +17439,9 @@ public class ListResourceInstancesShrinkRequest : Tea.TeaModel {
         if self.sort != nil {
             map["Sort"] = self.sort!
         }
+        if self.systemDiskPerformanceLevel != nil {
+            map["SystemDiskPerformanceLevel"] = self.systemDiskPerformanceLevel!
+        }
         if self.zone != nil {
             map["Zone"] = self.zone!
         }
@@ -17445,6 +17482,9 @@ public class ListResourceInstancesShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Sort"] as? String {
             self.sort = value
+        }
+        if let value = dict["SystemDiskPerformanceLevel"] as? String {
+            self.systemDiskPerformanceLevel = value
         }
         if let value = dict["Zone"] as? String {
             self.zone = value
@@ -22328,6 +22368,8 @@ public class UpdateResourceDLinkResponse : Tea.TeaModel {
 public class UpdateResourceInstanceRequest : Tea.TeaModel {
     public var action: String?
 
+    public var newDiskPerformanceLevel: String?
+
     public var newDiskSize: String?
 
     public var reason: String?
@@ -22349,6 +22391,9 @@ public class UpdateResourceInstanceRequest : Tea.TeaModel {
         if self.action != nil {
             map["Action"] = self.action!
         }
+        if self.newDiskPerformanceLevel != nil {
+            map["NewDiskPerformanceLevel"] = self.newDiskPerformanceLevel!
+        }
         if self.newDiskSize != nil {
             map["NewDiskSize"] = self.newDiskSize!
         }
@@ -22362,6 +22407,9 @@ public class UpdateResourceInstanceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Action"] as? String {
             self.action = value
+        }
+        if let value = dict["NewDiskPerformanceLevel"] as? String {
+            self.newDiskPerformanceLevel = value
         }
         if let value = dict["NewDiskSize"] as? String {
             self.newDiskSize = value
