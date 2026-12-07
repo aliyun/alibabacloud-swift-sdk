@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -3626,6 +3627,10 @@ public class OnsGroupListRequest : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
     public var tag: [OnsGroupListRequest.Tag]?
 
     public override init() {
@@ -3651,6 +3656,12 @@ public class OnsGroupListRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
         if self.tag != nil {
             var tmp : [Any] = []
             for k in self.tag! {
@@ -3671,6 +3682,12 @@ public class OnsGroupListRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
         }
         if let value = dict["Tag"] as? [Any?] {
             var tmp : [OnsGroupListRequest.Tag] = []
@@ -3914,6 +3931,8 @@ public class OnsGroupListResponseBody : Tea.TeaModel {
     }
     public var data: OnsGroupListResponseBody.Data?
 
+    public var nextToken: String?
+
     public var requestId: String?
 
     public override init() {
@@ -3934,6 +3953,9 @@ public class OnsGroupListResponseBody : Tea.TeaModel {
         if self.data != nil {
             map["Data"] = self.data?.toMap()
         }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
@@ -3946,6 +3968,9 @@ public class OnsGroupListResponseBody : Tea.TeaModel {
             var model = OnsGroupListResponseBody.Data()
             model.fromMap(value)
             self.data = model
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
@@ -7790,6 +7815,10 @@ public class OnsTopicListRequest : Tea.TeaModel {
     }
     public var instanceId: String?
 
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
     public var tag: [OnsTopicListRequest.Tag]?
 
     public var topic: String?
@@ -7811,6 +7840,12 @@ public class OnsTopicListRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
         if self.tag != nil {
             var tmp : [Any] = []
             for k in self.tag! {
@@ -7828,6 +7863,12 @@ public class OnsTopicListRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
         }
         if let value = dict["Tag"] as? [Any?] {
             var tmp : [OnsTopicListRequest.Tag] = []
@@ -8090,6 +8131,8 @@ public class OnsTopicListResponseBody : Tea.TeaModel {
     }
     public var data: OnsTopicListResponseBody.Data?
 
+    public var nextToken: String?
+
     public var requestId: String?
 
     public override init() {
@@ -8110,6 +8153,9 @@ public class OnsTopicListResponseBody : Tea.TeaModel {
         if self.data != nil {
             map["Data"] = self.data?.toMap()
         }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
@@ -8122,6 +8168,9 @@ public class OnsTopicListResponseBody : Tea.TeaModel {
             var model = OnsTopicListResponseBody.Data()
             model.fromMap(value)
             self.data = model
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
