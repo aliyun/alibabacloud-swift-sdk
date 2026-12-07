@@ -9737,7 +9737,13 @@ public class GetJobRunResponseBody : Tea.TeaModel {
 
             public var inputModality: String?
 
+            public var itemCode: String?
+
+            public var meterKind: String?
+
             public var modelName: String?
+
+            public var quantity: Int64?
 
             public var tokenRange: String?
 
@@ -9765,8 +9771,17 @@ public class GetJobRunResponseBody : Tea.TeaModel {
                 if self.inputModality != nil {
                     map["inputModality"] = self.inputModality!
                 }
+                if self.itemCode != nil {
+                    map["itemCode"] = self.itemCode!
+                }
+                if self.meterKind != nil {
+                    map["meterKind"] = self.meterKind!
+                }
                 if self.modelName != nil {
                     map["modelName"] = self.modelName!
+                }
+                if self.quantity != nil {
+                    map["quantity"] = self.quantity!
                 }
                 if self.tokenRange != nil {
                     map["tokenRange"] = self.tokenRange!
@@ -9788,8 +9803,17 @@ public class GetJobRunResponseBody : Tea.TeaModel {
                 if let value = dict["inputModality"] as? String {
                     self.inputModality = value
                 }
+                if let value = dict["itemCode"] as? String {
+                    self.itemCode = value
+                }
+                if let value = dict["meterKind"] as? String {
+                    self.meterKind = value
+                }
                 if let value = dict["modelName"] as? String {
                     self.modelName = value
+                }
+                if let value = dict["quantity"] as? Int64 {
+                    self.quantity = value
                 }
                 if let value = dict["tokenRange"] as? String {
                     self.tokenRange = value
@@ -14219,6 +14243,8 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
         public class Features : Tea.TeaModel {
             public var fineGrainedAuthz: Bool?
 
+            public var systemComponentMetering: Bool?
+
             public override init() {
                 super.init()
             }
@@ -14236,6 +14262,9 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
                 if self.fineGrainedAuthz != nil {
                     map["fineGrainedAuthz"] = self.fineGrainedAuthz!
                 }
+                if self.systemComponentMetering != nil {
+                    map["systemComponentMetering"] = self.systemComponentMetering!
+                }
                 return map
             }
 
@@ -14243,6 +14272,9 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["fineGrainedAuthz"] as? Bool {
                     self.fineGrainedAuthz = value
+                }
+                if let value = dict["systemComponentMetering"] as? Bool {
+                    self.systemComponentMetering = value
                 }
             }
         }
@@ -25301,6 +25333,254 @@ public class RefreshLivyComputeTokenResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = RefreshLivyComputeTokenResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class RemoveMemberRequest : Tea.TeaModel {
+    public var memberArn: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.memberArn != nil {
+            map["memberArn"] = self.memberArn!
+        }
+        if self.regionId != nil {
+            map["regionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["memberArn"] as? String {
+            self.memberArn = value
+        }
+        if let value = dict["regionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class RemoveMemberResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RemoveMemberResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RemoveMemberResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RemoveMemberResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class RevokeRoleFromUsersRequest : Tea.TeaModel {
+    public var roleArn: String?
+
+    public var userArns: [String]?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.roleArn != nil {
+            map["roleArn"] = self.roleArn!
+        }
+        if self.userArns != nil {
+            map["userArns"] = self.userArns!
+        }
+        if self.regionId != nil {
+            map["regionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["roleArn"] as? String {
+            self.roleArn = value
+        }
+        if let value = dict["userArns"] as? [String] {
+            self.userArns = value
+        }
+        if let value = dict["regionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class RevokeRoleFromUsersResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RevokeRoleFromUsersResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RevokeRoleFromUsersResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RevokeRoleFromUsersResponseBody()
             model.fromMap(value)
             self.body = model
         }
