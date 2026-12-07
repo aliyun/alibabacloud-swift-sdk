@@ -75323,6 +75323,8 @@ public class SendAsyncChatMessageRequest : Tea.TeaModel {
 
     public var locale: String?
 
+    public var mcpCredentialParameters: [String: String]?
+
     public var model: String?
 
     public var opsUserCode: String?
@@ -75402,6 +75404,9 @@ public class SendAsyncChatMessageRequest : Tea.TeaModel {
         }
         if self.locale != nil {
             map["locale"] = self.locale!
+        }
+        if self.mcpCredentialParameters != nil {
+            map["mcpCredentialParameters"] = self.mcpCredentialParameters!
         }
         if self.model != nil {
             map["model"] = self.model!
@@ -75501,6 +75506,9 @@ public class SendAsyncChatMessageRequest : Tea.TeaModel {
         if let value = dict["locale"] as? String {
             self.locale = value
         }
+        if let value = dict["mcpCredentialParameters"] as? [String: String] {
+            self.mcpCredentialParameters = value
+        }
         if let value = dict["model"] as? String {
             self.model = value
         }
@@ -75575,6 +75583,8 @@ public class SendAsyncChatMessageShrinkRequest : Tea.TeaModel {
 
     public var locale: String?
 
+    public var mcpCredentialParametersShrink: String?
+
     public var model: String?
 
     public var opsUserCode: String?
@@ -75645,6 +75655,9 @@ public class SendAsyncChatMessageShrinkRequest : Tea.TeaModel {
         }
         if self.locale != nil {
             map["locale"] = self.locale!
+        }
+        if self.mcpCredentialParametersShrink != nil {
+            map["mcpCredentialParameters"] = self.mcpCredentialParametersShrink!
         }
         if self.model != nil {
             map["model"] = self.model!
@@ -75719,6 +75732,9 @@ public class SendAsyncChatMessageShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["locale"] as? String {
             self.locale = value
+        }
+        if let value = dict["mcpCredentialParameters"] as? String {
+            self.mcpCredentialParametersShrink = value
         }
         if let value = dict["model"] as? String {
             self.model = value
@@ -76299,6 +76315,8 @@ public class SendChatMessageRequest : Tea.TeaModel {
 
     public var locale: String?
 
+    public var mcpCredentialParameters: [String: String]?
+
     public var model: String?
 
     public var opsUserCode: String?
@@ -76378,6 +76396,9 @@ public class SendChatMessageRequest : Tea.TeaModel {
         }
         if self.locale != nil {
             map["locale"] = self.locale!
+        }
+        if self.mcpCredentialParameters != nil {
+            map["mcpCredentialParameters"] = self.mcpCredentialParameters!
         }
         if self.model != nil {
             map["model"] = self.model!
@@ -76477,6 +76498,9 @@ public class SendChatMessageRequest : Tea.TeaModel {
         if let value = dict["locale"] as? String {
             self.locale = value
         }
+        if let value = dict["mcpCredentialParameters"] as? [String: String] {
+            self.mcpCredentialParameters = value
+        }
         if let value = dict["model"] as? String {
             self.model = value
         }
@@ -76551,6 +76575,8 @@ public class SendChatMessageShrinkRequest : Tea.TeaModel {
 
     public var locale: String?
 
+    public var mcpCredentialParametersShrink: String?
+
     public var model: String?
 
     public var opsUserCode: String?
@@ -76621,6 +76647,9 @@ public class SendChatMessageShrinkRequest : Tea.TeaModel {
         }
         if self.locale != nil {
             map["locale"] = self.locale!
+        }
+        if self.mcpCredentialParametersShrink != nil {
+            map["mcpCredentialParameters"] = self.mcpCredentialParametersShrink!
         }
         if self.model != nil {
             map["model"] = self.model!
@@ -76695,6 +76724,9 @@ public class SendChatMessageShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["locale"] as? String {
             self.locale = value
+        }
+        if let value = dict["mcpCredentialParameters"] as? String {
+            self.mcpCredentialParametersShrink = value
         }
         if let value = dict["model"] as? String {
             self.model = value
@@ -79164,6 +79196,230 @@ public class SubmitTodoResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SubmitTodoResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SubmitWorkflowNodeMessageRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var content: String?
+
+    public var instanceId: String?
+
+    public var nodeId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.content != nil {
+            map["content"] = self.content!
+        }
+        if self.instanceId != nil {
+            map["instanceId"] = self.instanceId!
+        }
+        if self.nodeId != nil {
+            map["nodeId"] = self.nodeId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["content"] as? String {
+            self.content = value
+        }
+        if let value = dict["instanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["nodeId"] as? String {
+            self.nodeId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class SubmitWorkflowNodeMessageResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var conversationId: String?
+
+    public var instanceId: String?
+
+    public var message: String?
+
+    public var nodeId: String?
+
+    public var queued: Bool?
+
+    public var requestId: String?
+
+    public var userMessageId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.conversationId != nil {
+            map["conversationId"] = self.conversationId!
+        }
+        if self.instanceId != nil {
+            map["instanceId"] = self.instanceId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.nodeId != nil {
+            map["nodeId"] = self.nodeId!
+        }
+        if self.queued != nil {
+            map["queued"] = self.queued!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.userMessageId != nil {
+            map["userMessageId"] = self.userMessageId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["conversationId"] as? String {
+            self.conversationId = value
+        }
+        if let value = dict["instanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["nodeId"] as? String {
+            self.nodeId = value
+        }
+        if let value = dict["queued"] as? Bool {
+            self.queued = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["userMessageId"] as? String {
+            self.userMessageId = value
+        }
+    }
+}
+
+public class SubmitWorkflowNodeMessageResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SubmitWorkflowNodeMessageResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SubmitWorkflowNodeMessageResponseBody()
             model.fromMap(value)
             self.body = model
         }

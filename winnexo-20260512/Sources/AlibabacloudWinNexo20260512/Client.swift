@@ -12649,6 +12649,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.files)) {
             request.filesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.files, "files", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.mcpCredentialParameters)) {
+            request.mcpCredentialParametersShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.mcpCredentialParameters, "mcpCredentialParameters", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.segments)) {
             request.segmentsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.segments, "segments", "json")
         }
@@ -12698,6 +12701,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.locale)) {
             body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mcpCredentialParametersShrink)) {
+            body["mcpCredentialParameters"] = request.mcpCredentialParametersShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.model)) {
             body["model"] = request.model ?? "";
@@ -12767,6 +12773,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.files)) {
             request.filesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.files, "files", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.mcpCredentialParameters)) {
+            request.mcpCredentialParametersShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.mcpCredentialParameters, "mcpCredentialParameters", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.segments)) {
             request.segmentsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.segments, "segments", "json")
         }
@@ -12816,6 +12825,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.locale)) {
             body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mcpCredentialParametersShrink)) {
+            body["mcpCredentialParameters"] = request.mcpCredentialParametersShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.model)) {
             body["model"] = request.model ?? "";
@@ -13246,6 +13258,62 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await submitTodoWithOptions(request as! SubmitTodoRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitWorkflowNodeMessageWithOptions(_ request: SubmitWorkflowNodeMessageRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitWorkflowNodeMessageResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.appToken)) {
+            query["appToken"] = request.appToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.opsUserCode)) {
+            query["opsUserCode"] = request.opsUserCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.opsUserId)) {
+            query["opsUserId"] = request.opsUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tenantId)) {
+            query["tenantId"] = request.tenantId ?? "";
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.collaborationGroupId)) {
+            body["collaborationGroupId"] = request.collaborationGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            body["content"] = request.content ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            body["instanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.nodeId)) {
+            body["nodeId"] = request.nodeId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SubmitWorkflowNodeMessage",
+            "version": "2026-05-12",
+            "protocol": "HTTPS",
+            "pathname": "/openapi/submitWorkflowNodeMessage",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SubmitWorkflowNodeMessageResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitWorkflowNodeMessage(_ request: SubmitWorkflowNodeMessageRequest) async throws -> SubmitWorkflowNodeMessageResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await submitWorkflowNodeMessageWithOptions(request as! SubmitWorkflowNodeMessageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
