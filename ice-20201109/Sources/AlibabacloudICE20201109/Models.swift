@@ -38716,7 +38716,11 @@ public class GetCustomizedVoiceResponseBody : Tea.TeaModel {
 
             public var gender: String?
 
+            public var modelId: String?
+
             public var scenario: String?
+
+            public var type: String?
 
             public var voiceDesc: String?
 
@@ -38744,8 +38748,14 @@ public class GetCustomizedVoiceResponseBody : Tea.TeaModel {
                 if self.gender != nil {
                     map["Gender"] = self.gender!
                 }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
                 if self.scenario != nil {
                     map["Scenario"] = self.scenario!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
                 }
                 if self.voiceDesc != nil {
                     map["VoiceDesc"] = self.voiceDesc!
@@ -38767,8 +38777,14 @@ public class GetCustomizedVoiceResponseBody : Tea.TeaModel {
                 if let value = dict["Gender"] as? String {
                     self.gender = value
                 }
+                if let value = dict["ModelId"] as? String {
+                    self.modelId = value
+                }
                 if let value = dict["Scenario"] as? String {
                     self.scenario = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
                 }
                 if let value = dict["VoiceDesc"] as? String {
                     self.voiceDesc = value
@@ -67581,6 +67597,8 @@ public class ListCustomizedVoicesResponseBody : Tea.TeaModel {
 
             public var gender: String?
 
+            public var modelId: String?
+
             public var scenario: String?
 
             public var type: String?
@@ -67611,6 +67629,9 @@ public class ListCustomizedVoicesResponseBody : Tea.TeaModel {
                 if self.gender != nil {
                     map["Gender"] = self.gender!
                 }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
                 if self.scenario != nil {
                     map["Scenario"] = self.scenario!
                 }
@@ -67636,6 +67657,9 @@ public class ListCustomizedVoicesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Gender"] as? String {
                     self.gender = value
+                }
+                if let value = dict["ModelId"] as? String {
+                    self.modelId = value
                 }
                 if let value = dict["Scenario"] as? String {
                     self.scenario = value
