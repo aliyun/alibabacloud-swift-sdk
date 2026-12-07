@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,9 +9,45 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "DAS"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "central"
         self._endpointMap = [
-            "cn-shanghai": "das.cn-shanghai.aliyuncs.com"
+            "cn-shanghai": "das.cn-shanghai.aliyuncs.com",
+            "cn-beijing": "das.cn-beijing.aliyuncs.com",
+            "cn-wulanchabu": "das.cn-wulanchabu.aliyuncs.com",
+            "cn-qingdao": "das.cn-qingdao.aliyuncs.com",
+            "cn-hongkong": "das.cn-hongkong.aliyuncs.com",
+            "cn-heyuan": "das.cn-heyuan.aliyuncs.com",
+            "cn-zhangjiakou": "das.cn-zhangjiakou.aliyuncs.com",
+            "cn-shenzhen": "das.cn-shenzhen.aliyuncs.com",
+            "ap-northeast-2": "das.ap-northeast-2.aliyuncs.com",
+            "ap-northeast-1": "das.ap-northeast-1.aliyuncs.com",
+            "cn-chengdu": "das.cn-chengdu.aliyuncs.com",
+            "cn-guangzhou": "das.cn-guangzhou.aliyuncs.com",
+            "ap-southeast-1": "das.ap-southeast-1.aliyuncs.com",
+            "ap-southeast-3": "das.ap-southeast-3.aliyuncs.com",
+            "cn-huhehaote": "das.cn-huhehaote.aliyuncs.com",
+            "ap-southeast-5": "das.ap-southeast-5.aliyuncs.com",
+            "ap-southeast-6": "das.ap-southeast-6.aliyuncs.com",
+            "ap-southeast-7": "das.ap-southeast-7.aliyuncs.com",
+            "ap-southeast-8": "das.ap-southeast-8.aliyuncs.com",
+            "cn-hangzhou": "das.cn-hangzhou.aliyuncs.com",
+            "us-east-1": "das.us-east-1.aliyuncs.com",
+            "sa-east-1": "das.sa-east-1.aliyuncs.com",
+            "eu-west-1": "das.eu-west-1.aliyuncs.com",
+            "eu-west-2": "das.eu-west-2.aliyuncs.com",
+            "us-west-1": "das.us-west-1.aliyuncs.com",
+            "eu-central-1": "das.eu-central-1.aliyuncs.com",
+            "na-south-1": "das.na-south-1.aliyuncs.com",
+            "me-east-1": "das.me-east-1.aliyuncs.com",
+            "me-central-1": "das.me-central-1.aliyuncs.com",
+            "cn-hangzhou-finance": "das.cn-hangzhou-finance.aliyuncs.com",
+            "cn-shenzhen-finance-1": "das.cn-shenzhen-finance-1.aliyuncs.com",
+            "cn-beijing-finance-1": "das.cn-beijing-finance-1.aliyuncs.com",
+            "cn-shanghai-finance-1": "das.cn-shanghai-finance-1.aliyuncs.com",
+            "cn-north-2-gov-1": "das.cn-north-2-gov-1.aliyuncs.com"
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("das", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -2027,6 +2064,55 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeTopKeysWithOptions(_ request: DescribeTopKeysRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeTopKeysResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            query["EndTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.filters)) {
+            query["Filters"] = request.filters ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNo)) {
+            query["PageNo"] = request.pageNo!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            query["StartTime"] = request.startTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.type)) {
+            query["Type"] = request.type ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeTopKeys",
+            "version": "2020-01-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeTopKeysResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeTopKeys(_ request: DescribeTopKeysRequest) async throws -> DescribeTopKeysResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeTopKeysWithOptions(request as! DescribeTopKeysRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func disableAllSqlConcurrencyControlRulesWithOptions(_ request: DisableAllSqlConcurrencyControlRulesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DisableAllSqlConcurrencyControlRulesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -3329,9 +3415,6 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.start)) {
             query["Start"] = request.start!;
-        }
-        if (!TeaUtils.Client.isUnset(request.userId)) {
-            query["UserId"] = request.userId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
