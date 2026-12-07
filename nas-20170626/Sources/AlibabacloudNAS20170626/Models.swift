@@ -1539,6 +1539,8 @@ public class CancelFilesetQuotaResponse : Tea.TeaModel {
 }
 
 public class CancelLifecycleRetrieveJobRequest : Tea.TeaModel {
+    public var fileSystemId: String?
+
     public var jobId: String?
 
     public override init() {
@@ -1555,6 +1557,9 @@ public class CancelLifecycleRetrieveJobRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.fileSystemId != nil {
+            map["FileSystemId"] = self.fileSystemId!
+        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
@@ -1563,6 +1568,9 @@ public class CancelLifecycleRetrieveJobRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["FileSystemId"] as? String {
+            self.fileSystemId = value
+        }
         if let value = dict["JobId"] as? String {
             self.jobId = value
         }
@@ -4201,6 +4209,8 @@ public class CreateFileSystemRequest : Tea.TeaModel {
 
     public var protocolType: String?
 
+    public var readCacheCapacity: Int64?
+
     public var redundancyType: String?
 
     public var redundancyVSwitchIds: [String]?
@@ -4268,6 +4278,9 @@ public class CreateFileSystemRequest : Tea.TeaModel {
         }
         if self.protocolType != nil {
             map["ProtocolType"] = self.protocolType!
+        }
+        if self.readCacheCapacity != nil {
+            map["ReadCacheCapacity"] = self.readCacheCapacity!
         }
         if self.redundancyType != nil {
             map["RedundancyType"] = self.redundancyType!
@@ -4340,6 +4353,9 @@ public class CreateFileSystemRequest : Tea.TeaModel {
         }
         if let value = dict["ProtocolType"] as? String {
             self.protocolType = value
+        }
+        if let value = dict["ReadCacheCapacity"] as? Int64 {
+            self.readCacheCapacity = value
         }
         if let value = dict["RedundancyType"] as? String {
             self.redundancyType = value
@@ -15165,6 +15181,52 @@ public class DescribeFileSystemsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class ReadCache : Tea.TeaModel {
+                public var readCacheCapacity: Int64?
+
+                public var status: String?
+
+                public var updateTime: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.readCacheCapacity != nil {
+                        map["ReadCacheCapacity"] = self.readCacheCapacity!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.updateTime != nil {
+                        map["UpdateTime"] = self.updateTime!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ReadCacheCapacity"] as? Int64 {
+                        self.readCacheCapacity = value
+                    }
+                    if let value = dict["Status"] as? String {
+                        self.status = value
+                    }
+                    if let value = dict["UpdateTime"] as? String {
+                        self.updateTime = value
+                    }
+                }
+            }
             public class RedundancyVSwitchIds : Tea.TeaModel {
                 public var redundancyVSwitchId: [String]?
 
@@ -15381,6 +15443,8 @@ public class DescribeFileSystemsResponseBody : Tea.TeaModel {
 
             public var quorumVswId: String?
 
+            public var readCache: DescribeFileSystemsResponseBody.FileSystems.FileSystem.ReadCache?
+
             public var redundancyType: String?
 
             public var redundancyVSwitchIds: DescribeFileSystemsResponseBody.FileSystems.FileSystem.RedundancyVSwitchIds?
@@ -15422,6 +15486,7 @@ public class DescribeFileSystemsResponseBody : Tea.TeaModel {
                 try self.mountTargets?.validate()
                 try self.options?.validate()
                 try self.packages?.validate()
+                try self.readCache?.validate()
                 try self.redundancyVSwitchIds?.validate()
                 try self.supportedFeatures?.validate()
                 try self.tags?.validate()
@@ -15495,6 +15560,9 @@ public class DescribeFileSystemsResponseBody : Tea.TeaModel {
                 }
                 if self.quorumVswId != nil {
                     map["QuorumVswId"] = self.quorumVswId!
+                }
+                if self.readCache != nil {
+                    map["ReadCache"] = self.readCache?.toMap()
                 }
                 if self.redundancyType != nil {
                     map["RedundancyType"] = self.redundancyType!
@@ -15615,6 +15683,11 @@ public class DescribeFileSystemsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["QuorumVswId"] as? String {
                     self.quorumVswId = value
+                }
+                if let value = dict["ReadCache"] as? [String: Any?] {
+                    var model = DescribeFileSystemsResponseBody.FileSystems.FileSystem.ReadCache()
+                    model.fromMap(value)
+                    self.readCache = model
                 }
                 if let value = dict["RedundancyType"] as? String {
                     self.redundancyType = value
@@ -19089,6 +19162,8 @@ public class DescribePriceRequest : Tea.TeaModel {
 
     public var protocolType: String?
 
+    public var readCacheCapacity: Int64?
+
     public var regionId: String?
 
     public var storageType: String?
@@ -19133,6 +19208,9 @@ public class DescribePriceRequest : Tea.TeaModel {
         if self.protocolType != nil {
             map["ProtocolType"] = self.protocolType!
         }
+        if self.readCacheCapacity != nil {
+            map["ReadCacheCapacity"] = self.readCacheCapacity!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -19170,6 +19248,9 @@ public class DescribePriceRequest : Tea.TeaModel {
         }
         if let value = dict["ProtocolType"] as? String {
             self.protocolType = value
+        }
+        if let value = dict["ReadCacheCapacity"] as? Int64 {
+            self.readCacheCapacity = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
@@ -31071,6 +31152,8 @@ public class ResetFileSystemResponse : Tea.TeaModel {
 }
 
 public class RetryLifecycleRetrieveJobRequest : Tea.TeaModel {
+    public var fileSystemId: String?
+
     public var jobId: String?
 
     public override init() {
@@ -31087,6 +31170,9 @@ public class RetryLifecycleRetrieveJobRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.fileSystemId != nil {
+            map["FileSystemId"] = self.fileSystemId!
+        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
@@ -31095,6 +31181,9 @@ public class RetryLifecycleRetrieveJobRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["FileSystemId"] as? String {
+            self.fileSystemId = value
+        }
         if let value = dict["JobId"] as? String {
             self.jobId = value
         }
@@ -32975,6 +33064,8 @@ public class UpgradeFileSystemRequest : Tea.TeaModel {
 
     public var fileSystemId: String?
 
+    public var readCacheCapacity: Int64?
+
     public override init() {
         super.init()
     }
@@ -33001,6 +33092,9 @@ public class UpgradeFileSystemRequest : Tea.TeaModel {
         if self.fileSystemId != nil {
             map["FileSystemId"] = self.fileSystemId!
         }
+        if self.readCacheCapacity != nil {
+            map["ReadCacheCapacity"] = self.readCacheCapacity!
+        }
         return map
     }
 
@@ -33017,6 +33111,9 @@ public class UpgradeFileSystemRequest : Tea.TeaModel {
         }
         if let value = dict["FileSystemId"] as? String {
             self.fileSystemId = value
+        }
+        if let value = dict["ReadCacheCapacity"] as? Int64 {
+            self.readCacheCapacity = value
         }
     }
 }

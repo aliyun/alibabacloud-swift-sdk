@@ -468,6 +468,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func cancelLifecycleRetrieveJobWithOptions(_ request: CancelLifecycleRetrieveJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CancelLifecycleRetrieveJobResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fileSystemId)) {
+            query["FileSystemId"] = request.fileSystemId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.jobId)) {
             query["JobId"] = request.jobId ?? "";
         }
@@ -1180,6 +1183,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.protocolType)) {
             query["ProtocolType"] = request.protocolType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.readCacheCapacity)) {
+            query["ReadCacheCapacity"] = request.readCacheCapacity!;
         }
         if (!TeaUtils.Client.isUnset(request.redundancyType)) {
             query["RedundancyType"] = request.redundancyType ?? "";
@@ -3339,6 +3345,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.protocolType)) {
             query["ProtocolType"] = request.protocolType ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.readCacheCapacity)) {
+            query["ReadCacheCapacity"] = request.readCacheCapacity!;
+        }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
@@ -5286,6 +5295,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func retryLifecycleRetrieveJobWithOptions(_ request: RetryLifecycleRetrieveJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RetryLifecycleRetrieveJobResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fileSystemId)) {
+            query["FileSystemId"] = request.fileSystemId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.jobId)) {
             query["JobId"] = request.jobId ?? "";
         }
@@ -5780,6 +5792,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.fileSystemId)) {
             query["FileSystemId"] = request.fileSystemId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.readCacheCapacity)) {
+            query["ReadCacheCapacity"] = request.readCacheCapacity!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
