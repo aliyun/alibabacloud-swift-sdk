@@ -543,6 +543,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createExperimentPlanWithOptions(_ agentSpace: String, _ request: CreateExperimentPlanRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateExperimentPlanResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.config)) {
+            body["config"] = request.config ?? [:];
+        }
         if (!TeaUtils.Client.isUnset(request.datasetId)) {
             body["datasetId"] = request.datasetId ?? "";
         }
@@ -3314,6 +3317,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateExperimentPlanWithOptions(_ agentSpace: String, _ planId: String, _ request: UpdateExperimentPlanRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateExperimentPlanResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.config)) {
+            body["config"] = request.config ?? [:];
+        }
         if (!TeaUtils.Client.isUnset(request.datasetId)) {
             body["datasetId"] = request.datasetId ?? "";
         }

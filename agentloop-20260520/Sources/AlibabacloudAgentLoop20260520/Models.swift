@@ -810,6 +810,8 @@ public class ExperimentConfig : Tea.TeaModel {
 }
 
 public class ExperimentPlanData : Tea.TeaModel {
+    public var config: [String: Any]?
+
     public var createdAt: Int64?
 
     public var datasetId: String?
@@ -846,6 +848,9 @@ public class ExperimentPlanData : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.config != nil {
+            map["config"] = self.config!
+        }
         if self.createdAt != nil {
             map["createdAt"] = self.createdAt!
         }
@@ -884,6 +889,9 @@ public class ExperimentPlanData : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["config"] as? [String: Any] {
+            self.config = value
+        }
         if let value = dict["createdAt"] as? Int64 {
             self.createdAt = value
         }
@@ -924,6 +932,8 @@ public class ExperimentRecord : Tea.TeaModel {
     public var completedAt: Int64?
 
     public var completedTasks: Int32?
+
+    public var config: [String: Any]?
 
     public var dataSourceType: String?
 
@@ -984,6 +994,9 @@ public class ExperimentRecord : Tea.TeaModel {
         }
         if self.completedTasks != nil {
             map["completedTasks"] = self.completedTasks!
+        }
+        if self.config != nil {
+            map["config"] = self.config!
         }
         if self.dataSourceType != nil {
             map["dataSourceType"] = self.dataSourceType!
@@ -1063,6 +1076,9 @@ public class ExperimentRecord : Tea.TeaModel {
         }
         if let value = dict["completedTasks"] as? Int32 {
             self.completedTasks = value
+        }
+        if let value = dict["config"] as? [String: Any] {
+            self.config = value
         }
         if let value = dict["dataSourceType"] as? String {
             self.dataSourceType = value
@@ -4850,6 +4866,8 @@ public class CreateEvaluatorSkillResponse : Tea.TeaModel {
 }
 
 public class CreateExperimentPlanRequest : Tea.TeaModel {
+    public var config: [String: Any]?
+
     public var datasetId: String?
 
     public var description_: String?
@@ -4884,6 +4902,9 @@ public class CreateExperimentPlanRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.config != nil {
+            map["config"] = self.config!
+        }
         if self.datasetId != nil {
             map["datasetId"] = self.datasetId!
         }
@@ -4927,6 +4948,9 @@ public class CreateExperimentPlanRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["config"] as? [String: Any] {
+            self.config = value
+        }
         if let value = dict["datasetId"] as? String {
             self.datasetId = value
         }
@@ -5858,6 +5882,8 @@ public class CreatePipelineRequest : Tea.TeaModel {
             }
         }
         public class Scheduled : Tea.TeaModel {
+            public var dataWindow: String?
+
             public var fromTime: Int64?
 
             public var interval: String?
@@ -5876,6 +5902,9 @@ public class CreatePipelineRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.dataWindow != nil {
+                    map["dataWindow"] = self.dataWindow!
+                }
                 if self.fromTime != nil {
                     map["fromTime"] = self.fromTime!
                 }
@@ -5887,6 +5916,9 @@ public class CreatePipelineRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["dataWindow"] as? String {
+                    self.dataWindow = value
+                }
                 if let value = dict["fromTime"] as? Int64 {
                     self.fromTime = value
                 }
@@ -12762,6 +12794,8 @@ public class GetExperimentPlanRequest : Tea.TeaModel {
 }
 
 public class GetExperimentPlanResponseBody : Tea.TeaModel {
+    public var config: [String: Any]?
+
     public var createdAt: Int64?
 
     public var datasetId: String?
@@ -12806,6 +12840,9 @@ public class GetExperimentPlanResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.config != nil {
+            map["config"] = self.config!
+        }
         if self.createdAt != nil {
             map["createdAt"] = self.createdAt!
         }
@@ -12864,6 +12901,9 @@ public class GetExperimentPlanResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["config"] as? [String: Any] {
+            self.config = value
+        }
         if let value = dict["createdAt"] as? Int64 {
             self.createdAt = value
         }
@@ -13627,6 +13667,8 @@ public class GetPipelineResponseBody : Tea.TeaModel {
             }
         }
         public class Scheduled : Tea.TeaModel {
+            public var dataWindow: String?
+
             public var fromTime: Int64?
 
             public var interval: String?
@@ -13645,6 +13687,9 @@ public class GetPipelineResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.dataWindow != nil {
+                    map["dataWindow"] = self.dataWindow!
+                }
                 if self.fromTime != nil {
                     map["fromTime"] = self.fromTime!
                 }
@@ -13656,6 +13701,9 @@ public class GetPipelineResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["dataWindow"] as? String {
+                    self.dataWindow = value
+                }
                 if let value = dict["fromTime"] as? Int64 {
                     self.fromTime = value
                 }
@@ -20391,6 +20439,8 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
                 }
             }
             public class Scheduled : Tea.TeaModel {
+                public var dataWindow: String?
+
                 public var fromTime: Int64?
 
                 public var interval: String?
@@ -20409,6 +20459,9 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.dataWindow != nil {
+                        map["dataWindow"] = self.dataWindow!
+                    }
                     if self.fromTime != nil {
                         map["fromTime"] = self.fromTime!
                     }
@@ -20420,6 +20473,9 @@ public class ListPipelinesResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["dataWindow"] as? String {
+                        self.dataWindow = value
+                    }
                     if let value = dict["fromTime"] as? Int64 {
                         self.fromTime = value
                     }
@@ -26523,6 +26579,8 @@ public class UpdateEvaluatorVersionStatusResponse : Tea.TeaModel {
 }
 
 public class UpdateExperimentPlanRequest : Tea.TeaModel {
+    public var config: [String: Any]?
+
     public var datasetId: String?
 
     public var datasetProject: String?
@@ -26559,6 +26617,9 @@ public class UpdateExperimentPlanRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.config != nil {
+            map["config"] = self.config!
+        }
         if self.datasetId != nil {
             map["datasetId"] = self.datasetId!
         }
@@ -26605,6 +26666,9 @@ public class UpdateExperimentPlanRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["config"] as? [String: Any] {
+            self.config = value
+        }
         if let value = dict["datasetId"] as? String {
             self.datasetId = value
         }
@@ -27293,6 +27357,8 @@ public class UpdatePipelineRequest : Tea.TeaModel {
             }
         }
         public class Scheduled : Tea.TeaModel {
+            public var dataWindow: String?
+
             public var fromTime: Int64?
 
             public var interval: String?
@@ -27311,6 +27377,9 @@ public class UpdatePipelineRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.dataWindow != nil {
+                    map["dataWindow"] = self.dataWindow!
+                }
                 if self.fromTime != nil {
                     map["fromTime"] = self.fromTime!
                 }
@@ -27322,6 +27391,9 @@ public class UpdatePipelineRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["dataWindow"] as? String {
+                    self.dataWindow = value
+                }
                 if let value = dict["fromTime"] as? Int64 {
                     self.fromTime = value
                 }
