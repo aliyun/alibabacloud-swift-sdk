@@ -117,6 +117,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bucketRegionId)) {
             query["BucketRegionId"] = request.bucketRegionId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.cawgCredentialId)) {
+            query["CawgCredentialId"] = request.cawgCredentialId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.customAssertions)) {
             query["CustomAssertions"] = request.customAssertions ?? "";
         }
@@ -633,6 +636,166 @@ open class Client : AlibabacloudOpenApi.Client {
     public func detectImageBasicInfo(_ request: DetectImageBasicInfoRequest) async throws -> DetectImageBasicInfoResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await detectImageBasicInfoWithOptions(request as! DetectImageBasicInfoRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedMultiChannelTextWatermarkWithOptions(_ request: EmbedMultiChannelTextWatermarkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> EmbedMultiChannelTextWatermarkResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            query["Content"] = request.content ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.prompt)) {
+            query["Prompt"] = request.prompt ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reasoningContent)) {
+            query["ReasoningContent"] = request.reasoningContent ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "EmbedMultiChannelTextWatermark",
+            "version": "2026-05-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(EmbedMultiChannelTextWatermarkResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedMultiChannelTextWatermark(_ request: EmbedMultiChannelTextWatermarkRequest) async throws -> EmbedMultiChannelTextWatermarkResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await embedMultiChannelTextWatermarkWithOptions(request as! EmbedMultiChannelTextWatermarkRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedStreamingTextWatermarkWithOptions(_ request: EmbedStreamingTextWatermarkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> EmbedStreamingTextWatermarkResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            query["Content"] = request.content ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.contentCommittedBytes)) {
+            query["ContentCommittedBytes"] = request.contentCommittedBytes!;
+        }
+        if (!TeaUtils.Client.isUnset(request.isFinal)) {
+            query["IsFinal"] = request.isFinal!;
+        }
+        if (!TeaUtils.Client.isUnset(request.prompt)) {
+            query["Prompt"] = request.prompt ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reasoningClosed)) {
+            query["ReasoningClosed"] = request.reasoningClosed!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reasoningCommittedBytes)) {
+            query["ReasoningCommittedBytes"] = request.reasoningCommittedBytes!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reasoningContent)) {
+            query["ReasoningContent"] = request.reasoningContent ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.watermarkedContent)) {
+            query["WatermarkedContent"] = request.watermarkedContent ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.watermarkedReasoningContent)) {
+            query["WatermarkedReasoningContent"] = request.watermarkedReasoningContent ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "EmbedStreamingTextWatermark",
+            "version": "2026-05-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(EmbedStreamingTextWatermarkResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedStreamingTextWatermark(_ request: EmbedStreamingTextWatermarkRequest) async throws -> EmbedStreamingTextWatermarkResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await embedStreamingTextWatermarkWithOptions(request as! EmbedStreamingTextWatermarkRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedTextWatermarkWithOptions(_ request: EmbedTextWatermarkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> EmbedTextWatermarkResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            query["Content"] = request.content ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "EmbedTextWatermark",
+            "version": "2026-05-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(EmbedTextWatermarkResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func embedTextWatermark(_ request: EmbedTextWatermarkRequest) async throws -> EmbedTextWatermarkResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await embedTextWatermarkWithOptions(request as! EmbedTextWatermarkRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func extractTextWatermarkWithOptions(_ request: ExtractTextWatermarkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ExtractTextWatermarkResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fromStart)) {
+            query["FromStart"] = request.fromStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.includePoints)) {
+            query["IncludePoints"] = request.includePoints!;
+        }
+        if (!TeaUtils.Client.isUnset(request.text)) {
+            query["Text"] = request.text ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ExtractTextWatermark",
+            "version": "2026-05-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ExtractTextWatermarkResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func extractTextWatermark(_ request: ExtractTextWatermarkRequest) async throws -> ExtractTextWatermarkResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await extractTextWatermarkWithOptions(request as! ExtractTextWatermarkRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)

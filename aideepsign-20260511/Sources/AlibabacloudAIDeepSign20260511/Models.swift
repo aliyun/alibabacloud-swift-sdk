@@ -365,6 +365,8 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
 
     public var bucketRegionId: String?
 
+    public var cawgCredentialId: String?
+
     public var customAssertions: String?
 
     public var fileUrl: String?
@@ -404,6 +406,9 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
         if self.bucketRegionId != nil {
             map["BucketRegionId"] = self.bucketRegionId!
         }
+        if self.cawgCredentialId != nil {
+            map["CawgCredentialId"] = self.cawgCredentialId!
+        }
         if self.customAssertions != nil {
             map["CustomAssertions"] = self.customAssertions!
         }
@@ -441,6 +446,9 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
         }
         if let value = dict["BucketRegionId"] as? String {
             self.bucketRegionId = value
+        }
+        if let value = dict["CawgCredentialId"] as? String {
+            self.cawgCredentialId = value
         }
         if let value = dict["CustomAssertions"] as? String {
             self.customAssertions = value
@@ -2728,6 +2736,914 @@ public class DetectImageBasicInfoResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DetectImageBasicInfoResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class EmbedMultiChannelTextWatermarkRequest : Tea.TeaModel {
+    public var content: String?
+
+    public var prompt: String?
+
+    public var reasoningContent: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.reasoningContent != nil {
+            map["ReasoningContent"] = self.reasoningContent!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["ReasoningContent"] as? String {
+            self.reasoningContent = value
+        }
+    }
+}
+
+public class EmbedMultiChannelTextWatermarkResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var content: String?
+
+    public var contentCommittedBytes: Int64?
+
+    public var contentWatermarked: Bool?
+
+    public var httpStatusCode: String?
+
+    public var message: String?
+
+    public var reasoningCommittedBytes: Int64?
+
+    public var reasoningContent: String?
+
+    public var reasoningWatermarked: Bool?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        if self.contentCommittedBytes != nil {
+            map["ContentCommittedBytes"] = self.contentCommittedBytes!
+        }
+        if self.contentWatermarked != nil {
+            map["ContentWatermarked"] = self.contentWatermarked!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.reasoningCommittedBytes != nil {
+            map["ReasoningCommittedBytes"] = self.reasoningCommittedBytes!
+        }
+        if self.reasoningContent != nil {
+            map["ReasoningContent"] = self.reasoningContent!
+        }
+        if self.reasoningWatermarked != nil {
+            map["ReasoningWatermarked"] = self.reasoningWatermarked!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+        if let value = dict["ContentCommittedBytes"] as? Int64 {
+            self.contentCommittedBytes = value
+        }
+        if let value = dict["ContentWatermarked"] as? Bool {
+            self.contentWatermarked = value
+        }
+        if let value = dict["HttpStatusCode"] as? String {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["ReasoningCommittedBytes"] as? Int64 {
+            self.reasoningCommittedBytes = value
+        }
+        if let value = dict["ReasoningContent"] as? String {
+            self.reasoningContent = value
+        }
+        if let value = dict["ReasoningWatermarked"] as? Bool {
+            self.reasoningWatermarked = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class EmbedMultiChannelTextWatermarkResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EmbedMultiChannelTextWatermarkResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EmbedMultiChannelTextWatermarkResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class EmbedStreamingTextWatermarkRequest : Tea.TeaModel {
+    public var content: String?
+
+    public var contentCommittedBytes: Int64?
+
+    public var isFinal: Bool?
+
+    public var prompt: String?
+
+    public var reasoningClosed: Bool?
+
+    public var reasoningCommittedBytes: Int64?
+
+    public var reasoningContent: String?
+
+    public var watermarkedContent: String?
+
+    public var watermarkedReasoningContent: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        if self.contentCommittedBytes != nil {
+            map["ContentCommittedBytes"] = self.contentCommittedBytes!
+        }
+        if self.isFinal != nil {
+            map["IsFinal"] = self.isFinal!
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.reasoningClosed != nil {
+            map["ReasoningClosed"] = self.reasoningClosed!
+        }
+        if self.reasoningCommittedBytes != nil {
+            map["ReasoningCommittedBytes"] = self.reasoningCommittedBytes!
+        }
+        if self.reasoningContent != nil {
+            map["ReasoningContent"] = self.reasoningContent!
+        }
+        if self.watermarkedContent != nil {
+            map["WatermarkedContent"] = self.watermarkedContent!
+        }
+        if self.watermarkedReasoningContent != nil {
+            map["WatermarkedReasoningContent"] = self.watermarkedReasoningContent!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+        if let value = dict["ContentCommittedBytes"] as? Int64 {
+            self.contentCommittedBytes = value
+        }
+        if let value = dict["IsFinal"] as? Bool {
+            self.isFinal = value
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["ReasoningClosed"] as? Bool {
+            self.reasoningClosed = value
+        }
+        if let value = dict["ReasoningCommittedBytes"] as? Int64 {
+            self.reasoningCommittedBytes = value
+        }
+        if let value = dict["ReasoningContent"] as? String {
+            self.reasoningContent = value
+        }
+        if let value = dict["WatermarkedContent"] as? String {
+            self.watermarkedContent = value
+        }
+        if let value = dict["WatermarkedReasoningContent"] as? String {
+            self.watermarkedReasoningContent = value
+        }
+    }
+}
+
+public class EmbedStreamingTextWatermarkResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var content: String?
+
+    public var contentCommittedBytes: Int64?
+
+    public var httpStatusCode: String?
+
+    public var message: String?
+
+    public var reasoningClosed: Bool?
+
+    public var reasoningCommittedBytes: Int64?
+
+    public var reasoningContent: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        if self.contentCommittedBytes != nil {
+            map["ContentCommittedBytes"] = self.contentCommittedBytes!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.reasoningClosed != nil {
+            map["ReasoningClosed"] = self.reasoningClosed!
+        }
+        if self.reasoningCommittedBytes != nil {
+            map["ReasoningCommittedBytes"] = self.reasoningCommittedBytes!
+        }
+        if self.reasoningContent != nil {
+            map["ReasoningContent"] = self.reasoningContent!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+        if let value = dict["ContentCommittedBytes"] as? Int64 {
+            self.contentCommittedBytes = value
+        }
+        if let value = dict["HttpStatusCode"] as? String {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["ReasoningClosed"] as? Bool {
+            self.reasoningClosed = value
+        }
+        if let value = dict["ReasoningCommittedBytes"] as? Int64 {
+            self.reasoningCommittedBytes = value
+        }
+        if let value = dict["ReasoningContent"] as? String {
+            self.reasoningContent = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class EmbedStreamingTextWatermarkResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EmbedStreamingTextWatermarkResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EmbedStreamingTextWatermarkResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class EmbedTextWatermarkRequest : Tea.TeaModel {
+    public var content: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+    }
+}
+
+public class EmbedTextWatermarkResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var committedBytes: Int64?
+
+    public var content: String?
+
+    public var httpStatusCode: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public var watermarked: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.committedBytes != nil {
+            map["CommittedBytes"] = self.committedBytes!
+        }
+        if self.content != nil {
+            map["Content"] = self.content!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.watermarked != nil {
+            map["Watermarked"] = self.watermarked!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["CommittedBytes"] as? Int64 {
+            self.committedBytes = value
+        }
+        if let value = dict["Content"] as? String {
+            self.content = value
+        }
+        if let value = dict["HttpStatusCode"] as? String {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["Watermarked"] as? Bool {
+            self.watermarked = value
+        }
+    }
+}
+
+public class EmbedTextWatermarkResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EmbedTextWatermarkResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EmbedTextWatermarkResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ExtractTextWatermarkRequest : Tea.TeaModel {
+    public var fromStart: Bool?
+
+    public var includePoints: Bool?
+
+    public var text: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.fromStart != nil {
+            map["FromStart"] = self.fromStart!
+        }
+        if self.includePoints != nil {
+            map["IncludePoints"] = self.includePoints!
+        }
+        if self.text != nil {
+            map["Text"] = self.text!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["FromStart"] as? Bool {
+            self.fromStart = value
+        }
+        if let value = dict["IncludePoints"] as? Bool {
+            self.includePoints = value
+        }
+        if let value = dict["Text"] as? String {
+            self.text = value
+        }
+    }
+}
+
+public class ExtractTextWatermarkResponseBody : Tea.TeaModel {
+    public class PointSummary : Tea.TeaModel {
+        public var detected: Int32?
+
+        public var layer: String?
+
+        public var matched: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.detected != nil {
+                map["Detected"] = self.detected!
+            }
+            if self.layer != nil {
+                map["Layer"] = self.layer!
+            }
+            if self.matched != nil {
+                map["Matched"] = self.matched!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Detected"] as? Int32 {
+                self.detected = value
+            }
+            if let value = dict["Layer"] as? String {
+                self.layer = value
+            }
+            if let value = dict["Matched"] as? Int32 {
+                self.matched = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var decisionCode: Int32?
+
+    public var detected: Bool?
+
+    public var extractionVersion: String?
+
+    public var httpStatusCode: String?
+
+    public var message: String?
+
+    public var pointSummary: [ExtractTextWatermarkResponseBody.PointSummary]?
+
+    public var pointsDetailJson: String?
+
+    public var possibleWatermarkProbability: Double?
+
+    public var requestId: String?
+
+    public var scope: String?
+
+    public var success: Bool?
+
+    public var warnings: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.decisionCode != nil {
+            map["DecisionCode"] = self.decisionCode!
+        }
+        if self.detected != nil {
+            map["Detected"] = self.detected!
+        }
+        if self.extractionVersion != nil {
+            map["ExtractionVersion"] = self.extractionVersion!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.pointSummary != nil {
+            var tmp : [Any] = []
+            for k in self.pointSummary! {
+                tmp.append(k.toMap())
+            }
+            map["PointSummary"] = tmp
+        }
+        if self.pointsDetailJson != nil {
+            map["PointsDetailJson"] = self.pointsDetailJson!
+        }
+        if self.possibleWatermarkProbability != nil {
+            map["PossibleWatermarkProbability"] = self.possibleWatermarkProbability!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.scope != nil {
+            map["Scope"] = self.scope!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.warnings != nil {
+            map["Warnings"] = self.warnings!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["DecisionCode"] as? Int32 {
+            self.decisionCode = value
+        }
+        if let value = dict["Detected"] as? Bool {
+            self.detected = value
+        }
+        if let value = dict["ExtractionVersion"] as? String {
+            self.extractionVersion = value
+        }
+        if let value = dict["HttpStatusCode"] as? String {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["PointSummary"] as? [Any?] {
+            var tmp : [ExtractTextWatermarkResponseBody.PointSummary] = []
+            for v in value {
+                if v != nil {
+                    var model = ExtractTextWatermarkResponseBody.PointSummary()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.pointSummary = tmp
+        }
+        if let value = dict["PointsDetailJson"] as? String {
+            self.pointsDetailJson = value
+        }
+        if let value = dict["PossibleWatermarkProbability"] as? Double {
+            self.possibleWatermarkProbability = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Scope"] as? String {
+            self.scope = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["Warnings"] as? [String] {
+            self.warnings = value
+        }
+    }
+}
+
+public class ExtractTextWatermarkResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ExtractTextWatermarkResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ExtractTextWatermarkResponseBody()
             model.fromMap(value)
             self.body = model
         }
