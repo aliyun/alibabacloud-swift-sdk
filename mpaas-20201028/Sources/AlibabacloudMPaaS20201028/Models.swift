@@ -45823,7 +45823,11 @@ public class QueryMiniGameInfoByAppResponseBody : Tea.TeaModel {
 
         public var miniProgramName: String?
 
+        public var monetizationType: String?
+
         public var slogan: String?
+
+        public var subType: String?
 
         public var userProfileData: QueryMiniGameInfoByAppResponseBody.Content.UserProfileData?
 
@@ -45880,8 +45884,14 @@ public class QueryMiniGameInfoByAppResponseBody : Tea.TeaModel {
             if self.miniProgramName != nil {
                 map["MiniProgramName"] = self.miniProgramName!
             }
+            if self.monetizationType != nil {
+                map["MonetizationType"] = self.monetizationType!
+            }
             if self.slogan != nil {
                 map["Slogan"] = self.slogan!
+            }
+            if self.subType != nil {
+                map["SubType"] = self.subType!
             }
             if self.userProfileData != nil {
                 map["UserProfileData"] = self.userProfileData?.toMap()
@@ -45930,8 +45940,14 @@ public class QueryMiniGameInfoByAppResponseBody : Tea.TeaModel {
             if let value = dict["MiniProgramName"] as? String {
                 self.miniProgramName = value
             }
+            if let value = dict["MonetizationType"] as? String {
+                self.monetizationType = value
+            }
             if let value = dict["Slogan"] as? String {
                 self.slogan = value
+            }
+            if let value = dict["SubType"] as? String {
+                self.subType = value
             }
             if let value = dict["UserProfileData"] as? [String: Any?] {
                 var model = QueryMiniGameInfoByAppResponseBody.Content.UserProfileData()
