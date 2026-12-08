@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudRdsAi20250507"
-  spec.version      = "3.13.0"
+  spec.version      = "3.13.1"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud RdsAi (20250507) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/rdsai-20250507" 
@@ -19,7 +19,7 @@ Pod::Spec.new do |spec|
 
   spec.dependency 'Tea',  '~> 1.0.3'
   spec.dependency 'TeaUtils',  '~> 1.1.1'
-  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.4'
+  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
   spec.dependency 'AlibabacloudOpenApi',  '~> 1.0.7'
   spec.dependency 'AlibabaCloudOpenApiUtil',  '~> 1.0.2'
   spec.dependency 'AlibabacloudEndpointUtil',  '~> 1.0.0'

@@ -17010,6 +17010,8 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
 
         public var finishedAt: String?
 
+        public var force: Bool?
+
         public var jobConfigVersion: Int32?
 
         public var jobId: String?
@@ -17062,6 +17064,9 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
             }
             if self.finishedAt != nil {
                 map["FinishedAt"] = self.finishedAt!
+            }
+            if self.force != nil {
+                map["Force"] = self.force!
             }
             if self.jobConfigVersion != nil {
                 map["JobConfigVersion"] = self.jobConfigVersion!
@@ -17118,6 +17123,9 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
             }
             if let value = dict["FinishedAt"] as? String {
                 self.finishedAt = value
+            }
+            if let value = dict["Force"] as? Bool {
+                self.force = value
             }
             if let value = dict["JobConfigVersion"] as? Int32 {
                 self.jobConfigVersion = value
@@ -25692,6 +25700,8 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
 
             public var finishedAt: String?
 
+            public var force: Bool?
+
             public var jobConfigVersion: Int32?
 
             public var jobId: String?
@@ -25744,6 +25754,9 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                 }
                 if self.finishedAt != nil {
                     map["FinishedAt"] = self.finishedAt!
+                }
+                if self.force != nil {
+                    map["Force"] = self.force!
                 }
                 if self.jobConfigVersion != nil {
                     map["JobConfigVersion"] = self.jobConfigVersion!
@@ -25800,6 +25813,9 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["FinishedAt"] as? String {
                     self.finishedAt = value
+                }
+                if let value = dict["Force"] as? Bool {
+                    self.force = value
                 }
                 if let value = dict["JobConfigVersion"] as? Int32 {
                     self.jobConfigVersion = value
@@ -26035,6 +26051,12 @@ public class ListContextDatabaseSyncRunsResponse : Tea.TeaModel {
 }
 
 public class ListContextDatabaseSyncSourceTreeNodesRequest : Tea.TeaModel {
+    public var discoveryScope: String?
+
+    public var pageSize: Int32?
+
+    public var parentKey: String?
+
     public var sourceId: String?
 
     public var workspaceId: String?
@@ -26053,6 +26075,15 @@ public class ListContextDatabaseSyncSourceTreeNodesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.discoveryScope != nil {
+            map["DiscoveryScope"] = self.discoveryScope!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.parentKey != nil {
+            map["ParentKey"] = self.parentKey!
+        }
         if self.sourceId != nil {
             map["SourceId"] = self.sourceId!
         }
@@ -26064,6 +26095,15 @@ public class ListContextDatabaseSyncSourceTreeNodesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DiscoveryScope"] as? String {
+            self.discoveryScope = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ParentKey"] as? String {
+            self.parentKey = value
+        }
         if let value = dict["SourceId"] as? String {
             self.sourceId = value
         }
@@ -26075,7 +26115,11 @@ public class ListContextDatabaseSyncSourceTreeNodesRequest : Tea.TeaModel {
 
 public class ListContextDatabaseSyncSourceTreeNodesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var childrenDiscoveredAt: String?
+
         public var discoveredAt: String?
+
+        public var expanded: Bool?
 
         public var extension_: String?
 
@@ -26107,8 +26151,14 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.childrenDiscoveredAt != nil {
+                map["ChildrenDiscoveredAt"] = self.childrenDiscoveredAt!
+            }
             if self.discoveredAt != nil {
                 map["DiscoveredAt"] = self.discoveredAt!
+            }
+            if self.expanded != nil {
+                map["Expanded"] = self.expanded!
             }
             if self.extension_ != nil {
                 map["Extension"] = self.extension_!
@@ -26139,8 +26189,14 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["ChildrenDiscoveredAt"] as? String {
+                self.childrenDiscoveredAt = value
+            }
             if let value = dict["DiscoveredAt"] as? String {
                 self.discoveredAt = value
+            }
+            if let value = dict["Expanded"] as? Bool {
+                self.expanded = value
             }
             if let value = dict["Extension"] as? String {
                 self.extension_ = value
@@ -32914,6 +32970,8 @@ public class StartContextDatabaseSyncRunRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var force: Bool?
+
     public var jobId: String?
 
     public var workspaceId: String?
@@ -32938,6 +32996,9 @@ public class StartContextDatabaseSyncRunRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.force != nil {
+            map["Force"] = self.force!
+        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
@@ -32954,6 +33015,9 @@ public class StartContextDatabaseSyncRunRequest : Tea.TeaModel {
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
+        }
+        if let value = dict["Force"] as? Bool {
+            self.force = value
         }
         if let value = dict["JobId"] as? String {
             self.jobId = value
@@ -33121,6 +33185,10 @@ public class StartContextDatabaseSyncRunResponse : Tea.TeaModel {
 public class StartContextDatabaseSyncSourceDiscoveryRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var discoveryScope: String?
+
+    public var parentKey: String?
+
     public var sourceId: String?
 
     public var workspaceId: String?
@@ -33142,6 +33210,12 @@ public class StartContextDatabaseSyncSourceDiscoveryRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.discoveryScope != nil {
+            map["DiscoveryScope"] = self.discoveryScope!
+        }
+        if self.parentKey != nil {
+            map["ParentKey"] = self.parentKey!
+        }
         if self.sourceId != nil {
             map["SourceId"] = self.sourceId!
         }
@@ -33155,6 +33229,12 @@ public class StartContextDatabaseSyncSourceDiscoveryRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["DiscoveryScope"] as? String {
+            self.discoveryScope = value
+        }
+        if let value = dict["ParentKey"] as? String {
+            self.parentKey = value
         }
         if let value = dict["SourceId"] as? String {
             self.sourceId = value

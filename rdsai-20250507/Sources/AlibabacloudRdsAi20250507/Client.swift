@@ -3671,6 +3671,15 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listContextDatabaseSyncSourceTreeNodesWithOptions(_ request: ListContextDatabaseSyncSourceTreeNodesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListContextDatabaseSyncSourceTreeNodesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.discoveryScope)) {
+            query["DiscoveryScope"] = request.discoveryScope ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.parentKey)) {
+            query["ParentKey"] = request.parentKey ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceId)) {
             query["SourceId"] = request.sourceId ?? "";
         }
@@ -4923,6 +4932,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.dryRun)) {
             query["DryRun"] = request.dryRun!;
         }
+        if (!TeaUtils.Client.isUnset(request.force)) {
+            query["Force"] = request.force!;
+        }
         if (!TeaUtils.Client.isUnset(request.jobId)) {
             query["JobId"] = request.jobId ?? "";
         }
@@ -4959,6 +4971,12 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.discoveryScope)) {
+            query["DiscoveryScope"] = request.discoveryScope ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.parentKey)) {
+            query["ParentKey"] = request.parentKey ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sourceId)) {
             query["SourceId"] = request.sourceId ?? "";
