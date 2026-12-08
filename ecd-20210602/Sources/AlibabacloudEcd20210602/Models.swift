@@ -1739,6 +1739,8 @@ public class ListSkillsResponseBody : Tea.TeaModel {
 
         public var gmtCreated: String?
 
+        public var isBuiltIn: Bool?
+
         public var skillIconUrl: String?
 
         public var skillId: String?
@@ -1794,6 +1796,9 @@ public class ListSkillsResponseBody : Tea.TeaModel {
             }
             if self.gmtCreated != nil {
                 map["GmtCreated"] = self.gmtCreated!
+            }
+            if self.isBuiltIn != nil {
+                map["IsBuiltIn"] = self.isBuiltIn!
             }
             if self.skillIconUrl != nil {
                 map["SkillIconUrl"] = self.skillIconUrl!
@@ -1858,6 +1863,9 @@ public class ListSkillsResponseBody : Tea.TeaModel {
             }
             if let value = dict["GmtCreated"] as? String {
                 self.gmtCreated = value
+            }
+            if let value = dict["IsBuiltIn"] as? Bool {
+                self.isBuiltIn = value
             }
             if let value = dict["SkillIconUrl"] as? String {
                 self.skillIconUrl = value
