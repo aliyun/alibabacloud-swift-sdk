@@ -7068,6 +7068,8 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
     }
     public var AINodeSpecInfos: [CreateDBInstanceRequest.AINodeSpecInfos]?
 
+    public var autoRenew: String?
+
     public var backupId: String?
 
     public var cacheStorageSize: String?
@@ -7178,6 +7180,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["AINodeSpecInfos"] = tmp
+        }
+        if self.autoRenew != nil {
+            map["AutoRenew"] = self.autoRenew!
         }
         if self.backupId != nil {
             map["BackupId"] = self.backupId!
@@ -7335,6 +7340,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
                 }
             }
             self.AINodeSpecInfos = tmp
+        }
+        if let value = dict["AutoRenew"] as? String {
+            self.autoRenew = value
         }
         if let value = dict["BackupId"] as? String {
             self.backupId = value
@@ -12775,6 +12783,8 @@ public class CreateSupabaseProjectRequest : Tea.TeaModel {
 
     public var diskPerformanceLevel: String?
 
+    public var enableMultiTenant: Bool?
+
     public var engineVersion: String?
 
     public var lightweight: Bool?
@@ -12836,6 +12846,9 @@ public class CreateSupabaseProjectRequest : Tea.TeaModel {
         }
         if self.diskPerformanceLevel != nil {
             map["DiskPerformanceLevel"] = self.diskPerformanceLevel!
+        }
+        if self.enableMultiTenant != nil {
+            map["EnableMultiTenant"] = self.enableMultiTenant!
         }
         if self.engineVersion != nil {
             map["EngineVersion"] = self.engineVersion!
@@ -12908,6 +12921,9 @@ public class CreateSupabaseProjectRequest : Tea.TeaModel {
         }
         if let value = dict["DiskPerformanceLevel"] as? String {
             self.diskPerformanceLevel = value
+        }
+        if let value = dict["EnableMultiTenant"] as? Bool {
+            self.enableMultiTenant = value
         }
         if let value = dict["EngineVersion"] as? String {
             self.engineVersion = value
@@ -43875,6 +43891,16 @@ public class GetSupabaseProjectResponseBody : Tea.TeaModel {
 
     public var diskPerformanceLevel: String?
 
+    public var elasticMaxCu: Double?
+
+    public var elasticMinCu: Double?
+
+    public var enableDynamicElastic: Bool?
+
+    public var enableHA: Bool?
+
+    public var enableMultiTenant: Bool?
+
     public var engine: String?
 
     public var engineVersion: String?
@@ -43951,6 +43977,21 @@ public class GetSupabaseProjectResponseBody : Tea.TeaModel {
         }
         if self.diskPerformanceLevel != nil {
             map["DiskPerformanceLevel"] = self.diskPerformanceLevel!
+        }
+        if self.elasticMaxCu != nil {
+            map["ElasticMaxCu"] = self.elasticMaxCu!
+        }
+        if self.elasticMinCu != nil {
+            map["ElasticMinCu"] = self.elasticMinCu!
+        }
+        if self.enableDynamicElastic != nil {
+            map["EnableDynamicElastic"] = self.enableDynamicElastic!
+        }
+        if self.enableHA != nil {
+            map["EnableHA"] = self.enableHA!
+        }
+        if self.enableMultiTenant != nil {
+            map["EnableMultiTenant"] = self.enableMultiTenant!
         }
         if self.engine != nil {
             map["Engine"] = self.engine!
@@ -44040,6 +44081,21 @@ public class GetSupabaseProjectResponseBody : Tea.TeaModel {
         }
         if let value = dict["DiskPerformanceLevel"] as? String {
             self.diskPerformanceLevel = value
+        }
+        if let value = dict["ElasticMaxCu"] as? Double {
+            self.elasticMaxCu = value
+        }
+        if let value = dict["ElasticMinCu"] as? Double {
+            self.elasticMinCu = value
+        }
+        if let value = dict["EnableDynamicElastic"] as? Bool {
+            self.enableDynamicElastic = value
+        }
+        if let value = dict["EnableHA"] as? Bool {
+            self.enableHA = value
+        }
+        if let value = dict["EnableMultiTenant"] as? Bool {
+            self.enableMultiTenant = value
         }
         if let value = dict["Engine"] as? String {
             self.engine = value
@@ -72247,6 +72303,8 @@ public class UpdateSaasServiceVersionResponse : Tea.TeaModel {
 }
 
 public class UpdateSupabaseVersionRequest : Tea.TeaModel {
+    public var enableMultiTenant: Bool?
+
     public var minorVersion: String?
 
     public var projectId: String?
@@ -72267,6 +72325,9 @@ public class UpdateSupabaseVersionRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.enableMultiTenant != nil {
+            map["EnableMultiTenant"] = self.enableMultiTenant!
+        }
         if self.minorVersion != nil {
             map["MinorVersion"] = self.minorVersion!
         }
@@ -72281,6 +72342,9 @@ public class UpdateSupabaseVersionRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["EnableMultiTenant"] as? Bool {
+            self.enableMultiTenant = value
+        }
         if let value = dict["MinorVersion"] as? String {
             self.minorVersion = value
         }
