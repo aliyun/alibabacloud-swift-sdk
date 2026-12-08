@@ -1029,6 +1029,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.l7Config)) {
             request.l7ConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.portalDisplay)) {
+            request.portalDisplayShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.unauthorizedAccessConfig)) {
             request.unauthorizedAccessConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unauthorizedAccessConfig, "UnauthorizedAccessConfig", "json")
         }
@@ -1069,6 +1072,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.portRanges)) {
             bodyFlat["PortRanges"] = request.portRanges ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.portalDisplayShrink)) {
+            body["PortalDisplay"] = request.portalDisplayShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.protocol_)) {
             body["Protocol"] = request.protocol_ ?? "";
@@ -7706,6 +7712,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.l7Config)) {
             request.l7ConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.portalDisplay)) {
+            request.portalDisplayShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.unauthorizedAccessConfig)) {
             request.unauthorizedAccessConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unauthorizedAccessConfig, "UnauthorizedAccessConfig", "json")
         }
@@ -7752,6 +7761,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.portRanges)) {
             bodyFlat["PortRanges"] = request.portRanges ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.portalDisplayShrink)) {
+            body["PortalDisplay"] = request.portalDisplayShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.protocol_)) {
             body["Protocol"] = request.protocol_ ?? "";

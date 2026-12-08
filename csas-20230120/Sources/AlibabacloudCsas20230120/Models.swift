@@ -7462,6 +7462,8 @@ public class CreateBackendReportRequest : Tea.TeaModel {
     public class ReportObjects : Tea.TeaModel {
         public var applicationId: String?
 
+        public var channelId: String?
+
         public var devType: String?
 
         public var deviceType: String?
@@ -7491,6 +7493,9 @@ public class CreateBackendReportRequest : Tea.TeaModel {
             if self.applicationId != nil {
                 map["ApplicationId"] = self.applicationId!
             }
+            if self.channelId != nil {
+                map["ChannelId"] = self.channelId!
+            }
             if self.devType != nil {
                 map["DevType"] = self.devType!
             }
@@ -7516,6 +7521,9 @@ public class CreateBackendReportRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ApplicationId"] as? String {
                 self.applicationId = value
+            }
+            if let value = dict["ChannelId"] as? String {
+                self.channelId = value
             }
             if let value = dict["DevType"] as? String {
                 self.devType = value
@@ -10158,6 +10166,52 @@ public class CreatePrivateAccessApplicationRequest : Tea.TeaModel {
             }
         }
     }
+    public class PortalDisplay : Tea.TeaModel {
+        public var client: Bool?
+
+        public var mobile: Bool?
+
+        public var web: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.client != nil {
+                map["Client"] = self.client!
+            }
+            if self.mobile != nil {
+                map["Mobile"] = self.mobile!
+            }
+            if self.web != nil {
+                map["Web"] = self.web!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Client"] as? Bool {
+                self.client = value
+            }
+            if let value = dict["Mobile"] as? Bool {
+                self.mobile = value
+            }
+            if let value = dict["Web"] as? Bool {
+                self.web = value
+            }
+        }
+    }
     public var addressGroups: [AddressGroup]?
 
     public var addresses: [String]?
@@ -10182,6 +10236,8 @@ public class CreatePrivateAccessApplicationRequest : Tea.TeaModel {
 
     public var portRanges: [CreatePrivateAccessApplicationRequest.PortRanges]?
 
+    public var portalDisplay: CreatePrivateAccessApplicationRequest.PortalDisplay?
+
     public var protocol_: String?
 
     public var status: String?
@@ -10202,6 +10258,7 @@ public class CreatePrivateAccessApplicationRequest : Tea.TeaModel {
     public override func validate() throws -> Void {
         try self.healthCheckConfig?.validate()
         try self.l7Config?.validate()
+        try self.portalDisplay?.validate()
         try self.unauthorizedAccessConfig?.validate()
     }
 
@@ -10250,6 +10307,9 @@ public class CreatePrivateAccessApplicationRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["PortRanges"] = tmp
+        }
+        if self.portalDisplay != nil {
+            map["PortalDisplay"] = self.portalDisplay?.toMap()
         }
         if self.protocol_ != nil {
             map["Protocol"] = self.protocol_!
@@ -10327,6 +10387,11 @@ public class CreatePrivateAccessApplicationRequest : Tea.TeaModel {
                 }
             }
             self.portRanges = tmp
+        }
+        if let value = dict["PortalDisplay"] as? [String: Any?] {
+            var model = CreatePrivateAccessApplicationRequest.PortalDisplay()
+            model.fromMap(value)
+            self.portalDisplay = model
         }
         if let value = dict["Protocol"] as? String {
             self.protocol_ = value
@@ -10408,6 +10473,8 @@ public class CreatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
 
     public var portRanges: [CreatePrivateAccessApplicationShrinkRequest.PortRanges]?
 
+    public var portalDisplayShrink: String?
+
     public var protocol_: String?
 
     public var status: String?
@@ -10473,6 +10540,9 @@ public class CreatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["PortRanges"] = tmp
+        }
+        if self.portalDisplayShrink != nil {
+            map["PortalDisplay"] = self.portalDisplayShrink!
         }
         if self.protocol_ != nil {
             map["Protocol"] = self.protocol_!
@@ -10546,6 +10616,9 @@ public class CreatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
                 }
             }
             self.portRanges = tmp
+        }
+        if let value = dict["PortalDisplay"] as? String {
+            self.portalDisplayShrink = value
         }
         if let value = dict["Protocol"] as? String {
             self.protocol_ = value
@@ -28618,6 +28691,52 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class PortalDisplay : Tea.TeaModel {
+            public var client: Bool?
+
+            public var mobile: Bool?
+
+            public var web: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.client != nil {
+                    map["Client"] = self.client!
+                }
+                if self.mobile != nil {
+                    map["Mobile"] = self.mobile!
+                }
+                if self.web != nil {
+                    map["Web"] = self.web!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Client"] as? Bool {
+                    self.client = value
+                }
+                if let value = dict["Mobile"] as? Bool {
+                    self.mobile = value
+                }
+                if let value = dict["Web"] as? Bool {
+                    self.web = value
+                }
+            }
+        }
         public var addressGroups: [AddressGroup]?
 
         public var addresses: [String]?
@@ -28652,6 +28771,8 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
 
         public var portRanges: [GetPrivateAccessApplicationResponseBody.Application.PortRanges]?
 
+        public var portalDisplay: GetPrivateAccessApplicationResponseBody.Application.PortalDisplay?
+
         public var protocol_: String?
 
         public var status: String?
@@ -28672,6 +28793,7 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.healthCheckConfig?.validate()
             try self.l7Config?.validate()
+            try self.portalDisplay?.validate()
             try self.unauthorizedAccessConfig?.validate()
         }
 
@@ -28735,6 +28857,9 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["PortRanges"] = tmp
+            }
+            if self.portalDisplay != nil {
+                map["PortalDisplay"] = self.portalDisplay?.toMap()
             }
             if self.protocol_ != nil {
                 map["Protocol"] = self.protocol_!
@@ -28827,6 +28952,11 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
                     }
                 }
                 self.portRanges = tmp
+            }
+            if let value = dict["PortalDisplay"] as? [String: Any?] {
+                var model = GetPrivateAccessApplicationResponseBody.Application.PortalDisplay()
+                model.fromMap(value)
+                self.portalDisplay = model
             }
             if let value = dict["Protocol"] as? String {
                 self.protocol_ = value
@@ -45654,6 +45784,52 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class PortalDisplay : Tea.TeaModel {
+            public var client: Bool?
+
+            public var mobile: Bool?
+
+            public var web: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.client != nil {
+                    map["Client"] = self.client!
+                }
+                if self.mobile != nil {
+                    map["Mobile"] = self.mobile!
+                }
+                if self.web != nil {
+                    map["Web"] = self.web!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Client"] as? Bool {
+                    self.client = value
+                }
+                if let value = dict["Mobile"] as? Bool {
+                    self.mobile = value
+                }
+                if let value = dict["Web"] as? Bool {
+                    self.web = value
+                }
+            }
+        }
         public var addressGroups: [AddressGroup]?
 
         public var addresses: [String]?
@@ -45686,6 +45862,8 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
 
         public var portRanges: [ListPrivateAccessApplicationsResponseBody.Applications.PortRanges]?
 
+        public var portalDisplay: ListPrivateAccessApplicationsResponseBody.Applications.PortalDisplay?
+
         public var protocol_: String?
 
         public var status: String?
@@ -45703,6 +45881,7 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.healthCheckConfig?.validate()
+            try self.portalDisplay?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -45762,6 +45941,9 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["PortRanges"] = tmp
+            }
+            if self.portalDisplay != nil {
+                map["PortalDisplay"] = self.portalDisplay?.toMap()
             }
             if self.protocol_ != nil {
                 map["Protocol"] = self.protocol_!
@@ -45846,6 +46028,11 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
                     }
                 }
                 self.portRanges = tmp
+            }
+            if let value = dict["PortalDisplay"] as? [String: Any?] {
+                var model = ListPrivateAccessApplicationsResponseBody.Applications.PortalDisplay()
+                model.fromMap(value)
+                self.portalDisplay = model
             }
             if let value = dict["Protocol"] as? String {
                 self.protocol_ = value
@@ -66438,6 +66625,52 @@ public class UpdatePrivateAccessApplicationRequest : Tea.TeaModel {
             }
         }
     }
+    public class PortalDisplay : Tea.TeaModel {
+        public var client: Bool?
+
+        public var mobile: Bool?
+
+        public var web: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.client != nil {
+                map["Client"] = self.client!
+            }
+            if self.mobile != nil {
+                map["Mobile"] = self.mobile!
+            }
+            if self.web != nil {
+                map["Web"] = self.web!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Client"] as? Bool {
+                self.client = value
+            }
+            if let value = dict["Mobile"] as? Bool {
+                self.mobile = value
+            }
+            if let value = dict["Web"] as? Bool {
+                self.web = value
+            }
+        }
+    }
     public var addressGroups: [AddressGroup]?
 
     public var addresses: [String]?
@@ -66466,6 +66699,8 @@ public class UpdatePrivateAccessApplicationRequest : Tea.TeaModel {
 
     public var portRanges: [UpdatePrivateAccessApplicationRequest.PortRanges]?
 
+    public var portalDisplay: UpdatePrivateAccessApplicationRequest.PortalDisplay?
+
     public var protocol_: String?
 
     public var status: String?
@@ -66486,6 +66721,7 @@ public class UpdatePrivateAccessApplicationRequest : Tea.TeaModel {
     public override func validate() throws -> Void {
         try self.healthCheckConfig?.validate()
         try self.l7Config?.validate()
+        try self.portalDisplay?.validate()
         try self.unauthorizedAccessConfig?.validate()
     }
 
@@ -66540,6 +66776,9 @@ public class UpdatePrivateAccessApplicationRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["PortRanges"] = tmp
+        }
+        if self.portalDisplay != nil {
+            map["PortalDisplay"] = self.portalDisplay?.toMap()
         }
         if self.protocol_ != nil {
             map["Protocol"] = self.protocol_!
@@ -66623,6 +66862,11 @@ public class UpdatePrivateAccessApplicationRequest : Tea.TeaModel {
                 }
             }
             self.portRanges = tmp
+        }
+        if let value = dict["PortalDisplay"] as? [String: Any?] {
+            var model = UpdatePrivateAccessApplicationRequest.PortalDisplay()
+            model.fromMap(value)
+            self.portalDisplay = model
         }
         if let value = dict["Protocol"] as? String {
             self.protocol_ = value
@@ -66708,6 +66952,8 @@ public class UpdatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
 
     public var portRanges: [UpdatePrivateAccessApplicationShrinkRequest.PortRanges]?
 
+    public var portalDisplayShrink: String?
+
     public var protocol_: String?
 
     public var status: String?
@@ -66779,6 +67025,9 @@ public class UpdatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["PortRanges"] = tmp
+        }
+        if self.portalDisplayShrink != nil {
+            map["PortalDisplay"] = self.portalDisplayShrink!
         }
         if self.protocol_ != nil {
             map["Protocol"] = self.protocol_!
@@ -66858,6 +67107,9 @@ public class UpdatePrivateAccessApplicationShrinkRequest : Tea.TeaModel {
                 }
             }
             self.portRanges = tmp
+        }
+        if let value = dict["PortalDisplay"] as? String {
+            self.portalDisplayShrink = value
         }
         if let value = dict["Protocol"] as? String {
             self.protocol_ = value
