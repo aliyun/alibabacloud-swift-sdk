@@ -617,6 +617,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.securityGroup)) {
+            query["SecurityGroup"] = request.securityGroup ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.vSwitchIdsShrink)) {
             query["VSwitchIds"] = request.vSwitchIdsShrink ?? "";
         }
@@ -742,6 +745,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.stopStrategy)) {
+            query["StopStrategy"] = request.stopStrategy ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)

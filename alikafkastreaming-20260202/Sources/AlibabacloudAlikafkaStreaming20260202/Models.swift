@@ -1025,6 +1025,8 @@ public class GetComputeInstanceResponseBody : Tea.TeaModel {
 
         public var resourceGroupId: String?
 
+        public var securityGroupId: String?
+
         public var serviceStatus: String?
 
         public var totalJobs: Int64?
@@ -1079,6 +1081,9 @@ public class GetComputeInstanceResponseBody : Tea.TeaModel {
             if self.resourceGroupId != nil {
                 map["ResourceGroupId"] = self.resourceGroupId!
             }
+            if self.securityGroupId != nil {
+                map["SecurityGroupId"] = self.securityGroupId!
+            }
             if self.serviceStatus != nil {
                 map["ServiceStatus"] = self.serviceStatus!
             }
@@ -1128,6 +1133,9 @@ public class GetComputeInstanceResponseBody : Tea.TeaModel {
             }
             if let value = dict["ResourceGroupId"] as? String {
                 self.resourceGroupId = value
+            }
+            if let value = dict["SecurityGroupId"] as? String {
+                self.securityGroupId = value
             }
             if let value = dict["ServiceStatus"] as? String {
                 self.serviceStatus = value
@@ -3560,6 +3568,8 @@ public class StartComputeInstanceRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var securityGroup: String?
+
     public var vSwitchIds: [String]?
 
     public var vpcId: String?
@@ -3587,6 +3597,9 @@ public class StartComputeInstanceRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.securityGroup != nil {
+            map["SecurityGroup"] = self.securityGroup!
+        }
         if self.vSwitchIds != nil {
             map["VSwitchIds"] = self.vSwitchIds!
         }
@@ -3607,6 +3620,9 @@ public class StartComputeInstanceRequest : Tea.TeaModel {
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
+        if let value = dict["SecurityGroup"] as? String {
+            self.securityGroup = value
+        }
         if let value = dict["VSwitchIds"] as? [String] {
             self.vSwitchIds = value
         }
@@ -3622,6 +3638,8 @@ public class StartComputeInstanceShrinkRequest : Tea.TeaModel {
     public var instanceName: String?
 
     public var regionId: String?
+
+    public var securityGroup: String?
 
     public var vSwitchIdsShrink: String?
 
@@ -3650,6 +3668,9 @@ public class StartComputeInstanceShrinkRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.securityGroup != nil {
+            map["SecurityGroup"] = self.securityGroup!
+        }
         if self.vSwitchIdsShrink != nil {
             map["VSwitchIds"] = self.vSwitchIdsShrink!
         }
@@ -3669,6 +3690,9 @@ public class StartComputeInstanceShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["SecurityGroup"] as? String {
+            self.securityGroup = value
         }
         if let value = dict["VSwitchIds"] as? String {
             self.vSwitchIdsShrink = value
@@ -4119,6 +4143,8 @@ public class StopComputeJobRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var stopStrategy: String?
+
     public override init() {
         super.init()
     }
@@ -4142,6 +4168,9 @@ public class StopComputeJobRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.stopStrategy != nil {
+            map["StopStrategy"] = self.stopStrategy!
+        }
         return map
     }
 
@@ -4155,6 +4184,9 @@ public class StopComputeJobRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["StopStrategy"] as? String {
+            self.stopStrategy = value
         }
     }
 }
