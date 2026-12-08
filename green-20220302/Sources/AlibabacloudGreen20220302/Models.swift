@@ -13359,6 +13359,52 @@ public class VoiceModerationResultRequest : Tea.TeaModel {
 
 public class VoiceModerationResultResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class AudioSummarys : Tea.TeaModel {
+            public var description_: String?
+
+            public var label: String?
+
+            public var labelSum: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.label != nil {
+                    map["Label"] = self.label!
+                }
+                if self.labelSum != nil {
+                    map["LabelSum"] = self.labelSum!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Label"] as? String {
+                    self.label = value
+                }
+                if let value = dict["LabelSum"] as? Int32 {
+                    self.labelSum = value
+                }
+            }
+        }
         public class SliceDetails : Tea.TeaModel {
             public class Result : Tea.TeaModel {
                 public class CustomizedHit : Tea.TeaModel {
@@ -13705,6 +13751,8 @@ public class VoiceModerationResultResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var audioSummarys: [VoiceModerationResultResponseBody.Data.AudioSummarys]?
+
         public var dataId: String?
 
         public var liveId: String?
@@ -13733,6 +13781,13 @@ public class VoiceModerationResultResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.audioSummarys != nil {
+                var tmp : [Any] = []
+                for k in self.audioSummarys! {
+                    tmp.append(k.toMap())
+                }
+                map["AudioSummarys"] = tmp
+            }
             if self.dataId != nil {
                 map["DataId"] = self.dataId!
             }
@@ -13763,6 +13818,19 @@ public class VoiceModerationResultResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AudioSummarys"] as? [Any?] {
+                var tmp : [VoiceModerationResultResponseBody.Data.AudioSummarys] = []
+                for v in value {
+                    if v != nil {
+                        var model = VoiceModerationResultResponseBody.Data.AudioSummarys()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.audioSummarys = tmp
+            }
             if let value = dict["DataId"] as? String {
                 self.dataId = value
             }
