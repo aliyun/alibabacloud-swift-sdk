@@ -308,6 +308,76 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listAuditRiskRulesWithOptions(_ request: ListAuditRiskRulesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListAuditRiskRulesResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.alarmSource)) {
+            query["AlarmSource"] = request.alarmSource ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currentPage)) {
+            query["CurrentPage"] = request.currentPage!;
+        }
+        if (!TeaUtils.Client.isUnset(request.handleEndTime)) {
+            query["HandleEndTime"] = request.handleEndTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.handleStartTime)) {
+            query["HandleStartTime"] = request.handleStartTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.handleStatus)) {
+            query["HandleStatus"] = request.handleStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.productCode)) {
+            query["ProductCode"] = request.productCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ruleCategoryId)) {
+            query["RuleCategoryId"] = request.ruleCategoryId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.ruleCategoryIds)) {
+            query["RuleCategoryIds"] = request.ruleCategoryIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ruleId)) {
+            query["RuleId"] = request.ruleId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.ruleName)) {
+            query["RuleName"] = request.ruleName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.warnLevel)) {
+            query["WarnLevel"] = request.warnLevel!;
+        }
+        if (!TeaUtils.Client.isUnset(request.warnLevelName)) {
+            query["WarnLevelName"] = request.warnLevelName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListAuditRiskRules",
+            "version": "2026-01-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListAuditRiskRulesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listAuditRiskRules(_ request: ListAuditRiskRulesRequest) async throws -> ListAuditRiskRulesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listAuditRiskRulesWithOptions(request as! ListAuditRiskRulesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listColumnsWithOptions(_ request: ListColumnsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListColumnsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]

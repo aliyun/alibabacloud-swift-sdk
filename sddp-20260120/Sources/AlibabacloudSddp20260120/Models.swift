@@ -1474,6 +1474,498 @@ public class GetInstanceAttributeResponse : Tea.TeaModel {
     }
 }
 
+public class ListAuditRiskRulesRequest : Tea.TeaModel {
+    public var alarmSource: String?
+
+    public var currentPage: Int32?
+
+    public var handleEndTime: Int64?
+
+    public var handleStartTime: Int64?
+
+    public var handleStatus: String?
+
+    public var instanceId: String?
+
+    public var pageSize: Int32?
+
+    public var productCode: String?
+
+    public var ruleCategoryId: Int32?
+
+    public var ruleCategoryIds: String?
+
+    public var ruleId: Int64?
+
+    public var ruleName: String?
+
+    public var warnLevel: Int32?
+
+    public var warnLevelName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.alarmSource != nil {
+            map["AlarmSource"] = self.alarmSource!
+        }
+        if self.currentPage != nil {
+            map["CurrentPage"] = self.currentPage!
+        }
+        if self.handleEndTime != nil {
+            map["HandleEndTime"] = self.handleEndTime!
+        }
+        if self.handleStartTime != nil {
+            map["HandleStartTime"] = self.handleStartTime!
+        }
+        if self.handleStatus != nil {
+            map["HandleStatus"] = self.handleStatus!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.productCode != nil {
+            map["ProductCode"] = self.productCode!
+        }
+        if self.ruleCategoryId != nil {
+            map["RuleCategoryId"] = self.ruleCategoryId!
+        }
+        if self.ruleCategoryIds != nil {
+            map["RuleCategoryIds"] = self.ruleCategoryIds!
+        }
+        if self.ruleId != nil {
+            map["RuleId"] = self.ruleId!
+        }
+        if self.ruleName != nil {
+            map["RuleName"] = self.ruleName!
+        }
+        if self.warnLevel != nil {
+            map["WarnLevel"] = self.warnLevel!
+        }
+        if self.warnLevelName != nil {
+            map["WarnLevelName"] = self.warnLevelName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AlarmSource"] as? String {
+            self.alarmSource = value
+        }
+        if let value = dict["CurrentPage"] as? Int32 {
+            self.currentPage = value
+        }
+        if let value = dict["HandleEndTime"] as? Int64 {
+            self.handleEndTime = value
+        }
+        if let value = dict["HandleStartTime"] as? Int64 {
+            self.handleStartTime = value
+        }
+        if let value = dict["HandleStatus"] as? String {
+            self.handleStatus = value
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ProductCode"] as? String {
+            self.productCode = value
+        }
+        if let value = dict["RuleCategoryId"] as? Int32 {
+            self.ruleCategoryId = value
+        }
+        if let value = dict["RuleCategoryIds"] as? String {
+            self.ruleCategoryIds = value
+        }
+        if let value = dict["RuleId"] as? Int64 {
+            self.ruleId = value
+        }
+        if let value = dict["RuleName"] as? String {
+            self.ruleName = value
+        }
+        if let value = dict["WarnLevel"] as? Int32 {
+            self.warnLevel = value
+        }
+        if let value = dict["WarnLevelName"] as? String {
+            self.warnLevelName = value
+        }
+    }
+}
+
+public class ListAuditRiskRulesResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public var alarmCount: Int64?
+
+        public var alarmSource: String?
+
+        public var alertFrequency: String?
+
+        public var clientIpCount: Int64?
+
+        public var firstAlarmTime: Int64?
+
+        public var handleMarkTime: Int64?
+
+        public var handleStatus: String?
+
+        public var instanceCount: Int64?
+
+        public var lastAlarmTime: Int64?
+
+        public var modelId: String?
+
+        public var modelName: String?
+
+        public var productCode: String?
+
+        public var riskHandleId: Int64?
+
+        public var riskId: Int64?
+
+        public var ruleCategoryId: Int64?
+
+        public var ruleCategoryName: String?
+
+        public var ruleId: Int64?
+
+        public var ruleName: String?
+
+        public var supportAi: Bool?
+
+        public var totalAlarmCount: Int64?
+
+        public var totalClientIpCount: Int64?
+
+        public var totalInstanceCount: Int64?
+
+        public var totalUserNameCount: Int64?
+
+        public var userNameCount: Int64?
+
+        public var warnLevel: Int32?
+
+        public var warnLevelName: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.alarmCount != nil {
+                map["AlarmCount"] = self.alarmCount!
+            }
+            if self.alarmSource != nil {
+                map["AlarmSource"] = self.alarmSource!
+            }
+            if self.alertFrequency != nil {
+                map["AlertFrequency"] = self.alertFrequency!
+            }
+            if self.clientIpCount != nil {
+                map["ClientIpCount"] = self.clientIpCount!
+            }
+            if self.firstAlarmTime != nil {
+                map["FirstAlarmTime"] = self.firstAlarmTime!
+            }
+            if self.handleMarkTime != nil {
+                map["HandleMarkTime"] = self.handleMarkTime!
+            }
+            if self.handleStatus != nil {
+                map["HandleStatus"] = self.handleStatus!
+            }
+            if self.instanceCount != nil {
+                map["InstanceCount"] = self.instanceCount!
+            }
+            if self.lastAlarmTime != nil {
+                map["LastAlarmTime"] = self.lastAlarmTime!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelName != nil {
+                map["ModelName"] = self.modelName!
+            }
+            if self.productCode != nil {
+                map["ProductCode"] = self.productCode!
+            }
+            if self.riskHandleId != nil {
+                map["RiskHandleId"] = self.riskHandleId!
+            }
+            if self.riskId != nil {
+                map["RiskId"] = self.riskId!
+            }
+            if self.ruleCategoryId != nil {
+                map["RuleCategoryId"] = self.ruleCategoryId!
+            }
+            if self.ruleCategoryName != nil {
+                map["RuleCategoryName"] = self.ruleCategoryName!
+            }
+            if self.ruleId != nil {
+                map["RuleId"] = self.ruleId!
+            }
+            if self.ruleName != nil {
+                map["RuleName"] = self.ruleName!
+            }
+            if self.supportAi != nil {
+                map["SupportAi"] = self.supportAi!
+            }
+            if self.totalAlarmCount != nil {
+                map["TotalAlarmCount"] = self.totalAlarmCount!
+            }
+            if self.totalClientIpCount != nil {
+                map["TotalClientIpCount"] = self.totalClientIpCount!
+            }
+            if self.totalInstanceCount != nil {
+                map["TotalInstanceCount"] = self.totalInstanceCount!
+            }
+            if self.totalUserNameCount != nil {
+                map["TotalUserNameCount"] = self.totalUserNameCount!
+            }
+            if self.userNameCount != nil {
+                map["UserNameCount"] = self.userNameCount!
+            }
+            if self.warnLevel != nil {
+                map["WarnLevel"] = self.warnLevel!
+            }
+            if self.warnLevelName != nil {
+                map["WarnLevelName"] = self.warnLevelName!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AlarmCount"] as? Int64 {
+                self.alarmCount = value
+            }
+            if let value = dict["AlarmSource"] as? String {
+                self.alarmSource = value
+            }
+            if let value = dict["AlertFrequency"] as? String {
+                self.alertFrequency = value
+            }
+            if let value = dict["ClientIpCount"] as? Int64 {
+                self.clientIpCount = value
+            }
+            if let value = dict["FirstAlarmTime"] as? Int64 {
+                self.firstAlarmTime = value
+            }
+            if let value = dict["HandleMarkTime"] as? Int64 {
+                self.handleMarkTime = value
+            }
+            if let value = dict["HandleStatus"] as? String {
+                self.handleStatus = value
+            }
+            if let value = dict["InstanceCount"] as? Int64 {
+                self.instanceCount = value
+            }
+            if let value = dict["LastAlarmTime"] as? Int64 {
+                self.lastAlarmTime = value
+            }
+            if let value = dict["ModelId"] as? String {
+                self.modelId = value
+            }
+            if let value = dict["ModelName"] as? String {
+                self.modelName = value
+            }
+            if let value = dict["ProductCode"] as? String {
+                self.productCode = value
+            }
+            if let value = dict["RiskHandleId"] as? Int64 {
+                self.riskHandleId = value
+            }
+            if let value = dict["RiskId"] as? Int64 {
+                self.riskId = value
+            }
+            if let value = dict["RuleCategoryId"] as? Int64 {
+                self.ruleCategoryId = value
+            }
+            if let value = dict["RuleCategoryName"] as? String {
+                self.ruleCategoryName = value
+            }
+            if let value = dict["RuleId"] as? Int64 {
+                self.ruleId = value
+            }
+            if let value = dict["RuleName"] as? String {
+                self.ruleName = value
+            }
+            if let value = dict["SupportAi"] as? Bool {
+                self.supportAi = value
+            }
+            if let value = dict["TotalAlarmCount"] as? Int64 {
+                self.totalAlarmCount = value
+            }
+            if let value = dict["TotalClientIpCount"] as? Int64 {
+                self.totalClientIpCount = value
+            }
+            if let value = dict["TotalInstanceCount"] as? Int64 {
+                self.totalInstanceCount = value
+            }
+            if let value = dict["TotalUserNameCount"] as? Int64 {
+                self.totalUserNameCount = value
+            }
+            if let value = dict["UserNameCount"] as? Int64 {
+                self.userNameCount = value
+            }
+            if let value = dict["WarnLevel"] as? Int32 {
+                self.warnLevel = value
+            }
+            if let value = dict["WarnLevelName"] as? String {
+                self.warnLevelName = value
+            }
+        }
+    }
+    public var currentPage: Int32?
+
+    public var items: [ListAuditRiskRulesResponseBody.Items]?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.currentPage != nil {
+            map["CurrentPage"] = self.currentPage!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["Items"] = tmp
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CurrentPage"] as? Int32 {
+            self.currentPage = value
+        }
+        if let value = dict["Items"] as? [Any?] {
+            var tmp : [ListAuditRiskRulesResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = ListAuditRiskRulesResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalCount"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListAuditRiskRulesResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListAuditRiskRulesResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListAuditRiskRulesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListColumnsRequest : Tea.TeaModel {
     public var currentPage: Int32?
 
