@@ -27718,6 +27718,10 @@ public class DescribeClientEventsResponseBody : Tea.TeaModel {
 
         public var bytesSend: String?
 
+        public var city: String?
+
+        public var cityEn: String?
+
         public var clientIp: String?
 
         public var clientOS: String?
@@ -27783,6 +27787,12 @@ public class DescribeClientEventsResponseBody : Tea.TeaModel {
             }
             if self.bytesSend != nil {
                 map["BytesSend"] = self.bytesSend!
+            }
+            if self.city != nil {
+                map["City"] = self.city!
+            }
+            if self.cityEn != nil {
+                map["CityEn"] = self.cityEn!
             }
             if self.clientIp != nil {
                 map["ClientIp"] = self.clientIp!
@@ -27860,6 +27870,12 @@ public class DescribeClientEventsResponseBody : Tea.TeaModel {
             }
             if let value = dict["BytesSend"] as? String {
                 self.bytesSend = value
+            }
+            if let value = dict["City"] as? String {
+                self.city = value
+            }
+            if let value = dict["CityEn"] as? String {
+                self.cityEn = value
             }
             if let value = dict["ClientIp"] as? String {
                 self.clientIp = value
