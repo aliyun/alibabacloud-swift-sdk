@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -7075,6 +7076,8 @@ public class DescribeProcessTasksResponseBody : Tea.TeaModel {
 
         public var processTime: Int64?
 
+        public var protectionConfig: String?
+
         public var removeTime: Int64?
 
         public var reqUuid: String?
@@ -7147,6 +7150,9 @@ public class DescribeProcessTasksResponseBody : Tea.TeaModel {
             }
             if self.processTime != nil {
                 map["ProcessTime"] = self.processTime!
+            }
+            if self.protectionConfig != nil {
+                map["ProtectionConfig"] = self.protectionConfig!
             }
             if self.removeTime != nil {
                 map["RemoveTime"] = self.removeTime!
@@ -7221,6 +7227,9 @@ public class DescribeProcessTasksResponseBody : Tea.TeaModel {
             }
             if let value = dict["ProcessTime"] as? Int64 {
                 self.processTime = value
+            }
+            if let value = dict["ProtectionConfig"] as? String {
+                self.protectionConfig = value
             }
             if let value = dict["RemoveTime"] as? Int64 {
                 self.removeTime = value
