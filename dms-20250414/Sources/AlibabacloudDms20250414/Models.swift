@@ -19763,6 +19763,8 @@ public class DescribeDataAgentThemeResponseBody : Tea.TeaModel {
 
         public var referTo: String?
 
+        public var relatedCustomAgentIds: [String]?
+
         public var themeFrom: String?
 
         public var themeId: String?
@@ -19800,6 +19802,9 @@ public class DescribeDataAgentThemeResponseBody : Tea.TeaModel {
             if self.referTo != nil {
                 map["ReferTo"] = self.referTo!
             }
+            if self.relatedCustomAgentIds != nil {
+                map["RelatedCustomAgentIds"] = self.relatedCustomAgentIds!
+            }
             if self.themeFrom != nil {
                 map["ThemeFrom"] = self.themeFrom!
             }
@@ -19831,6 +19836,9 @@ public class DescribeDataAgentThemeResponseBody : Tea.TeaModel {
             }
             if let value = dict["ReferTo"] as? String {
                 self.referTo = value
+            }
+            if let value = dict["RelatedCustomAgentIds"] as? [String] {
+                self.relatedCustomAgentIds = value
             }
             if let value = dict["ThemeFrom"] as? String {
                 self.themeFrom = value
@@ -28428,6 +28436,10 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var agentOwnerId: String?
 
+        public var apiId: String?
+
+        public var apiName: String?
+
         public var catalogUuid: String?
 
         public var clientIp: String?
@@ -28486,6 +28498,12 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if self.agentOwnerId != nil {
                 map["AgentOwnerId"] = self.agentOwnerId!
+            }
+            if self.apiId != nil {
+                map["ApiId"] = self.apiId!
+            }
+            if self.apiName != nil {
+                map["ApiName"] = self.apiName!
             }
             if self.catalogUuid != nil {
                 map["CatalogUuid"] = self.catalogUuid!
@@ -28551,6 +28569,12 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["AgentOwnerId"] as? String {
                 self.agentOwnerId = value
+            }
+            if let value = dict["ApiId"] as? String {
+                self.apiId = value
+            }
+            if let value = dict["ApiName"] as? String {
+                self.apiName = value
             }
             if let value = dict["CatalogUuid"] as? String {
                 self.catalogUuid = value
@@ -29164,6 +29188,10 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var agentOwnerId: String?
 
+        public var apiId: String?
+
+        public var apiName: String?
+
         public var catalogUuid: String?
 
         public var clientIp: String?
@@ -29222,6 +29250,12 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if self.agentOwnerId != nil {
                 map["AgentOwnerId"] = self.agentOwnerId!
+            }
+            if self.apiId != nil {
+                map["ApiId"] = self.apiId!
+            }
+            if self.apiName != nil {
+                map["ApiName"] = self.apiName!
             }
             if self.catalogUuid != nil {
                 map["CatalogUuid"] = self.catalogUuid!
@@ -29287,6 +29321,12 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["AgentOwnerId"] as? String {
                 self.agentOwnerId = value
+            }
+            if let value = dict["ApiId"] as? String {
+                self.apiId = value
+            }
+            if let value = dict["ApiName"] as? String {
+                self.apiName = value
             }
             if let value = dict["CatalogUuid"] as? String {
                 self.catalogUuid = value
@@ -34429,6 +34469,8 @@ public class ListDataAgentThemeResponseBody : Tea.TeaModel {
 
         public var referTo: String?
 
+        public var relatedCustomAgentIds: [String]?
+
         public var themeFrom: String?
 
         public var themeId: String?
@@ -34466,6 +34508,9 @@ public class ListDataAgentThemeResponseBody : Tea.TeaModel {
             if self.referTo != nil {
                 map["ReferTo"] = self.referTo!
             }
+            if self.relatedCustomAgentIds != nil {
+                map["RelatedCustomAgentIds"] = self.relatedCustomAgentIds!
+            }
             if self.themeFrom != nil {
                 map["ThemeFrom"] = self.themeFrom!
             }
@@ -34497,6 +34542,9 @@ public class ListDataAgentThemeResponseBody : Tea.TeaModel {
             }
             if let value = dict["ReferTo"] as? String {
                 self.referTo = value
+            }
+            if let value = dict["RelatedCustomAgentIds"] as? [String] {
+                self.relatedCustomAgentIds = value
             }
             if let value = dict["ThemeFrom"] as? String {
                 self.themeFrom = value
