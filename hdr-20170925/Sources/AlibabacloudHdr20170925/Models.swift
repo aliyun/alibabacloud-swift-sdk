@@ -80,6 +80,8 @@ public class AddProtectionEntitiesIntoGroupRequest : Tea.TeaModel {
 public class AddProtectionEntitiesIntoGroupResponseBody : Tea.TeaModel {
     public var code: String?
 
+    public var entityIds: String?
+
     public var message: String?
 
     public var requestId: String?
@@ -107,6 +109,9 @@ public class AddProtectionEntitiesIntoGroupResponseBody : Tea.TeaModel {
         if self.code != nil {
             map["Code"] = self.code!
         }
+        if self.entityIds != nil {
+            map["EntityIds"] = self.entityIds!
+        }
         if self.message != nil {
             map["Message"] = self.message!
         }
@@ -129,6 +134,9 @@ public class AddProtectionEntitiesIntoGroupResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Code"] as? String {
             self.code = value
+        }
+        if let value = dict["EntityIds"] as? String {
+            self.entityIds = value
         }
         if let value = dict["Message"] as? String {
             self.message = value
@@ -2377,6 +2385,8 @@ public class DeleteNetworkMappingResponse : Tea.TeaModel {
 public class DeleteProtectionGroupRequest : Tea.TeaModel {
     public var groupId: String?
 
+    public var sitePairId: String?
+
     public override init() {
         super.init()
     }
@@ -2394,6 +2404,9 @@ public class DeleteProtectionGroupRequest : Tea.TeaModel {
         if self.groupId != nil {
             map["GroupId"] = self.groupId!
         }
+        if self.sitePairId != nil {
+            map["SitePairId"] = self.sitePairId!
+        }
         return map
     }
 
@@ -2401,6 +2414,9 @@ public class DeleteProtectionGroupRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["GroupId"] as? String {
             self.groupId = value
+        }
+        if let value = dict["SitePairId"] as? String {
+            self.sitePairId = value
         }
     }
 }
@@ -3733,6 +3749,8 @@ public class DescribeDrSitePairsResponseBody : Tea.TeaModel {
             }
             public var allowActions: [String]?
 
+            public var createTime: String?
+
             public var createdTime: Int64?
 
             public var organizationId: String?
@@ -3796,6 +3814,9 @@ public class DescribeDrSitePairsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.allowActions != nil {
                     map["AllowActions"] = self.allowActions!
+                }
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
                 }
                 if self.createdTime != nil {
                     map["CreatedTime"] = self.createdTime!
@@ -3870,6 +3891,9 @@ public class DescribeDrSitePairsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["AllowActions"] as? [String] {
                     self.allowActions = value
+                }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
                 }
                 if let value = dict["CreatedTime"] as? Int64 {
                     self.createdTime = value
@@ -4437,6 +4461,8 @@ public class DescribeInfrastructuresResponse : Tea.TeaModel {
 }
 
 public class DescribeNetworkMappingsRequest : Tea.TeaModel {
+    public var networkMappingId: String?
+
     public var sitePairId: String?
 
     public var siteScopeType: String?
@@ -4457,6 +4483,9 @@ public class DescribeNetworkMappingsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.networkMappingId != nil {
+            map["NetworkMappingId"] = self.networkMappingId!
+        }
         if self.sitePairId != nil {
             map["SitePairId"] = self.sitePairId!
         }
@@ -4471,6 +4500,9 @@ public class DescribeNetworkMappingsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["NetworkMappingId"] as? String {
+            self.networkMappingId = value
+        }
         if let value = dict["SitePairId"] as? String {
             self.sitePairId = value
         }
@@ -4486,6 +4518,8 @@ public class DescribeNetworkMappingsRequest : Tea.TeaModel {
 public class DescribeNetworkMappingsResponseBody : Tea.TeaModel {
     public class NetworkMappings : Tea.TeaModel {
         public class NetworkMapping : Tea.TeaModel {
+            public var createTime: String?
+
             public var errorCode: String?
 
             public var errorParams: String?
@@ -4510,7 +4544,11 @@ public class DescribeNetworkMappingsResponseBody : Tea.TeaModel {
 
             public var sitePairId: String?
 
+            public var siteScopeType: String?
+
             public var status: String?
+
+            public var zoneMappingId: String?
 
             public override init() {
                 super.init()
@@ -4526,6 +4564,9 @@ public class DescribeNetworkMappingsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
+                }
                 if self.errorCode != nil {
                     map["ErrorCode"] = self.errorCode!
                 }
@@ -4562,14 +4603,23 @@ public class DescribeNetworkMappingsResponseBody : Tea.TeaModel {
                 if self.sitePairId != nil {
                     map["SitePairId"] = self.sitePairId!
                 }
+                if self.siteScopeType != nil {
+                    map["SiteScopeType"] = self.siteScopeType!
+                }
                 if self.status != nil {
                     map["Status"] = self.status!
+                }
+                if self.zoneMappingId != nil {
+                    map["ZoneMappingId"] = self.zoneMappingId!
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
+                }
                 if let value = dict["ErrorCode"] as? String {
                     self.errorCode = value
                 }
@@ -4606,8 +4656,14 @@ public class DescribeNetworkMappingsResponseBody : Tea.TeaModel {
                 if let value = dict["SitePairId"] as? String {
                     self.sitePairId = value
                 }
+                if let value = dict["SiteScopeType"] as? String {
+                    self.siteScopeType = value
+                }
                 if let value = dict["Status"] as? String {
                     self.status = value
+                }
+                if let value = dict["ZoneMappingId"] as? String {
+                    self.zoneMappingId = value
                 }
             }
         }
@@ -5871,6 +5927,8 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
             }
             public var allowActions: [String]?
 
+            public var createTime: String?
+
             public var direction: String?
 
             public var drStorageSetId: String?
@@ -5911,6 +5969,8 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
 
             public var replicaBandwidth: Int64?
 
+            public var replicationEnabled: Bool?
+
             public var rpo: Int64?
 
             public var secondaryZoneId: String?
@@ -5939,6 +5999,9 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.allowActions != nil {
                     map["AllowActions"] = self.allowActions!
+                }
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
                 }
                 if self.direction != nil {
                     map["Direction"] = self.direction!
@@ -6004,6 +6067,9 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
                 if self.replicaBandwidth != nil {
                     map["ReplicaBandwidth"] = self.replicaBandwidth!
                 }
+                if self.replicationEnabled != nil {
+                    map["ReplicationEnabled"] = self.replicationEnabled!
+                }
                 if self.rpo != nil {
                     map["Rpo"] = self.rpo!
                 }
@@ -6029,6 +6095,9 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["AllowActions"] as? [String] {
                     self.allowActions = value
+                }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
                 }
                 if let value = dict["Direction"] as? String {
                     self.direction = value
@@ -6099,6 +6168,9 @@ public class DescribeProtectionGroupsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ReplicaBandwidth"] as? Int64 {
                     self.replicaBandwidth = value
+                }
+                if let value = dict["ReplicationEnabled"] as? Bool {
+                    self.replicationEnabled = value
                 }
                 if let value = dict["Rpo"] as? Int64 {
                     self.rpo = value
@@ -8766,6 +8838,8 @@ public class DescribeSitePairResponse : Tea.TeaModel {
 }
 
 public class DescribeSitePairSecurityGroupMappingsRequest : Tea.TeaModel {
+    public var securityGroupMappingId: String?
+
     public var sitePairId: String?
 
     public var siteScopeType: String?
@@ -8784,6 +8858,9 @@ public class DescribeSitePairSecurityGroupMappingsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.securityGroupMappingId != nil {
+            map["SecurityGroupMappingId"] = self.securityGroupMappingId!
+        }
         if self.sitePairId != nil {
             map["SitePairId"] = self.sitePairId!
         }
@@ -8795,6 +8872,9 @@ public class DescribeSitePairSecurityGroupMappingsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["SecurityGroupMappingId"] as? String {
+            self.securityGroupMappingId = value
+        }
         if let value = dict["SitePairId"] as? String {
             self.sitePairId = value
         }
@@ -8808,6 +8888,8 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
     public class SecurityGroupMappings : Tea.TeaModel {
         public class SecurityGroupMapping : Tea.TeaModel {
             public var autoSyncRule: Bool?
+
+            public var createTime: String?
 
             public var errorCode: String?
 
@@ -8833,6 +8915,8 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
 
             public var sitePairId: String?
 
+            public var siteScopeType: String?
+
             public var status: String?
 
             public override init() {
@@ -8851,6 +8935,9 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.autoSyncRule != nil {
                     map["AutoSyncRule"] = self.autoSyncRule!
+                }
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
                 }
                 if self.errorCode != nil {
                     map["ErrorCode"] = self.errorCode!
@@ -8888,6 +8975,9 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
                 if self.sitePairId != nil {
                     map["SitePairId"] = self.sitePairId!
                 }
+                if self.siteScopeType != nil {
+                    map["SiteScopeType"] = self.siteScopeType!
+                }
                 if self.status != nil {
                     map["Status"] = self.status!
                 }
@@ -8898,6 +8988,9 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["AutoSyncRule"] as? Bool {
                     self.autoSyncRule = value
+                }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
                 }
                 if let value = dict["ErrorCode"] as? String {
                     self.errorCode = value
@@ -8934,6 +9027,9 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["SitePairId"] as? String {
                     self.sitePairId = value
+                }
+                if let value = dict["SiteScopeType"] as? String {
+                    self.siteScopeType = value
                 }
                 if let value = dict["Status"] as? String {
                     self.status = value
@@ -11092,6 +11188,10 @@ public class DescribeTasksResponse : Tea.TeaModel {
 public class DescribeZoneMappingsRequest : Tea.TeaModel {
     public var sitePairId: String?
 
+    public var siteScopeType: String?
+
+    public var zoneMappingId: String?
+
     public override init() {
         super.init()
     }
@@ -11109,6 +11209,12 @@ public class DescribeZoneMappingsRequest : Tea.TeaModel {
         if self.sitePairId != nil {
             map["SitePairId"] = self.sitePairId!
         }
+        if self.siteScopeType != nil {
+            map["SiteScopeType"] = self.siteScopeType!
+        }
+        if self.zoneMappingId != nil {
+            map["ZoneMappingId"] = self.zoneMappingId!
+        }
         return map
     }
 
@@ -11117,12 +11223,20 @@ public class DescribeZoneMappingsRequest : Tea.TeaModel {
         if let value = dict["SitePairId"] as? String {
             self.sitePairId = value
         }
+        if let value = dict["SiteScopeType"] as? String {
+            self.siteScopeType = value
+        }
+        if let value = dict["ZoneMappingId"] as? String {
+            self.zoneMappingId = value
+        }
     }
 }
 
 public class DescribeZoneMappingsResponseBody : Tea.TeaModel {
     public class ZoneMappings : Tea.TeaModel {
         public class ZoneMapping : Tea.TeaModel {
+            public var createTime: String?
+
             public var primaryInfrastructureId: String?
 
             public var primaryRegionId: String?
@@ -11159,6 +11273,9 @@ public class DescribeZoneMappingsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
+                }
                 if self.primaryInfrastructureId != nil {
                     map["PrimaryInfrastructureId"] = self.primaryInfrastructureId!
                 }
@@ -11197,6 +11314,9 @@ public class DescribeZoneMappingsResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
+                }
                 if let value = dict["PrimaryInfrastructureId"] as? String {
                     self.primaryInfrastructureId = value
                 }

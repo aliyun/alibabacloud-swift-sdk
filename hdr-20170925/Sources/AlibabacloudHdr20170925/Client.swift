@@ -643,6 +643,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.groupId)) {
             body["GroupId"] = request.groupId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.sitePairId)) {
+            body["SitePairId"] = request.sitePairId ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
@@ -957,6 +960,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeNetworkMappingsWithOptions(_ request: DescribeNetworkMappingsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeNetworkMappingsResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.networkMappingId)) {
+            body["NetworkMappingId"] = request.networkMappingId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sitePairId)) {
             body["SitePairId"] = request.sitePairId ?? "";
         }
@@ -1345,6 +1351,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeSitePairSecurityGroupMappingsWithOptions(_ request: DescribeSitePairSecurityGroupMappingsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeSitePairSecurityGroupMappingsResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.securityGroupMappingId)) {
+            body["SecurityGroupMappingId"] = request.securityGroupMappingId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sitePairId)) {
             body["SitePairId"] = request.sitePairId ?? "";
         }
@@ -1557,6 +1566,12 @@ open class Client : AlibabacloudOpenApi.Client {
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.sitePairId)) {
             body["SitePairId"] = request.sitePairId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.siteScopeType)) {
+            body["SiteScopeType"] = request.siteScopeType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.zoneMappingId)) {
+            body["ZoneMappingId"] = request.zoneMappingId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
