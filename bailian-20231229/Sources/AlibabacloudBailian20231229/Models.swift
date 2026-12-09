@@ -11819,6 +11819,8 @@ public class ListIndexFileDetailsRequest : Tea.TeaModel {
 
     public var enableNameLike: String?
 
+    public var fileIds: [String]?
+
     public var indexId: String?
 
     public var pageNumber: Int32?
@@ -11848,6 +11850,9 @@ public class ListIndexFileDetailsRequest : Tea.TeaModel {
         if self.enableNameLike != nil {
             map["EnableNameLike"] = self.enableNameLike!
         }
+        if self.fileIds != nil {
+            map["FileIds"] = self.fileIds!
+        }
         if self.indexId != nil {
             map["IndexId"] = self.indexId!
         }
@@ -11870,6 +11875,88 @@ public class ListIndexFileDetailsRequest : Tea.TeaModel {
         }
         if let value = dict["EnableNameLike"] as? String {
             self.enableNameLike = value
+        }
+        if let value = dict["FileIds"] as? [String] {
+            self.fileIds = value
+        }
+        if let value = dict["IndexId"] as? String {
+            self.indexId = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+    }
+}
+
+public class ListIndexFileDetailsShrinkRequest : Tea.TeaModel {
+    public var documentName: String?
+
+    public var documentStatus: String?
+
+    public var enableNameLike: String?
+
+    public var fileIdsShrink: String?
+
+    public var indexId: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.documentName != nil {
+            map["DocumentName"] = self.documentName!
+        }
+        if self.documentStatus != nil {
+            map["DocumentStatus"] = self.documentStatus!
+        }
+        if self.enableNameLike != nil {
+            map["EnableNameLike"] = self.enableNameLike!
+        }
+        if self.fileIdsShrink != nil {
+            map["FileIds"] = self.fileIdsShrink!
+        }
+        if self.indexId != nil {
+            map["IndexId"] = self.indexId!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DocumentName"] as? String {
+            self.documentName = value
+        }
+        if let value = dict["DocumentStatus"] as? String {
+            self.documentStatus = value
+        }
+        if let value = dict["EnableNameLike"] as? String {
+            self.enableNameLike = value
+        }
+        if let value = dict["FileIds"] as? String {
+            self.fileIdsShrink = value
         }
         if let value = dict["IndexId"] as? String {
             self.indexId = value
@@ -12226,6 +12313,8 @@ public class ListIndexFileDetailsResponse : Tea.TeaModel {
 }
 
 public class ListIndicesRequest : Tea.TeaModel {
+    public var indexId: String?
+
     public var indexName: String?
 
     public var pageNumber: String?
@@ -12246,6 +12335,9 @@ public class ListIndicesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.indexId != nil {
+            map["IndexId"] = self.indexId!
+        }
         if self.indexName != nil {
             map["IndexName"] = self.indexName!
         }
@@ -12260,6 +12352,9 @@ public class ListIndicesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["IndexId"] as? String {
+            self.indexId = value
+        }
         if let value = dict["IndexName"] as? String {
             self.indexName = value
         }

@@ -1821,8 +1821,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func listIndexFileDetailsWithOptions(_ WorkspaceId: String, _ request: ListIndexFileDetailsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListIndexFileDetailsResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func listIndexFileDetailsWithOptions(_ WorkspaceId: String, _ tmpReq: ListIndexFileDetailsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListIndexFileDetailsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListIndexFileDetailsShrinkRequest = ListIndexFileDetailsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.fileIds)) {
+            request.fileIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fileIds, "FileIds", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.documentName)) {
             query["DocumentName"] = request.documentName ?? "";
@@ -1832,6 +1837,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.enableNameLike)) {
             query["EnableNameLike"] = request.enableNameLike ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.fileIdsShrink)) {
+            query["FileIds"] = request.fileIdsShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.indexId)) {
             query["IndexId"] = request.indexId ?? "";
@@ -1872,6 +1880,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listIndicesWithOptions(_ WorkspaceId: String, _ request: ListIndicesRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListIndicesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.indexId)) {
+            query["IndexId"] = request.indexId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.indexName)) {
             query["IndexName"] = request.indexName ?? "";
         }
