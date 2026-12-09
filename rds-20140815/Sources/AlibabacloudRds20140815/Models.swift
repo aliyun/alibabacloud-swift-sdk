@@ -25504,6 +25504,8 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
 
     public var compressType: String?
 
+    public var disablePublicAccess: Bool?
+
     public var enableBackupLog: String?
 
     public var enableImmutableBackup: Bool?
@@ -25512,9 +25514,13 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
 
     public var enablePitrProtection: Bool?
 
+    public var highFrequencyBackupRetentionPeriod: Int32?
+
     public var highSpaceUsageProtection: String?
 
     public var incBackupInterval: Int32?
+
+    public var incrementBackupRetentionPeriod: Int32?
 
     public var localLogRetentionHours: Int32?
 
@@ -25601,6 +25607,9 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
         if self.compressType != nil {
             map["CompressType"] = self.compressType!
         }
+        if self.disablePublicAccess != nil {
+            map["DisablePublicAccess"] = self.disablePublicAccess!
+        }
         if self.enableBackupLog != nil {
             map["EnableBackupLog"] = self.enableBackupLog!
         }
@@ -25613,11 +25622,17 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
         if self.enablePitrProtection != nil {
             map["EnablePitrProtection"] = self.enablePitrProtection!
         }
+        if self.highFrequencyBackupRetentionPeriod != nil {
+            map["HighFrequencyBackupRetentionPeriod"] = self.highFrequencyBackupRetentionPeriod!
+        }
         if self.highSpaceUsageProtection != nil {
             map["HighSpaceUsageProtection"] = self.highSpaceUsageProtection!
         }
         if self.incBackupInterval != nil {
             map["IncBackupInterval"] = self.incBackupInterval!
+        }
+        if self.incrementBackupRetentionPeriod != nil {
+            map["IncrementBackupRetentionPeriod"] = self.incrementBackupRetentionPeriod!
         }
         if self.localLogRetentionHours != nil {
             map["LocalLogRetentionHours"] = self.localLogRetentionHours!
@@ -25712,6 +25727,9 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
         if let value = dict["CompressType"] as? String {
             self.compressType = value
         }
+        if let value = dict["DisablePublicAccess"] as? Bool {
+            self.disablePublicAccess = value
+        }
         if let value = dict["EnableBackupLog"] as? String {
             self.enableBackupLog = value
         }
@@ -25724,11 +25742,17 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
         if let value = dict["EnablePitrProtection"] as? Bool {
             self.enablePitrProtection = value
         }
+        if let value = dict["HighFrequencyBackupRetentionPeriod"] as? Int32 {
+            self.highFrequencyBackupRetentionPeriod = value
+        }
         if let value = dict["HighSpaceUsageProtection"] as? String {
             self.highSpaceUsageProtection = value
         }
         if let value = dict["IncBackupInterval"] as? Int32 {
             self.incBackupInterval = value
+        }
+        if let value = dict["IncrementBackupRetentionPeriod"] as? Int32 {
+            self.incrementBackupRetentionPeriod = value
         }
         if let value = dict["LocalLogRetentionHours"] as? Int32 {
             self.localLogRetentionHours = value
@@ -65174,9 +65198,67 @@ public class DescribeRCInstanceTypesShrinkRequest : Tea.TeaModel {
 public class DescribeRCInstanceTypesResponseBody : Tea.TeaModel {
     public class InstanceTypes : Tea.TeaModel {
         public class InstanceType : Tea.TeaModel {
+            public class SupportedBootModes : Tea.TeaModel {
+                public var supportedBootMode: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.supportedBootMode != nil {
+                        map["SupportedBootMode"] = self.supportedBootMode!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["SupportedBootMode"] as? [String] {
+                        self.supportedBootMode = value
+                    }
+                }
+            }
+            public var baselineCredit: Int32?
+
             public var cpuCoreCount: Int32?
 
             public var diskQuantity: Int64?
+
+            public var eniIpv6AddressQuantity: Int32?
+
+            public var eniPrivateIpAddressQuantity: Int32?
+
+            public var eniQuantity: Int32?
+
+            public var eniTotalQuantity: Int32?
+
+            public var eniTrunkSupported: Bool?
+
+            public var eriQuantity: Int32?
+
+            public var initialCredit: Int32?
+
+            public var instanceBandwidthRx: Int64?
+
+            public var instanceBandwidthTx: Int64?
+
+            public var instanceCategory: String?
+
+            public var instanceFamilyLevel: String?
+
+            public var instancePpsRx: Int64?
+
+            public var instancePpsTx: Int64?
 
             public var instanceTypeFamily: String?
 
@@ -65184,7 +65266,31 @@ public class DescribeRCInstanceTypesResponseBody : Tea.TeaModel {
 
             public var jumboFrameSupport: Bool?
 
+            public var localStorageAmount: Int32?
+
+            public var localStorageCapacity: Int64?
+
+            public var localStorageCategory: String?
+
+            public var maximumQueueNumberPerEni: Int32?
+
             public var memorySize: Int32?
+
+            public var networkCardQuantity: Int32?
+
+            public var networkEncryptionSupport: Bool?
+
+            public var nvmeSupport: String?
+
+            public var primaryEniQueueNumber: Int32?
+
+            public var queuePairNumber: Int32?
+
+            public var secondaryEniQueueNumber: Int32?
+
+            public var supportedBootModes: DescribeRCInstanceTypesResponseBody.InstanceTypes.InstanceType.SupportedBootModes?
+
+            public var totalEniQueueQuantity: Int32?
 
             public override init() {
                 super.init()
@@ -65196,15 +65302,58 @@ public class DescribeRCInstanceTypesResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.supportedBootModes?.validate()
             }
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.baselineCredit != nil {
+                    map["BaselineCredit"] = self.baselineCredit!
+                }
                 if self.cpuCoreCount != nil {
                     map["CpuCoreCount"] = self.cpuCoreCount!
                 }
                 if self.diskQuantity != nil {
                     map["DiskQuantity"] = self.diskQuantity!
+                }
+                if self.eniIpv6AddressQuantity != nil {
+                    map["EniIpv6AddressQuantity"] = self.eniIpv6AddressQuantity!
+                }
+                if self.eniPrivateIpAddressQuantity != nil {
+                    map["EniPrivateIpAddressQuantity"] = self.eniPrivateIpAddressQuantity!
+                }
+                if self.eniQuantity != nil {
+                    map["EniQuantity"] = self.eniQuantity!
+                }
+                if self.eniTotalQuantity != nil {
+                    map["EniTotalQuantity"] = self.eniTotalQuantity!
+                }
+                if self.eniTrunkSupported != nil {
+                    map["EniTrunkSupported"] = self.eniTrunkSupported!
+                }
+                if self.eriQuantity != nil {
+                    map["EriQuantity"] = self.eriQuantity!
+                }
+                if self.initialCredit != nil {
+                    map["InitialCredit"] = self.initialCredit!
+                }
+                if self.instanceBandwidthRx != nil {
+                    map["InstanceBandwidthRx"] = self.instanceBandwidthRx!
+                }
+                if self.instanceBandwidthTx != nil {
+                    map["InstanceBandwidthTx"] = self.instanceBandwidthTx!
+                }
+                if self.instanceCategory != nil {
+                    map["InstanceCategory"] = self.instanceCategory!
+                }
+                if self.instanceFamilyLevel != nil {
+                    map["InstanceFamilyLevel"] = self.instanceFamilyLevel!
+                }
+                if self.instancePpsRx != nil {
+                    map["InstancePpsRx"] = self.instancePpsRx!
+                }
+                if self.instancePpsTx != nil {
+                    map["InstancePpsTx"] = self.instancePpsTx!
                 }
                 if self.instanceTypeFamily != nil {
                     map["InstanceTypeFamily"] = self.instanceTypeFamily!
@@ -65215,19 +65364,97 @@ public class DescribeRCInstanceTypesResponseBody : Tea.TeaModel {
                 if self.jumboFrameSupport != nil {
                     map["JumboFrameSupport"] = self.jumboFrameSupport!
                 }
+                if self.localStorageAmount != nil {
+                    map["LocalStorageAmount"] = self.localStorageAmount!
+                }
+                if self.localStorageCapacity != nil {
+                    map["LocalStorageCapacity"] = self.localStorageCapacity!
+                }
+                if self.localStorageCategory != nil {
+                    map["LocalStorageCategory"] = self.localStorageCategory!
+                }
+                if self.maximumQueueNumberPerEni != nil {
+                    map["MaximumQueueNumberPerEni"] = self.maximumQueueNumberPerEni!
+                }
                 if self.memorySize != nil {
                     map["MemorySize"] = self.memorySize!
+                }
+                if self.networkCardQuantity != nil {
+                    map["NetworkCardQuantity"] = self.networkCardQuantity!
+                }
+                if self.networkEncryptionSupport != nil {
+                    map["NetworkEncryptionSupport"] = self.networkEncryptionSupport!
+                }
+                if self.nvmeSupport != nil {
+                    map["NvmeSupport"] = self.nvmeSupport!
+                }
+                if self.primaryEniQueueNumber != nil {
+                    map["PrimaryEniQueueNumber"] = self.primaryEniQueueNumber!
+                }
+                if self.queuePairNumber != nil {
+                    map["QueuePairNumber"] = self.queuePairNumber!
+                }
+                if self.secondaryEniQueueNumber != nil {
+                    map["SecondaryEniQueueNumber"] = self.secondaryEniQueueNumber!
+                }
+                if self.supportedBootModes != nil {
+                    map["SupportedBootModes"] = self.supportedBootModes?.toMap()
+                }
+                if self.totalEniQueueQuantity != nil {
+                    map["TotalEniQueueQuantity"] = self.totalEniQueueQuantity!
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["BaselineCredit"] as? Int32 {
+                    self.baselineCredit = value
+                }
                 if let value = dict["CpuCoreCount"] as? Int32 {
                     self.cpuCoreCount = value
                 }
                 if let value = dict["DiskQuantity"] as? Int64 {
                     self.diskQuantity = value
+                }
+                if let value = dict["EniIpv6AddressQuantity"] as? Int32 {
+                    self.eniIpv6AddressQuantity = value
+                }
+                if let value = dict["EniPrivateIpAddressQuantity"] as? Int32 {
+                    self.eniPrivateIpAddressQuantity = value
+                }
+                if let value = dict["EniQuantity"] as? Int32 {
+                    self.eniQuantity = value
+                }
+                if let value = dict["EniTotalQuantity"] as? Int32 {
+                    self.eniTotalQuantity = value
+                }
+                if let value = dict["EniTrunkSupported"] as? Bool {
+                    self.eniTrunkSupported = value
+                }
+                if let value = dict["EriQuantity"] as? Int32 {
+                    self.eriQuantity = value
+                }
+                if let value = dict["InitialCredit"] as? Int32 {
+                    self.initialCredit = value
+                }
+                if let value = dict["InstanceBandwidthRx"] as? Int64 {
+                    self.instanceBandwidthRx = value
+                }
+                if let value = dict["InstanceBandwidthTx"] as? Int64 {
+                    self.instanceBandwidthTx = value
+                }
+                if let value = dict["InstanceCategory"] as? String {
+                    self.instanceCategory = value
+                }
+                if let value = dict["InstanceFamilyLevel"] as? String {
+                    self.instanceFamilyLevel = value
+                }
+                if let value = dict["InstancePpsRx"] as? Int64 {
+                    self.instancePpsRx = value
+                }
+                if let value = dict["InstancePpsTx"] as? Int64 {
+                    self.instancePpsTx = value
                 }
                 if let value = dict["InstanceTypeFamily"] as? String {
                     self.instanceTypeFamily = value
@@ -65238,8 +65465,46 @@ public class DescribeRCInstanceTypesResponseBody : Tea.TeaModel {
                 if let value = dict["JumboFrameSupport"] as? Bool {
                     self.jumboFrameSupport = value
                 }
+                if let value = dict["LocalStorageAmount"] as? Int32 {
+                    self.localStorageAmount = value
+                }
+                if let value = dict["LocalStorageCapacity"] as? Int64 {
+                    self.localStorageCapacity = value
+                }
+                if let value = dict["LocalStorageCategory"] as? String {
+                    self.localStorageCategory = value
+                }
+                if let value = dict["MaximumQueueNumberPerEni"] as? Int32 {
+                    self.maximumQueueNumberPerEni = value
+                }
                 if let value = dict["MemorySize"] as? Int32 {
                     self.memorySize = value
+                }
+                if let value = dict["NetworkCardQuantity"] as? Int32 {
+                    self.networkCardQuantity = value
+                }
+                if let value = dict["NetworkEncryptionSupport"] as? Bool {
+                    self.networkEncryptionSupport = value
+                }
+                if let value = dict["NvmeSupport"] as? String {
+                    self.nvmeSupport = value
+                }
+                if let value = dict["PrimaryEniQueueNumber"] as? Int32 {
+                    self.primaryEniQueueNumber = value
+                }
+                if let value = dict["QueuePairNumber"] as? Int32 {
+                    self.queuePairNumber = value
+                }
+                if let value = dict["SecondaryEniQueueNumber"] as? Int32 {
+                    self.secondaryEniQueueNumber = value
+                }
+                if let value = dict["SupportedBootModes"] as? [String: Any?] {
+                    var model = DescribeRCInstanceTypesResponseBody.InstanceTypes.InstanceType.SupportedBootModes()
+                    model.fromMap(value)
+                    self.supportedBootModes = model
+                }
+                if let value = dict["TotalEniQueueQuantity"] as? Int32 {
+                    self.totalEniQueueQuantity = value
                 }
             }
         }
@@ -86576,6 +86841,8 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
 
     public var DBInstanceId: String?
 
+    public var disablePublicAccess: Bool?
+
     public var enableAdvancedBackupPolicy: Int32?
 
     public var enableBackupLog: String?
@@ -86586,9 +86853,13 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
 
     public var enablePitrProtection: Bool?
 
+    public var highFrequencyBackupRetentionPeriod: Int32?
+
     public var highSpaceUsageProtection: String?
 
     public var incBackupInterval: Int32?
+
+    public var incrementBackupRetentionPeriod: Int32?
 
     public var localLogRetentionHours: String?
 
@@ -86678,6 +86949,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
         }
+        if self.disablePublicAccess != nil {
+            map["DisablePublicAccess"] = self.disablePublicAccess!
+        }
         if self.enableAdvancedBackupPolicy != nil {
             map["EnableAdvancedBackupPolicy"] = self.enableAdvancedBackupPolicy!
         }
@@ -86693,11 +86967,17 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if self.enablePitrProtection != nil {
             map["EnablePitrProtection"] = self.enablePitrProtection!
         }
+        if self.highFrequencyBackupRetentionPeriod != nil {
+            map["HighFrequencyBackupRetentionPeriod"] = self.highFrequencyBackupRetentionPeriod!
+        }
         if self.highSpaceUsageProtection != nil {
             map["HighSpaceUsageProtection"] = self.highSpaceUsageProtection!
         }
         if self.incBackupInterval != nil {
             map["IncBackupInterval"] = self.incBackupInterval!
+        }
+        if self.incrementBackupRetentionPeriod != nil {
+            map["IncrementBackupRetentionPeriod"] = self.incrementBackupRetentionPeriod!
         }
         if self.localLogRetentionHours != nil {
             map["LocalLogRetentionHours"] = self.localLogRetentionHours!
@@ -86802,6 +87082,9 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
         }
+        if let value = dict["DisablePublicAccess"] as? Bool {
+            self.disablePublicAccess = value
+        }
         if let value = dict["EnableAdvancedBackupPolicy"] as? Int32 {
             self.enableAdvancedBackupPolicy = value
         }
@@ -86817,11 +87100,17 @@ public class ModifyBackupPolicyRequest : Tea.TeaModel {
         if let value = dict["EnablePitrProtection"] as? Bool {
             self.enablePitrProtection = value
         }
+        if let value = dict["HighFrequencyBackupRetentionPeriod"] as? Int32 {
+            self.highFrequencyBackupRetentionPeriod = value
+        }
         if let value = dict["HighSpaceUsageProtection"] as? String {
             self.highSpaceUsageProtection = value
         }
         if let value = dict["IncBackupInterval"] as? Int32 {
             self.incBackupInterval = value
+        }
+        if let value = dict["IncrementBackupRetentionPeriod"] as? Int32 {
+            self.incrementBackupRetentionPeriod = value
         }
         if let value = dict["LocalLogRetentionHours"] as? String {
             self.localLogRetentionHours = value

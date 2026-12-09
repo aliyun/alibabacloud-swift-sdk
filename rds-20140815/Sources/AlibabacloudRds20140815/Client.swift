@@ -14776,6 +14776,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.DBInstanceId)) {
             query["DBInstanceId"] = request.DBInstanceId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.disablePublicAccess)) {
+            query["DisablePublicAccess"] = request.disablePublicAccess!;
+        }
         if (!TeaUtils.Client.isUnset(request.enableAdvancedBackupPolicy)) {
             query["EnableAdvancedBackupPolicy"] = request.enableAdvancedBackupPolicy!;
         }
@@ -14791,11 +14794,17 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.enablePitrProtection)) {
             query["EnablePitrProtection"] = request.enablePitrProtection!;
         }
+        if (!TeaUtils.Client.isUnset(request.highFrequencyBackupRetentionPeriod)) {
+            query["HighFrequencyBackupRetentionPeriod"] = request.highFrequencyBackupRetentionPeriod!;
+        }
         if (!TeaUtils.Client.isUnset(request.highSpaceUsageProtection)) {
             query["HighSpaceUsageProtection"] = request.highSpaceUsageProtection ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.incBackupInterval)) {
             query["IncBackupInterval"] = request.incBackupInterval!;
+        }
+        if (!TeaUtils.Client.isUnset(request.incrementBackupRetentionPeriod)) {
+            query["IncrementBackupRetentionPeriod"] = request.incrementBackupRetentionPeriod!;
         }
         if (!TeaUtils.Client.isUnset(request.localLogRetentionHours)) {
             query["LocalLogRetentionHours"] = request.localLogRetentionHours ?? "";
