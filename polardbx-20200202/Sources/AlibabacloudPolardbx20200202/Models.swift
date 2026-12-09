@@ -20859,6 +20859,8 @@ public class DescribeContext0InfoResponseBody : Tea.TeaModel {
 
             public var replicaSets: [DescribeContext0InfoResponseBody.Data.Instance.ReplicaSets]?
 
+            public var SSLEnabled: Bool?
+
             public var status: String?
 
             public var storageType: String?
@@ -20920,6 +20922,9 @@ public class DescribeContext0InfoResponseBody : Tea.TeaModel {
                         tmp.append(k.toMap())
                     }
                     map["ReplicaSets"] = tmp
+                }
+                if self.SSLEnabled != nil {
+                    map["SSLEnabled"] = self.SSLEnabled!
                 }
                 if self.status != nil {
                     map["Status"] = self.status!
@@ -20990,6 +20995,9 @@ public class DescribeContext0InfoResponseBody : Tea.TeaModel {
                         }
                     }
                     self.replicaSets = tmp
+                }
+                if let value = dict["SSLEnabled"] as? Bool {
+                    self.SSLEnabled = value
                 }
                 if let value = dict["Status"] as? String {
                     self.status = value
