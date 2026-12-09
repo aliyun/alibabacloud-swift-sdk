@@ -18747,6 +18747,8 @@ public class ListIncidentsRequest : Tea.TeaModel {
 
     public var endTime: Int64?
 
+    public var flow: String?
+
     public var incidentName: String?
 
     public var incidentStatus: Int32?
@@ -18783,6 +18785,8 @@ public class ListIncidentsRequest : Tea.TeaModel {
 
     public var roleType: Int32?
 
+    public var snapshotId: String?
+
     public var startTime: Int64?
 
     public var threatLevel: [String]?
@@ -18809,6 +18813,9 @@ public class ListIncidentsRequest : Tea.TeaModel {
         }
         if self.endTime != nil {
             map["EndTime"] = self.endTime!
+        }
+        if self.flow != nil {
+            map["Flow"] = self.flow!
         }
         if self.incidentName != nil {
             map["IncidentName"] = self.incidentName!
@@ -18864,6 +18871,9 @@ public class ListIncidentsRequest : Tea.TeaModel {
         if self.roleType != nil {
             map["RoleType"] = self.roleType!
         }
+        if self.snapshotId != nil {
+            map["SnapshotId"] = self.snapshotId!
+        }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
@@ -18883,6 +18893,9 @@ public class ListIncidentsRequest : Tea.TeaModel {
         }
         if let value = dict["EndTime"] as? Int64 {
             self.endTime = value
+        }
+        if let value = dict["Flow"] as? String {
+            self.flow = value
         }
         if let value = dict["IncidentName"] as? String {
             self.incidentName = value
@@ -18938,6 +18951,9 @@ public class ListIncidentsRequest : Tea.TeaModel {
         if let value = dict["RoleType"] as? Int32 {
             self.roleType = value
         }
+        if let value = dict["SnapshotId"] as? String {
+            self.snapshotId = value
+        }
         if let value = dict["StartTime"] as? Int64 {
             self.startTime = value
         }
@@ -18953,6 +18969,8 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
     public var detectionRuleIds: [String]?
 
     public var endTime: Int64?
+
+    public var flow: String?
 
     public var incidentName: String?
 
@@ -18990,6 +19008,8 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
 
     public var roleType: Int32?
 
+    public var snapshotId: String?
+
     public var startTime: Int64?
 
     public var threatLevel: [String]?
@@ -19016,6 +19036,9 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
         }
         if self.endTime != nil {
             map["EndTime"] = self.endTime!
+        }
+        if self.flow != nil {
+            map["Flow"] = self.flow!
         }
         if self.incidentName != nil {
             map["IncidentName"] = self.incidentName!
@@ -19071,6 +19094,9 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
         if self.roleType != nil {
             map["RoleType"] = self.roleType!
         }
+        if self.snapshotId != nil {
+            map["SnapshotId"] = self.snapshotId!
+        }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
@@ -19090,6 +19116,9 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["EndTime"] as? Int64 {
             self.endTime = value
+        }
+        if let value = dict["Flow"] as? String {
+            self.flow = value
         }
         if let value = dict["IncidentName"] as? String {
             self.incidentName = value
@@ -19144,6 +19173,9 @@ public class ListIncidentsShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["RoleType"] as? Int32 {
             self.roleType = value
+        }
+        if let value = dict["SnapshotId"] as? String {
+            self.snapshotId = value
         }
         if let value = dict["StartTime"] as? Int64 {
             self.startTime = value
