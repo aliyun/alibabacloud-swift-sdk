@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -11581,6 +11582,8 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
 
             public var maintainTime: String?
 
+            public var mcpAccessEnabled: Bool?
+
             public var mode: String?
 
             public var payType: String?
@@ -11606,6 +11609,8 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
             public var secondaryZoneId: String?
 
             public var storageResource: String?
+
+            public var supportedFeatures: [String: String]?
 
             public var tags: DescribeDBClusterAttributeResponseBody.Items.DBCluster.Tags?
 
@@ -11736,6 +11741,9 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
                 if self.maintainTime != nil {
                     map["MaintainTime"] = self.maintainTime!
                 }
+                if self.mcpAccessEnabled != nil {
+                    map["McpAccessEnabled"] = self.mcpAccessEnabled!
+                }
                 if self.mode != nil {
                     map["Mode"] = self.mode!
                 }
@@ -11774,6 +11782,9 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
                 }
                 if self.storageResource != nil {
                     map["StorageResource"] = self.storageResource!
+                }
+                if self.supportedFeatures != nil {
+                    map["SupportedFeatures"] = self.supportedFeatures!
                 }
                 if self.tags != nil {
                     map["Tags"] = self.tags?.toMap()
@@ -11900,6 +11911,9 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
                 if let value = dict["MaintainTime"] as? String {
                     self.maintainTime = value
                 }
+                if let value = dict["McpAccessEnabled"] as? Bool {
+                    self.mcpAccessEnabled = value
+                }
                 if let value = dict["Mode"] as? String {
                     self.mode = value
                 }
@@ -11938,6 +11952,9 @@ public class DescribeDBClusterAttributeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["StorageResource"] as? String {
                     self.storageResource = value
+                }
+                if let value = dict["SupportedFeatures"] as? [String: String] {
+                    self.supportedFeatures = value
                 }
                 if let value = dict["Tags"] as? [String: Any?] {
                     var model = DescribeDBClusterAttributeResponseBody.Items.DBCluster.Tags()
