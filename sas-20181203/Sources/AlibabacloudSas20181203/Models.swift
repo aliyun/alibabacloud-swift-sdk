@@ -275,6 +275,8 @@ public class AddAssetSelectionCriteriaRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var selectionKey: String?
 
     public var targetOperationList: [AddAssetSelectionCriteriaRequest.TargetOperationList]?
@@ -305,6 +307,9 @@ public class AddAssetSelectionCriteriaRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.selectionKey != nil {
             map["SelectionKey"] = self.selectionKey!
         }
@@ -331,6 +336,9 @@ public class AddAssetSelectionCriteriaRequest : Tea.TeaModel {
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SelectionKey"] as? String {
             self.selectionKey = value
@@ -712,11 +720,19 @@ public class AddCheckInstanceResultWhiteListRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var effectEndTime: Int64?
+
+    public var effectStartTime: Int64?
+
+    public var effectType: String?
+
     public var instanceIds: [String]?
 
     public var instanceList: [AddCheckInstanceResultWhiteListRequest.InstanceList]?
 
     public var remark: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var ruleType: String?
 
@@ -746,6 +762,15 @@ public class AddCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.effectEndTime != nil {
+            map["EffectEndTime"] = self.effectEndTime!
+        }
+        if self.effectStartTime != nil {
+            map["EffectStartTime"] = self.effectStartTime!
+        }
+        if self.effectType != nil {
+            map["EffectType"] = self.effectType!
+        }
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
@@ -758,6 +783,9 @@ public class AddCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         }
         if self.remark != nil {
             map["Remark"] = self.remark!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.ruleType != nil {
             map["RuleType"] = self.ruleType!
@@ -779,6 +807,15 @@ public class AddCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
+        if let value = dict["EffectEndTime"] as? Int64 {
+            self.effectEndTime = value
+        }
+        if let value = dict["EffectStartTime"] as? Int64 {
+            self.effectStartTime = value
+        }
+        if let value = dict["EffectType"] as? String {
+            self.effectType = value
+        }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
         }
@@ -797,6 +834,9 @@ public class AddCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleType"] as? String {
             self.ruleType = value
@@ -908,9 +948,17 @@ public class AddCheckResultWhiteListRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var effectEndTime: Int64?
+
+    public var effectStartTime: Int64?
+
+    public var effectType: String?
+
     public var instanceIds: [String]?
 
     public var remark: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var ruleType: String?
 
@@ -937,11 +985,23 @@ public class AddCheckResultWhiteListRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.effectEndTime != nil {
+            map["EffectEndTime"] = self.effectEndTime!
+        }
+        if self.effectStartTime != nil {
+            map["EffectStartTime"] = self.effectStartTime!
+        }
+        if self.effectType != nil {
+            map["EffectType"] = self.effectType!
+        }
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
         if self.remark != nil {
             map["Remark"] = self.remark!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.ruleType != nil {
             map["RuleType"] = self.ruleType!
@@ -960,11 +1020,23 @@ public class AddCheckResultWhiteListRequest : Tea.TeaModel {
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
+        if let value = dict["EffectEndTime"] as? Int64 {
+            self.effectEndTime = value
+        }
+        if let value = dict["EffectStartTime"] as? Int64 {
+            self.effectStartTime = value
+        }
+        if let value = dict["EffectType"] as? String {
+            self.effectType = value
+        }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleType"] as? String {
             self.ruleType = value
@@ -1074,6 +1146,8 @@ public class AddClientUserDefineRuleRequest : Tea.TeaModel {
 
     public var cmdline: String?
 
+    public var direction: String?
+
     public var domain: String?
 
     public var filePath: String?
@@ -1125,6 +1199,9 @@ public class AddClientUserDefineRuleRequest : Tea.TeaModel {
         }
         if self.cmdline != nil {
             map["Cmdline"] = self.cmdline!
+        }
+        if self.direction != nil {
+            map["Direction"] = self.direction!
         }
         if self.domain != nil {
             map["Domain"] = self.domain!
@@ -1184,6 +1261,9 @@ public class AddClientUserDefineRuleRequest : Tea.TeaModel {
         }
         if let value = dict["Cmdline"] as? String {
             self.cmdline = value
+        }
+        if let value = dict["Direction"] as? String {
+            self.direction = value
         }
         if let value = dict["Domain"] as? String {
             self.domain = value
@@ -7018,6 +7098,8 @@ public class ChangeAssetRefreshTaskConfigRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -7042,6 +7124,9 @@ public class ChangeAssetRefreshTaskConfigRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -7062,6 +7147,9 @@ public class ChangeAssetRefreshTaskConfigRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -8065,6 +8153,8 @@ public class ChangeCheckCustomConfigRequest : Tea.TeaModel {
 
     public var repairConfigs: [ChangeCheckCustomConfigRequest.RepairConfigs]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -8098,6 +8188,9 @@ public class ChangeCheckCustomConfigRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["RepairConfigs"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         return map
     }
@@ -8135,6 +8228,9 @@ public class ChangeCheckCustomConfigRequest : Tea.TeaModel {
                 }
             }
             self.repairConfigs = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -8331,6 +8427,8 @@ public class ChangeCheckScopeConfigInstanceRequest : Tea.TeaModel {
 
     public var deleteAssetUuids: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var selectionKey: String?
 
     public override init() {
@@ -8356,6 +8454,9 @@ public class ChangeCheckScopeConfigInstanceRequest : Tea.TeaModel {
         if self.deleteAssetUuids != nil {
             map["DeleteAssetUuids"] = self.deleteAssetUuids!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.selectionKey != nil {
             map["SelectionKey"] = self.selectionKey!
         }
@@ -8372,6 +8473,9 @@ public class ChangeCheckScopeConfigInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["DeleteAssetUuids"] as? [String] {
             self.deleteAssetUuids = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SelectionKey"] as? String {
             self.selectionKey = value
@@ -9164,6 +9268,37 @@ public class CheckSecurityEventIdResponse : Tea.TeaModel {
             var model = CheckSecurityEventIdResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class CheckStsTokenAuthRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -10487,6 +10622,8 @@ public class CreateAssetSelectionConfigRequest : Tea.TeaModel {
 
     public var platform: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var targetType: String?
 
     public override init() {
@@ -10515,6 +10652,9 @@ public class CreateAssetSelectionConfigRequest : Tea.TeaModel {
         if self.platform != nil {
             map["Platform"] = self.platform!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.targetType != nil {
             map["TargetType"] = self.targetType!
         }
@@ -10534,6 +10674,9 @@ public class CreateAssetSelectionConfigRequest : Tea.TeaModel {
         }
         if let value = dict["Platform"] as? String {
             self.platform = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TargetType"] as? String {
             self.targetType = value
@@ -12078,6 +12221,719 @@ public class CreateBinarySecurityPolicyResponse : Tea.TeaModel {
     }
 }
 
+public class CreateCheckConfigRequest : Tea.TeaModel {
+    public class AddedCheck : Tea.TeaModel {
+        public var checkId: Int64?
+
+        public var sectionId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkId != nil {
+                map["CheckId"] = self.checkId!
+            }
+            if self.sectionId != nil {
+                map["SectionId"] = self.sectionId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckId"] as? Int64 {
+                self.checkId = value
+            }
+            if let value = dict["SectionId"] as? Int64 {
+                self.sectionId = value
+            }
+        }
+    }
+    public class ConfigRequirementIds : Tea.TeaModel {
+        public var addIds: [Int64]?
+
+        public var removeIds: [Int64]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.addIds != nil {
+                map["AddIds"] = self.addIds!
+            }
+            if self.removeIds != nil {
+                map["RemoveIds"] = self.removeIds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AddIds"] as? [Int64] {
+                self.addIds = value
+            }
+            if let value = dict["RemoveIds"] as? [Int64] {
+                self.removeIds = value
+            }
+        }
+    }
+    public class ConfigStandardIds : Tea.TeaModel {
+        public var addIds: [Int64]?
+
+        public var removeIds: [Int64]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.addIds != nil {
+                map["AddIds"] = self.addIds!
+            }
+            if self.removeIds != nil {
+                map["RemoveIds"] = self.removeIds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AddIds"] as? [Int64] {
+                self.addIds = value
+            }
+            if let value = dict["RemoveIds"] as? [Int64] {
+                self.removeIds = value
+            }
+        }
+    }
+    public class RemovedCheck : Tea.TeaModel {
+        public var checkId: Int64?
+
+        public var sectionId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkId != nil {
+                map["CheckId"] = self.checkId!
+            }
+            if self.sectionId != nil {
+                map["SectionId"] = self.sectionId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckId"] as? Int64 {
+                self.checkId = value
+            }
+            if let value = dict["SectionId"] as? Int64 {
+                self.sectionId = value
+            }
+        }
+    }
+    public var addedCheck: [CreateCheckConfigRequest.AddedCheck]?
+
+    public var configRequirementIds: CreateCheckConfigRequest.ConfigRequirementIds?
+
+    public var configStandardIds: CreateCheckConfigRequest.ConfigStandardIds?
+
+    public var cycleDays: [Int32]?
+
+    public var daysOfMonth: [Int32]?
+
+    public var enableAddCheck: Bool?
+
+    public var enableAutoCheck: Bool?
+
+    public var endTime: Int32?
+
+    public var endTimeSeconds: Int32?
+
+    public var frequency: String?
+
+    public var removedCheck: [CreateCheckConfigRequest.RemovedCheck]?
+
+    public var resourceDirectoryAccountId: Int64?
+
+    public var startTime: Int32?
+
+    public var startTimeSeconds: Int32?
+
+    public var strategyName: String?
+
+    public var systemConfig: Bool?
+
+    public var type: String?
+
+    public var vendors: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.configRequirementIds?.validate()
+        try self.configStandardIds?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.addedCheck != nil {
+            var tmp : [Any] = []
+            for k in self.addedCheck! {
+                tmp.append(k.toMap())
+            }
+            map["AddedCheck"] = tmp
+        }
+        if self.configRequirementIds != nil {
+            map["ConfigRequirementIds"] = self.configRequirementIds?.toMap()
+        }
+        if self.configStandardIds != nil {
+            map["ConfigStandardIds"] = self.configStandardIds?.toMap()
+        }
+        if self.cycleDays != nil {
+            map["CycleDays"] = self.cycleDays!
+        }
+        if self.daysOfMonth != nil {
+            map["DaysOfMonth"] = self.daysOfMonth!
+        }
+        if self.enableAddCheck != nil {
+            map["EnableAddCheck"] = self.enableAddCheck!
+        }
+        if self.enableAutoCheck != nil {
+            map["EnableAutoCheck"] = self.enableAutoCheck!
+        }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
+        if self.endTimeSeconds != nil {
+            map["EndTimeSeconds"] = self.endTimeSeconds!
+        }
+        if self.frequency != nil {
+            map["Frequency"] = self.frequency!
+        }
+        if self.removedCheck != nil {
+            var tmp : [Any] = []
+            for k in self.removedCheck! {
+                tmp.append(k.toMap())
+            }
+            map["RemovedCheck"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
+        }
+        if self.startTimeSeconds != nil {
+            map["StartTimeSeconds"] = self.startTimeSeconds!
+        }
+        if self.strategyName != nil {
+            map["StrategyName"] = self.strategyName!
+        }
+        if self.systemConfig != nil {
+            map["SystemConfig"] = self.systemConfig!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        if self.vendors != nil {
+            map["Vendors"] = self.vendors!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AddedCheck"] as? [Any?] {
+            var tmp : [CreateCheckConfigRequest.AddedCheck] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateCheckConfigRequest.AddedCheck()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.addedCheck = tmp
+        }
+        if let value = dict["ConfigRequirementIds"] as? [String: Any?] {
+            var model = CreateCheckConfigRequest.ConfigRequirementIds()
+            model.fromMap(value)
+            self.configRequirementIds = model
+        }
+        if let value = dict["ConfigStandardIds"] as? [String: Any?] {
+            var model = CreateCheckConfigRequest.ConfigStandardIds()
+            model.fromMap(value)
+            self.configStandardIds = model
+        }
+        if let value = dict["CycleDays"] as? [Int32] {
+            self.cycleDays = value
+        }
+        if let value = dict["DaysOfMonth"] as? [Int32] {
+            self.daysOfMonth = value
+        }
+        if let value = dict["EnableAddCheck"] as? Bool {
+            self.enableAddCheck = value
+        }
+        if let value = dict["EnableAutoCheck"] as? Bool {
+            self.enableAutoCheck = value
+        }
+        if let value = dict["EndTime"] as? Int32 {
+            self.endTime = value
+        }
+        if let value = dict["EndTimeSeconds"] as? Int32 {
+            self.endTimeSeconds = value
+        }
+        if let value = dict["Frequency"] as? String {
+            self.frequency = value
+        }
+        if let value = dict["RemovedCheck"] as? [Any?] {
+            var tmp : [CreateCheckConfigRequest.RemovedCheck] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateCheckConfigRequest.RemovedCheck()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.removedCheck = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["StartTime"] as? Int32 {
+            self.startTime = value
+        }
+        if let value = dict["StartTimeSeconds"] as? Int32 {
+            self.startTimeSeconds = value
+        }
+        if let value = dict["StrategyName"] as? String {
+            self.strategyName = value
+        }
+        if let value = dict["SystemConfig"] as? Bool {
+            self.systemConfig = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+        if let value = dict["Vendors"] as? [String] {
+            self.vendors = value
+        }
+    }
+}
+
+public class CreateCheckConfigShrinkRequest : Tea.TeaModel {
+    public class AddedCheck : Tea.TeaModel {
+        public var checkId: Int64?
+
+        public var sectionId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkId != nil {
+                map["CheckId"] = self.checkId!
+            }
+            if self.sectionId != nil {
+                map["SectionId"] = self.sectionId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckId"] as? Int64 {
+                self.checkId = value
+            }
+            if let value = dict["SectionId"] as? Int64 {
+                self.sectionId = value
+            }
+        }
+    }
+    public class RemovedCheck : Tea.TeaModel {
+        public var checkId: Int64?
+
+        public var sectionId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkId != nil {
+                map["CheckId"] = self.checkId!
+            }
+            if self.sectionId != nil {
+                map["SectionId"] = self.sectionId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckId"] as? Int64 {
+                self.checkId = value
+            }
+            if let value = dict["SectionId"] as? Int64 {
+                self.sectionId = value
+            }
+        }
+    }
+    public var addedCheck: [CreateCheckConfigShrinkRequest.AddedCheck]?
+
+    public var configRequirementIdsShrink: String?
+
+    public var configStandardIdsShrink: String?
+
+    public var cycleDays: [Int32]?
+
+    public var daysOfMonth: [Int32]?
+
+    public var enableAddCheck: Bool?
+
+    public var enableAutoCheck: Bool?
+
+    public var endTime: Int32?
+
+    public var endTimeSeconds: Int32?
+
+    public var frequency: String?
+
+    public var removedCheck: [CreateCheckConfigShrinkRequest.RemovedCheck]?
+
+    public var resourceDirectoryAccountId: Int64?
+
+    public var startTime: Int32?
+
+    public var startTimeSeconds: Int32?
+
+    public var strategyName: String?
+
+    public var systemConfig: Bool?
+
+    public var type: String?
+
+    public var vendors: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.addedCheck != nil {
+            var tmp : [Any] = []
+            for k in self.addedCheck! {
+                tmp.append(k.toMap())
+            }
+            map["AddedCheck"] = tmp
+        }
+        if self.configRequirementIdsShrink != nil {
+            map["ConfigRequirementIds"] = self.configRequirementIdsShrink!
+        }
+        if self.configStandardIdsShrink != nil {
+            map["ConfigStandardIds"] = self.configStandardIdsShrink!
+        }
+        if self.cycleDays != nil {
+            map["CycleDays"] = self.cycleDays!
+        }
+        if self.daysOfMonth != nil {
+            map["DaysOfMonth"] = self.daysOfMonth!
+        }
+        if self.enableAddCheck != nil {
+            map["EnableAddCheck"] = self.enableAddCheck!
+        }
+        if self.enableAutoCheck != nil {
+            map["EnableAutoCheck"] = self.enableAutoCheck!
+        }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
+        if self.endTimeSeconds != nil {
+            map["EndTimeSeconds"] = self.endTimeSeconds!
+        }
+        if self.frequency != nil {
+            map["Frequency"] = self.frequency!
+        }
+        if self.removedCheck != nil {
+            var tmp : [Any] = []
+            for k in self.removedCheck! {
+                tmp.append(k.toMap())
+            }
+            map["RemovedCheck"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
+        }
+        if self.startTimeSeconds != nil {
+            map["StartTimeSeconds"] = self.startTimeSeconds!
+        }
+        if self.strategyName != nil {
+            map["StrategyName"] = self.strategyName!
+        }
+        if self.systemConfig != nil {
+            map["SystemConfig"] = self.systemConfig!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        if self.vendors != nil {
+            map["Vendors"] = self.vendors!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AddedCheck"] as? [Any?] {
+            var tmp : [CreateCheckConfigShrinkRequest.AddedCheck] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateCheckConfigShrinkRequest.AddedCheck()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.addedCheck = tmp
+        }
+        if let value = dict["ConfigRequirementIds"] as? String {
+            self.configRequirementIdsShrink = value
+        }
+        if let value = dict["ConfigStandardIds"] as? String {
+            self.configStandardIdsShrink = value
+        }
+        if let value = dict["CycleDays"] as? [Int32] {
+            self.cycleDays = value
+        }
+        if let value = dict["DaysOfMonth"] as? [Int32] {
+            self.daysOfMonth = value
+        }
+        if let value = dict["EnableAddCheck"] as? Bool {
+            self.enableAddCheck = value
+        }
+        if let value = dict["EnableAutoCheck"] as? Bool {
+            self.enableAutoCheck = value
+        }
+        if let value = dict["EndTime"] as? Int32 {
+            self.endTime = value
+        }
+        if let value = dict["EndTimeSeconds"] as? Int32 {
+            self.endTimeSeconds = value
+        }
+        if let value = dict["Frequency"] as? String {
+            self.frequency = value
+        }
+        if let value = dict["RemovedCheck"] as? [Any?] {
+            var tmp : [CreateCheckConfigShrinkRequest.RemovedCheck] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateCheckConfigShrinkRequest.RemovedCheck()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.removedCheck = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["StartTime"] as? Int32 {
+            self.startTime = value
+        }
+        if let value = dict["StartTimeSeconds"] as? Int32 {
+            self.startTimeSeconds = value
+        }
+        if let value = dict["StrategyName"] as? String {
+            self.strategyName = value
+        }
+        if let value = dict["SystemConfig"] as? Bool {
+            self.systemConfig = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+        if let value = dict["Vendors"] as? [String] {
+            self.vendors = value
+        }
+    }
+}
+
+public class CreateCheckConfigResponseBody : Tea.TeaModel {
+    public var configId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.configId != nil {
+            map["ConfigId"] = self.configId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ConfigId"] as? String {
+            self.configId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateCheckConfigResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateCheckConfigResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateCheckConfigResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateCheckItemRequest : Tea.TeaModel {
     public class AssistInfo : Tea.TeaModel {
         public var type: String?
@@ -12207,6 +13063,8 @@ public class CreateCheckItemRequest : Tea.TeaModel {
 
     public var remark: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var riskLevel: String?
 
     public var sectionIds: [Int64]?
@@ -12255,6 +13113,9 @@ public class CreateCheckItemRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.riskLevel != nil {
             map["RiskLevel"] = self.riskLevel!
         }
@@ -12300,6 +13161,9 @@ public class CreateCheckItemRequest : Tea.TeaModel {
         if let value = dict["Remark"] as? String {
             self.remark = value
         }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["RiskLevel"] as? String {
             self.riskLevel = value
         }
@@ -12334,6 +13198,8 @@ public class CreateCheckItemShrinkRequest : Tea.TeaModel {
     public var instanceType: String?
 
     public var remark: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var riskLevel: String?
 
@@ -12380,6 +13246,9 @@ public class CreateCheckItemShrinkRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.riskLevel != nil {
             map["RiskLevel"] = self.riskLevel!
         }
@@ -12420,6 +13289,9 @@ public class CreateCheckItemShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RiskLevel"] as? String {
             self.riskLevel = value
@@ -12568,6 +13440,8 @@ public class CreateCheckPolicyRequest : Tea.TeaModel {
 
     public var policyType: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -12593,6 +13467,9 @@ public class CreateCheckPolicyRequest : Tea.TeaModel {
         if self.policyType != nil {
             map["PolicyType"] = self.policyType!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -12609,6 +13486,9 @@ public class CreateCheckPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["PolicyType"] as? String {
             self.policyType = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -14944,6 +15824,8 @@ public class CreateFileProtectRuleResponse : Tea.TeaModel {
 public class CreateFileUploadLimitRequest : Tea.TeaModel {
     public var limit: Int64?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -14961,6 +15843,9 @@ public class CreateFileUploadLimitRequest : Tea.TeaModel {
         if self.limit != nil {
             map["Limit"] = self.limit!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -14968,6 +15853,9 @@ public class CreateFileUploadLimitRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Limit"] as? Int64 {
             self.limit = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -18999,6 +19887,164 @@ public class CreateOpaStrategyNewRequest : Tea.TeaModel {
             }
         }
     }
+    public class RegistryScope : Tea.TeaModel {
+        public class Exclude : Tea.TeaModel {
+            public var namespace: String?
+
+            public var registry: String?
+
+            public var repository: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.namespace != nil {
+                    map["Namespace"] = self.namespace!
+                }
+                if self.registry != nil {
+                    map["Registry"] = self.registry!
+                }
+                if self.repository != nil {
+                    map["Repository"] = self.repository!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Namespace"] as? String {
+                    self.namespace = value
+                }
+                if let value = dict["Registry"] as? String {
+                    self.registry = value
+                }
+                if let value = dict["Repository"] as? String {
+                    self.repository = value
+                }
+            }
+        }
+        public class Include : Tea.TeaModel {
+            public var namespace: String?
+
+            public var registry: String?
+
+            public var repository: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.namespace != nil {
+                    map["Namespace"] = self.namespace!
+                }
+                if self.registry != nil {
+                    map["Registry"] = self.registry!
+                }
+                if self.repository != nil {
+                    map["Repository"] = self.repository!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Namespace"] as? String {
+                    self.namespace = value
+                }
+                if let value = dict["Registry"] as? String {
+                    self.registry = value
+                }
+                if let value = dict["Repository"] as? String {
+                    self.repository = value
+                }
+            }
+        }
+        public var exclude: [CreateOpaStrategyNewRequest.RegistryScope.Exclude]?
+
+        public var include: [CreateOpaStrategyNewRequest.RegistryScope.Include]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.exclude != nil {
+                var tmp : [Any] = []
+                for k in self.exclude! {
+                    tmp.append(k.toMap())
+                }
+                map["Exclude"] = tmp
+            }
+            if self.include != nil {
+                var tmp : [Any] = []
+                for k in self.include! {
+                    tmp.append(k.toMap())
+                }
+                map["Include"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Exclude"] as? [Any?] {
+                var tmp : [CreateOpaStrategyNewRequest.RegistryScope.Exclude] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateOpaStrategyNewRequest.RegistryScope.Exclude()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.exclude = tmp
+            }
+            if let value = dict["Include"] as? [Any?] {
+                var tmp : [CreateOpaStrategyNewRequest.RegistryScope.Include] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateOpaStrategyNewRequest.RegistryScope.Include()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.include = tmp
+            }
+        }
+    }
     public class Scopes : Tea.TeaModel {
         public var ackPolicyInstanceId: String?
 
@@ -19067,6 +20113,8 @@ public class CreateOpaStrategyNewRequest : Tea.TeaModel {
 
     public var maliciousImage: Bool?
 
+    public var registryScope: CreateOpaStrategyNewRequest.RegistryScope?
+
     public var ruleAction: Int32?
 
     public var scopes: [CreateOpaStrategyNewRequest.Scopes]?
@@ -19092,6 +20140,7 @@ public class CreateOpaStrategyNewRequest : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.alarmDetail?.validate()
+        try self.registryScope?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -19116,6 +20165,9 @@ public class CreateOpaStrategyNewRequest : Tea.TeaModel {
         }
         if self.maliciousImage != nil {
             map["MaliciousImage"] = self.maliciousImage!
+        }
+        if self.registryScope != nil {
+            map["RegistryScope"] = self.registryScope?.toMap()
         }
         if self.ruleAction != nil {
             map["RuleAction"] = self.ruleAction!
@@ -19169,6 +20221,11 @@ public class CreateOpaStrategyNewRequest : Tea.TeaModel {
         }
         if let value = dict["MaliciousImage"] as? Bool {
             self.maliciousImage = value
+        }
+        if let value = dict["RegistryScope"] as? [String: Any?] {
+            var model = CreateOpaStrategyNewRequest.RegistryScope()
+            model.fromMap(value)
+            self.registryScope = model
         }
         if let value = dict["RuleAction"] as? Int32 {
             self.ruleAction = value
@@ -19273,6 +20330,8 @@ public class CreateOpaStrategyNewShrinkRequest : Tea.TeaModel {
 
     public var maliciousImage: Bool?
 
+    public var registryScopeShrink: String?
+
     public var ruleAction: Int32?
 
     public var scopes: [CreateOpaStrategyNewShrinkRequest.Scopes]?
@@ -19321,6 +20380,9 @@ public class CreateOpaStrategyNewShrinkRequest : Tea.TeaModel {
         }
         if self.maliciousImage != nil {
             map["MaliciousImage"] = self.maliciousImage!
+        }
+        if self.registryScopeShrink != nil {
+            map["RegistryScope"] = self.registryScopeShrink!
         }
         if self.ruleAction != nil {
             map["RuleAction"] = self.ruleAction!
@@ -19372,6 +20434,9 @@ public class CreateOpaStrategyNewShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["MaliciousImage"] as? Bool {
             self.maliciousImage = value
+        }
+        if let value = dict["RegistryScope"] as? String {
+            self.registryScopeShrink = value
         }
         if let value = dict["RuleAction"] as? Int32 {
             self.ruleAction = value
@@ -20989,6 +22054,8 @@ public class CreateServiceLinkedRoleRequest : Tea.TeaModel {
 
     public var dryRun: Bool?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var serviceLinkedRole: String?
 
     public override init() {
@@ -21011,6 +22078,9 @@ public class CreateServiceLinkedRoleRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.serviceLinkedRole != nil {
             map["ServiceLinkedRole"] = self.serviceLinkedRole!
         }
@@ -21024,6 +22094,9 @@ public class CreateServiceLinkedRoleRequest : Tea.TeaModel {
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["ServiceLinkedRole"] as? String {
             self.serviceLinkedRole = value
@@ -21115,6 +22188,8 @@ public class CreateServiceLinkedRoleResponse : Tea.TeaModel {
 public class CreateServiceTrailRequest : Tea.TeaModel {
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -21132,6 +22207,9 @@ public class CreateServiceTrailRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -21139,6 +22217,9 @@ public class CreateServiceTrailRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -24176,8 +25257,130 @@ public class DeleteBinarySecurityPolicyResponse : Tea.TeaModel {
     }
 }
 
+public class DeleteCheckConfigRequest : Tea.TeaModel {
+    public var configId: String?
+
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.configId != nil {
+            map["ConfigId"] = self.configId!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ConfigId"] as? String {
+            self.configId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
+public class DeleteCheckConfigResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteCheckConfigResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteCheckConfigResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteCheckConfigResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DeleteCheckItemRequest : Tea.TeaModel {
     public var checkIds: [Int64]?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public override init() {
         super.init()
@@ -24196,6 +25399,9 @@ public class DeleteCheckItemRequest : Tea.TeaModel {
         if self.checkIds != nil {
             map["CheckIds"] = self.checkIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -24203,6 +25409,9 @@ public class DeleteCheckItemRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CheckIds"] as? [Int64] {
             self.checkIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -24353,6 +25562,8 @@ public class DeleteCheckPolicyRequest : Tea.TeaModel {
 
     public var policyType: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -24373,6 +25584,9 @@ public class DeleteCheckPolicyRequest : Tea.TeaModel {
         if self.policyType != nil {
             map["PolicyType"] = self.policyType!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -24383,6 +25597,9 @@ public class DeleteCheckPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["PolicyType"] as? String {
             self.policyType = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -25621,6 +26838,8 @@ public class DeleteFileProtectClientRuleRequest : Tea.TeaModel {
 
     public var excludeIdList: [Int64]?
 
+    public var fileName: String?
+
     public var idList: [Int64]?
 
     public var platform: String?
@@ -25651,6 +26870,9 @@ public class DeleteFileProtectClientRuleRequest : Tea.TeaModel {
         if self.excludeIdList != nil {
             map["ExcludeIdList"] = self.excludeIdList!
         }
+        if self.fileName != nil {
+            map["FileName"] = self.fileName!
+        }
         if self.idList != nil {
             map["IdList"] = self.idList!
         }
@@ -25676,6 +26898,9 @@ public class DeleteFileProtectClientRuleRequest : Tea.TeaModel {
         }
         if let value = dict["ExcludeIdList"] as? [Int64] {
             self.excludeIdList = value
+        }
+        if let value = dict["FileName"] as? String {
+            self.fileName = value
         }
         if let value = dict["IdList"] as? [Int64] {
             self.idList = value
@@ -27824,6 +29049,8 @@ public class DeleteK8sAccessInfoRequest : Tea.TeaModel {
 
     public var aliyunYundunGatewayProjectName: String?
 
+    public var clusterId: String?
+
     public var id: Int64?
 
     public override init() {
@@ -27849,6 +29076,9 @@ public class DeleteK8sAccessInfoRequest : Tea.TeaModel {
         if self.aliyunYundunGatewayProjectName != nil {
             map["AliyunYundunGatewayProjectName"] = self.aliyunYundunGatewayProjectName!
         }
+        if self.clusterId != nil {
+            map["ClusterId"] = self.clusterId!
+        }
         if self.id != nil {
             map["Id"] = self.id!
         }
@@ -27865,6 +29095,9 @@ public class DeleteK8sAccessInfoRequest : Tea.TeaModel {
         }
         if let value = dict["AliyunYundunGatewayProjectName"] as? String {
             self.aliyunYundunGatewayProjectName = value
+        }
+        if let value = dict["ClusterId"] as? String {
+            self.clusterId = value
         }
         if let value = dict["Id"] as? Int64 {
             self.id = value
@@ -29204,6 +30437,8 @@ public class DeleteSecurityEventMarkMissListResponse : Tea.TeaModel {
 public class DeleteServiceTrailRequest : Tea.TeaModel {
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -29221,6 +30456,9 @@ public class DeleteServiceTrailRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -29228,6 +30466,9 @@ public class DeleteServiceTrailRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -30525,6 +31766,37 @@ public class DeleteVulWhitelistResponse : Tea.TeaModel {
             var model = DeleteVulWhitelistResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeAIAssetSummaryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -33691,6 +34963,37 @@ public class DescribeAlarmEventStackInfoResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeAllEntityRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeAllEntityResponseBody : Tea.TeaModel {
     public class EntityList : Tea.TeaModel {
         public var groupId: Int32?
@@ -35032,6 +36335,37 @@ public class DescribeAntiBruteForceRulesResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeAppVulScanCycleRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? String {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeAppVulScanCycleResponseBody : Tea.TeaModel {
     public var cycle: String?
 
@@ -35978,6 +37312,37 @@ public class DescribeAssetDetailByUuidsResponse : Tea.TeaModel {
             var model = DescribeAssetDetailByUuidsResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeAssetSummaryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -37001,6 +38366,37 @@ public class DescribeAttestorsResponse : Tea.TeaModel {
             var model = DescribeAttestorsResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeAutoDelConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? String {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -38823,6 +40219,37 @@ public class DescribeBackupPolicyResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeBackupRestoreCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeBackupRestoreCountResponseBody : Tea.TeaModel {
     public class BackupRestoreCount : Tea.TeaModel {
         public var recovering: Int32?
@@ -39896,6 +41323,37 @@ public class DescribeBruteForceSummaryResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeCanAccessVpcSaleRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeCanAccessVpcSaleResponseBody : Tea.TeaModel {
     public var canAccess: Bool?
 
@@ -40750,6 +42208,37 @@ public class DescribeCanFixVulListResponse : Tea.TeaModel {
             var model = DescribeCanFixVulListResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeCanTrySasRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -42271,8 +43760,6 @@ public class DescribeCheckResultResponse : Tea.TeaModel {
 }
 
 public class DescribeCheckWarningCountRequest : Tea.TeaModel {
-    public var aliUid: Int64?
-
     public var checkId: Int64?
 
     public var riskId: Int64?
@@ -42293,9 +43780,6 @@ public class DescribeCheckWarningCountRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.aliUid != nil {
-            map["AliUid"] = self.aliUid!
-        }
         if self.checkId != nil {
             map["CheckId"] = self.checkId!
         }
@@ -42310,9 +43794,6 @@ public class DescribeCheckWarningCountRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["AliUid"] as? Int64 {
-            self.aliUid = value
-        }
         if let value = dict["CheckId"] as? Int64 {
             self.checkId = value
         }
@@ -42425,6 +43906,8 @@ public class DescribeCheckWarningDetailRequest : Tea.TeaModel {
 
     public var resourceDirectoryAccountId: Int64?
 
+    public var source: String?
+
     public var sourceIp: String?
 
     public var uuid: String?
@@ -42458,6 +43941,9 @@ public class DescribeCheckWarningDetailRequest : Tea.TeaModel {
         if self.resourceDirectoryAccountId != nil {
             map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -42483,6 +43969,9 @@ public class DescribeCheckWarningDetailRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
             self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
         }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
@@ -43867,6 +45356,8 @@ public class DescribeCheckWarningsResponse : Tea.TeaModel {
 }
 
 public class DescribeClientConfSetupRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var strategyTag: String?
 
     public var strategyTagValue: String?
@@ -43885,6 +45376,9 @@ public class DescribeClientConfSetupRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.strategyTag != nil {
             map["StrategyTag"] = self.strategyTag!
         }
@@ -43896,6 +45390,9 @@ public class DescribeClientConfSetupRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["StrategyTag"] as? String {
             self.strategyTag = value
         }
@@ -44044,6 +45541,8 @@ public class DescribeClientConfSetupResponse : Tea.TeaModel {
 }
 
 public class DescribeClientConfStrategyRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var tag: String?
 
     public var tagValue: String?
@@ -44062,6 +45561,9 @@ public class DescribeClientConfStrategyRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.tag != nil {
             map["Tag"] = self.tag!
         }
@@ -44073,6 +45575,9 @@ public class DescribeClientConfStrategyRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["Tag"] as? String {
             self.tag = value
         }
@@ -48206,6 +49711,8 @@ public class DescribeClusterVulStatisticsResponse : Tea.TeaModel {
 }
 
 public class DescribeCommonOverallConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var type: String?
@@ -48224,6 +49731,9 @@ public class DescribeCommonOverallConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -48235,6 +49745,9 @@ public class DescribeCommonOverallConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
         }
@@ -48751,6 +50264,8 @@ public class DescribeCommonTargetConfigResponse : Tea.TeaModel {
 }
 
 public class DescribeCommonTargetResultListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var type: String?
@@ -48769,6 +50284,9 @@ public class DescribeCommonTargetResultListRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -48780,6 +50298,9 @@ public class DescribeCommonTargetResultListRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
         }
@@ -49218,6 +50739,8 @@ public class DescribeContainerAppsResponse : Tea.TeaModel {
 public class DescribeContainerCriteriaRequest : Tea.TeaModel {
     public var groupField: String?
 
+    public var includeMulticloud: Bool?
+
     public var value: String?
 
     public override init() {
@@ -49237,6 +50760,9 @@ public class DescribeContainerCriteriaRequest : Tea.TeaModel {
         if self.groupField != nil {
             map["GroupField"] = self.groupField!
         }
+        if self.includeMulticloud != nil {
+            map["IncludeMulticloud"] = self.includeMulticloud!
+        }
         if self.value != nil {
             map["Value"] = self.value!
         }
@@ -49248,6 +50774,9 @@ public class DescribeContainerCriteriaRequest : Tea.TeaModel {
         if let value = dict["GroupField"] as? String {
             self.groupField = value
         }
+        if let value = dict["IncludeMulticloud"] as? Bool {
+            self.includeMulticloud = value
+        }
         if let value = dict["Value"] as? String {
             self.value = value
         }
@@ -49256,6 +50785,8 @@ public class DescribeContainerCriteriaRequest : Tea.TeaModel {
 
 public class DescribeContainerCriteriaResponseBody : Tea.TeaModel {
     public class CriteriaList : Tea.TeaModel {
+        public var multiValues: String?
+
         public var name: String?
 
         public var type: String?
@@ -49276,6 +50807,9 @@ public class DescribeContainerCriteriaResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.multiValues != nil {
+                map["MultiValues"] = self.multiValues!
+            }
             if self.name != nil {
                 map["Name"] = self.name!
             }
@@ -49290,6 +50824,9 @@ public class DescribeContainerCriteriaResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["MultiValues"] as? String {
+                self.multiValues = value
+            }
             if let value = dict["Name"] as? String {
                 self.name = value
             }
@@ -49403,8 +50940,85 @@ public class DescribeContainerCriteriaResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeContainerFieldStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
     public class ContainerGroupedFields : Tea.TeaModel {
+        public class VendorSummaries : Tea.TeaModel {
+            public var clusterCount: Int32?
+
+            public var pendingInstallCount: Int32?
+
+            public var vendor: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.clusterCount != nil {
+                    map["ClusterCount"] = self.clusterCount!
+                }
+                if self.pendingInstallCount != nil {
+                    map["PendingInstallCount"] = self.pendingInstallCount!
+                }
+                if self.vendor != nil {
+                    map["Vendor"] = self.vendor!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ClusterCount"] as? Int32 {
+                    self.clusterCount = value
+                }
+                if let value = dict["PendingInstallCount"] as? Int32 {
+                    self.pendingInstallCount = value
+                }
+                if let value = dict["Vendor"] as? Int32 {
+                    self.vendor = value
+                }
+            }
+        }
         public var appCount: Int32?
 
         public var clusterCount: Int32?
@@ -49412,6 +51026,8 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
         public var containerCount: Int32?
 
         public var imageCount: Int32?
+
+        public var installPolicyVersion: String?
 
         public var instanceCount: Int32?
 
@@ -49430,6 +51046,10 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
         public var riskInstanceCount: Int32?
 
         public var riskPodCount: Int32?
+
+        public var unifiedListSupported: Bool?
+
+        public var vendorSummaries: [DescribeContainerFieldStatisticsResponseBody.ContainerGroupedFields.VendorSummaries]?
 
         public override init() {
             super.init()
@@ -49456,6 +51076,9 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
             }
             if self.imageCount != nil {
                 map["ImageCount"] = self.imageCount!
+            }
+            if self.installPolicyVersion != nil {
+                map["InstallPolicyVersion"] = self.installPolicyVersion!
             }
             if self.instanceCount != nil {
                 map["InstanceCount"] = self.instanceCount!
@@ -49484,6 +51107,16 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
             if self.riskPodCount != nil {
                 map["RiskPodCount"] = self.riskPodCount!
             }
+            if self.unifiedListSupported != nil {
+                map["UnifiedListSupported"] = self.unifiedListSupported!
+            }
+            if self.vendorSummaries != nil {
+                var tmp : [Any] = []
+                for k in self.vendorSummaries! {
+                    tmp.append(k.toMap())
+                }
+                map["VendorSummaries"] = tmp
+            }
             return map
         }
 
@@ -49500,6 +51133,9 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
             }
             if let value = dict["ImageCount"] as? Int32 {
                 self.imageCount = value
+            }
+            if let value = dict["InstallPolicyVersion"] as? String {
+                self.installPolicyVersion = value
             }
             if let value = dict["InstanceCount"] as? Int32 {
                 self.instanceCount = value
@@ -49527,6 +51163,22 @@ public class DescribeContainerFieldStatisticsResponseBody : Tea.TeaModel {
             }
             if let value = dict["RiskPodCount"] as? Int32 {
                 self.riskPodCount = value
+            }
+            if let value = dict["UnifiedListSupported"] as? Bool {
+                self.unifiedListSupported = value
+            }
+            if let value = dict["VendorSummaries"] as? [Any?] {
+                var tmp : [DescribeContainerFieldStatisticsResponseBody.ContainerGroupedFields.VendorSummaries] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeContainerFieldStatisticsResponseBody.ContainerGroupedFields.VendorSummaries()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.vendorSummaries = tmp
             }
         }
     }
@@ -51486,6 +53138,37 @@ public class DescribeContainerTagsResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeCountNotScannedImageRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeCountNotScannedImageResponseBody : Tea.TeaModel {
     public var notScannedCnt: Int32?
 
@@ -51571,6 +53254,37 @@ public class DescribeCountNotScannedImageResponse : Tea.TeaModel {
             var model = DescribeCountNotScannedImageResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeCountScannedImageRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -54515,6 +56229,37 @@ public class DescribeDefaultKeyInfoResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeDefaultProxyInstallVersionRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeDefaultProxyInstallVersionResponseBody : Tea.TeaModel {
     public var installVersion: String?
 
@@ -57234,6 +58979,37 @@ public class DescribeDynamicDictUploadInfoResponse : Tea.TeaModel {
             var model = DescribeDynamicDictUploadInfoResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeEmgUserAgreementRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? String {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -60019,6 +61795,37 @@ public class DescribeExposedInstanceListResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeExposedStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeExposedStatisticsResponseBody : Tea.TeaModel {
     public var exposedAsapVulCount: Int32?
 
@@ -61038,6 +62845,37 @@ public class DescribeFieldStatisticsResponse : Tea.TeaModel {
             var model = DescribeFieldStatisticsResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeFixUsedCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -62193,6 +64031,8 @@ public class DescribeGroupedContainerInstancesRequest : Tea.TeaModel {
 
     public var groupField: String?
 
+    public var includeMulticloud: Bool?
+
     public var logicalExp: String?
 
     public var pageSize: Int32?
@@ -62223,6 +64063,9 @@ public class DescribeGroupedContainerInstancesRequest : Tea.TeaModel {
         if self.groupField != nil {
             map["GroupField"] = self.groupField!
         }
+        if self.includeMulticloud != nil {
+            map["IncludeMulticloud"] = self.includeMulticloud!
+        }
         if self.logicalExp != nil {
             map["LogicalExp"] = self.logicalExp!
         }
@@ -62246,6 +64089,9 @@ public class DescribeGroupedContainerInstancesRequest : Tea.TeaModel {
         if let value = dict["GroupField"] as? String {
             self.groupField = value
         }
+        if let value = dict["IncludeMulticloud"] as? Bool {
+            self.includeMulticloud = value
+        }
         if let value = dict["LogicalExp"] as? String {
             self.logicalExp = value
         }
@@ -62257,13 +64103,27 @@ public class DescribeGroupedContainerInstancesRequest : Tea.TeaModel {
 
 public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
     public class GroupedContainerInstanceList : Tea.TeaModel {
+        public var agentDeploymentProfiles: [String]?
+
+        public var agentInstallState: String?
+
+        public var agentInstallSupported: Bool?
+
         public var alarmCount: Int32?
 
         public var appName: String?
 
+        public var auditLogStatus: String?
+
+        public var auditLogSupport: String?
+
         public var clusterId: String?
 
+        public var clusterKind: String?
+
         public var clusterName: String?
+
+        public var clusterProduct: String?
 
         public var clusterType: String?
 
@@ -62272,6 +64132,8 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
         public var custerState: String?
 
         public var hcCount: Int32?
+
+        public var hostCount: Int32?
 
         public var hostIp: String?
 
@@ -62287,17 +64149,33 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
 
         public var imageUuid: String?
 
+        public var installUnsupportedReason: String?
+
+        public var installedHostCount: Int32?
+
         public var instanceCount: Int32?
 
         public var instanceId: String?
 
         public var namespace: String?
 
+        public var nodeCount: Int32?
+
         public var pod: String?
 
         public var podIp: String?
 
+        public var providerAccountId: String?
+
+        public var providerClusterId: String?
+
+        public var providerCreatedAt: Int64?
+
+        public var providerRegionId: String?
+
         public var regionId: String?
+
+        public var riskAssessmentState: String?
 
         public var riskInstanceCount: Int32?
 
@@ -62305,9 +64183,13 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
 
         public var riskStatus: String?
 
+        public var sourceType: String?
+
         public var syncOpen: Int32?
 
         public var syncStatus: Int32?
+
+        public var vendor: Int32?
 
         public var vulCount: Int32?
 
@@ -62325,17 +64207,38 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentDeploymentProfiles != nil {
+                map["AgentDeploymentProfiles"] = self.agentDeploymentProfiles!
+            }
+            if self.agentInstallState != nil {
+                map["AgentInstallState"] = self.agentInstallState!
+            }
+            if self.agentInstallSupported != nil {
+                map["AgentInstallSupported"] = self.agentInstallSupported!
+            }
             if self.alarmCount != nil {
                 map["AlarmCount"] = self.alarmCount!
             }
             if self.appName != nil {
                 map["AppName"] = self.appName!
             }
+            if self.auditLogStatus != nil {
+                map["AuditLogStatus"] = self.auditLogStatus!
+            }
+            if self.auditLogSupport != nil {
+                map["AuditLogSupport"] = self.auditLogSupport!
+            }
             if self.clusterId != nil {
                 map["ClusterId"] = self.clusterId!
             }
+            if self.clusterKind != nil {
+                map["ClusterKind"] = self.clusterKind!
+            }
             if self.clusterName != nil {
                 map["ClusterName"] = self.clusterName!
+            }
+            if self.clusterProduct != nil {
+                map["ClusterProduct"] = self.clusterProduct!
             }
             if self.clusterType != nil {
                 map["ClusterType"] = self.clusterType!
@@ -62348,6 +64251,9 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             }
             if self.hcCount != nil {
                 map["HcCount"] = self.hcCount!
+            }
+            if self.hostCount != nil {
+                map["HostCount"] = self.hostCount!
             }
             if self.hostIp != nil {
                 map["HostIp"] = self.hostIp!
@@ -62370,6 +64276,12 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if self.imageUuid != nil {
                 map["ImageUuid"] = self.imageUuid!
             }
+            if self.installUnsupportedReason != nil {
+                map["InstallUnsupportedReason"] = self.installUnsupportedReason!
+            }
+            if self.installedHostCount != nil {
+                map["InstalledHostCount"] = self.installedHostCount!
+            }
             if self.instanceCount != nil {
                 map["InstanceCount"] = self.instanceCount!
             }
@@ -62379,14 +64291,32 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if self.namespace != nil {
                 map["Namespace"] = self.namespace!
             }
+            if self.nodeCount != nil {
+                map["NodeCount"] = self.nodeCount!
+            }
             if self.pod != nil {
                 map["Pod"] = self.pod!
             }
             if self.podIp != nil {
                 map["PodIp"] = self.podIp!
             }
+            if self.providerAccountId != nil {
+                map["ProviderAccountId"] = self.providerAccountId!
+            }
+            if self.providerClusterId != nil {
+                map["ProviderClusterId"] = self.providerClusterId!
+            }
+            if self.providerCreatedAt != nil {
+                map["ProviderCreatedAt"] = self.providerCreatedAt!
+            }
+            if self.providerRegionId != nil {
+                map["ProviderRegionId"] = self.providerRegionId!
+            }
             if self.regionId != nil {
                 map["RegionId"] = self.regionId!
+            }
+            if self.riskAssessmentState != nil {
+                map["RiskAssessmentState"] = self.riskAssessmentState!
             }
             if self.riskInstanceCount != nil {
                 map["RiskInstanceCount"] = self.riskInstanceCount!
@@ -62397,11 +64327,17 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if self.riskStatus != nil {
                 map["RiskStatus"] = self.riskStatus!
             }
+            if self.sourceType != nil {
+                map["SourceType"] = self.sourceType!
+            }
             if self.syncOpen != nil {
                 map["SyncOpen"] = self.syncOpen!
             }
             if self.syncStatus != nil {
                 map["SyncStatus"] = self.syncStatus!
+            }
+            if self.vendor != nil {
+                map["Vendor"] = self.vendor!
             }
             if self.vulCount != nil {
                 map["VulCount"] = self.vulCount!
@@ -62411,17 +64347,38 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentDeploymentProfiles"] as? [String] {
+                self.agentDeploymentProfiles = value
+            }
+            if let value = dict["AgentInstallState"] as? String {
+                self.agentInstallState = value
+            }
+            if let value = dict["AgentInstallSupported"] as? Bool {
+                self.agentInstallSupported = value
+            }
             if let value = dict["AlarmCount"] as? Int32 {
                 self.alarmCount = value
             }
             if let value = dict["AppName"] as? String {
                 self.appName = value
             }
+            if let value = dict["AuditLogStatus"] as? String {
+                self.auditLogStatus = value
+            }
+            if let value = dict["AuditLogSupport"] as? String {
+                self.auditLogSupport = value
+            }
             if let value = dict["ClusterId"] as? String {
                 self.clusterId = value
             }
+            if let value = dict["ClusterKind"] as? String {
+                self.clusterKind = value
+            }
             if let value = dict["ClusterName"] as? String {
                 self.clusterName = value
+            }
+            if let value = dict["ClusterProduct"] as? String {
+                self.clusterProduct = value
             }
             if let value = dict["ClusterType"] as? String {
                 self.clusterType = value
@@ -62434,6 +64391,9 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["HcCount"] as? Int32 {
                 self.hcCount = value
+            }
+            if let value = dict["HostCount"] as? Int32 {
+                self.hostCount = value
             }
             if let value = dict["HostIp"] as? String {
                 self.hostIp = value
@@ -62456,6 +64416,12 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if let value = dict["ImageUuid"] as? String {
                 self.imageUuid = value
             }
+            if let value = dict["InstallUnsupportedReason"] as? String {
+                self.installUnsupportedReason = value
+            }
+            if let value = dict["InstalledHostCount"] as? Int32 {
+                self.installedHostCount = value
+            }
             if let value = dict["InstanceCount"] as? Int32 {
                 self.instanceCount = value
             }
@@ -62465,14 +64431,32 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if let value = dict["Namespace"] as? String {
                 self.namespace = value
             }
+            if let value = dict["NodeCount"] as? Int32 {
+                self.nodeCount = value
+            }
             if let value = dict["Pod"] as? String {
                 self.pod = value
             }
             if let value = dict["PodIp"] as? String {
                 self.podIp = value
             }
+            if let value = dict["ProviderAccountId"] as? String {
+                self.providerAccountId = value
+            }
+            if let value = dict["ProviderClusterId"] as? String {
+                self.providerClusterId = value
+            }
+            if let value = dict["ProviderCreatedAt"] as? Int64 {
+                self.providerCreatedAt = value
+            }
+            if let value = dict["ProviderRegionId"] as? String {
+                self.providerRegionId = value
+            }
             if let value = dict["RegionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["RiskAssessmentState"] as? String {
+                self.riskAssessmentState = value
             }
             if let value = dict["RiskInstanceCount"] as? Int32 {
                 self.riskInstanceCount = value
@@ -62483,11 +64467,17 @@ public class DescribeGroupedContainerInstancesResponseBody : Tea.TeaModel {
             if let value = dict["RiskStatus"] as? String {
                 self.riskStatus = value
             }
+            if let value = dict["SourceType"] as? String {
+                self.sourceType = value
+            }
             if let value = dict["SyncOpen"] as? Int32 {
                 self.syncOpen = value
             }
             if let value = dict["SyncStatus"] as? Int32 {
                 self.syncStatus = value
+            }
+            if let value = dict["Vendor"] as? Int32 {
+                self.vendor = value
             }
             if let value = dict["VulCount"] as? Int32 {
                 self.vulCount = value
@@ -70197,6 +72187,37 @@ public class DescribeImageEventOperationPageResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeImageFixCycleConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeImageFixCycleConfigResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var imageFixCycle: Int32?
@@ -74762,6 +76783,37 @@ public class DescribeImageRepoListResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeImageRiskLevelStatisticRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeImageRiskLevelStatisticResponseBody : Tea.TeaModel {
     public class ImageRiskLevelList : Tea.TeaModel {
         public var cnt: Int32?
@@ -74899,6 +76951,37 @@ public class DescribeImageRiskLevelStatisticResponse : Tea.TeaModel {
             var model = DescribeImageRiskLevelStatisticResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeImageScanAuthCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -76262,6 +78345,37 @@ public class DescribeImageSensitiveFileListResponse : Tea.TeaModel {
             var model = DescribeImageSensitiveFileListResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeImageStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -77681,6 +79795,37 @@ public class DescribeInstallCaptchaResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeInstallCodeRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeInstallCodeResponseBody : Tea.TeaModel {
     public var code: String?
 
@@ -77766,6 +79911,37 @@ public class DescribeInstallCodeResponse : Tea.TeaModel {
             var model = DescribeInstallCodeResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeInstallCodesRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -79005,6 +81181,37 @@ public class DescribeInstanceVulStatisticsResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeLatestScanTaskRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeLatestScanTaskResponseBody : Tea.TeaModel {
     public var lastCheckTime: Int64?
 
@@ -79397,6 +81604,8 @@ public class DescribeLogMetaResponse : Tea.TeaModel {
 public class DescribeLogShipperStatusRequest : Tea.TeaModel {
     public var from: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -79414,6 +81623,9 @@ public class DescribeLogShipperStatusRequest : Tea.TeaModel {
         if self.from != nil {
             map["From"] = self.from!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -79421,6 +81633,9 @@ public class DescribeLogShipperStatusRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["From"] as? String {
             self.from = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -79927,6 +82142,37 @@ public class DescribeLoginBaseConfigsResponse : Tea.TeaModel {
             var model = DescribeLoginBaseConfigsResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeLoginSwitchConfigsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -80556,6 +82802,37 @@ public class DescribeMatchedMaliciousNamesResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeModuleConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? String {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeModuleConfigResponseBody : Tea.TeaModel {
     public class ModuleConfigList : Tea.TeaModel {
         public class Items : Tea.TeaModel {
@@ -80809,6 +83086,37 @@ public class DescribeModuleConfigResponse : Tea.TeaModel {
             var model = DescribeModuleConfigResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeMonitorAccountsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -81893,6 +84201,8 @@ public class DescribeOnceTaskRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var rootTaskId: String?
 
     public var source: String?
@@ -81926,6 +84236,9 @@ public class DescribeOnceTaskRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.rootTaskId != nil {
             map["RootTaskId"] = self.rootTaskId!
         }
@@ -81954,6 +84267,9 @@ public class DescribeOnceTaskRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RootTaskId"] as? String {
             self.rootTaskId = value
@@ -99759,6 +102075,8 @@ public class DescribeStrategyTargetResponse : Tea.TeaModel {
 public class DescribeStrictEventNameRequest : Tea.TeaModel {
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -99776,6 +102094,9 @@ public class DescribeStrictEventNameRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -99783,6 +102104,9 @@ public class DescribeStrictEventNameRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -100104,6 +102428,37 @@ public class DescribeSummaryInfoResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeSupervisonInfoRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeSupervisonInfoResponseBody : Tea.TeaModel {
     public var latestScanTime: Int64?
 
@@ -100189,6 +102544,37 @@ public class DescribeSupervisonInfoResponse : Tea.TeaModel {
             var model = DescribeSupervisonInfoResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeSupportRegionRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -102762,6 +105148,8 @@ public class DescribeSuspEventsResponse : Tea.TeaModel {
 }
 
 public class DescribeSuspiciousOverallConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var type: String?
@@ -102780,6 +105168,9 @@ public class DescribeSuspiciousOverallConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -102791,6 +105182,9 @@ public class DescribeSuspiciousOverallConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
         }
@@ -102926,6 +105320,37 @@ public class DescribeSuspiciousOverallConfigResponse : Tea.TeaModel {
             var model = DescribeSuspiciousOverallConfigResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeSuspiciousSecurityEventyStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -103154,6 +105579,8 @@ public class DescribeSuspiciousSecurityEventyStatisticsResponse : Tea.TeaModel {
 }
 
 public class DescribeSuspiciousUUIDConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -103170,6 +105597,9 @@ public class DescribeSuspiciousUUIDConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -103178,6 +105608,9 @@ public class DescribeSuspiciousUUIDConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["Type"] as? String {
             self.type = value
         }
@@ -106610,6 +109043,37 @@ public class DescribeUniBackupPolicyDetailResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeUniBackupStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeUniBackupStatisticsResponseBody : Tea.TeaModel {
     public class RegionCountList : Tea.TeaModel {
         public var automaticCount: String?
@@ -107051,6 +109515,37 @@ public class DescribeUniRecoverableListResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeUniSupportRegionRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeUniSupportRegionResponseBody : Tea.TeaModel {
     public var requestId: String?
 
@@ -107136,6 +109631,37 @@ public class DescribeUniSupportRegionResponse : Tea.TeaModel {
             var model = DescribeUniSupportRegionResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeUserBackupMachinesRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -108070,6 +110596,37 @@ public class DescribeUuidsByVulNamesResponse : Tea.TeaModel {
             var model = DescribeUuidsByVulNamesResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeVendorListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -109621,6 +112178,37 @@ public class DescribeVpcHoneyPotListResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeVpcListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeVpcListResponseBody : Tea.TeaModel {
     public class VpcList : Tea.TeaModel {
         public var ecsCount: Int32?
@@ -111018,6 +113606,37 @@ public class DescribeVulExportInfoResponse : Tea.TeaModel {
             var model = DescribeVulExportInfoResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeVulFixStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -112534,6 +115153,37 @@ public class DescribeVulListPageResponse : Tea.TeaModel {
             var model = DescribeVulListPageResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeVulMetaCountStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -114823,6 +117473,37 @@ public class DescribeWebLockConfigListResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeWebLockExclusiveFileTypeRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeWebLockExclusiveFileTypeResponseBody : Tea.TeaModel {
     public var exclusiveFileType: [String]?
 
@@ -115488,6 +118169,37 @@ public class DescribeWebLockFileEventsResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeWebLockFileTypeSummaryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class DescribeWebLockFileTypeSummaryResponseBody : Tea.TeaModel {
     public class List : Tea.TeaModel {
         public var count: Int32?
@@ -115633,6 +118345,37 @@ public class DescribeWebLockFileTypeSummaryResponse : Tea.TeaModel {
             var model = DescribeWebLockFileTypeSummaryResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeWebLockInclusiveFileTypeRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -116378,6 +119121,37 @@ public class DescribeWebLockStatusResponse : Tea.TeaModel {
             var model = DescribeWebLockStatusResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class DescribeWebLockTotalFileChangeCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -119195,6 +121969,37 @@ public class EnableCustomInstanceBlockRecordResponse : Tea.TeaModel {
     }
 }
 
+public class EnableServiceAccessResourceDirectoryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class EnableServiceAccessResourceDirectoryResponseBody : Tea.TeaModel {
     public var requestId: String?
 
@@ -121853,13 +124658,19 @@ public class GenerateK8sAccessInfoRequest : Tea.TeaModel {
 
     public var auditRegionId: String?
 
+    public var clusterId: String?
+
     public var clusterName: String?
 
     public var cpuArch: String?
 
+    public var deploymentProfileCodes: [String]?
+
     public var expireDate: Int64?
 
     public var groupId: Int64?
+
+    public var installPolicyVersion: String?
 
     public var vendor: String?
 
@@ -121895,17 +124706,26 @@ public class GenerateK8sAccessInfoRequest : Tea.TeaModel {
         if self.auditRegionId != nil {
             map["AuditRegionId"] = self.auditRegionId!
         }
+        if self.clusterId != nil {
+            map["ClusterId"] = self.clusterId!
+        }
         if self.clusterName != nil {
             map["ClusterName"] = self.clusterName!
         }
         if self.cpuArch != nil {
             map["CpuArch"] = self.cpuArch!
         }
+        if self.deploymentProfileCodes != nil {
+            map["DeploymentProfileCodes"] = self.deploymentProfileCodes!
+        }
         if self.expireDate != nil {
             map["ExpireDate"] = self.expireDate!
         }
         if self.groupId != nil {
             map["GroupId"] = self.groupId!
+        }
+        if self.installPolicyVersion != nil {
+            map["InstallPolicyVersion"] = self.installPolicyVersion!
         }
         if self.vendor != nil {
             map["Vendor"] = self.vendor!
@@ -121933,17 +124753,26 @@ public class GenerateK8sAccessInfoRequest : Tea.TeaModel {
         if let value = dict["AuditRegionId"] as? String {
             self.auditRegionId = value
         }
+        if let value = dict["ClusterId"] as? String {
+            self.clusterId = value
+        }
         if let value = dict["ClusterName"] as? String {
             self.clusterName = value
         }
         if let value = dict["CpuArch"] as? String {
             self.cpuArch = value
         }
+        if let value = dict["DeploymentProfileCodes"] as? [String] {
+            self.deploymentProfileCodes = value
+        }
         if let value = dict["ExpireDate"] as? Int64 {
             self.expireDate = value
         }
         if let value = dict["GroupId"] as? Int64 {
             self.groupId = value
+        }
+        if let value = dict["InstallPolicyVersion"] as? String {
+            self.installPolicyVersion = value
         }
         if let value = dict["Vendor"] as? String {
             self.vendor = value
@@ -121967,11 +124796,19 @@ public class GenerateK8sAccessInfoResponseBody : Tea.TeaModel {
 
         public var cpuArch: String?
 
+        public var deploymentConfig: String?
+
         public var expireDate: Int64?
 
         public var groupId: String?
 
+        public var groupPolicy: String?
+
         public var installKey: String?
+
+        public var installPolicyVersion: String?
+
+        public var installationId: Int64?
 
         public override init() {
             super.init()
@@ -122008,14 +124845,26 @@ public class GenerateK8sAccessInfoResponseBody : Tea.TeaModel {
             if self.cpuArch != nil {
                 map["CpuArch"] = self.cpuArch!
             }
+            if self.deploymentConfig != nil {
+                map["DeploymentConfig"] = self.deploymentConfig!
+            }
             if self.expireDate != nil {
                 map["ExpireDate"] = self.expireDate!
             }
             if self.groupId != nil {
                 map["GroupId"] = self.groupId!
             }
+            if self.groupPolicy != nil {
+                map["GroupPolicy"] = self.groupPolicy!
+            }
             if self.installKey != nil {
                 map["InstallKey"] = self.installKey!
+            }
+            if self.installPolicyVersion != nil {
+                map["InstallPolicyVersion"] = self.installPolicyVersion!
+            }
+            if self.installationId != nil {
+                map["InstallationId"] = self.installationId!
             }
             return map
         }
@@ -122043,20 +124892,34 @@ public class GenerateK8sAccessInfoResponseBody : Tea.TeaModel {
             if let value = dict["CpuArch"] as? String {
                 self.cpuArch = value
             }
+            if let value = dict["DeploymentConfig"] as? String {
+                self.deploymentConfig = value
+            }
             if let value = dict["ExpireDate"] as? Int64 {
                 self.expireDate = value
             }
             if let value = dict["GroupId"] as? String {
                 self.groupId = value
             }
+            if let value = dict["GroupPolicy"] as? String {
+                self.groupPolicy = value
+            }
             if let value = dict["InstallKey"] as? String {
                 self.installKey = value
+            }
+            if let value = dict["InstallPolicyVersion"] as? String {
+                self.installPolicyVersion = value
+            }
+            if let value = dict["InstallationId"] as? Int64 {
+                self.installationId = value
             }
         }
     }
     public var data: GenerateK8sAccessInfoResponseBody.Data?
 
     public var requestId: String?
+
+    public var success: Bool?
 
     public override init() {
         super.init()
@@ -122079,6 +124942,9 @@ public class GenerateK8sAccessInfoResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
         return map
     }
 
@@ -122091,6 +124957,9 @@ public class GenerateK8sAccessInfoResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
         }
     }
 }
@@ -122148,6 +125017,8 @@ public class GenerateK8sAccessInfoResponse : Tea.TeaModel {
 public class GenerateOnceTaskRequest : Tea.TeaModel {
     public var param: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var source: String?
 
     public var taskName: String?
@@ -122171,6 +125042,9 @@ public class GenerateOnceTaskRequest : Tea.TeaModel {
         if self.param != nil {
             map["Param"] = self.param!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.source != nil {
             map["Source"] = self.source!
         }
@@ -122187,6 +125061,9 @@ public class GenerateOnceTaskRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Param"] as? String {
             self.param = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Source"] as? String {
             self.source = value
@@ -126945,6 +129822,37 @@ public class GetAttackPathEventDetailResponse : Tea.TeaModel {
     }
 }
 
+public class GetAttackPathEventStatisticsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetAttackPathEventStatisticsResponseBody : Tea.TeaModel {
     public var requestId: String?
 
@@ -127612,6 +130520,37 @@ public class GetAttackPathWhitelistResponse : Tea.TeaModel {
     }
 }
 
+public class GetAttackTypeListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetAttackTypeListResponseBody : Tea.TeaModel {
     public class AttackTypeList : Tea.TeaModel {
         public var label: String?
@@ -127757,6 +130696,37 @@ public class GetAttackTypeListResponse : Tea.TeaModel {
             var model = GetAttackTypeListResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetAuthSummaryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -128356,6 +131326,37 @@ public class GetAuthSummaryResponse : Tea.TeaModel {
     }
 }
 
+public class GetAuthVersionStatisticRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetAuthVersionStatisticResponseBody : Tea.TeaModel {
     public class Statistics : Tea.TeaModel {
         public var authVersion: Int32?
@@ -128497,6 +131498,37 @@ public class GetAuthVersionStatisticResponse : Tea.TeaModel {
     }
 }
 
+public class GetBackupAutoConfigStatusRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetBackupAutoConfigStatusResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var canConfigAuto: Bool?
@@ -128615,6 +131647,37 @@ public class GetBackupAutoConfigStatusResponse : Tea.TeaModel {
             var model = GetBackupAutoConfigStatusResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetBackupStorageCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -129642,6 +132705,8 @@ public class GetCheckConfigResponse : Tea.TeaModel {
 public class GetCheckCountStatisticRequest : Tea.TeaModel {
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var statisticType: String?
 
     public var taskSources: [String]?
@@ -129665,6 +132730,9 @@ public class GetCheckCountStatisticRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.statisticType != nil {
             map["StatisticType"] = self.statisticType!
         }
@@ -129681,6 +132749,9 @@ public class GetCheckCountStatisticRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["StatisticType"] as? String {
             self.statisticType = value
@@ -130003,6 +133074,8 @@ public class GetCheckDetailRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -130026,6 +133099,9 @@ public class GetCheckDetailRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -130039,6 +133115,9 @@ public class GetCheckDetailRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -130811,6 +133890,8 @@ public class GetCheckRiskStatisticsRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -130834,6 +133915,9 @@ public class GetCheckRiskStatisticsRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -130847,6 +133931,9 @@ public class GetCheckRiskStatisticsRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -131656,6 +134743,8 @@ public class GetCheckStructureRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskSources: [String]?
 
     public override init() {
@@ -131684,6 +134773,9 @@ public class GetCheckStructureRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskSources != nil {
             map["TaskSources"] = self.taskSources!
         }
@@ -131703,6 +134795,9 @@ public class GetCheckStructureRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TaskSources"] as? [String] {
             self.taskSources = value
@@ -133851,6 +136946,8 @@ public class GetClientUserDefineRuleResponseBody : Tea.TeaModel {
 
         public var cmdline: String?
 
+        public var direction: String?
+
         public var domain: String?
 
         public var filePath: String?
@@ -133906,6 +137003,9 @@ public class GetClientUserDefineRuleResponseBody : Tea.TeaModel {
             }
             if self.cmdline != nil {
                 map["Cmdline"] = self.cmdline!
+            }
+            if self.direction != nil {
+                map["Direction"] = self.direction!
             }
             if self.domain != nil {
                 map["Domain"] = self.domain!
@@ -133971,6 +137071,9 @@ public class GetClientUserDefineRuleResponseBody : Tea.TeaModel {
             }
             if let value = dict["Cmdline"] as? String {
                 self.cmdline = value
+            }
+            if let value = dict["Direction"] as? String {
+                self.direction = value
             }
             if let value = dict["Domain"] as? String {
                 self.domain = value
@@ -134160,6 +137263,8 @@ public class GetCloudAssetCriteriaRequest : Tea.TeaModel {
     }
     public var cloudAssetTypes: [GetCloudAssetCriteriaRequest.CloudAssetTypes]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var value: String?
 
     public override init() {
@@ -134183,6 +137288,9 @@ public class GetCloudAssetCriteriaRequest : Tea.TeaModel {
             }
             map["CloudAssetTypes"] = tmp
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.value != nil {
             map["Value"] = self.value!
         }
@@ -134203,6 +137311,9 @@ public class GetCloudAssetCriteriaRequest : Tea.TeaModel {
                 }
             }
             self.cloudAssetTypes = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Value"] as? String {
             self.value = value
@@ -134412,6 +137523,8 @@ public class GetCloudAssetDetailRequest : Tea.TeaModel {
 
     public var cloudAssetInstances: [GetCloudAssetDetailRequest.CloudAssetInstances]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var vendor: Int32?
 
     public override init() {
@@ -134441,6 +137554,9 @@ public class GetCloudAssetDetailRequest : Tea.TeaModel {
             }
             map["CloudAssetInstances"] = tmp
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.vendor != nil {
             map["Vendor"] = self.vendor!
         }
@@ -134467,6 +137583,9 @@ public class GetCloudAssetDetailRequest : Tea.TeaModel {
                 }
             }
             self.cloudAssetInstances = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Vendor"] as? Int32 {
             self.vendor = value
@@ -135819,6 +138938,37 @@ public class GetClusterScannerYamlResponse : Tea.TeaModel {
     }
 }
 
+public class GetClusterStrategyCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetClusterStrategyCountResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var clusterId: String?
@@ -136178,6 +139328,8 @@ public class GetClusterSuspEventStatisticsResponse : Tea.TeaModel {
 }
 
 public class GetCommonSwitchConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -136194,6 +139346,9 @@ public class GetCommonSwitchConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -136202,6 +139357,9 @@ public class GetCommonSwitchConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["Type"] as? String {
             self.type = value
         }
@@ -136949,6 +140107,37 @@ public class GetContainerDefenseRuleDetailResponse : Tea.TeaModel {
     }
 }
 
+public class GetCurrentVersionPublishRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetCurrentVersionPublishResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var autoUpgrade: Int32?
@@ -137392,6 +140581,37 @@ public class GetDataTrendResponse : Tea.TeaModel {
             var model = GetDataTrendResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetDefenceCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -138091,6 +141311,37 @@ public class GetDockerhubImageRiskStatisticResponse : Tea.TeaModel {
             var model = GetDockerhubImageRiskStatisticResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetFileDetectApiInvokeInfoRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -139903,6 +143154,37 @@ public class GetFileProtectClientRuleDashboardResponse : Tea.TeaModel {
     }
 }
 
+public class GetFileProtectDashboardRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetFileProtectDashboardResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var enableRuleCount: Int32?
@@ -140703,6 +143985,37 @@ public class GetFileProtectRuleResponse : Tea.TeaModel {
             var model = GetFileProtectRuleResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetFileUploadLimitRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -144229,6 +147542,37 @@ public class GetInstanceAlarmStatisticsResponse : Tea.TeaModel {
     }
 }
 
+public class GetInstanceAuthRangeRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetInstanceAuthRangeResponseBody : Tea.TeaModel {
     public class InstanceAuthRange : Tea.TeaModel {
         public var advancedCount: String?
@@ -147231,6 +150575,8 @@ public class GetObjectScanEventResponse : Tea.TeaModel {
 }
 
 public class GetOnceTaskResultInfoRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskId: String?
 
     public var taskName: String?
@@ -147251,6 +150597,9 @@ public class GetOnceTaskResultInfoRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
@@ -147265,6 +150614,9 @@ public class GetOnceTaskResultInfoRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["TaskId"] as? String {
             self.taskId = value
         }
@@ -147427,6 +150779,37 @@ public class GetOnceTaskResultInfoResponse : Tea.TeaModel {
             var model = GetOnceTaskResultInfoResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetOpaClusterBaseLineListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -149064,6 +152447,164 @@ public class GetOpaStrategyDetailNewResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class RegistryScope : Tea.TeaModel {
+            public class Exclude : Tea.TeaModel {
+                public var namespace: String?
+
+                public var registry: String?
+
+                public var repository: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.namespace != nil {
+                        map["Namespace"] = self.namespace!
+                    }
+                    if self.registry != nil {
+                        map["Registry"] = self.registry!
+                    }
+                    if self.repository != nil {
+                        map["Repository"] = self.repository!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Namespace"] as? String {
+                        self.namespace = value
+                    }
+                    if let value = dict["Registry"] as? String {
+                        self.registry = value
+                    }
+                    if let value = dict["Repository"] as? String {
+                        self.repository = value
+                    }
+                }
+            }
+            public class Include : Tea.TeaModel {
+                public var namespace: String?
+
+                public var registry: String?
+
+                public var repository: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.namespace != nil {
+                        map["Namespace"] = self.namespace!
+                    }
+                    if self.registry != nil {
+                        map["Registry"] = self.registry!
+                    }
+                    if self.repository != nil {
+                        map["Repository"] = self.repository!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Namespace"] as? String {
+                        self.namespace = value
+                    }
+                    if let value = dict["Registry"] as? String {
+                        self.registry = value
+                    }
+                    if let value = dict["Repository"] as? String {
+                        self.repository = value
+                    }
+                }
+            }
+            public var exclude: [GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Exclude]?
+
+            public var include: [GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Include]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.exclude != nil {
+                    var tmp : [Any] = []
+                    for k in self.exclude! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Exclude"] = tmp
+                }
+                if self.include != nil {
+                    var tmp : [Any] = []
+                    for k in self.include! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Include"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Exclude"] as? [Any?] {
+                    var tmp : [GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Exclude] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Exclude()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.exclude = tmp
+                }
+                if let value = dict["Include"] as? [Any?] {
+                    var tmp : [GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Include] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetOpaStrategyDetailNewResponseBody.Data.RegistryScope.Include()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.include = tmp
+                }
+            }
+        }
         public class Scopes : Tea.TeaModel {
             public var ackPolicyInstanceId: String?
 
@@ -149138,6 +152679,8 @@ public class GetOpaStrategyDetailNewResponseBody : Tea.TeaModel {
 
         public var pageSize: Int32?
 
+        public var registryScope: GetOpaStrategyDetailNewResponseBody.Data.RegistryScope?
+
         public var ruleAction: Int32?
 
         public var scopes: [GetOpaStrategyDetailNewResponseBody.Data.Scopes]?
@@ -149163,6 +152706,7 @@ public class GetOpaStrategyDetailNewResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.alarmDetail?.validate()
+            try self.registryScope?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -149196,6 +152740,9 @@ public class GetOpaStrategyDetailNewResponseBody : Tea.TeaModel {
             }
             if self.pageSize != nil {
                 map["PageSize"] = self.pageSize!
+            }
+            if self.registryScope != nil {
+                map["RegistryScope"] = self.registryScope?.toMap()
             }
             if self.ruleAction != nil {
                 map["RuleAction"] = self.ruleAction!
@@ -149258,6 +152805,11 @@ public class GetOpaStrategyDetailNewResponseBody : Tea.TeaModel {
             }
             if let value = dict["PageSize"] as? Int32 {
                 self.pageSize = value
+            }
+            if let value = dict["RegistryScope"] as? [String: Any?] {
+                var model = GetOpaStrategyDetailNewResponseBody.Data.RegistryScope()
+                model.fromMap(value)
+                self.registryScope = model
             }
             if let value = dict["RuleAction"] as? Int32 {
                 self.ruleAction = value
@@ -149411,6 +152963,37 @@ public class GetOpaStrategyDetailNewResponse : Tea.TeaModel {
             var model = GetOpaStrategyDetailNewResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetOpaStrategyTemplateSummaryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -150351,6 +153934,37 @@ public class GetPropertyScheduleConfigResponse : Tea.TeaModel {
     }
 }
 
+public class GetPublishCronRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetPublishCronResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var cron: String?
@@ -150505,6 +154119,37 @@ public class GetPublishCronResponse : Tea.TeaModel {
     }
 }
 
+public class GetRdTreeRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetRdTreeResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var children: [Any]?
@@ -150643,6 +154288,37 @@ public class GetRdTreeResponse : Tea.TeaModel {
     }
 }
 
+public class GetRegistryScanDayNumRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetRegistryScanDayNumResponseBody : Tea.TeaModel {
     public class ScanDayNumConfig : Tea.TeaModel {
         public var dayNumList: String?
@@ -150773,7 +154449,42 @@ public class GetRegistryScanDayNumResponse : Tea.TeaModel {
     }
 }
 
+public class GetRulesCountRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetRulesCountResponseBody : Tea.TeaModel {
+    public var networkRuleCount: Int64?
+
+    public var processRuleCount: Int64?
+
     public var requestId: String?
 
     public var totalSystemClientRuleCount: Int64?
@@ -150794,6 +154505,12 @@ public class GetRulesCountResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.networkRuleCount != nil {
+            map["NetworkRuleCount"] = self.networkRuleCount!
+        }
+        if self.processRuleCount != nil {
+            map["ProcessRuleCount"] = self.processRuleCount!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
@@ -150808,6 +154525,12 @@ public class GetRulesCountResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["NetworkRuleCount"] as? Int64 {
+            self.networkRuleCount = value
+        }
+        if let value = dict["ProcessRuleCount"] as? Int64 {
+            self.processRuleCount = value
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
         }
@@ -152965,6 +156688,8 @@ public class GetServerlessAuthSummaryResponse : Tea.TeaModel {
 public class GetServiceTrailRequest : Tea.TeaModel {
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -152982,6 +156707,9 @@ public class GetServiceTrailRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -152989,6 +156717,9 @@ public class GetServiceTrailRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -154409,6 +158140,37 @@ public class GetSwitchRegionDetailResponse : Tea.TeaModel {
     }
 }
 
+public class GetTenantCheckAvailableRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class GetTenantCheckAvailableResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var nextScanTime: Int64?
@@ -154721,6 +158483,37 @@ public class GetUnknownThreatDetectStatisticResponse : Tea.TeaModel {
             var model = GetUnknownThreatDetectStatisticResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetUserLangRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -155361,6 +159154,37 @@ public class GetVirusScanConfigResponse : Tea.TeaModel {
             var model = GetVirusScanConfigResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class GetVirusScanLatestTaskStatisticRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -158704,6 +162528,37 @@ public class JoinWebLockProcessWhiteListResponse : Tea.TeaModel {
     }
 }
 
+public class ListAccountsInResourceDirectoryRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListAccountsInResourceDirectoryResponseBody : Tea.TeaModel {
     public class Accounts : Tea.TeaModel {
         public var accountId: String?
@@ -160515,6 +164370,37 @@ public class ListAgentlessMaliciousFilesResponse : Tea.TeaModel {
     }
 }
 
+public class ListAgentlessRegionRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListAgentlessRegionResponseBody : Tea.TeaModel {
     public class VendorRegionList : Tea.TeaModel {
         public var regionId: String?
@@ -162178,6 +166064,37 @@ public class ListAgentlessTaskResponse : Tea.TeaModel {
     }
 }
 
+public class ListAssetCleanConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListAssetCleanConfigResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var cleanDays: Int32?
@@ -162544,6 +166461,8 @@ public class ListAssetRefreshTaskConfigRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var targetId: Int64?
 
     public override init() {
@@ -162566,6 +166485,9 @@ public class ListAssetRefreshTaskConfigRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.targetId != nil {
             map["TargetId"] = self.targetId!
         }
@@ -162579,6 +166501,9 @@ public class ListAssetRefreshTaskConfigRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TargetId"] as? Int64 {
             self.targetId = value
@@ -162744,6 +166669,8 @@ public class ListAssetRefreshTaskConfigResponse : Tea.TeaModel {
 }
 
 public class ListAssetSelectionSelectedTargetRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var selectionKey: String?
 
     public var targetList: [String]?
@@ -162762,6 +166689,9 @@ public class ListAssetSelectionSelectedTargetRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.selectionKey != nil {
             map["SelectionKey"] = self.selectionKey!
         }
@@ -162773,6 +166703,9 @@ public class ListAssetSelectionSelectedTargetRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["SelectionKey"] as? String {
             self.selectionKey = value
         }
@@ -162928,6 +166861,8 @@ public class ListAssetSelectionTargetRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var selectionKey: String?
 
     public override init() {
@@ -162950,6 +166885,9 @@ public class ListAssetSelectionTargetRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.selectionKey != nil {
             map["SelectionKey"] = self.selectionKey!
         }
@@ -162963,6 +166901,9 @@ public class ListAssetSelectionTargetRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SelectionKey"] as? String {
             self.selectionKey = value
@@ -166151,6 +170092,330 @@ public class ListBaselineCheckWhiteRecordResponse : Tea.TeaModel {
     }
 }
 
+public class ListCheckConfigsRequest : Tea.TeaModel {
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var resourceDirectoryAccountId: Int64?
+
+    public var strategyName: String?
+
+    public var type: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        if self.strategyName != nil {
+            map["StrategyName"] = self.strategyName!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["StrategyName"] as? String {
+            self.strategyName = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+    }
+}
+
+public class ListCheckConfigsResponseBody : Tea.TeaModel {
+    public class CheckConfigs : Tea.TeaModel {
+        public var checkItemCount: Int64?
+
+        public var cloudProductCount: Int64?
+
+        public var configId: String?
+
+        public var daysOfMonth: [Int32]?
+
+        public var daysOfWeek: [Int32]?
+
+        public var enableAutoCheck: Bool?
+
+        public var endTime: Int32?
+
+        public var endTimeSeconds: Int32?
+
+        public var frequency: String?
+
+        public var gmtCreateTime: String?
+
+        public var gmtModifiedTime: String?
+
+        public var isDefault: Bool?
+
+        public var startTime: Int32?
+
+        public var startTimeSeconds: Int32?
+
+        public var strategyName: String?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkItemCount != nil {
+                map["CheckItemCount"] = self.checkItemCount!
+            }
+            if self.cloudProductCount != nil {
+                map["CloudProductCount"] = self.cloudProductCount!
+            }
+            if self.configId != nil {
+                map["ConfigId"] = self.configId!
+            }
+            if self.daysOfMonth != nil {
+                map["DaysOfMonth"] = self.daysOfMonth!
+            }
+            if self.daysOfWeek != nil {
+                map["DaysOfWeek"] = self.daysOfWeek!
+            }
+            if self.enableAutoCheck != nil {
+                map["EnableAutoCheck"] = self.enableAutoCheck!
+            }
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            if self.endTimeSeconds != nil {
+                map["EndTimeSeconds"] = self.endTimeSeconds!
+            }
+            if self.frequency != nil {
+                map["Frequency"] = self.frequency!
+            }
+            if self.gmtCreateTime != nil {
+                map["GmtCreateTime"] = self.gmtCreateTime!
+            }
+            if self.gmtModifiedTime != nil {
+                map["GmtModifiedTime"] = self.gmtModifiedTime!
+            }
+            if self.isDefault != nil {
+                map["IsDefault"] = self.isDefault!
+            }
+            if self.startTime != nil {
+                map["StartTime"] = self.startTime!
+            }
+            if self.startTimeSeconds != nil {
+                map["StartTimeSeconds"] = self.startTimeSeconds!
+            }
+            if self.strategyName != nil {
+                map["StrategyName"] = self.strategyName!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckItemCount"] as? Int64 {
+                self.checkItemCount = value
+            }
+            if let value = dict["CloudProductCount"] as? Int64 {
+                self.cloudProductCount = value
+            }
+            if let value = dict["ConfigId"] as? String {
+                self.configId = value
+            }
+            if let value = dict["DaysOfMonth"] as? [Int32] {
+                self.daysOfMonth = value
+            }
+            if let value = dict["DaysOfWeek"] as? [Int32] {
+                self.daysOfWeek = value
+            }
+            if let value = dict["EnableAutoCheck"] as? Bool {
+                self.enableAutoCheck = value
+            }
+            if let value = dict["EndTime"] as? Int32 {
+                self.endTime = value
+            }
+            if let value = dict["EndTimeSeconds"] as? Int32 {
+                self.endTimeSeconds = value
+            }
+            if let value = dict["Frequency"] as? String {
+                self.frequency = value
+            }
+            if let value = dict["GmtCreateTime"] as? String {
+                self.gmtCreateTime = value
+            }
+            if let value = dict["GmtModifiedTime"] as? String {
+                self.gmtModifiedTime = value
+            }
+            if let value = dict["IsDefault"] as? Bool {
+                self.isDefault = value
+            }
+            if let value = dict["StartTime"] as? Int32 {
+                self.startTime = value
+            }
+            if let value = dict["StartTimeSeconds"] as? Int32 {
+                self.startTimeSeconds = value
+            }
+            if let value = dict["StrategyName"] as? String {
+                self.strategyName = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+        }
+    }
+    public var checkConfigs: [ListCheckConfigsResponseBody.CheckConfigs]?
+
+    public var requestId: String?
+
+    public var totalCount: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.checkConfigs != nil {
+            var tmp : [Any] = []
+            for k in self.checkConfigs! {
+                tmp.append(k.toMap())
+            }
+            map["CheckConfigs"] = tmp
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CheckConfigs"] as? [Any?] {
+            var tmp : [ListCheckConfigsResponseBody.CheckConfigs] = []
+            for v in value {
+                if v != nil {
+                    var model = ListCheckConfigsResponseBody.CheckConfigs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.checkConfigs = tmp
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalCount"] as? Int64 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListCheckConfigsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListCheckConfigsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListCheckConfigsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListCheckInstanceResultRequest : Tea.TeaModel {
     public var checkId: Int64?
 
@@ -166167,6 +170432,8 @@ public class ListCheckInstanceResultRequest : Tea.TeaModel {
     public var pageSize: Int32?
 
     public var regionIdKey: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var sortTypes: [String]?
 
@@ -166210,6 +170477,9 @@ public class ListCheckInstanceResultRequest : Tea.TeaModel {
         if self.regionIdKey != nil {
             map["RegionIdKey"] = self.regionIdKey!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sortTypes != nil {
             map["SortTypes"] = self.sortTypes!
         }
@@ -166244,6 +170514,9 @@ public class ListCheckInstanceResultRequest : Tea.TeaModel {
         }
         if let value = dict["RegionIdKey"] as? String {
             self.regionIdKey = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SortTypes"] as? [String] {
             self.sortTypes = value
@@ -166784,6 +171057,8 @@ public class ListCheckItemRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskSources: [String]?
 
     public override init() {
@@ -166809,6 +171084,9 @@ public class ListCheckItemRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskSources != nil {
             map["TaskSources"] = self.taskSources!
         }
@@ -166825,6 +171103,9 @@ public class ListCheckItemRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TaskSources"] as? [String] {
             self.taskSources = value
@@ -168298,6 +172579,8 @@ public class ListCheckItemsRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var statuses: [String]?
 
     public override init() {
@@ -168332,6 +172615,9 @@ public class ListCheckItemsRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.statuses != nil {
             map["Statuses"] = self.statuses!
         }
@@ -168357,6 +172643,9 @@ public class ListCheckItemsRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Statuses"] as? [String] {
             self.statuses = value
@@ -168898,6 +173187,8 @@ public class ListCheckPoliciesRequest : Tea.TeaModel {
 
     public var policyType: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -168938,6 +173229,9 @@ public class ListCheckPoliciesRequest : Tea.TeaModel {
         if self.policyType != nil {
             map["PolicyType"] = self.policyType!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -168969,6 +173263,9 @@ public class ListCheckPoliciesRequest : Tea.TeaModel {
         }
         if let value = dict["PolicyType"] as? String {
             self.policyType = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -169221,6 +173518,8 @@ public class ListCheckResultRequest : Tea.TeaModel {
 
     public var checkTypes: [String]?
 
+    public var configIds: [String]?
+
     public var currentPage: Int32?
 
     public var customParam: Bool?
@@ -169230,6 +173529,10 @@ public class ListCheckResultRequest : Tea.TeaModel {
     public var instanceTypes: [String]?
 
     public var lang: String?
+
+    public var lastCheckTimeEnd: Int64?
+
+    public var lastCheckTimeStart: Int64?
 
     public var operationTypes: [String]?
 
@@ -169278,6 +173581,9 @@ public class ListCheckResultRequest : Tea.TeaModel {
         if self.checkTypes != nil {
             map["CheckTypes"] = self.checkTypes!
         }
+        if self.configIds != nil {
+            map["ConfigIds"] = self.configIds!
+        }
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
@@ -169292,6 +173598,12 @@ public class ListCheckResultRequest : Tea.TeaModel {
         }
         if self.lang != nil {
             map["Lang"] = self.lang!
+        }
+        if self.lastCheckTimeEnd != nil {
+            map["LastCheckTimeEnd"] = self.lastCheckTimeEnd!
+        }
+        if self.lastCheckTimeStart != nil {
+            map["LastCheckTimeStart"] = self.lastCheckTimeStart!
         }
         if self.operationTypes != nil {
             map["OperationTypes"] = self.operationTypes!
@@ -169343,6 +173655,9 @@ public class ListCheckResultRequest : Tea.TeaModel {
         if let value = dict["CheckTypes"] as? [String] {
             self.checkTypes = value
         }
+        if let value = dict["ConfigIds"] as? [String] {
+            self.configIds = value
+        }
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
         }
@@ -169357,6 +173672,12 @@ public class ListCheckResultRequest : Tea.TeaModel {
         }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["LastCheckTimeEnd"] as? Int64 {
+            self.lastCheckTimeEnd = value
+        }
+        if let value = dict["LastCheckTimeStart"] as? Int64 {
+            self.lastCheckTimeStart = value
         }
         if let value = dict["OperationTypes"] as? [String] {
             self.operationTypes = value
@@ -169485,6 +173806,8 @@ public class ListCheckResultResponseBody : Tea.TeaModel {
 
         public var checkType: String?
 
+        public var firstCheckTime: Int64?
+
         public var instanceSubType: String?
 
         public var instanceType: String?
@@ -169550,6 +173873,9 @@ public class ListCheckResultResponseBody : Tea.TeaModel {
             }
             if self.checkType != nil {
                 map["CheckType"] = self.checkType!
+            }
+            if self.firstCheckTime != nil {
+                map["FirstCheckTime"] = self.firstCheckTime!
             }
             if self.instanceSubType != nil {
                 map["InstanceSubType"] = self.instanceSubType!
@@ -169625,6 +173951,9 @@ public class ListCheckResultResponseBody : Tea.TeaModel {
             }
             if let value = dict["CheckType"] as? String {
                 self.checkType = value
+            }
+            if let value = dict["FirstCheckTime"] as? Int64 {
+                self.firstCheckTime = value
             }
             if let value = dict["InstanceSubType"] as? String {
                 self.instanceSubType = value
@@ -169838,9 +174167,13 @@ public class ListCheckRuleRequest : Tea.TeaModel {
 
     public var currentPage: Int32?
 
+    public var effectStatus: String?
+
     public var lang: String?
 
     public var pageSize: Int32?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var ruleType: String?
 
@@ -169871,11 +174204,17 @@ public class ListCheckRuleRequest : Tea.TeaModel {
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
+        if self.effectStatus != nil {
+            map["EffectStatus"] = self.effectStatus!
+        }
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.ruleType != nil {
             map["RuleType"] = self.ruleType!
@@ -169900,11 +174239,17 @@ public class ListCheckRuleRequest : Tea.TeaModel {
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
         }
+        if let value = dict["EffectStatus"] as? String {
+            self.effectStatus = value
+        }
         if let value = dict["Lang"] as? String {
             self.lang = value
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleType"] as? String {
             self.ruleType = value
@@ -169962,6 +174307,14 @@ public class ListCheckRuleResponseBody : Tea.TeaModel {
 
         public var checkShowName: String?
 
+        public var effectEndTime: Int64?
+
+        public var effectStartTime: Int64?
+
+        public var effectStatus: String?
+
+        public var effectType: String?
+
         public var instanceSubType: String?
 
         public var instanceType: String?
@@ -170013,6 +174366,18 @@ public class ListCheckRuleResponseBody : Tea.TeaModel {
             }
             if self.checkShowName != nil {
                 map["CheckShowName"] = self.checkShowName!
+            }
+            if self.effectEndTime != nil {
+                map["EffectEndTime"] = self.effectEndTime!
+            }
+            if self.effectStartTime != nil {
+                map["EffectStartTime"] = self.effectStartTime!
+            }
+            if self.effectStatus != nil {
+                map["EffectStatus"] = self.effectStatus!
+            }
+            if self.effectType != nil {
+                map["EffectType"] = self.effectType!
             }
             if self.instanceSubType != nil {
                 map["InstanceSubType"] = self.instanceSubType!
@@ -170070,6 +174435,18 @@ public class ListCheckRuleResponseBody : Tea.TeaModel {
             }
             if let value = dict["CheckShowName"] as? String {
                 self.checkShowName = value
+            }
+            if let value = dict["EffectEndTime"] as? Int64 {
+                self.effectEndTime = value
+            }
+            if let value = dict["EffectStartTime"] as? Int64 {
+                self.effectStartTime = value
+            }
+            if let value = dict["EffectStatus"] as? String {
+                self.effectStatus = value
+            }
+            if let value = dict["EffectType"] as? String {
+                self.effectType = value
             }
             if let value = dict["InstanceSubType"] as? String {
                 self.instanceSubType = value
@@ -170309,6 +174686,8 @@ public class ListCheckRuleInstanceRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var ruleId: Int64?
 
     public override init() {
@@ -170338,6 +174717,9 @@ public class ListCheckRuleInstanceRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.ruleId != nil {
             map["RuleId"] = self.ruleId!
         }
@@ -170364,6 +174746,9 @@ public class ListCheckRuleInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleId"] as? Int64 {
             self.ruleId = value
@@ -170569,6 +174954,8 @@ public class ListCheckStandardRequest : Tea.TeaModel {
 
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskSources: [String]?
 
     public var vendors: [String]?
@@ -170599,6 +174986,9 @@ public class ListCheckStandardRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskSources != nil {
             map["TaskSources"] = self.taskSources!
         }
@@ -170621,6 +175011,9 @@ public class ListCheckStandardRequest : Tea.TeaModel {
         }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TaskSources"] as? [String] {
             self.taskSources = value
@@ -171211,6 +175604,8 @@ public class ListCheckTypesResponse : Tea.TeaModel {
 public class ListClientAlertModeRequest : Tea.TeaModel {
     public var mode: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -171228,6 +175623,9 @@ public class ListClientAlertModeRequest : Tea.TeaModel {
         if self.mode != nil {
             map["Mode"] = self.mode!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -171235,6 +175633,9 @@ public class ListClientAlertModeRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Mode"] as? String {
             self.mode = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -171369,6 +175770,37 @@ public class ListClientAlertModeResponse : Tea.TeaModel {
     }
 }
 
+public class ListClientUserDefineRuleTypesRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListClientUserDefineRuleTypesResponseBody : Tea.TeaModel {
     public var requestId: String?
 
@@ -171465,6 +175897,8 @@ public class ListClientUserDefineRulesRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var ruleCategory: String?
+
     public var type: [Int32]?
 
     public override init() {
@@ -171490,6 +175924,9 @@ public class ListClientUserDefineRulesRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.ruleCategory != nil {
+            map["RuleCategory"] = self.ruleCategory!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -171506,6 +175943,9 @@ public class ListClientUserDefineRulesRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["RuleCategory"] as? String {
+            self.ruleCategory = value
         }
         if let value = dict["Type"] as? [Int32] {
             self.type = value
@@ -171569,6 +176009,8 @@ public class ListClientUserDefineRulesResponseBody : Tea.TeaModel {
 
         public var platform: String?
 
+        public var ruleCategory: String?
+
         public var switchId: String?
 
         public var type: Int32?
@@ -171599,6 +176041,9 @@ public class ListClientUserDefineRulesResponseBody : Tea.TeaModel {
             if self.platform != nil {
                 map["Platform"] = self.platform!
             }
+            if self.ruleCategory != nil {
+                map["RuleCategory"] = self.ruleCategory!
+            }
             if self.switchId != nil {
                 map["SwitchId"] = self.switchId!
             }
@@ -171621,6 +176066,9 @@ public class ListClientUserDefineRulesResponseBody : Tea.TeaModel {
             }
             if let value = dict["Platform"] as? String {
                 self.platform = value
+            }
+            if let value = dict["RuleCategory"] as? String {
+                self.ruleCategory = value
             }
             if let value = dict["SwitchId"] as? String {
                 self.switchId = value
@@ -172303,6 +176751,8 @@ public class ListCloudAssetInstancesResponse : Tea.TeaModel {
 public class ListCloudAssetMatchOperatorsRequest : Tea.TeaModel {
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -172320,6 +176770,9 @@ public class ListCloudAssetMatchOperatorsRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -172327,6 +176780,9 @@ public class ListCloudAssetMatchOperatorsRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -172607,6 +177063,8 @@ public class ListCloudAssetSchemasRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -172643,6 +177101,9 @@ public class ListCloudAssetSchemasRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -172675,6 +177136,9 @@ public class ListCloudAssetSchemasRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -175249,6 +179713,37 @@ public class ListContainerDefenseRuleResponse : Tea.TeaModel {
     }
 }
 
+public class ListContainerDefenseRuleClustersRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListContainerDefenseRuleClustersResponseBody : Tea.TeaModel {
     public class ClusterList : Tea.TeaModel {
         public var allNamespace: Int32?
@@ -176585,6 +181080,8 @@ public class ListFileProtectClientRuleRequest : Tea.TeaModel {
 
     public var currentPage: Int32?
 
+    public var fileName: String?
+
     public var pageSize: Int32?
 
     public var platform: String?
@@ -176613,6 +181110,9 @@ public class ListFileProtectClientRuleRequest : Tea.TeaModel {
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
+        if self.fileName != nil {
+            map["FileName"] = self.fileName!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
@@ -176635,6 +181135,9 @@ public class ListFileProtectClientRuleRequest : Tea.TeaModel {
         }
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
+        }
+        if let value = dict["FileName"] as? String {
+            self.fileName = value
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
@@ -185624,6 +190127,8 @@ public class ListK8sAccessInfoRequest : Tea.TeaModel {
 
     public var aliyunYundunGatewayProjectName: String?
 
+    public var clusterId: String?
+
     public var lang: String?
 
     public override init() {
@@ -185649,6 +190154,9 @@ public class ListK8sAccessInfoRequest : Tea.TeaModel {
         if self.aliyunYundunGatewayProjectName != nil {
             map["AliyunYundunGatewayProjectName"] = self.aliyunYundunGatewayProjectName!
         }
+        if self.clusterId != nil {
+            map["ClusterId"] = self.clusterId!
+        }
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
@@ -185665,6 +190173,9 @@ public class ListK8sAccessInfoRequest : Tea.TeaModel {
         }
         if let value = dict["AliyunYundunGatewayProjectName"] as? String {
             self.aliyunYundunGatewayProjectName = value
+        }
+        if let value = dict["ClusterId"] as? String {
+            self.clusterId = value
         }
         if let value = dict["Lang"] as? String {
             self.lang = value
@@ -185688,15 +190199,23 @@ public class ListK8sAccessInfoResponseBody : Tea.TeaModel {
 
         public var cpuArch: String?
 
+        public var deploymentConfig: String?
+
         public var expireDate: Int64?
 
         public var groupId: String?
 
         public var groupName: String?
 
+        public var groupPolicy: String?
+
         public var id: Int64?
 
         public var installKey: String?
+
+        public var installPolicyVersion: String?
+
+        public var installationId: Int64?
 
         public var vendor: String?
 
@@ -185735,6 +190254,9 @@ public class ListK8sAccessInfoResponseBody : Tea.TeaModel {
             if self.cpuArch != nil {
                 map["CpuArch"] = self.cpuArch!
             }
+            if self.deploymentConfig != nil {
+                map["DeploymentConfig"] = self.deploymentConfig!
+            }
             if self.expireDate != nil {
                 map["ExpireDate"] = self.expireDate!
             }
@@ -185744,11 +190266,20 @@ public class ListK8sAccessInfoResponseBody : Tea.TeaModel {
             if self.groupName != nil {
                 map["GroupName"] = self.groupName!
             }
+            if self.groupPolicy != nil {
+                map["GroupPolicy"] = self.groupPolicy!
+            }
             if self.id != nil {
                 map["Id"] = self.id!
             }
             if self.installKey != nil {
                 map["InstallKey"] = self.installKey!
+            }
+            if self.installPolicyVersion != nil {
+                map["InstallPolicyVersion"] = self.installPolicyVersion!
+            }
+            if self.installationId != nil {
+                map["InstallationId"] = self.installationId!
             }
             if self.vendor != nil {
                 map["Vendor"] = self.vendor!
@@ -185779,6 +190310,9 @@ public class ListK8sAccessInfoResponseBody : Tea.TeaModel {
             if let value = dict["CpuArch"] as? String {
                 self.cpuArch = value
             }
+            if let value = dict["DeploymentConfig"] as? String {
+                self.deploymentConfig = value
+            }
             if let value = dict["ExpireDate"] as? Int64 {
                 self.expireDate = value
             }
@@ -185788,11 +190322,20 @@ public class ListK8sAccessInfoResponseBody : Tea.TeaModel {
             if let value = dict["GroupName"] as? String {
                 self.groupName = value
             }
+            if let value = dict["GroupPolicy"] as? String {
+                self.groupPolicy = value
+            }
             if let value = dict["Id"] as? Int64 {
                 self.id = value
             }
             if let value = dict["InstallKey"] as? String {
                 self.installKey = value
+            }
+            if let value = dict["InstallPolicyVersion"] as? String {
+                self.installPolicyVersion = value
+            }
+            if let value = dict["InstallationId"] as? Int64 {
+                self.installationId = value
             }
             if let value = dict["Vendor"] as? String {
                 self.vendor = value
@@ -186338,6 +190881,37 @@ public class ListKspmInstancesResponse : Tea.TeaModel {
             var model = ListKspmInstancesResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class ListLogShipperRegionsRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -190034,6 +194608,8 @@ public class ListOperationCheckRequest : Tea.TeaModel {
 
     public var operationTaskInstances: [ListOperationCheckRequest.OperationTaskInstances]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var startTime: Int64?
 
     public var type: String?
@@ -190068,6 +194644,9 @@ public class ListOperationCheckRequest : Tea.TeaModel {
             }
             map["OperationTaskInstances"] = tmp
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
@@ -190100,6 +194679,9 @@ public class ListOperationCheckRequest : Tea.TeaModel {
                 }
             }
             self.operationTaskInstances = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["StartTime"] as? Int64 {
             self.startTime = value
@@ -190428,11 +195010,21 @@ public class ListOperationCheckResponse : Tea.TeaModel {
 }
 
 public class ListOperationProcessRequest : Tea.TeaModel {
+    public var checkId: Int64?
+
     public var currentPage: Int32?
 
     public var endTime: Int64?
 
+    public var instanceId: String?
+
     public var pageSize: Int32?
+
+    public var realtime: Bool?
+
+    public var resourceDirectoryAccountId: Int64?
+
+    public var serviceName: String?
 
     public var startTime: Int64?
 
@@ -190458,14 +195050,29 @@ public class ListOperationProcessRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.checkId != nil {
+            map["CheckId"] = self.checkId!
+        }
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
         if self.endTime != nil {
             map["EndTime"] = self.endTime!
         }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
+        }
+        if self.realtime != nil {
+            map["Realtime"] = self.realtime!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        if self.serviceName != nil {
+            map["ServiceName"] = self.serviceName!
         }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
@@ -190487,14 +195094,29 @@ public class ListOperationProcessRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CheckId"] as? Int64 {
+            self.checkId = value
+        }
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
         }
         if let value = dict["EndTime"] as? Int64 {
             self.endTime = value
         }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["Realtime"] as? Bool {
+            self.realtime = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["ServiceName"] as? String {
+            self.serviceName = value
         }
         if let value = dict["StartTime"] as? Int64 {
             self.startTime = value
@@ -190570,6 +195192,12 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
         }
     }
     public class Processes : Tea.TeaModel {
+        public var checkId: Int64?
+
+        public var checkName: String?
+
+        public var checkResult: Int32?
+
         public var createTime: Int64?
 
         public var detailTaskReadyCount: Int32?
@@ -190579,6 +195207,26 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
         public var endTime: Int64?
 
         public var finishCount: Int32?
+
+        public var hasRisk: Bool?
+
+        public var instanceId: String?
+
+        public var previousStatus: Int32?
+
+        public var reasonCode: String?
+
+        public var reasonMessage: String?
+
+        public var resultChange: String?
+
+        public var resultChanged: Bool?
+
+        public var riskChange: String?
+
+        public var riskChanged: Bool?
+
+        public var serviceName: String?
 
         public var startTime: Int64?
 
@@ -190606,6 +195254,15 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.checkId != nil {
+                map["CheckId"] = self.checkId!
+            }
+            if self.checkName != nil {
+                map["CheckName"] = self.checkName!
+            }
+            if self.checkResult != nil {
+                map["CheckResult"] = self.checkResult!
+            }
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
             }
@@ -190620,6 +195277,36 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
             }
             if self.finishCount != nil {
                 map["FinishCount"] = self.finishCount!
+            }
+            if self.hasRisk != nil {
+                map["HasRisk"] = self.hasRisk!
+            }
+            if self.instanceId != nil {
+                map["InstanceId"] = self.instanceId!
+            }
+            if self.previousStatus != nil {
+                map["PreviousStatus"] = self.previousStatus!
+            }
+            if self.reasonCode != nil {
+                map["ReasonCode"] = self.reasonCode!
+            }
+            if self.reasonMessage != nil {
+                map["ReasonMessage"] = self.reasonMessage!
+            }
+            if self.resultChange != nil {
+                map["ResultChange"] = self.resultChange!
+            }
+            if self.resultChanged != nil {
+                map["ResultChanged"] = self.resultChanged!
+            }
+            if self.riskChange != nil {
+                map["RiskChange"] = self.riskChange!
+            }
+            if self.riskChanged != nil {
+                map["RiskChanged"] = self.riskChanged!
+            }
+            if self.serviceName != nil {
+                map["ServiceName"] = self.serviceName!
             }
             if self.startTime != nil {
                 map["StartTime"] = self.startTime!
@@ -190644,6 +195331,15 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["CheckId"] as? Int64 {
+                self.checkId = value
+            }
+            if let value = dict["CheckName"] as? String {
+                self.checkName = value
+            }
+            if let value = dict["CheckResult"] as? Int32 {
+                self.checkResult = value
+            }
             if let value = dict["CreateTime"] as? Int64 {
                 self.createTime = value
             }
@@ -190658,6 +195354,36 @@ public class ListOperationProcessResponseBody : Tea.TeaModel {
             }
             if let value = dict["FinishCount"] as? Int32 {
                 self.finishCount = value
+            }
+            if let value = dict["HasRisk"] as? Bool {
+                self.hasRisk = value
+            }
+            if let value = dict["InstanceId"] as? String {
+                self.instanceId = value
+            }
+            if let value = dict["PreviousStatus"] as? Int32 {
+                self.previousStatus = value
+            }
+            if let value = dict["ReasonCode"] as? String {
+                self.reasonCode = value
+            }
+            if let value = dict["ReasonMessage"] as? String {
+                self.reasonMessage = value
+            }
+            if let value = dict["ResultChange"] as? String {
+                self.resultChange = value
+            }
+            if let value = dict["ResultChanged"] as? Bool {
+                self.resultChanged = value
+            }
+            if let value = dict["RiskChange"] as? String {
+                self.riskChange = value
+            }
+            if let value = dict["RiskChanged"] as? Bool {
+                self.riskChanged = value
+            }
+            if let value = dict["ServiceName"] as? String {
+                self.serviceName = value
             }
             if let value = dict["StartTime"] as? Int64 {
                 self.startTime = value
@@ -190801,6 +195527,8 @@ public class ListOperationProcessDetailRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var startTime: Int64?
 
     public var statusCodes: [Int32]?
@@ -190833,6 +195561,9 @@ public class ListOperationProcessDetailRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
@@ -190858,6 +195589,9 @@ public class ListOperationProcessDetailRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["StartTime"] as? Int64 {
             self.startTime = value
@@ -191250,6 +195984,8 @@ public class ListOperationTaskRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var statuses: [String]?
 
     public var taskId: String?
@@ -191289,6 +196025,9 @@ public class ListOperationTaskRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.statuses != nil {
             map["Statuses"] = self.statuses!
         }
@@ -191327,6 +196066,9 @@ public class ListOperationTaskRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Statuses"] as? [String] {
             self.statuses = value
@@ -193380,6 +198122,37 @@ public class ListPodRiskResponse : Tea.TeaModel {
     }
 }
 
+public class ListPrivateK8sRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListPrivateK8sResponseBody : Tea.TeaModel {
     public class PrivateK8sInfos : Tea.TeaModel {
         public var aliUid: Int64?
@@ -194366,6 +199139,37 @@ public class ListPublishBatchResponse : Tea.TeaModel {
     }
 }
 
+public class ListRdDefaultSyncListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListRdDefaultSyncListResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var folderIds: String?
@@ -195297,6 +200101,37 @@ public class ListSupportAttackPathAssetResponse : Tea.TeaModel {
     }
 }
 
+public class ListSupportObjectSuffixRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class ListSupportObjectSuffixResponseBody : Tea.TeaModel {
     public var data: [String]?
 
@@ -195667,6 +200502,37 @@ public class ListSystemAggregationRulesResponse : Tea.TeaModel {
             var model = ListSystemAggregationRulesResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class ListSystemClientRuleTypesRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -203589,7 +208455,15 @@ public class ModifyCheckRuleRequest : Tea.TeaModel {
 
     public var deleteInstanceList: [ModifyCheckRuleRequest.DeleteInstanceList]?
 
+    public var effectEndTime: Int64?
+
+    public var effectStartTime: Int64?
+
+    public var effectType: String?
+
     public var remark: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var ruleId: Int64?
 
@@ -203625,8 +208499,20 @@ public class ModifyCheckRuleRequest : Tea.TeaModel {
             }
             map["DeleteInstanceList"] = tmp
         }
+        if self.effectEndTime != nil {
+            map["EffectEndTime"] = self.effectEndTime!
+        }
+        if self.effectStartTime != nil {
+            map["EffectStartTime"] = self.effectStartTime!
+        }
+        if self.effectType != nil {
+            map["EffectType"] = self.effectType!
+        }
         if self.remark != nil {
             map["Remark"] = self.remark!
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.ruleId != nil {
             map["RuleId"] = self.ruleId!
@@ -203668,8 +208554,20 @@ public class ModifyCheckRuleRequest : Tea.TeaModel {
             }
             self.deleteInstanceList = tmp
         }
+        if let value = dict["EffectEndTime"] as? Int64 {
+            self.effectEndTime = value
+        }
+        if let value = dict["EffectStartTime"] as? Int64 {
+            self.effectStartTime = value
+        }
+        if let value = dict["EffectType"] as? String {
+            self.effectType = value
+        }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleId"] as? Int64 {
             self.ruleId = value
@@ -203909,6 +208807,8 @@ public class ModifyClearLogstoreStorageResponse : Tea.TeaModel {
 }
 
 public class ModifyClientConfSetupRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var strategyConfig: String?
 
     public var strategyTag: String?
@@ -203929,6 +208829,9 @@ public class ModifyClientConfSetupRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.strategyConfig != nil {
             map["StrategyConfig"] = self.strategyConfig!
         }
@@ -203943,6 +208846,9 @@ public class ModifyClientConfSetupRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["StrategyConfig"] as? String {
             self.strategyConfig = value
         }
@@ -204037,6 +208943,8 @@ public class ModifyClientConfSetupResponse : Tea.TeaModel {
 }
 
 public class ModifyClientConfStrategyRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var tag: String?
 
     public var tagExt: String?
@@ -204061,6 +208969,9 @@ public class ModifyClientConfStrategyRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.tag != nil {
             map["Tag"] = self.tag!
         }
@@ -204081,6 +208992,9 @@ public class ModifyClientConfStrategyRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["Tag"] as? String {
             self.tag = value
         }
@@ -204185,6 +209099,8 @@ public class ModifyClientUserDefineRuleRequest : Tea.TeaModel {
 
     public var cmdline: String?
 
+    public var direction: String?
+
     public var domain: String?
 
     public var filePath: String?
@@ -204236,6 +209152,9 @@ public class ModifyClientUserDefineRuleRequest : Tea.TeaModel {
         }
         if self.cmdline != nil {
             map["Cmdline"] = self.cmdline!
+        }
+        if self.direction != nil {
+            map["Direction"] = self.direction!
         }
         if self.domain != nil {
             map["Domain"] = self.domain!
@@ -204295,6 +209214,9 @@ public class ModifyClientUserDefineRuleRequest : Tea.TeaModel {
         }
         if let value = dict["Cmdline"] as? String {
             self.cmdline = value
+        }
+        if let value = dict["Direction"] as? String {
+            self.direction = value
         }
         if let value = dict["Domain"] as? String {
             self.domain = value
@@ -209484,9 +214406,13 @@ public class ModifyPostPayModuleSwitchRequest : Tea.TeaModel {
 
         public var cspm: Int32?
 
+        public var cspmInstance: Int32?
+
         public var ctdr: Int32?
 
         public var ctdrStorage: Int32?
+
+        public var imageScan: Int32?
 
         public var postHost: Int32?
 
@@ -209529,11 +214455,17 @@ public class ModifyPostPayModuleSwitchRequest : Tea.TeaModel {
             if self.cspm != nil {
                 map["Cspm"] = self.cspm!
             }
+            if self.cspmInstance != nil {
+                map["CspmInstance"] = self.cspmInstance!
+            }
             if self.ctdr != nil {
                 map["Ctdr"] = self.ctdr!
             }
             if self.ctdrStorage != nil {
                 map["CtdrStorage"] = self.ctdrStorage!
+            }
+            if self.imageScan != nil {
+                map["ImageScan"] = self.imageScan!
             }
             if self.postHost != nil {
                 map["PostHost"] = self.postHost!
@@ -209573,11 +214505,17 @@ public class ModifyPostPayModuleSwitchRequest : Tea.TeaModel {
             if let value = dict["Cspm"] as? Int32 {
                 self.cspm = value
             }
+            if let value = dict["CspmInstance"] as? Int32 {
+                self.cspmInstance = value
+            }
             if let value = dict["Ctdr"] as? Int32 {
                 self.ctdr = value
             }
             if let value = dict["CtdrStorage"] as? Int32 {
                 self.ctdrStorage = value
+            }
+            if let value = dict["ImageScan"] as? Int32 {
+                self.imageScan = value
             }
             if let value = dict["PostHost"] as? Int32 {
                 self.postHost = value
@@ -215647,6 +220585,8 @@ public class OperateCommonOverallConfigRequest : Tea.TeaModel {
 
     public var noTargetAsOn: Bool?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var type: String?
@@ -215677,6 +220617,9 @@ public class OperateCommonOverallConfigRequest : Tea.TeaModel {
         if self.noTargetAsOn != nil {
             map["NoTargetAsOn"] = self.noTargetAsOn!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -215699,6 +220642,9 @@ public class OperateCommonOverallConfigRequest : Tea.TeaModel {
         }
         if let value = dict["NoTargetAsOn"] as? Bool {
             self.noTargetAsOn = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
@@ -215795,6 +220741,8 @@ public class OperateCommonTargetConfigRequest : Tea.TeaModel {
 
     public var fieldValue: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var targetOperations: String?
@@ -215823,6 +220771,9 @@ public class OperateCommonTargetConfigRequest : Tea.TeaModel {
         if self.fieldValue != nil {
             map["FieldValue"] = self.fieldValue!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -215845,6 +220796,9 @@ public class OperateCommonTargetConfigRequest : Tea.TeaModel {
         }
         if let value = dict["FieldValue"] as? String {
             self.fieldValue = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
@@ -216221,6 +221175,8 @@ public class OperateSuspiciousOverallConfigRequest : Tea.TeaModel {
 
     public var noTargetAsOn: Bool?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var type: String?
@@ -216248,6 +221204,9 @@ public class OperateSuspiciousOverallConfigRequest : Tea.TeaModel {
         if self.noTargetAsOn != nil {
             map["NoTargetAsOn"] = self.noTargetAsOn!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -216267,6 +221226,9 @@ public class OperateSuspiciousOverallConfigRequest : Tea.TeaModel {
         }
         if let value = dict["NoTargetAsOn"] as? Bool {
             self.noTargetAsOn = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
@@ -216361,6 +221323,8 @@ public class OperateSuspiciousOverallConfigResponse : Tea.TeaModel {
 public class OperateSuspiciousTargetConfigRequest : Tea.TeaModel {
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var sourceIp: String?
 
     public var targetOperations: String?
@@ -216386,6 +221350,9 @@ public class OperateSuspiciousTargetConfigRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.sourceIp != nil {
             map["SourceIp"] = self.sourceIp!
         }
@@ -216405,6 +221372,9 @@ public class OperateSuspiciousTargetConfigRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SourceIp"] as? String {
             self.sourceIp = value
@@ -218398,6 +223368,8 @@ public class PublicCreateImageScanTaskResponseBody : Tea.TeaModel {
 
         public var totalCount: Int32?
 
+        public var uuids: String?
+
         public override init() {
             super.init()
         }
@@ -218439,6 +223411,9 @@ public class PublicCreateImageScanTaskResponseBody : Tea.TeaModel {
             if self.totalCount != nil {
                 map["TotalCount"] = self.totalCount!
             }
+            if self.uuids != nil {
+                map["Uuids"] = self.uuids!
+            }
             return map
         }
 
@@ -218470,6 +223445,9 @@ public class PublicCreateImageScanTaskResponseBody : Tea.TeaModel {
             }
             if let value = dict["TotalCount"] as? Int32 {
                 self.totalCount = value
+            }
+            if let value = dict["Uuids"] as? String {
+                self.uuids = value
             }
         }
     }
@@ -219895,6 +224873,37 @@ public class QueryGroupedSecurityEventMarkMissListResponse : Tea.TeaModel {
     }
 }
 
+public class QueryGuidTaskListRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
+    }
+}
+
 public class QueryGuidTaskListResponseBody : Tea.TeaModel {
     public class GuideTaskConfigList : Tea.TeaModel {
         public class RewardData : Tea.TeaModel {
@@ -220656,11 +225665,19 @@ public class ReceiveFunctionTrialRewardByAliUidResponse : Tea.TeaModel {
 public class RefreshAssetsRequest : Tea.TeaModel {
     public var assetType: String?
 
+    public var authIds: [Int64]?
+
+    public var clientToken: String?
+
     public var cloudAssetSubType: Int32?
 
     public var cloudAssetType: Int32?
 
+    public var clusterIds: [String]?
+
     public var resourceDirectoryAccountId: Int64?
+
+    public var scopeIds: [String]?
 
     public var vendor: Int32?
 
@@ -220681,14 +225698,26 @@ public class RefreshAssetsRequest : Tea.TeaModel {
         if self.assetType != nil {
             map["AssetType"] = self.assetType!
         }
+        if self.authIds != nil {
+            map["AuthIds"] = self.authIds!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.cloudAssetSubType != nil {
             map["CloudAssetSubType"] = self.cloudAssetSubType!
         }
         if self.cloudAssetType != nil {
             map["CloudAssetType"] = self.cloudAssetType!
         }
+        if self.clusterIds != nil {
+            map["ClusterIds"] = self.clusterIds!
+        }
         if self.resourceDirectoryAccountId != nil {
             map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        if self.scopeIds != nil {
+            map["ScopeIds"] = self.scopeIds!
         }
         if self.vendor != nil {
             map["Vendor"] = self.vendor!
@@ -220701,14 +225730,26 @@ public class RefreshAssetsRequest : Tea.TeaModel {
         if let value = dict["AssetType"] as? String {
             self.assetType = value
         }
+        if let value = dict["AuthIds"] as? [Int64] {
+            self.authIds = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["CloudAssetSubType"] as? Int32 {
             self.cloudAssetSubType = value
         }
         if let value = dict["CloudAssetType"] as? Int32 {
             self.cloudAssetType = value
         }
+        if let value = dict["ClusterIds"] as? [String] {
+            self.clusterIds = value
+        }
         if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
             self.resourceDirectoryAccountId = value
+        }
+        if let value = dict["ScopeIds"] as? [String] {
+            self.scopeIds = value
         }
         if let value = dict["Vendor"] as? Int32 {
             self.vendor = value
@@ -220717,7 +225758,207 @@ public class RefreshAssetsRequest : Tea.TeaModel {
 }
 
 public class RefreshAssetsResponseBody : Tea.TeaModel {
+    public class Task : Tea.TeaModel {
+        public class Shards : Tea.TeaModel {
+            public var executionAttempt: Int32?
+
+            public var failureCode: String?
+
+            public var failureMessage: String?
+
+            public var providerAccountId: String?
+
+            public var regionId: String?
+
+            public var shardId: String?
+
+            public var stage: String?
+
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.executionAttempt != nil {
+                    map["ExecutionAttempt"] = self.executionAttempt!
+                }
+                if self.failureCode != nil {
+                    map["FailureCode"] = self.failureCode!
+                }
+                if self.failureMessage != nil {
+                    map["FailureMessage"] = self.failureMessage!
+                }
+                if self.providerAccountId != nil {
+                    map["ProviderAccountId"] = self.providerAccountId!
+                }
+                if self.regionId != nil {
+                    map["RegionId"] = self.regionId!
+                }
+                if self.shardId != nil {
+                    map["ShardId"] = self.shardId!
+                }
+                if self.stage != nil {
+                    map["Stage"] = self.stage!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ExecutionAttempt"] as? Int32 {
+                    self.executionAttempt = value
+                }
+                if let value = dict["FailureCode"] as? String {
+                    self.failureCode = value
+                }
+                if let value = dict["FailureMessage"] as? String {
+                    self.failureMessage = value
+                }
+                if let value = dict["ProviderAccountId"] as? String {
+                    self.providerAccountId = value
+                }
+                if let value = dict["RegionId"] as? String {
+                    self.regionId = value
+                }
+                if let value = dict["ShardId"] as? String {
+                    self.shardId = value
+                }
+                if let value = dict["Stage"] as? String {
+                    self.stage = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public var clientToken: String?
+
+        public var executionAttempt: Int64?
+
+        public var scopeDigest: String?
+
+        public var shards: [RefreshAssetsResponseBody.Task.Shards]?
+
+        public var status: String?
+
+        public var taskId: String?
+
+        public var vendor: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.clientToken != nil {
+                map["ClientToken"] = self.clientToken!
+            }
+            if self.executionAttempt != nil {
+                map["ExecutionAttempt"] = self.executionAttempt!
+            }
+            if self.scopeDigest != nil {
+                map["ScopeDigest"] = self.scopeDigest!
+            }
+            if self.shards != nil {
+                var tmp : [Any] = []
+                for k in self.shards! {
+                    tmp.append(k.toMap())
+                }
+                map["Shards"] = tmp
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            if self.vendor != nil {
+                map["Vendor"] = self.vendor!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ClientToken"] as? String {
+                self.clientToken = value
+            }
+            if let value = dict["ExecutionAttempt"] as? Int64 {
+                self.executionAttempt = value
+            }
+            if let value = dict["ScopeDigest"] as? String {
+                self.scopeDigest = value
+            }
+            if let value = dict["Shards"] as? [Any?] {
+                var tmp : [RefreshAssetsResponseBody.Task.Shards] = []
+                for v in value {
+                    if v != nil {
+                        var model = RefreshAssetsResponseBody.Task.Shards()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.shards = tmp
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["TaskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["Vendor"] as? Int32 {
+                self.vendor = value
+            }
+        }
+    }
+    public var accepted: Bool?
+
+    public var clientToken: String?
+
+    public var code: String?
+
+    public var executionStatus: String?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
     public var requestId: String?
+
+    public var reused: Bool?
+
+    public var success: Bool?
+
+    public var task: RefreshAssetsResponseBody.Task?
+
+    public var taskId: String?
+
+    public var timeCost: Int64?
 
     public override init() {
         super.init()
@@ -220729,20 +225970,89 @@ public class RefreshAssetsResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.task?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.accepted != nil {
+            map["Accepted"] = self.accepted!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.executionStatus != nil {
+            map["ExecutionStatus"] = self.executionStatus!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.reused != nil {
+            map["Reused"] = self.reused!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.task != nil {
+            map["Task"] = self.task?.toMap()
+        }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        if self.timeCost != nil {
+            map["TimeCost"] = self.timeCost!
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Accepted"] as? Bool {
+            self.accepted = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["ExecutionStatus"] as? String {
+            self.executionStatus = value
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["Reused"] as? Bool {
+            self.reused = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["Task"] as? [String: Any?] {
+            var model = RefreshAssetsResponseBody.Task()
+            model.fromMap(value)
+            self.task = model
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+        if let value = dict["TimeCost"] as? Int64 {
+            self.timeCost = value
         }
     }
 }
@@ -220831,6 +226141,8 @@ public class RefreshContainerAssetsRequest : Tea.TeaModel {
 public class RefreshContainerAssetsResponseBody : Tea.TeaModel {
     public var requestId: String?
 
+    public var taskId: String?
+
     public override init() {
         super.init()
     }
@@ -220848,6 +226160,9 @@ public class RefreshContainerAssetsResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
         return map
     }
 
@@ -220855,6 +226170,9 @@ public class RefreshContainerAssetsResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
         }
     }
 }
@@ -221298,6 +226616,8 @@ public class RemoveCheckInstanceResultWhiteListRequest : Tea.TeaModel {
 
     public var instanceIds: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -221318,6 +226638,9 @@ public class RemoveCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -221328,6 +226651,9 @@ public class RemoveCheckInstanceResultWhiteListRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -221420,6 +226746,8 @@ public class RemoveCheckResultWhiteListRequest : Tea.TeaModel {
 
     public var instanceIds: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var ruleId: Int64?
 
     public var type: String?
@@ -221447,6 +226775,9 @@ public class RemoveCheckResultWhiteListRequest : Tea.TeaModel {
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.ruleId != nil {
             map["RuleId"] = self.ruleId!
         }
@@ -221466,6 +226797,9 @@ public class RemoveCheckResultWhiteListRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RuleId"] as? Int64 {
             self.ruleId = value
@@ -224594,6 +229928,8 @@ public class SetSyncRefreshRegionRequest : Tea.TeaModel {
 
     public var regionIds: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var vendor: String?
 
     public override init() {
@@ -224616,6 +229952,9 @@ public class SetSyncRefreshRegionRequest : Tea.TeaModel {
         if self.regionIds != nil {
             map["RegionIds"] = self.regionIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.vendor != nil {
             map["Vendor"] = self.vendor!
         }
@@ -224629,6 +229968,9 @@ public class SetSyncRefreshRegionRequest : Tea.TeaModel {
         }
         if let value = dict["RegionIds"] as? [String] {
             self.regionIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Vendor"] as? String {
             self.vendor = value
@@ -224857,6 +230199,37 @@ public class StartBaselineSecurityCheckResponse : Tea.TeaModel {
             var model = StartBaselineSecurityCheckResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class StartDiscoverDatabaseTaskRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -225163,6 +230536,37 @@ public class StartHoneypotResponse : Tea.TeaModel {
             var model = StartHoneypotResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class StartIdcProbeScanRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -226049,6 +231453,8 @@ public class SubmitOperationTaskRequest : Tea.TeaModel {
 
     public var repairTempParam: [SubmitOperationTaskRequest.RepairTempParam]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -226087,6 +231493,9 @@ public class SubmitOperationTaskRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["RepairTempParam"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.type != nil {
             map["Type"] = self.type!
@@ -226130,6 +231539,9 @@ public class SubmitOperationTaskRequest : Tea.TeaModel {
                 }
             }
             self.repairTempParam = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -226230,6 +231642,37 @@ public class SubmitOperationTaskResponse : Tea.TeaModel {
             var model = SubmitOperationTaskResponseBody()
             model.fromMap(value)
             self.body = model
+        }
+    }
+}
+
+public class SubmitTenantCheckRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -227977,6 +233420,8 @@ public class UpdateCheckItemRequest : Tea.TeaModel {
 
     public var remark: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var riskLevel: String?
 
     public var sectionIds: [Int64]?
@@ -228028,6 +233473,9 @@ public class UpdateCheckItemRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.riskLevel != nil {
             map["RiskLevel"] = self.riskLevel!
         }
@@ -228076,6 +233524,9 @@ public class UpdateCheckItemRequest : Tea.TeaModel {
         if let value = dict["Remark"] as? String {
             self.remark = value
         }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["RiskLevel"] as? String {
             self.riskLevel = value
         }
@@ -228112,6 +233563,8 @@ public class UpdateCheckItemShrinkRequest : Tea.TeaModel {
     public var instanceType: String?
 
     public var remark: String?
+
+    public var resourceDirectoryAccountId: Int64?
 
     public var riskLevel: String?
 
@@ -228161,6 +233614,9 @@ public class UpdateCheckItemShrinkRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.riskLevel != nil {
             map["RiskLevel"] = self.riskLevel!
         }
@@ -228204,6 +233660,9 @@ public class UpdateCheckItemShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["RiskLevel"] as? String {
             self.riskLevel = value
@@ -228354,6 +233813,8 @@ public class UpdateCheckPolicyRequest : Tea.TeaModel {
 
     public var policyType: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -228382,6 +233843,9 @@ public class UpdateCheckPolicyRequest : Tea.TeaModel {
         if self.policyType != nil {
             map["PolicyType"] = self.policyType!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.type != nil {
             map["Type"] = self.type!
         }
@@ -228401,6 +233865,9 @@ public class UpdateCheckPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["PolicyType"] as? String {
             self.policyType = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -228798,6 +234265,8 @@ public class UpdateCheckScopeConfigResponse : Tea.TeaModel {
 public class UpdateClientAlertModeRequest : Tea.TeaModel {
     public var mode: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var uuids: [String]?
 
     public override init() {
@@ -228817,6 +234286,9 @@ public class UpdateClientAlertModeRequest : Tea.TeaModel {
         if self.mode != nil {
             map["Mode"] = self.mode!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.uuids != nil {
             map["Uuids"] = self.uuids!
         }
@@ -228827,6 +234299,9 @@ public class UpdateClientAlertModeRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Mode"] as? String {
             self.mode = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Uuids"] as? [String] {
             self.uuids = value
@@ -228924,6 +234399,8 @@ public class UpdateClientAlertModeResponse : Tea.TeaModel {
 }
 
 public class UpdateCommonSwitchConfigRequest : Tea.TeaModel {
+    public var resourceDirectoryAccountId: Int64?
+
     public var targetDefault: String?
 
     public var type: String?
@@ -228942,6 +234419,9 @@ public class UpdateCommonSwitchConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.targetDefault != nil {
             map["TargetDefault"] = self.targetDefault!
         }
@@ -228953,6 +234433,9 @@ public class UpdateCommonSwitchConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
+        }
         if let value = dict["TargetDefault"] as? String {
             self.targetDefault = value
         }
@@ -229608,6 +235091,8 @@ public class UpdateFileProtectClientRuleStatusRequest : Tea.TeaModel {
 
     public var excludeIdList: [Int64]?
 
+    public var fileName: String?
+
     public var idList: [Int64]?
 
     public var platform: String?
@@ -229640,6 +235125,9 @@ public class UpdateFileProtectClientRuleStatusRequest : Tea.TeaModel {
         if self.excludeIdList != nil {
             map["ExcludeIdList"] = self.excludeIdList!
         }
+        if self.fileName != nil {
+            map["FileName"] = self.fileName!
+        }
         if self.idList != nil {
             map["IdList"] = self.idList!
         }
@@ -229668,6 +235156,9 @@ public class UpdateFileProtectClientRuleStatusRequest : Tea.TeaModel {
         }
         if let value = dict["ExcludeIdList"] as? [Int64] {
             self.excludeIdList = value
+        }
+        if let value = dict["FileName"] as? String {
+            self.fileName = value
         }
         if let value = dict["IdList"] as? [Int64] {
             self.idList = value
@@ -230366,6 +235857,8 @@ public class UpdateFileProtectRuleResponse : Tea.TeaModel {
 public class UpdateFileUploadLimitRequest : Tea.TeaModel {
     public var limit: Int64?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -230383,6 +235876,9 @@ public class UpdateFileUploadLimitRequest : Tea.TeaModel {
         if self.limit != nil {
             map["Limit"] = self.limit!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -230390,6 +235886,9 @@ public class UpdateFileUploadLimitRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Limit"] as? Int64 {
             self.limit = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -233617,6 +239116,172 @@ public class UpdateOpaStrategyNewRequest : Tea.TeaModel {
             }
         }
     }
+    public class RegistryScope : Tea.TeaModel {
+        public class Exclude : Tea.TeaModel {
+            public var namespace: String?
+
+            public var registry: String?
+
+            public var repository: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.namespace != nil {
+                    map["Namespace"] = self.namespace!
+                }
+                if self.registry != nil {
+                    map["Registry"] = self.registry!
+                }
+                if self.repository != nil {
+                    map["Repository"] = self.repository!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Namespace"] as? String {
+                    self.namespace = value
+                }
+                if let value = dict["Registry"] as? String {
+                    self.registry = value
+                }
+                if let value = dict["Repository"] as? String {
+                    self.repository = value
+                }
+            }
+        }
+        public class Include : Tea.TeaModel {
+            public var namespace: String?
+
+            public var registry: String?
+
+            public var repository: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.namespace != nil {
+                    map["Namespace"] = self.namespace!
+                }
+                if self.registry != nil {
+                    map["Registry"] = self.registry!
+                }
+                if self.repository != nil {
+                    map["Repository"] = self.repository!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Namespace"] as? String {
+                    self.namespace = value
+                }
+                if let value = dict["Registry"] as? String {
+                    self.registry = value
+                }
+                if let value = dict["Repository"] as? String {
+                    self.repository = value
+                }
+            }
+        }
+        public var clear: Bool?
+
+        public var exclude: [UpdateOpaStrategyNewRequest.RegistryScope.Exclude]?
+
+        public var include: [UpdateOpaStrategyNewRequest.RegistryScope.Include]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.clear != nil {
+                map["Clear"] = self.clear!
+            }
+            if self.exclude != nil {
+                var tmp : [Any] = []
+                for k in self.exclude! {
+                    tmp.append(k.toMap())
+                }
+                map["Exclude"] = tmp
+            }
+            if self.include != nil {
+                var tmp : [Any] = []
+                for k in self.include! {
+                    tmp.append(k.toMap())
+                }
+                map["Include"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Clear"] as? Bool {
+                self.clear = value
+            }
+            if let value = dict["Exclude"] as? [Any?] {
+                var tmp : [UpdateOpaStrategyNewRequest.RegistryScope.Exclude] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateOpaStrategyNewRequest.RegistryScope.Exclude()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.exclude = tmp
+            }
+            if let value = dict["Include"] as? [Any?] {
+                var tmp : [UpdateOpaStrategyNewRequest.RegistryScope.Include] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateOpaStrategyNewRequest.RegistryScope.Include()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.include = tmp
+            }
+        }
+    }
     public class Scopes : Tea.TeaModel {
         public var ackPolicyInstanceId: String?
 
@@ -233685,6 +239350,8 @@ public class UpdateOpaStrategyNewRequest : Tea.TeaModel {
 
     public var maliciousImage: Bool?
 
+    public var registryScope: UpdateOpaStrategyNewRequest.RegistryScope?
+
     public var ruleAction: Int32?
 
     public var scopes: [UpdateOpaStrategyNewRequest.Scopes]?
@@ -233710,6 +239377,7 @@ public class UpdateOpaStrategyNewRequest : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.alarmDetail?.validate()
+        try self.registryScope?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -233734,6 +239402,9 @@ public class UpdateOpaStrategyNewRequest : Tea.TeaModel {
         }
         if self.maliciousImage != nil {
             map["MaliciousImage"] = self.maliciousImage!
+        }
+        if self.registryScope != nil {
+            map["RegistryScope"] = self.registryScope?.toMap()
         }
         if self.ruleAction != nil {
             map["RuleAction"] = self.ruleAction!
@@ -233787,6 +239458,11 @@ public class UpdateOpaStrategyNewRequest : Tea.TeaModel {
         }
         if let value = dict["MaliciousImage"] as? Bool {
             self.maliciousImage = value
+        }
+        if let value = dict["RegistryScope"] as? [String: Any?] {
+            var model = UpdateOpaStrategyNewRequest.RegistryScope()
+            model.fromMap(value)
+            self.registryScope = model
         }
         if let value = dict["RuleAction"] as? Int32 {
             self.ruleAction = value
@@ -233891,6 +239567,8 @@ public class UpdateOpaStrategyNewShrinkRequest : Tea.TeaModel {
 
     public var maliciousImage: Bool?
 
+    public var registryScopeShrink: String?
+
     public var ruleAction: Int32?
 
     public var scopes: [UpdateOpaStrategyNewShrinkRequest.Scopes]?
@@ -233939,6 +239617,9 @@ public class UpdateOpaStrategyNewShrinkRequest : Tea.TeaModel {
         }
         if self.maliciousImage != nil {
             map["MaliciousImage"] = self.maliciousImage!
+        }
+        if self.registryScopeShrink != nil {
+            map["RegistryScope"] = self.registryScopeShrink!
         }
         if self.ruleAction != nil {
             map["RuleAction"] = self.ruleAction!
@@ -233990,6 +239671,9 @@ public class UpdateOpaStrategyNewShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["MaliciousImage"] as? Bool {
             self.maliciousImage = value
+        }
+        if let value = dict["RegistryScope"] as? String {
+            self.registryScopeShrink = value
         }
         if let value = dict["RuleAction"] as? Int32 {
             self.ruleAction = value
@@ -235277,6 +240961,8 @@ public class UpdateStrictEventNameRequest : Tea.TeaModel {
 
     public var operator_: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -235300,6 +240986,9 @@ public class UpdateStrictEventNameRequest : Tea.TeaModel {
         if self.operator_ != nil {
             map["Operator"] = self.operator_!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -235313,6 +241002,9 @@ public class UpdateStrictEventNameRequest : Tea.TeaModel {
         }
         if let value = dict["Operator"] as? String {
             self.operator_ = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -237046,6 +242738,8 @@ public class VerifyCheckCustomConfigRequest : Tea.TeaModel {
 
     public var repairConfigs: [VerifyCheckCustomConfigRequest.RepairConfigs]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -237082,6 +242776,9 @@ public class VerifyCheckCustomConfigRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["RepairConfigs"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.type != nil {
             map["Type"] = self.type!
@@ -237124,6 +242821,9 @@ public class VerifyCheckCustomConfigRequest : Tea.TeaModel {
                 }
             }
             self.repairConfigs = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -237240,6 +242940,8 @@ public class VerifyCheckCustomConfigShrinkRequest : Tea.TeaModel {
 
     public var repairConfigs: [VerifyCheckCustomConfigShrinkRequest.RepairConfigs]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var type: String?
 
     public override init() {
@@ -237275,6 +242977,9 @@ public class VerifyCheckCustomConfigShrinkRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["RepairConfigs"] = tmp
+        }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
         }
         if self.type != nil {
             map["Type"] = self.type!
@@ -237315,6 +243020,9 @@ public class VerifyCheckCustomConfigShrinkRequest : Tea.TeaModel {
                 }
             }
             self.repairConfigs = tmp
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["Type"] as? String {
             self.type = value
@@ -237767,6 +243475,8 @@ public class VerifyCheckInstanceResultRequest : Tea.TeaModel {
 
     public var instanceIds: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskSource: String?
 
     public override init() {
@@ -237798,6 +243508,9 @@ public class VerifyCheckInstanceResultRequest : Tea.TeaModel {
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskSource != nil {
             map["TaskSource"] = self.taskSource!
         }
@@ -237820,6 +243533,9 @@ public class VerifyCheckInstanceResultRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TaskSource"] as? String {
             self.taskSource = value
@@ -237972,6 +243688,8 @@ public class VerifyCheckResultRequest : Tea.TeaModel {
 
     public var instanceIds: [String]?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var taskSource: String?
 
     public override init() {
@@ -237997,6 +243715,9 @@ public class VerifyCheckResultRequest : Tea.TeaModel {
         if self.instanceIds != nil {
             map["InstanceIds"] = self.instanceIds!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.taskSource != nil {
             map["TaskSource"] = self.taskSource!
         }
@@ -238013,6 +243734,9 @@ public class VerifyCheckResultRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceIds"] as? [String] {
             self.instanceIds = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["TaskSource"] as? String {
             self.taskSource = value
