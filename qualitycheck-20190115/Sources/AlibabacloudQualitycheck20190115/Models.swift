@@ -20025,6 +20025,10 @@ public class GetResultToReviewResponseBody : Tea.TeaModel {
 
                 public var complainable: Bool?
 
+                public var rid: Int64?
+
+                public var ruleName: String?
+
                 public var scoreId: Int64?
 
                 public var scoreNum: Int32?
@@ -20054,6 +20058,12 @@ public class GetResultToReviewResponseBody : Tea.TeaModel {
                     if self.complainable != nil {
                         map["Complainable"] = self.complainable!
                     }
+                    if self.rid != nil {
+                        map["Rid"] = self.rid!
+                    }
+                    if self.ruleName != nil {
+                        map["RuleName"] = self.ruleName!
+                    }
                     if self.scoreId != nil {
                         map["ScoreId"] = self.scoreId!
                     }
@@ -20078,6 +20088,12 @@ public class GetResultToReviewResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["Complainable"] as? Bool {
                         self.complainable = value
+                    }
+                    if let value = dict["Rid"] as? Int64 {
+                        self.rid = value
+                    }
+                    if let value = dict["RuleName"] as? String {
+                        self.ruleName = value
                     }
                     if let value = dict["ScoreId"] as? Int64 {
                         self.scoreId = value
