@@ -13703,6 +13703,778 @@ public class GetSavingPlanUserDeductRuleResponse : Tea.TeaModel {
     }
 }
 
+public class ListConsumeDetailSummaryRequest : Tea.TeaModel {
+    public class CommonFilters : Tea.TeaModel {
+        public var filterField: String?
+
+        public var operation: String?
+
+        public var values: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.filterField != nil {
+                map["FilterField"] = self.filterField!
+            }
+            if self.operation != nil {
+                map["Operation"] = self.operation!
+            }
+            if self.values != nil {
+                map["Values"] = self.values!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["FilterField"] as? String {
+                self.filterField = value
+            }
+            if let value = dict["Operation"] as? String {
+                self.operation = value
+            }
+            if let value = dict["Values"] as? [String] {
+                self.values = value
+            }
+        }
+    }
+    public class EcIdAccountIds : Tea.TeaModel {
+        public var accountIds: [Int64]?
+
+        public var ecId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.accountIds != nil {
+                map["AccountIds"] = self.accountIds!
+            }
+            if self.ecId != nil {
+                map["EcId"] = self.ecId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AccountIds"] as? [Int64] {
+                self.accountIds = value
+            }
+            if let value = dict["EcId"] as? String {
+                self.ecId = value
+            }
+        }
+    }
+    public class Period : Tea.TeaModel {
+        public var endTime: String?
+
+        public var granularity: String?
+
+        public var startTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            if self.granularity != nil {
+                map["Granularity"] = self.granularity!
+            }
+            if self.startTime != nil {
+                map["StartTime"] = self.startTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EndTime"] as? String {
+                self.endTime = value
+            }
+            if let value = dict["Granularity"] as? String {
+                self.granularity = value
+            }
+            if let value = dict["StartTime"] as? String {
+                self.startTime = value
+            }
+        }
+    }
+    public var commonFilters: [ListConsumeDetailSummaryRequest.CommonFilters]?
+
+    public var dimensionType: String?
+
+    public var ecIdAccountIds: [ListConsumeDetailSummaryRequest.EcIdAccountIds]?
+
+    public var maxResults: Int32?
+
+    public var nbid: String?
+
+    public var nextToken: String?
+
+    public var period: ListConsumeDetailSummaryRequest.Period?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.period?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonFilters != nil {
+            var tmp : [Any] = []
+            for k in self.commonFilters! {
+                tmp.append(k.toMap())
+            }
+            map["CommonFilters"] = tmp
+        }
+        if self.dimensionType != nil {
+            map["DimensionType"] = self.dimensionType!
+        }
+        if self.ecIdAccountIds != nil {
+            var tmp : [Any] = []
+            for k in self.ecIdAccountIds! {
+                tmp.append(k.toMap())
+            }
+            map["EcIdAccountIds"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nbid != nil {
+            map["Nbid"] = self.nbid!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.period != nil {
+            map["Period"] = self.period?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CommonFilters"] as? [Any?] {
+            var tmp : [ListConsumeDetailSummaryRequest.CommonFilters] = []
+            for v in value {
+                if v != nil {
+                    var model = ListConsumeDetailSummaryRequest.CommonFilters()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.commonFilters = tmp
+        }
+        if let value = dict["DimensionType"] as? String {
+            self.dimensionType = value
+        }
+        if let value = dict["EcIdAccountIds"] as? [Any?] {
+            var tmp : [ListConsumeDetailSummaryRequest.EcIdAccountIds] = []
+            for v in value {
+                if v != nil {
+                    var model = ListConsumeDetailSummaryRequest.EcIdAccountIds()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ecIdAccountIds = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["Nbid"] as? String {
+            self.nbid = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["Period"] as? [String: Any?] {
+            var model = ListConsumeDetailSummaryRequest.Period()
+            model.fromMap(value)
+            self.period = model
+        }
+    }
+}
+
+public class ListConsumeDetailSummaryShrinkRequest : Tea.TeaModel {
+    public var commonFiltersShrink: String?
+
+    public var dimensionType: String?
+
+    public var ecIdAccountIdsShrink: String?
+
+    public var maxResults: Int32?
+
+    public var nbid: String?
+
+    public var nextToken: String?
+
+    public var periodShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonFiltersShrink != nil {
+            map["CommonFilters"] = self.commonFiltersShrink!
+        }
+        if self.dimensionType != nil {
+            map["DimensionType"] = self.dimensionType!
+        }
+        if self.ecIdAccountIdsShrink != nil {
+            map["EcIdAccountIds"] = self.ecIdAccountIdsShrink!
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nbid != nil {
+            map["Nbid"] = self.nbid!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.periodShrink != nil {
+            map["Period"] = self.periodShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CommonFilters"] as? String {
+            self.commonFiltersShrink = value
+        }
+        if let value = dict["DimensionType"] as? String {
+            self.dimensionType = value
+        }
+        if let value = dict["EcIdAccountIds"] as? String {
+            self.ecIdAccountIdsShrink = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["Nbid"] as? String {
+            self.nbid = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["Period"] as? String {
+            self.periodShrink = value
+        }
+    }
+}
+
+public class ListConsumeDetailSummaryResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var amountAfterDiscount: String?
+
+        public var amountAfterSubscriptionDeduction: String?
+
+        public var billingDate: String?
+
+        public var billingFormula: String?
+
+        public var billingItemCode: String?
+
+        public var billingItemName: String?
+
+        public var billingMonth: String?
+
+        public var chargeDuration: String?
+
+        public var chargeDurationUnit: String?
+
+        public var commodityCode: String?
+
+        public var commodityName: String?
+
+        public var consumeType: String?
+
+        public var couponDeductionAmount: String?
+
+        public var currency: String?
+
+        public var discountAmount: String?
+
+        public var grossAmount: String?
+
+        public var instanceId: String?
+
+        public var instanceName: String?
+
+        public var instanceSpec: String?
+
+        public var lineItemId: String?
+
+        public var lineItemType: String?
+
+        public var listPrice: String?
+
+        public var listPriceUnit: String?
+
+        public var payableAmount: String?
+
+        public var productCode: String?
+
+        public var productName: String?
+
+        public var purchaseConfiguration: String?
+
+        public var region: String?
+
+        public var regionCode: String?
+
+        public var resourceId: String?
+
+        public var resourceOwnerAccount: String?
+
+        public var resourceOwnerAccountId: String?
+
+        public var resourcePurchaseAccount: String?
+
+        public var resourcePurchaseAccountId: String?
+
+        public var serviceEntity: String?
+
+        public var subscriptionDeductAmount: String?
+
+        public var subscriptionDeductGrossAmount: String?
+
+        public var usage: String?
+
+        public var usageUnit: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.amountAfterDiscount != nil {
+                map["AmountAfterDiscount"] = self.amountAfterDiscount!
+            }
+            if self.amountAfterSubscriptionDeduction != nil {
+                map["AmountAfterSubscriptionDeduction"] = self.amountAfterSubscriptionDeduction!
+            }
+            if self.billingDate != nil {
+                map["BillingDate"] = self.billingDate!
+            }
+            if self.billingFormula != nil {
+                map["BillingFormula"] = self.billingFormula!
+            }
+            if self.billingItemCode != nil {
+                map["BillingItemCode"] = self.billingItemCode!
+            }
+            if self.billingItemName != nil {
+                map["BillingItemName"] = self.billingItemName!
+            }
+            if self.billingMonth != nil {
+                map["BillingMonth"] = self.billingMonth!
+            }
+            if self.chargeDuration != nil {
+                map["ChargeDuration"] = self.chargeDuration!
+            }
+            if self.chargeDurationUnit != nil {
+                map["ChargeDurationUnit"] = self.chargeDurationUnit!
+            }
+            if self.commodityCode != nil {
+                map["CommodityCode"] = self.commodityCode!
+            }
+            if self.commodityName != nil {
+                map["CommodityName"] = self.commodityName!
+            }
+            if self.consumeType != nil {
+                map["ConsumeType"] = self.consumeType!
+            }
+            if self.couponDeductionAmount != nil {
+                map["CouponDeductionAmount"] = self.couponDeductionAmount!
+            }
+            if self.currency != nil {
+                map["Currency"] = self.currency!
+            }
+            if self.discountAmount != nil {
+                map["DiscountAmount"] = self.discountAmount!
+            }
+            if self.grossAmount != nil {
+                map["GrossAmount"] = self.grossAmount!
+            }
+            if self.instanceId != nil {
+                map["InstanceId"] = self.instanceId!
+            }
+            if self.instanceName != nil {
+                map["InstanceName"] = self.instanceName!
+            }
+            if self.instanceSpec != nil {
+                map["InstanceSpec"] = self.instanceSpec!
+            }
+            if self.lineItemId != nil {
+                map["LineItemId"] = self.lineItemId!
+            }
+            if self.lineItemType != nil {
+                map["LineItemType"] = self.lineItemType!
+            }
+            if self.listPrice != nil {
+                map["ListPrice"] = self.listPrice!
+            }
+            if self.listPriceUnit != nil {
+                map["ListPriceUnit"] = self.listPriceUnit!
+            }
+            if self.payableAmount != nil {
+                map["PayableAmount"] = self.payableAmount!
+            }
+            if self.productCode != nil {
+                map["ProductCode"] = self.productCode!
+            }
+            if self.productName != nil {
+                map["ProductName"] = self.productName!
+            }
+            if self.purchaseConfiguration != nil {
+                map["PurchaseConfiguration"] = self.purchaseConfiguration!
+            }
+            if self.region != nil {
+                map["Region"] = self.region!
+            }
+            if self.regionCode != nil {
+                map["RegionCode"] = self.regionCode!
+            }
+            if self.resourceId != nil {
+                map["ResourceId"] = self.resourceId!
+            }
+            if self.resourceOwnerAccount != nil {
+                map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
+            }
+            if self.resourceOwnerAccountId != nil {
+                map["ResourceOwnerAccountId"] = self.resourceOwnerAccountId!
+            }
+            if self.resourcePurchaseAccount != nil {
+                map["ResourcePurchaseAccount"] = self.resourcePurchaseAccount!
+            }
+            if self.resourcePurchaseAccountId != nil {
+                map["ResourcePurchaseAccountId"] = self.resourcePurchaseAccountId!
+            }
+            if self.serviceEntity != nil {
+                map["ServiceEntity"] = self.serviceEntity!
+            }
+            if self.subscriptionDeductAmount != nil {
+                map["SubscriptionDeductAmount"] = self.subscriptionDeductAmount!
+            }
+            if self.subscriptionDeductGrossAmount != nil {
+                map["SubscriptionDeductGrossAmount"] = self.subscriptionDeductGrossAmount!
+            }
+            if self.usage != nil {
+                map["Usage"] = self.usage!
+            }
+            if self.usageUnit != nil {
+                map["UsageUnit"] = self.usageUnit!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AmountAfterDiscount"] as? String {
+                self.amountAfterDiscount = value
+            }
+            if let value = dict["AmountAfterSubscriptionDeduction"] as? String {
+                self.amountAfterSubscriptionDeduction = value
+            }
+            if let value = dict["BillingDate"] as? String {
+                self.billingDate = value
+            }
+            if let value = dict["BillingFormula"] as? String {
+                self.billingFormula = value
+            }
+            if let value = dict["BillingItemCode"] as? String {
+                self.billingItemCode = value
+            }
+            if let value = dict["BillingItemName"] as? String {
+                self.billingItemName = value
+            }
+            if let value = dict["BillingMonth"] as? String {
+                self.billingMonth = value
+            }
+            if let value = dict["ChargeDuration"] as? String {
+                self.chargeDuration = value
+            }
+            if let value = dict["ChargeDurationUnit"] as? String {
+                self.chargeDurationUnit = value
+            }
+            if let value = dict["CommodityCode"] as? String {
+                self.commodityCode = value
+            }
+            if let value = dict["CommodityName"] as? String {
+                self.commodityName = value
+            }
+            if let value = dict["ConsumeType"] as? String {
+                self.consumeType = value
+            }
+            if let value = dict["CouponDeductionAmount"] as? String {
+                self.couponDeductionAmount = value
+            }
+            if let value = dict["Currency"] as? String {
+                self.currency = value
+            }
+            if let value = dict["DiscountAmount"] as? String {
+                self.discountAmount = value
+            }
+            if let value = dict["GrossAmount"] as? String {
+                self.grossAmount = value
+            }
+            if let value = dict["InstanceId"] as? String {
+                self.instanceId = value
+            }
+            if let value = dict["InstanceName"] as? String {
+                self.instanceName = value
+            }
+            if let value = dict["InstanceSpec"] as? String {
+                self.instanceSpec = value
+            }
+            if let value = dict["LineItemId"] as? String {
+                self.lineItemId = value
+            }
+            if let value = dict["LineItemType"] as? String {
+                self.lineItemType = value
+            }
+            if let value = dict["ListPrice"] as? String {
+                self.listPrice = value
+            }
+            if let value = dict["ListPriceUnit"] as? String {
+                self.listPriceUnit = value
+            }
+            if let value = dict["PayableAmount"] as? String {
+                self.payableAmount = value
+            }
+            if let value = dict["ProductCode"] as? String {
+                self.productCode = value
+            }
+            if let value = dict["ProductName"] as? String {
+                self.productName = value
+            }
+            if let value = dict["PurchaseConfiguration"] as? String {
+                self.purchaseConfiguration = value
+            }
+            if let value = dict["Region"] as? String {
+                self.region = value
+            }
+            if let value = dict["RegionCode"] as? String {
+                self.regionCode = value
+            }
+            if let value = dict["ResourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["ResourceOwnerAccount"] as? String {
+                self.resourceOwnerAccount = value
+            }
+            if let value = dict["ResourceOwnerAccountId"] as? String {
+                self.resourceOwnerAccountId = value
+            }
+            if let value = dict["ResourcePurchaseAccount"] as? String {
+                self.resourcePurchaseAccount = value
+            }
+            if let value = dict["ResourcePurchaseAccountId"] as? String {
+                self.resourcePurchaseAccountId = value
+            }
+            if let value = dict["ServiceEntity"] as? String {
+                self.serviceEntity = value
+            }
+            if let value = dict["SubscriptionDeductAmount"] as? String {
+                self.subscriptionDeductAmount = value
+            }
+            if let value = dict["SubscriptionDeductGrossAmount"] as? String {
+                self.subscriptionDeductGrossAmount = value
+            }
+            if let value = dict["Usage"] as? String {
+                self.usage = value
+            }
+            if let value = dict["UsageUnit"] as? String {
+                self.usageUnit = value
+            }
+        }
+    }
+    public var data: [ListConsumeDetailSummaryResponseBody.Data]?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["Data"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [Any?] {
+            var tmp : [ListConsumeDetailSummaryResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = ListConsumeDetailSummaryResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ListConsumeDetailSummaryResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListConsumeDetailSummaryResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListConsumeDetailSummaryResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListConsumeSummaryRequest : Tea.TeaModel {
     public class CommonFilters : Tea.TeaModel {
         public var filterField: String?
@@ -16396,6 +17168,962 @@ public class ListReportDefinitionsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListReportDefinitionsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListSplitDetailSummaryRequest : Tea.TeaModel {
+    public class CommonFilters : Tea.TeaModel {
+        public var filterField: String?
+
+        public var operation: String?
+
+        public var values: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.filterField != nil {
+                map["FilterField"] = self.filterField!
+            }
+            if self.operation != nil {
+                map["Operation"] = self.operation!
+            }
+            if self.values != nil {
+                map["Values"] = self.values!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["FilterField"] as? String {
+                self.filterField = value
+            }
+            if let value = dict["Operation"] as? String {
+                self.operation = value
+            }
+            if let value = dict["Values"] as? [String] {
+                self.values = value
+            }
+        }
+    }
+    public class CostCategoriesFilters : Tea.TeaModel {
+        public var costCategoriesKey: String?
+
+        public var costCategoriesValues: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.costCategoriesKey != nil {
+                map["CostCategoriesKey"] = self.costCategoriesKey!
+            }
+            if self.costCategoriesValues != nil {
+                map["CostCategoriesValues"] = self.costCategoriesValues!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CostCategoriesKey"] as? String {
+                self.costCategoriesKey = value
+            }
+            if let value = dict["CostCategoriesValues"] as? [String] {
+                self.costCategoriesValues = value
+            }
+        }
+    }
+    public class EcIdAccountIds : Tea.TeaModel {
+        public var accountIds: [Int64]?
+
+        public var ecId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.accountIds != nil {
+                map["AccountIds"] = self.accountIds!
+            }
+            if self.ecId != nil {
+                map["EcId"] = self.ecId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AccountIds"] as? [Int64] {
+                self.accountIds = value
+            }
+            if let value = dict["EcId"] as? String {
+                self.ecId = value
+            }
+        }
+    }
+    public class Period : Tea.TeaModel {
+        public var endTime: String?
+
+        public var granularity: String?
+
+        public var startTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            if self.granularity != nil {
+                map["Granularity"] = self.granularity!
+            }
+            if self.startTime != nil {
+                map["StartTime"] = self.startTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EndTime"] as? String {
+                self.endTime = value
+            }
+            if let value = dict["Granularity"] as? String {
+                self.granularity = value
+            }
+            if let value = dict["StartTime"] as? String {
+                self.startTime = value
+            }
+        }
+    }
+    public class TagFilters : Tea.TeaModel {
+        public var tagKey: String?
+
+        public var tagValues: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.tagKey != nil {
+                map["TagKey"] = self.tagKey!
+            }
+            if self.tagValues != nil {
+                map["TagValues"] = self.tagValues!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["TagKey"] as? String {
+                self.tagKey = value
+            }
+            if let value = dict["TagValues"] as? [String] {
+                self.tagValues = value
+            }
+        }
+    }
+    public var commonFilters: [ListSplitDetailSummaryRequest.CommonFilters]?
+
+    public var costCategoriesFilters: [ListSplitDetailSummaryRequest.CostCategoriesFilters]?
+
+    public var ecIdAccountIds: [ListSplitDetailSummaryRequest.EcIdAccountIds]?
+
+    public var maxResults: Int32?
+
+    public var nbid: String?
+
+    public var nextToken: String?
+
+    public var period: ListSplitDetailSummaryRequest.Period?
+
+    public var tagFilters: [ListSplitDetailSummaryRequest.TagFilters]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.period?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonFilters != nil {
+            var tmp : [Any] = []
+            for k in self.commonFilters! {
+                tmp.append(k.toMap())
+            }
+            map["CommonFilters"] = tmp
+        }
+        if self.costCategoriesFilters != nil {
+            var tmp : [Any] = []
+            for k in self.costCategoriesFilters! {
+                tmp.append(k.toMap())
+            }
+            map["CostCategoriesFilters"] = tmp
+        }
+        if self.ecIdAccountIds != nil {
+            var tmp : [Any] = []
+            for k in self.ecIdAccountIds! {
+                tmp.append(k.toMap())
+            }
+            map["EcIdAccountIds"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nbid != nil {
+            map["Nbid"] = self.nbid!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.period != nil {
+            map["Period"] = self.period?.toMap()
+        }
+        if self.tagFilters != nil {
+            var tmp : [Any] = []
+            for k in self.tagFilters! {
+                tmp.append(k.toMap())
+            }
+            map["TagFilters"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CommonFilters"] as? [Any?] {
+            var tmp : [ListSplitDetailSummaryRequest.CommonFilters] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSplitDetailSummaryRequest.CommonFilters()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.commonFilters = tmp
+        }
+        if let value = dict["CostCategoriesFilters"] as? [Any?] {
+            var tmp : [ListSplitDetailSummaryRequest.CostCategoriesFilters] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSplitDetailSummaryRequest.CostCategoriesFilters()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.costCategoriesFilters = tmp
+        }
+        if let value = dict["EcIdAccountIds"] as? [Any?] {
+            var tmp : [ListSplitDetailSummaryRequest.EcIdAccountIds] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSplitDetailSummaryRequest.EcIdAccountIds()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ecIdAccountIds = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["Nbid"] as? String {
+            self.nbid = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["Period"] as? [String: Any?] {
+            var model = ListSplitDetailSummaryRequest.Period()
+            model.fromMap(value)
+            self.period = model
+        }
+        if let value = dict["TagFilters"] as? [Any?] {
+            var tmp : [ListSplitDetailSummaryRequest.TagFilters] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSplitDetailSummaryRequest.TagFilters()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tagFilters = tmp
+        }
+    }
+}
+
+public class ListSplitDetailSummaryShrinkRequest : Tea.TeaModel {
+    public var commonFiltersShrink: String?
+
+    public var costCategoriesFiltersShrink: String?
+
+    public var ecIdAccountIdsShrink: String?
+
+    public var maxResults: Int32?
+
+    public var nbid: String?
+
+    public var nextToken: String?
+
+    public var periodShrink: String?
+
+    public var tagFiltersShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonFiltersShrink != nil {
+            map["CommonFilters"] = self.commonFiltersShrink!
+        }
+        if self.costCategoriesFiltersShrink != nil {
+            map["CostCategoriesFilters"] = self.costCategoriesFiltersShrink!
+        }
+        if self.ecIdAccountIdsShrink != nil {
+            map["EcIdAccountIds"] = self.ecIdAccountIdsShrink!
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nbid != nil {
+            map["Nbid"] = self.nbid!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.periodShrink != nil {
+            map["Period"] = self.periodShrink!
+        }
+        if self.tagFiltersShrink != nil {
+            map["TagFilters"] = self.tagFiltersShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CommonFilters"] as? String {
+            self.commonFiltersShrink = value
+        }
+        if let value = dict["CostCategoriesFilters"] as? String {
+            self.costCategoriesFiltersShrink = value
+        }
+        if let value = dict["EcIdAccountIds"] as? String {
+            self.ecIdAccountIdsShrink = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["Nbid"] as? String {
+            self.nbid = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["Period"] as? String {
+            self.periodShrink = value
+        }
+        if let value = dict["TagFilters"] as? String {
+            self.tagFiltersShrink = value
+        }
+    }
+}
+
+public class ListSplitDetailSummaryResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var amountAfterDiscount: String?
+
+        public var amountAfterSubscriptionDeduction: String?
+
+        public var billingDate: String?
+
+        public var billingItemCode: String?
+
+        public var billingItemName: String?
+
+        public var billingMonth: String?
+
+        public var chargeDuration: String?
+
+        public var chargeDurationUnit: String?
+
+        public var commodityCode: String?
+
+        public var commodityName: String?
+
+        public var consumeType: String?
+
+        public var costCategories: String?
+
+        public var costCenter: String?
+
+        public var couponDeductionAmount: String?
+
+        public var currency: String?
+
+        public var discountAmount: String?
+
+        public var grossAmount: String?
+
+        public var instanceId: String?
+
+        public var instanceSpec: String?
+
+        public var internetIp: String?
+
+        public var intranetIp: String?
+
+        public var lineItemId: String?
+
+        public var lineItemType: String?
+
+        public var listPrice: String?
+
+        public var listPriceUnit: String?
+
+        public var payableAmount: String?
+
+        public var productCode: String?
+
+        public var productName: String?
+
+        public var purchaseConfiguration: String?
+
+        public var region: String?
+
+        public var regionCode: String?
+
+        public var resourceGroup: String?
+
+        public var resourceId: String?
+
+        public var resourceName: String?
+
+        public var resourceOwnerAccount: String?
+
+        public var resourceOwnerAccountId: String?
+
+        public var resourcePurchaseAccount: String?
+
+        public var resourcePurchaseAccountId: String?
+
+        public var resourceTag: String?
+
+        public var serviceEntity: String?
+
+        public var splitItemId: String?
+
+        public var splitItemName: String?
+
+        public var subscriptionDeductAmount: String?
+
+        public var subscriptionDeductGrossAmount: String?
+
+        public var usage: String?
+
+        public var usageUnit: String?
+
+        public var zone: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.amountAfterDiscount != nil {
+                map["AmountAfterDiscount"] = self.amountAfterDiscount!
+            }
+            if self.amountAfterSubscriptionDeduction != nil {
+                map["AmountAfterSubscriptionDeduction"] = self.amountAfterSubscriptionDeduction!
+            }
+            if self.billingDate != nil {
+                map["BillingDate"] = self.billingDate!
+            }
+            if self.billingItemCode != nil {
+                map["BillingItemCode"] = self.billingItemCode!
+            }
+            if self.billingItemName != nil {
+                map["BillingItemName"] = self.billingItemName!
+            }
+            if self.billingMonth != nil {
+                map["BillingMonth"] = self.billingMonth!
+            }
+            if self.chargeDuration != nil {
+                map["ChargeDuration"] = self.chargeDuration!
+            }
+            if self.chargeDurationUnit != nil {
+                map["ChargeDurationUnit"] = self.chargeDurationUnit!
+            }
+            if self.commodityCode != nil {
+                map["CommodityCode"] = self.commodityCode!
+            }
+            if self.commodityName != nil {
+                map["CommodityName"] = self.commodityName!
+            }
+            if self.consumeType != nil {
+                map["ConsumeType"] = self.consumeType!
+            }
+            if self.costCategories != nil {
+                map["CostCategories"] = self.costCategories!
+            }
+            if self.costCenter != nil {
+                map["CostCenter"] = self.costCenter!
+            }
+            if self.couponDeductionAmount != nil {
+                map["CouponDeductionAmount"] = self.couponDeductionAmount!
+            }
+            if self.currency != nil {
+                map["Currency"] = self.currency!
+            }
+            if self.discountAmount != nil {
+                map["DiscountAmount"] = self.discountAmount!
+            }
+            if self.grossAmount != nil {
+                map["GrossAmount"] = self.grossAmount!
+            }
+            if self.instanceId != nil {
+                map["InstanceId"] = self.instanceId!
+            }
+            if self.instanceSpec != nil {
+                map["InstanceSpec"] = self.instanceSpec!
+            }
+            if self.internetIp != nil {
+                map["InternetIp"] = self.internetIp!
+            }
+            if self.intranetIp != nil {
+                map["IntranetIp"] = self.intranetIp!
+            }
+            if self.lineItemId != nil {
+                map["LineItemId"] = self.lineItemId!
+            }
+            if self.lineItemType != nil {
+                map["LineItemType"] = self.lineItemType!
+            }
+            if self.listPrice != nil {
+                map["ListPrice"] = self.listPrice!
+            }
+            if self.listPriceUnit != nil {
+                map["ListPriceUnit"] = self.listPriceUnit!
+            }
+            if self.payableAmount != nil {
+                map["PayableAmount"] = self.payableAmount!
+            }
+            if self.productCode != nil {
+                map["ProductCode"] = self.productCode!
+            }
+            if self.productName != nil {
+                map["ProductName"] = self.productName!
+            }
+            if self.purchaseConfiguration != nil {
+                map["PurchaseConfiguration"] = self.purchaseConfiguration!
+            }
+            if self.region != nil {
+                map["Region"] = self.region!
+            }
+            if self.regionCode != nil {
+                map["RegionCode"] = self.regionCode!
+            }
+            if self.resourceGroup != nil {
+                map["ResourceGroup"] = self.resourceGroup!
+            }
+            if self.resourceId != nil {
+                map["ResourceId"] = self.resourceId!
+            }
+            if self.resourceName != nil {
+                map["ResourceName"] = self.resourceName!
+            }
+            if self.resourceOwnerAccount != nil {
+                map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
+            }
+            if self.resourceOwnerAccountId != nil {
+                map["ResourceOwnerAccountId"] = self.resourceOwnerAccountId!
+            }
+            if self.resourcePurchaseAccount != nil {
+                map["ResourcePurchaseAccount"] = self.resourcePurchaseAccount!
+            }
+            if self.resourcePurchaseAccountId != nil {
+                map["ResourcePurchaseAccountId"] = self.resourcePurchaseAccountId!
+            }
+            if self.resourceTag != nil {
+                map["ResourceTag"] = self.resourceTag!
+            }
+            if self.serviceEntity != nil {
+                map["ServiceEntity"] = self.serviceEntity!
+            }
+            if self.splitItemId != nil {
+                map["SplitItemId"] = self.splitItemId!
+            }
+            if self.splitItemName != nil {
+                map["SplitItemName"] = self.splitItemName!
+            }
+            if self.subscriptionDeductAmount != nil {
+                map["SubscriptionDeductAmount"] = self.subscriptionDeductAmount!
+            }
+            if self.subscriptionDeductGrossAmount != nil {
+                map["SubscriptionDeductGrossAmount"] = self.subscriptionDeductGrossAmount!
+            }
+            if self.usage != nil {
+                map["Usage"] = self.usage!
+            }
+            if self.usageUnit != nil {
+                map["UsageUnit"] = self.usageUnit!
+            }
+            if self.zone != nil {
+                map["Zone"] = self.zone!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AmountAfterDiscount"] as? String {
+                self.amountAfterDiscount = value
+            }
+            if let value = dict["AmountAfterSubscriptionDeduction"] as? String {
+                self.amountAfterSubscriptionDeduction = value
+            }
+            if let value = dict["BillingDate"] as? String {
+                self.billingDate = value
+            }
+            if let value = dict["BillingItemCode"] as? String {
+                self.billingItemCode = value
+            }
+            if let value = dict["BillingItemName"] as? String {
+                self.billingItemName = value
+            }
+            if let value = dict["BillingMonth"] as? String {
+                self.billingMonth = value
+            }
+            if let value = dict["ChargeDuration"] as? String {
+                self.chargeDuration = value
+            }
+            if let value = dict["ChargeDurationUnit"] as? String {
+                self.chargeDurationUnit = value
+            }
+            if let value = dict["CommodityCode"] as? String {
+                self.commodityCode = value
+            }
+            if let value = dict["CommodityName"] as? String {
+                self.commodityName = value
+            }
+            if let value = dict["ConsumeType"] as? String {
+                self.consumeType = value
+            }
+            if let value = dict["CostCategories"] as? String {
+                self.costCategories = value
+            }
+            if let value = dict["CostCenter"] as? String {
+                self.costCenter = value
+            }
+            if let value = dict["CouponDeductionAmount"] as? String {
+                self.couponDeductionAmount = value
+            }
+            if let value = dict["Currency"] as? String {
+                self.currency = value
+            }
+            if let value = dict["DiscountAmount"] as? String {
+                self.discountAmount = value
+            }
+            if let value = dict["GrossAmount"] as? String {
+                self.grossAmount = value
+            }
+            if let value = dict["InstanceId"] as? String {
+                self.instanceId = value
+            }
+            if let value = dict["InstanceSpec"] as? String {
+                self.instanceSpec = value
+            }
+            if let value = dict["InternetIp"] as? String {
+                self.internetIp = value
+            }
+            if let value = dict["IntranetIp"] as? String {
+                self.intranetIp = value
+            }
+            if let value = dict["LineItemId"] as? String {
+                self.lineItemId = value
+            }
+            if let value = dict["LineItemType"] as? String {
+                self.lineItemType = value
+            }
+            if let value = dict["ListPrice"] as? String {
+                self.listPrice = value
+            }
+            if let value = dict["ListPriceUnit"] as? String {
+                self.listPriceUnit = value
+            }
+            if let value = dict["PayableAmount"] as? String {
+                self.payableAmount = value
+            }
+            if let value = dict["ProductCode"] as? String {
+                self.productCode = value
+            }
+            if let value = dict["ProductName"] as? String {
+                self.productName = value
+            }
+            if let value = dict["PurchaseConfiguration"] as? String {
+                self.purchaseConfiguration = value
+            }
+            if let value = dict["Region"] as? String {
+                self.region = value
+            }
+            if let value = dict["RegionCode"] as? String {
+                self.regionCode = value
+            }
+            if let value = dict["ResourceGroup"] as? String {
+                self.resourceGroup = value
+            }
+            if let value = dict["ResourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["ResourceName"] as? String {
+                self.resourceName = value
+            }
+            if let value = dict["ResourceOwnerAccount"] as? String {
+                self.resourceOwnerAccount = value
+            }
+            if let value = dict["ResourceOwnerAccountId"] as? String {
+                self.resourceOwnerAccountId = value
+            }
+            if let value = dict["ResourcePurchaseAccount"] as? String {
+                self.resourcePurchaseAccount = value
+            }
+            if let value = dict["ResourcePurchaseAccountId"] as? String {
+                self.resourcePurchaseAccountId = value
+            }
+            if let value = dict["ResourceTag"] as? String {
+                self.resourceTag = value
+            }
+            if let value = dict["ServiceEntity"] as? String {
+                self.serviceEntity = value
+            }
+            if let value = dict["SplitItemId"] as? String {
+                self.splitItemId = value
+            }
+            if let value = dict["SplitItemName"] as? String {
+                self.splitItemName = value
+            }
+            if let value = dict["SubscriptionDeductAmount"] as? String {
+                self.subscriptionDeductAmount = value
+            }
+            if let value = dict["SubscriptionDeductGrossAmount"] as? String {
+                self.subscriptionDeductGrossAmount = value
+            }
+            if let value = dict["Usage"] as? String {
+                self.usage = value
+            }
+            if let value = dict["UsageUnit"] as? String {
+                self.usageUnit = value
+            }
+            if let value = dict["Zone"] as? String {
+                self.zone = value
+            }
+        }
+    }
+    public var data: [ListSplitDetailSummaryResponseBody.Data]?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["Data"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [Any?] {
+            var tmp : [ListSplitDetailSummaryResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSplitDetailSummaryResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ListSplitDetailSummaryResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListSplitDetailSummaryResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListSplitDetailSummaryResponseBody()
             model.fromMap(value)
             self.body = model
         }
