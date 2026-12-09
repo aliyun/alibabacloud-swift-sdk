@@ -7666,11 +7666,15 @@ public class CreateWorkspaceQueueRequest : Tea.TeaModel {
     public class ResourceSpec : Tea.TeaModel {
         public var cu: Int64?
 
+        public var exclusive: Bool?
+
         public var gpu: Int32?
 
         public var gpuMachineNum: Int32?
 
         public var maxCu: Int64?
+
+        public var minCu: Int32?
 
         public override init() {
             super.init()
@@ -7689,6 +7693,9 @@ public class CreateWorkspaceQueueRequest : Tea.TeaModel {
             if self.cu != nil {
                 map["cu"] = self.cu!
             }
+            if self.exclusive != nil {
+                map["exclusive"] = self.exclusive!
+            }
             if self.gpu != nil {
                 map["gpu"] = self.gpu!
             }
@@ -7698,6 +7705,9 @@ public class CreateWorkspaceQueueRequest : Tea.TeaModel {
             if self.maxCu != nil {
                 map["maxCu"] = self.maxCu!
             }
+            if self.minCu != nil {
+                map["minCu"] = self.minCu!
+            }
             return map
         }
 
@@ -7705,6 +7715,9 @@ public class CreateWorkspaceQueueRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["cu"] as? Int64 {
                 self.cu = value
+            }
+            if let value = dict["exclusive"] as? Bool {
+                self.exclusive = value
             }
             if let value = dict["gpu"] as? Int32 {
                 self.gpu = value
@@ -7714,6 +7727,9 @@ public class CreateWorkspaceQueueRequest : Tea.TeaModel {
             }
             if let value = dict["maxCu"] as? Int64 {
                 self.maxCu = value
+            }
+            if let value = dict["minCu"] as? Int32 {
+                self.minCu = value
             }
         }
     }
@@ -8662,11 +8678,15 @@ public class EditWorkspaceQueueRequest : Tea.TeaModel {
     public class ResourceSpec : Tea.TeaModel {
         public var cu: Int64?
 
+        public var exclusive: Bool?
+
         public var gpu: Int32?
 
         public var gpuMachineNum: Int32?
 
         public var maxCu: Int64?
+
+        public var minCu: Int32?
 
         public override init() {
             super.init()
@@ -8685,6 +8705,9 @@ public class EditWorkspaceQueueRequest : Tea.TeaModel {
             if self.cu != nil {
                 map["cu"] = self.cu!
             }
+            if self.exclusive != nil {
+                map["exclusive"] = self.exclusive!
+            }
             if self.gpu != nil {
                 map["gpu"] = self.gpu!
             }
@@ -8694,6 +8717,9 @@ public class EditWorkspaceQueueRequest : Tea.TeaModel {
             if self.maxCu != nil {
                 map["maxCu"] = self.maxCu!
             }
+            if self.minCu != nil {
+                map["minCu"] = self.minCu!
+            }
             return map
         }
 
@@ -8701,6 +8727,9 @@ public class EditWorkspaceQueueRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["cu"] as? Int64 {
                 self.cu = value
+            }
+            if let value = dict["exclusive"] as? Bool {
+                self.exclusive = value
             }
             if let value = dict["gpu"] as? Int32 {
                 self.gpu = value
@@ -8710,6 +8739,9 @@ public class EditWorkspaceQueueRequest : Tea.TeaModel {
             }
             if let value = dict["maxCu"] as? Int64 {
                 self.maxCu = value
+            }
+            if let value = dict["minCu"] as? Int32 {
+                self.minCu = value
             }
         }
     }
@@ -23456,6 +23488,8 @@ public class ListWorkspaceQueuesResponseBody : Tea.TeaModel {
 
         public var environments: [String]?
 
+        public var exclusive: Bool?
+
         public var gpuMachineNum: Int32?
 
         public var gpuSpec: [String]?
@@ -23520,6 +23554,9 @@ public class ListWorkspaceQueuesResponseBody : Tea.TeaModel {
             }
             if self.environments != nil {
                 map["environments"] = self.environments!
+            }
+            if self.exclusive != nil {
+                map["exclusive"] = self.exclusive!
             }
             if self.gpuMachineNum != nil {
                 map["gpuMachineNum"] = self.gpuMachineNum!
@@ -23598,6 +23635,9 @@ public class ListWorkspaceQueuesResponseBody : Tea.TeaModel {
             }
             if let value = dict["environments"] as? [String] {
                 self.environments = value
+            }
+            if let value = dict["exclusive"] as? Bool {
+                self.exclusive = value
             }
             if let value = dict["gpuMachineNum"] as? Int32 {
                 self.gpuMachineNum = value
