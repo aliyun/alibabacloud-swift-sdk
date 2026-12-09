@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -2432,6 +2433,8 @@ public class WarmNodeConfiguration : Tea.TeaModel {
 
     public var diskEncryption: Bool?
 
+    public var diskPreference: String?
+
     public var diskType: String?
 
     public var performanceLevel: String?
@@ -2461,6 +2464,9 @@ public class WarmNodeConfiguration : Tea.TeaModel {
         if self.diskEncryption != nil {
             map["diskEncryption"] = self.diskEncryption!
         }
+        if self.diskPreference != nil {
+            map["diskPreference"] = self.diskPreference!
+        }
         if self.diskType != nil {
             map["diskType"] = self.diskType!
         }
@@ -2483,6 +2489,9 @@ public class WarmNodeConfiguration : Tea.TeaModel {
         }
         if let value = dict["diskEncryption"] as? Bool {
             self.diskEncryption = value
+        }
+        if let value = dict["diskPreference"] as? String {
+            self.diskPreference = value
         }
         if let value = dict["diskType"] as? String {
             self.diskType = value
@@ -10769,6 +10778,60 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class NodeSpread : Tea.TeaModel {
+            public var nodeCount: Int32?
+
+            public var role: String?
+
+            public var spreadCount: Int32?
+
+            public var state: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.nodeCount != nil {
+                    map["nodeCount"] = self.nodeCount!
+                }
+                if self.role != nil {
+                    map["role"] = self.role!
+                }
+                if self.spreadCount != nil {
+                    map["spreadCount"] = self.spreadCount!
+                }
+                if self.state != nil {
+                    map["state"] = self.state!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["nodeCount"] as? Int32 {
+                    self.nodeCount = value
+                }
+                if let value = dict["role"] as? String {
+                    self.role = value
+                }
+                if let value = dict["spreadCount"] as? Int32 {
+                    self.spreadCount = value
+                }
+                if let value = dict["state"] as? String {
+                    self.state = value
+                }
+            }
+        }
         public class SynonymsDicts : Tea.TeaModel {
             public var fileSize: Int64?
 
@@ -10868,7 +10931,11 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
 
             public var diskEncryption: Bool?
 
+            public var diskPreference: String?
+
             public var diskType: String?
+
+            public var performanceLevel: String?
 
             public var spec: String?
 
@@ -10897,8 +10964,14 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
                 if self.diskEncryption != nil {
                     map["diskEncryption"] = self.diskEncryption!
                 }
+                if self.diskPreference != nil {
+                    map["diskPreference"] = self.diskPreference!
+                }
                 if self.diskType != nil {
                     map["diskType"] = self.diskType!
+                }
+                if self.performanceLevel != nil {
+                    map["performanceLevel"] = self.performanceLevel!
                 }
                 if self.spec != nil {
                     map["spec"] = self.spec!
@@ -10920,8 +10993,14 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
                 if let value = dict["diskEncryption"] as? Bool {
                     self.diskEncryption = value
                 }
+                if let value = dict["diskPreference"] as? String {
+                    self.diskPreference = value
+                }
                 if let value = dict["diskType"] as? String {
                     self.diskType = value
+                }
+                if let value = dict["performanceLevel"] as? String {
+                    self.performanceLevel = value
                 }
                 if let value = dict["spec"] as? String {
                     self.spec = value
@@ -11048,6 +11127,8 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
         public var nodeAmount: Int32?
 
         public var nodeSpec: DescribeInstanceResponseBody.Result.NodeSpec?
+
+        public var nodeSpread: [DescribeInstanceResponseBody.Result.NodeSpread]?
 
         public var paymentType: String?
 
@@ -11248,6 +11329,13 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
             }
             if self.nodeSpec != nil {
                 map["nodeSpec"] = self.nodeSpec?.toMap()
+            }
+            if self.nodeSpread != nil {
+                var tmp : [Any] = []
+                for k in self.nodeSpread! {
+                    tmp.append(k.toMap())
+                }
+                map["nodeSpread"] = tmp
             }
             if self.paymentType != nil {
                 map["paymentType"] = self.paymentType!
@@ -11501,6 +11589,19 @@ public class DescribeInstanceResponseBody : Tea.TeaModel {
                 var model = DescribeInstanceResponseBody.Result.NodeSpec()
                 model.fromMap(value)
                 self.nodeSpec = model
+            }
+            if let value = dict["nodeSpread"] as? [Any?] {
+                var tmp : [DescribeInstanceResponseBody.Result.NodeSpread] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeInstanceResponseBody.Result.NodeSpread()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.nodeSpread = tmp
             }
             if let value = dict["paymentType"] as? String {
                 self.paymentType = value
@@ -21477,6 +21578,8 @@ public class ListAllNodeResponseBody : Tea.TeaModel {
 
         public var port: Int32?
 
+        public var spreadState: String?
+
         public var zoneId: String?
 
         public override init() {
@@ -21517,6 +21620,9 @@ public class ListAllNodeResponseBody : Tea.TeaModel {
             if self.port != nil {
                 map["port"] = self.port!
             }
+            if self.spreadState != nil {
+                map["spreadState"] = self.spreadState!
+            }
             if self.zoneId != nil {
                 map["zoneId"] = self.zoneId!
             }
@@ -21548,6 +21654,9 @@ public class ListAllNodeResponseBody : Tea.TeaModel {
             }
             if let value = dict["port"] as? Int32 {
                 self.port = value
+            }
+            if let value = dict["spreadState"] as? String {
+                self.spreadState = value
             }
             if let value = dict["zoneId"] as? String {
                 self.zoneId = value
@@ -28451,6 +28560,8 @@ public class ListInstanceResponseBody : Tea.TeaModel {
 
         public var vpcInstanceId: String?
 
+        public var warmNodeConfiguration: WarmNodeConfiguration?
+
         public var zoneCount: Int32?
 
         public var zoneInfos: [ListInstanceResponseBody.Result.ZoneInfos]?
@@ -28473,6 +28584,7 @@ public class ListInstanceResponseBody : Tea.TeaModel {
             try self.networkConfig?.validate()
             try self.nodeSpec?.validate()
             try self.searchNodeConfiguration?.validate()
+            try self.warmNodeConfiguration?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -28582,6 +28694,9 @@ public class ListInstanceResponseBody : Tea.TeaModel {
             }
             if self.vpcInstanceId != nil {
                 map["vpcInstanceId"] = self.vpcInstanceId!
+            }
+            if self.warmNodeConfiguration != nil {
+                map["warmNodeConfiguration"] = self.warmNodeConfiguration?.toMap()
             }
             if self.zoneCount != nil {
                 map["zoneCount"] = self.zoneCount!
@@ -28725,6 +28840,11 @@ public class ListInstanceResponseBody : Tea.TeaModel {
             }
             if let value = dict["vpcInstanceId"] as? String {
                 self.vpcInstanceId = value
+            }
+            if let value = dict["warmNodeConfiguration"] as? [String: Any?] {
+                var model = WarmNodeConfiguration()
+                model.fromMap(value)
+                self.warmNodeConfiguration = model
             }
             if let value = dict["zoneCount"] as? Int32 {
                 self.zoneCount = value
@@ -48449,6 +48569,8 @@ public class UpgradeEngineVersionRequest : Tea.TeaModel {
     }
     public var plugins: [UpgradeEngineVersionRequest.Plugins]?
 
+    public var skipSnapshotCheck: Bool?
+
     public var type: String?
 
     public var version: String?
@@ -48479,6 +48601,9 @@ public class UpgradeEngineVersionRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["plugins"] = tmp
+        }
+        if self.skipSnapshotCheck != nil {
+            map["skipSnapshotCheck"] = self.skipSnapshotCheck!
         }
         if self.type != nil {
             map["type"] = self.type!
@@ -48512,6 +48637,9 @@ public class UpgradeEngineVersionRequest : Tea.TeaModel {
                 }
             }
             self.plugins = tmp
+        }
+        if let value = dict["skipSnapshotCheck"] as? Bool {
+            self.skipSnapshotCheck = value
         }
         if let value = dict["type"] as? String {
             self.type = value
