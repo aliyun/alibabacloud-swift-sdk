@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -23699,6 +23700,8 @@ public class ExecuteBackupPlanResponse : Tea.TeaModel {
 }
 
 public class ExecutePolicyV2Request : Tea.TeaModel {
+    public var all: Bool?
+
     public var dataSourceId: String?
 
     public var policyId: String?
@@ -23721,6 +23724,9 @@ public class ExecutePolicyV2Request : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.all != nil {
+            map["All"] = self.all!
+        }
         if self.dataSourceId != nil {
             map["DataSourceId"] = self.dataSourceId!
         }
@@ -23738,6 +23744,9 @@ public class ExecutePolicyV2Request : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["All"] as? Bool {
+            self.all = value
+        }
         if let value = dict["DataSourceId"] as? String {
             self.dataSourceId = value
         }
