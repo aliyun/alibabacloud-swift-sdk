@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -23652,6 +23653,8 @@ public class TicketPageQueryProductResponseBody : Tea.TeaModel {
 
             public var deliverGuaranteeMinutes: Int32?
 
+            public var description_: String?
+
             public var images: [String]?
 
             public var invoiceIssuerType: Int32?
@@ -23714,6 +23717,9 @@ public class TicketPageQueryProductResponseBody : Tea.TeaModel {
                 if self.deliverGuaranteeMinutes != nil {
                     map["DeliverGuaranteeMinutes"] = self.deliverGuaranteeMinutes!
                 }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
                 if self.images != nil {
                     map["Images"] = self.images!
                 }
@@ -23774,6 +23780,9 @@ public class TicketPageQueryProductResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DeliverGuaranteeMinutes"] as? Int32 {
                     self.deliverGuaranteeMinutes = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
                 }
                 if let value = dict["Images"] as? [String] {
                     self.images = value
@@ -27146,6 +27155,8 @@ public class TicketQueryProductResponseBody : Tea.TeaModel {
 
             public var deliverGuaranteeMinutes: Int32?
 
+            public var description_: String?
+
             public var images: [String]?
 
             public var invoiceIssuerType: Int32?
@@ -27208,6 +27219,9 @@ public class TicketQueryProductResponseBody : Tea.TeaModel {
                 if self.deliverGuaranteeMinutes != nil {
                     map["DeliverGuaranteeMinutes"] = self.deliverGuaranteeMinutes!
                 }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
                 if self.images != nil {
                     map["Images"] = self.images!
                 }
@@ -27268,6 +27282,9 @@ public class TicketQueryProductResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DeliverGuaranteeMinutes"] as? Int32 {
                     self.deliverGuaranteeMinutes = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
                 }
                 if let value = dict["Images"] as? [String] {
                     self.images = value
