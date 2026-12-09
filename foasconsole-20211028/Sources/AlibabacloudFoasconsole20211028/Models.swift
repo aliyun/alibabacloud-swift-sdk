@@ -686,6 +686,398 @@ public class TokenUsageDetailDTO : Tea.TeaModel {
     }
 }
 
+public class CloneNamespacesNamespaceCloneContextRenamedMetaDataValue : Tea.TeaModel {
+    public var originalName: String?
+
+    public var newName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.originalName != nil {
+            map["OriginalName"] = self.originalName!
+        }
+        if self.newName != nil {
+            map["NewName"] = self.newName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["OriginalName"] as? String {
+            self.originalName = value
+        }
+        if let value = dict["NewName"] as? String {
+            self.newName = value
+        }
+    }
+}
+
+public class BuyLxCommodityRequest : Tea.TeaModel {
+    public class BuyLxCommodityRequest : Tea.TeaModel {
+        public var commodityName: String?
+
+        public var commodityNum: Int32?
+
+        public var commoditySpec: String?
+
+        public var commodityType: String?
+
+        public var duration: Int32?
+
+        public var pricingCycle: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.commodityName != nil {
+                map["CommodityName"] = self.commodityName!
+            }
+            if self.commodityNum != nil {
+                map["CommodityNum"] = self.commodityNum!
+            }
+            if self.commoditySpec != nil {
+                map["CommoditySpec"] = self.commoditySpec!
+            }
+            if self.commodityType != nil {
+                map["CommodityType"] = self.commodityType!
+            }
+            if self.duration != nil {
+                map["Duration"] = self.duration!
+            }
+            if self.pricingCycle != nil {
+                map["PricingCycle"] = self.pricingCycle!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CommodityName"] as? String {
+                self.commodityName = value
+            }
+            if let value = dict["CommodityNum"] as? Int32 {
+                self.commodityNum = value
+            }
+            if let value = dict["CommoditySpec"] as? String {
+                self.commoditySpec = value
+            }
+            if let value = dict["CommodityType"] as? String {
+                self.commodityType = value
+            }
+            if let value = dict["Duration"] as? Int32 {
+                self.duration = value
+            }
+            if let value = dict["PricingCycle"] as? String {
+                self.pricingCycle = value
+            }
+        }
+    }
+    public var buyLxCommodityRequest: BuyLxCommodityRequest.BuyLxCommodityRequest?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.buyLxCommodityRequest?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.buyLxCommodityRequest != nil {
+            map["BuyLxCommodityRequest"] = self.buyLxCommodityRequest?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BuyLxCommodityRequest"] as? [String: Any?] {
+            var model = BuyLxCommodityRequest.BuyLxCommodityRequest()
+            model.fromMap(value)
+            self.buyLxCommodityRequest = model
+        }
+    }
+}
+
+public class BuyLxCommodityResponseBody : Tea.TeaModel {
+    public var orderId: Int64?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.orderId != nil {
+            map["OrderId"] = self.orderId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["OrderId"] as? Int64 {
+            self.orderId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class BuyLxCommodityResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: BuyLxCommodityResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = BuyLxCommodityResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class CancelCloneNamespaceRequest : Tea.TeaModel {
+    public var instanceId: String?
+
+    public var namespace: String?
+
+    public var region: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.namespace != nil {
+            map["Namespace"] = self.namespace!
+        }
+        if self.region != nil {
+            map["Region"] = self.region!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["Namespace"] as? String {
+            self.namespace = value
+        }
+        if let value = dict["Region"] as? String {
+            self.region = value
+        }
+    }
+}
+
+public class CancelCloneNamespaceResponseBody : Tea.TeaModel {
+    public var errCode: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var result: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.errCode != nil {
+            map["ErrCode"] = self.errCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ErrCode"] as? String {
+            self.errCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? Bool {
+            self.result = value
+        }
+    }
+}
+
+public class CancelCloneNamespaceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CancelCloneNamespaceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CancelCloneNamespaceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ChangeResourceGroupRequest : Tea.TeaModel {
     public var resourceGroupId: String?
 
@@ -808,6 +1200,365 @@ public class ChangeResourceGroupResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ChangeResourceGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class CloneNamespaceRequest : Tea.TeaModel {
+    public var cloneDeploymentWithState: Bool?
+
+    public var cloneType: String?
+
+    public var cloneVersion: String?
+
+    public var deploymentCloneType: String?
+
+    public var deploymentIds: [String]?
+
+    public var errorHandlingMode: String?
+
+    public var region: String?
+
+    public var runningStreamDeploymentCloneMode: String?
+
+    public var selectedCloneTypes: [String]?
+
+    public var sourceInstanceId: String?
+
+    public var sourceNamespace: String?
+
+    public var targetInstanceId: String?
+
+    public var targetNamespace: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cloneDeploymentWithState != nil {
+            map["CloneDeploymentWithState"] = self.cloneDeploymentWithState!
+        }
+        if self.cloneType != nil {
+            map["CloneType"] = self.cloneType!
+        }
+        if self.cloneVersion != nil {
+            map["CloneVersion"] = self.cloneVersion!
+        }
+        if self.deploymentCloneType != nil {
+            map["DeploymentCloneType"] = self.deploymentCloneType!
+        }
+        if self.deploymentIds != nil {
+            map["DeploymentIds"] = self.deploymentIds!
+        }
+        if self.errorHandlingMode != nil {
+            map["ErrorHandlingMode"] = self.errorHandlingMode!
+        }
+        if self.region != nil {
+            map["Region"] = self.region!
+        }
+        if self.runningStreamDeploymentCloneMode != nil {
+            map["RunningStreamDeploymentCloneMode"] = self.runningStreamDeploymentCloneMode!
+        }
+        if self.selectedCloneTypes != nil {
+            map["SelectedCloneTypes"] = self.selectedCloneTypes!
+        }
+        if self.sourceInstanceId != nil {
+            map["SourceInstanceId"] = self.sourceInstanceId!
+        }
+        if self.sourceNamespace != nil {
+            map["SourceNamespace"] = self.sourceNamespace!
+        }
+        if self.targetInstanceId != nil {
+            map["TargetInstanceId"] = self.targetInstanceId!
+        }
+        if self.targetNamespace != nil {
+            map["TargetNamespace"] = self.targetNamespace!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CloneDeploymentWithState"] as? Bool {
+            self.cloneDeploymentWithState = value
+        }
+        if let value = dict["CloneType"] as? String {
+            self.cloneType = value
+        }
+        if let value = dict["CloneVersion"] as? String {
+            self.cloneVersion = value
+        }
+        if let value = dict["DeploymentCloneType"] as? String {
+            self.deploymentCloneType = value
+        }
+        if let value = dict["DeploymentIds"] as? [String] {
+            self.deploymentIds = value
+        }
+        if let value = dict["ErrorHandlingMode"] as? String {
+            self.errorHandlingMode = value
+        }
+        if let value = dict["Region"] as? String {
+            self.region = value
+        }
+        if let value = dict["RunningStreamDeploymentCloneMode"] as? String {
+            self.runningStreamDeploymentCloneMode = value
+        }
+        if let value = dict["SelectedCloneTypes"] as? [String] {
+            self.selectedCloneTypes = value
+        }
+        if let value = dict["SourceInstanceId"] as? String {
+            self.sourceInstanceId = value
+        }
+        if let value = dict["SourceNamespace"] as? String {
+            self.sourceNamespace = value
+        }
+        if let value = dict["TargetInstanceId"] as? String {
+            self.targetInstanceId = value
+        }
+        if let value = dict["TargetNamespace"] as? String {
+            self.targetNamespace = value
+        }
+    }
+}
+
+public class CloneNamespaceShrinkRequest : Tea.TeaModel {
+    public var cloneDeploymentWithState: Bool?
+
+    public var cloneType: String?
+
+    public var cloneVersion: String?
+
+    public var deploymentCloneType: String?
+
+    public var deploymentIdsShrink: String?
+
+    public var errorHandlingMode: String?
+
+    public var region: String?
+
+    public var runningStreamDeploymentCloneMode: String?
+
+    public var selectedCloneTypesShrink: String?
+
+    public var sourceInstanceId: String?
+
+    public var sourceNamespace: String?
+
+    public var targetInstanceId: String?
+
+    public var targetNamespace: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cloneDeploymentWithState != nil {
+            map["CloneDeploymentWithState"] = self.cloneDeploymentWithState!
+        }
+        if self.cloneType != nil {
+            map["CloneType"] = self.cloneType!
+        }
+        if self.cloneVersion != nil {
+            map["CloneVersion"] = self.cloneVersion!
+        }
+        if self.deploymentCloneType != nil {
+            map["DeploymentCloneType"] = self.deploymentCloneType!
+        }
+        if self.deploymentIdsShrink != nil {
+            map["DeploymentIds"] = self.deploymentIdsShrink!
+        }
+        if self.errorHandlingMode != nil {
+            map["ErrorHandlingMode"] = self.errorHandlingMode!
+        }
+        if self.region != nil {
+            map["Region"] = self.region!
+        }
+        if self.runningStreamDeploymentCloneMode != nil {
+            map["RunningStreamDeploymentCloneMode"] = self.runningStreamDeploymentCloneMode!
+        }
+        if self.selectedCloneTypesShrink != nil {
+            map["SelectedCloneTypes"] = self.selectedCloneTypesShrink!
+        }
+        if self.sourceInstanceId != nil {
+            map["SourceInstanceId"] = self.sourceInstanceId!
+        }
+        if self.sourceNamespace != nil {
+            map["SourceNamespace"] = self.sourceNamespace!
+        }
+        if self.targetInstanceId != nil {
+            map["TargetInstanceId"] = self.targetInstanceId!
+        }
+        if self.targetNamespace != nil {
+            map["TargetNamespace"] = self.targetNamespace!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CloneDeploymentWithState"] as? Bool {
+            self.cloneDeploymentWithState = value
+        }
+        if let value = dict["CloneType"] as? String {
+            self.cloneType = value
+        }
+        if let value = dict["CloneVersion"] as? String {
+            self.cloneVersion = value
+        }
+        if let value = dict["DeploymentCloneType"] as? String {
+            self.deploymentCloneType = value
+        }
+        if let value = dict["DeploymentIds"] as? String {
+            self.deploymentIdsShrink = value
+        }
+        if let value = dict["ErrorHandlingMode"] as? String {
+            self.errorHandlingMode = value
+        }
+        if let value = dict["Region"] as? String {
+            self.region = value
+        }
+        if let value = dict["RunningStreamDeploymentCloneMode"] as? String {
+            self.runningStreamDeploymentCloneMode = value
+        }
+        if let value = dict["SelectedCloneTypes"] as? String {
+            self.selectedCloneTypesShrink = value
+        }
+        if let value = dict["SourceInstanceId"] as? String {
+            self.sourceInstanceId = value
+        }
+        if let value = dict["SourceNamespace"] as? String {
+            self.sourceNamespace = value
+        }
+        if let value = dict["TargetInstanceId"] as? String {
+            self.targetInstanceId = value
+        }
+        if let value = dict["TargetNamespace"] as? String {
+            self.targetNamespace = value
+        }
+    }
+}
+
+public class CloneNamespaceResponseBody : Tea.TeaModel {
+    public var errCode: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var result: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.errCode != nil {
+            map["ErrCode"] = self.errCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ErrCode"] as? String {
+            self.errCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? Bool {
+            self.result = value
+        }
+    }
+}
+
+public class CloneNamespaceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CloneNamespaceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CloneNamespaceResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -3442,6 +4193,736 @@ public class DeleteNamespaceResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DeleteNamespaceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeCloneNamespaceRequest : Tea.TeaModel {
+    public var instanceId: String?
+
+    public var pageIndex: Int32?
+
+    public var pageSize: Int32?
+
+    public var region: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.pageIndex != nil {
+            map["PageIndex"] = self.pageIndex!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.region != nil {
+            map["Region"] = self.region!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["PageIndex"] as? Int32 {
+            self.pageIndex = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["Region"] as? String {
+            self.region = value
+        }
+    }
+}
+
+public class DescribeCloneNamespaceResponseBody : Tea.TeaModel {
+    public class CloneNamespaces : Tea.TeaModel {
+        public class NamespaceCloneConf : Tea.TeaModel {
+            public var cloneDeploymentWithState: Bool?
+
+            public var cloneType: String?
+
+            public var cloneVersion: String?
+
+            public var errorHandlingMode: String?
+
+            public var selectedCloneTypes: [String]?
+
+            public var storageType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cloneDeploymentWithState != nil {
+                    map["CloneDeploymentWithState"] = self.cloneDeploymentWithState!
+                }
+                if self.cloneType != nil {
+                    map["CloneType"] = self.cloneType!
+                }
+                if self.cloneVersion != nil {
+                    map["CloneVersion"] = self.cloneVersion!
+                }
+                if self.errorHandlingMode != nil {
+                    map["ErrorHandlingMode"] = self.errorHandlingMode!
+                }
+                if self.selectedCloneTypes != nil {
+                    map["SelectedCloneTypes"] = self.selectedCloneTypes!
+                }
+                if self.storageType != nil {
+                    map["StorageType"] = self.storageType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CloneDeploymentWithState"] as? Bool {
+                    self.cloneDeploymentWithState = value
+                }
+                if let value = dict["CloneType"] as? String {
+                    self.cloneType = value
+                }
+                if let value = dict["CloneVersion"] as? String {
+                    self.cloneVersion = value
+                }
+                if let value = dict["ErrorHandlingMode"] as? String {
+                    self.errorHandlingMode = value
+                }
+                if let value = dict["SelectedCloneTypes"] as? [String] {
+                    self.selectedCloneTypes = value
+                }
+                if let value = dict["StorageType"] as? String {
+                    self.storageType = value
+                }
+            }
+        }
+        public class NamespaceCloneContext : Tea.TeaModel {
+            public class StateCloneContext : Tea.TeaModel {
+                public class DeploymentsWithState : Tea.TeaModel {
+                    public var targetId: String?
+
+                    public var targetName: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.targetId != nil {
+                            map["TargetId"] = self.targetId!
+                        }
+                        if self.targetName != nil {
+                            map["TargetName"] = self.targetName!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["TargetId"] as? String {
+                            self.targetId = value
+                        }
+                        if let value = dict["TargetName"] as? String {
+                            self.targetName = value
+                        }
+                    }
+                }
+                public class DeploymentsWithoutState : Tea.TeaModel {
+                    public var targetId: String?
+
+                    public var targetName: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.targetId != nil {
+                            map["TargetId"] = self.targetId!
+                        }
+                        if self.targetName != nil {
+                            map["TargetName"] = self.targetName!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["TargetId"] as? String {
+                            self.targetId = value
+                        }
+                        if let value = dict["TargetName"] as? String {
+                            self.targetName = value
+                        }
+                    }
+                }
+                public var deploymentsWithState: [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithState]?
+
+                public var deploymentsWithoutState: [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithoutState]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.deploymentsWithState != nil {
+                        var tmp : [Any] = []
+                        for k in self.deploymentsWithState! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DeploymentsWithState"] = tmp
+                    }
+                    if self.deploymentsWithoutState != nil {
+                        var tmp : [Any] = []
+                        for k in self.deploymentsWithoutState! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DeploymentsWithoutState"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DeploymentsWithState"] as? [Any?] {
+                        var tmp : [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithState] = []
+                        for v in value {
+                            if v != nil {
+                                var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithState()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.deploymentsWithState = tmp
+                    }
+                    if let value = dict["DeploymentsWithoutState"] as? [Any?] {
+                        var tmp : [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithoutState] = []
+                        for v in value {
+                            if v != nil {
+                                var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext.DeploymentsWithoutState()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.deploymentsWithoutState = tmp
+                    }
+                }
+            }
+            public var renamedMetaData: [String: [CloneNamespacesNamespaceCloneContextRenamedMetaDataValue]]?
+
+            public var stateCloneContext: DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.stateCloneContext?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.renamedMetaData != nil {
+                    var tmp : [String: Any] = [:]
+                    for (k, v) in self.renamedMetaData! {
+                        var l1 : [Any] = []
+                        for k1 in v {
+                            l1.append(k1.toMap())
+                        }
+                        tmp[k] = l1
+                    }
+                    map["RenamedMetaData"] = tmp
+                }
+                if self.stateCloneContext != nil {
+                    map["StateCloneContext"] = self.stateCloneContext?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["RenamedMetaData"] as? [String: Any?] {
+                    var tmp : [String: [CloneNamespacesNamespaceCloneContextRenamedMetaDataValue]] = [:]
+                    for (k, v) in value {
+                        var l1 : [CloneNamespacesNamespaceCloneContextRenamedMetaDataValue] = []
+                        for v1 in v as! [Any?] {
+                            if v1 != nil {
+                                var model = CloneNamespacesNamespaceCloneContextRenamedMetaDataValue()
+                                if v1 != nil {
+                                    model.fromMap(v1 as? [String: Any?])
+                                }
+                                l1.append(model)
+                            }
+                        }
+                        tmp[k] = l1
+                    }
+                    self.renamedMetaData = tmp
+                }
+                if let value = dict["StateCloneContext"] as? [String: Any?] {
+                    var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext.StateCloneContext()
+                    model.fromMap(value)
+                    self.stateCloneContext = model
+                }
+            }
+        }
+        public class NamespaceCloneProgress : Tea.TeaModel {
+            public class CloneProgress : Tea.TeaModel {
+                public var failed: Int32?
+
+                public var failures: [String: String]?
+
+                public var success: Int32?
+
+                public var total: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.failed != nil {
+                        map["Failed"] = self.failed!
+                    }
+                    if self.failures != nil {
+                        map["Failures"] = self.failures!
+                    }
+                    if self.success != nil {
+                        map["Success"] = self.success!
+                    }
+                    if self.total != nil {
+                        map["Total"] = self.total!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Failed"] as? Int32 {
+                        self.failed = value
+                    }
+                    if let value = dict["Failures"] as? [String: String] {
+                        self.failures = value
+                    }
+                    if let value = dict["Success"] as? Int32 {
+                        self.success = value
+                    }
+                    if let value = dict["Total"] as? Int32 {
+                        self.total = value
+                    }
+                }
+            }
+            public var cloneProgress: DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneProgress.CloneProgress?
+
+            public var resourceKind: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.cloneProgress?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cloneProgress != nil {
+                    map["CloneProgress"] = self.cloneProgress?.toMap()
+                }
+                if self.resourceKind != nil {
+                    map["ResourceKind"] = self.resourceKind!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CloneProgress"] as? [String: Any?] {
+                    var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneProgress.CloneProgress()
+                    model.fromMap(value)
+                    self.cloneProgress = model
+                }
+                if let value = dict["ResourceKind"] as? String {
+                    self.resourceKind = value
+                }
+            }
+        }
+        public var failure: String?
+
+        public var namespaceCloneConf: DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneConf?
+
+        public var namespaceCloneContext: DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext?
+
+        public var namespaceCloneId: String?
+
+        public var namespaceCloneProgress: [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneProgress]?
+
+        public var sourceInstanceId: String?
+
+        public var sourceInstanceName: String?
+
+        public var sourceNamespace: String?
+
+        public var sourceWorkspace: String?
+
+        public var state: String?
+
+        public var status: String?
+
+        public var targetInstanceId: String?
+
+        public var targetInstanceName: String?
+
+        public var targetNamespace: String?
+
+        public var targetWorkspace: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.namespaceCloneConf?.validate()
+            try self.namespaceCloneContext?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.failure != nil {
+                map["Failure"] = self.failure!
+            }
+            if self.namespaceCloneConf != nil {
+                map["NamespaceCloneConf"] = self.namespaceCloneConf?.toMap()
+            }
+            if self.namespaceCloneContext != nil {
+                map["NamespaceCloneContext"] = self.namespaceCloneContext?.toMap()
+            }
+            if self.namespaceCloneId != nil {
+                map["NamespaceCloneId"] = self.namespaceCloneId!
+            }
+            if self.namespaceCloneProgress != nil {
+                var tmp : [Any] = []
+                for k in self.namespaceCloneProgress! {
+                    tmp.append(k.toMap())
+                }
+                map["NamespaceCloneProgress"] = tmp
+            }
+            if self.sourceInstanceId != nil {
+                map["SourceInstanceId"] = self.sourceInstanceId!
+            }
+            if self.sourceInstanceName != nil {
+                map["SourceInstanceName"] = self.sourceInstanceName!
+            }
+            if self.sourceNamespace != nil {
+                map["SourceNamespace"] = self.sourceNamespace!
+            }
+            if self.sourceWorkspace != nil {
+                map["SourceWorkspace"] = self.sourceWorkspace!
+            }
+            if self.state != nil {
+                map["State"] = self.state!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.targetInstanceId != nil {
+                map["TargetInstanceId"] = self.targetInstanceId!
+            }
+            if self.targetInstanceName != nil {
+                map["TargetInstanceName"] = self.targetInstanceName!
+            }
+            if self.targetNamespace != nil {
+                map["TargetNamespace"] = self.targetNamespace!
+            }
+            if self.targetWorkspace != nil {
+                map["TargetWorkspace"] = self.targetWorkspace!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Failure"] as? String {
+                self.failure = value
+            }
+            if let value = dict["NamespaceCloneConf"] as? [String: Any?] {
+                var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneConf()
+                model.fromMap(value)
+                self.namespaceCloneConf = model
+            }
+            if let value = dict["NamespaceCloneContext"] as? [String: Any?] {
+                var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneContext()
+                model.fromMap(value)
+                self.namespaceCloneContext = model
+            }
+            if let value = dict["NamespaceCloneId"] as? String {
+                self.namespaceCloneId = value
+            }
+            if let value = dict["NamespaceCloneProgress"] as? [Any?] {
+                var tmp : [DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneProgress] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeCloneNamespaceResponseBody.CloneNamespaces.NamespaceCloneProgress()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.namespaceCloneProgress = tmp
+            }
+            if let value = dict["SourceInstanceId"] as? String {
+                self.sourceInstanceId = value
+            }
+            if let value = dict["SourceInstanceName"] as? String {
+                self.sourceInstanceName = value
+            }
+            if let value = dict["SourceNamespace"] as? String {
+                self.sourceNamespace = value
+            }
+            if let value = dict["SourceWorkspace"] as? String {
+                self.sourceWorkspace = value
+            }
+            if let value = dict["State"] as? String {
+                self.state = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["TargetInstanceId"] as? String {
+                self.targetInstanceId = value
+            }
+            if let value = dict["TargetInstanceName"] as? String {
+                self.targetInstanceName = value
+            }
+            if let value = dict["TargetNamespace"] as? String {
+                self.targetNamespace = value
+            }
+            if let value = dict["TargetWorkspace"] as? String {
+                self.targetWorkspace = value
+            }
+        }
+    }
+    public var cloneNamespaces: [DescribeCloneNamespaceResponseBody.CloneNamespaces]?
+
+    public var pageIndex: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public var totalCount: Int64?
+
+    public var totalPage: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cloneNamespaces != nil {
+            var tmp : [Any] = []
+            for k in self.cloneNamespaces! {
+                tmp.append(k.toMap())
+            }
+            map["CloneNamespaces"] = tmp
+        }
+        if self.pageIndex != nil {
+            map["PageIndex"] = self.pageIndex!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        if self.totalPage != nil {
+            map["TotalPage"] = self.totalPage!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CloneNamespaces"] as? [Any?] {
+            var tmp : [DescribeCloneNamespaceResponseBody.CloneNamespaces] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeCloneNamespaceResponseBody.CloneNamespaces()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.cloneNamespaces = tmp
+        }
+        if let value = dict["PageIndex"] as? Int32 {
+            self.pageIndex = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["TotalCount"] as? Int64 {
+            self.totalCount = value
+        }
+        if let value = dict["TotalPage"] as? Int32 {
+            self.totalPage = value
+        }
+    }
+}
+
+public class DescribeCloneNamespaceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeCloneNamespaceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeCloneNamespaceResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -7467,6 +8948,265 @@ public class ModifyAiServiceProtectionResponse : Tea.TeaModel {
     }
 }
 
+public class ModifyDnsRequest : Tea.TeaModel {
+    public class HostAliases : Tea.TeaModel {
+        public var hostNames: [String]?
+
+        public var ip: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.hostNames != nil {
+                map["HostNames"] = self.hostNames!
+            }
+            if self.ip != nil {
+                map["Ip"] = self.ip!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["HostNames"] as? [String] {
+                self.hostNames = value
+            }
+            if let value = dict["Ip"] as? String {
+                self.ip = value
+            }
+        }
+    }
+    public var clusterId: String?
+
+    public var hostAliases: [ModifyDnsRequest.HostAliases]?
+
+    public var instanceId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clusterId != nil {
+            map["ClusterId"] = self.clusterId!
+        }
+        if self.hostAliases != nil {
+            var tmp : [Any] = []
+            for k in self.hostAliases! {
+                tmp.append(k.toMap())
+            }
+            map["HostAliases"] = tmp
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClusterId"] as? String {
+            self.clusterId = value
+        }
+        if let value = dict["HostAliases"] as? [Any?] {
+            var tmp : [ModifyDnsRequest.HostAliases] = []
+            for v in value {
+                if v != nil {
+                    var model = ModifyDnsRequest.HostAliases()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.hostAliases = tmp
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class ModifyDnsShrinkRequest : Tea.TeaModel {
+    public var clusterId: String?
+
+    public var hostAliasesShrink: String?
+
+    public var instanceId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clusterId != nil {
+            map["ClusterId"] = self.clusterId!
+        }
+        if self.hostAliasesShrink != nil {
+            map["HostAliases"] = self.hostAliasesShrink!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClusterId"] as? String {
+            self.clusterId = value
+        }
+        if let value = dict["HostAliases"] as? String {
+            self.hostAliasesShrink = value
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class ModifyDnsResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var result: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? String {
+            self.result = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ModifyDnsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyDnsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyDnsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ModifyElasticResourceSpecRequest : Tea.TeaModel {
     public class ResourceSpec : Tea.TeaModel {
         public var cpu: Int32?
@@ -7919,6 +9659,294 @@ public class ModifyFlussInstanceSpecResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ModifyFlussInstanceSpecResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ModifyInstanceMetadataRequest : Tea.TeaModel {
+    public var instanceId: String?
+
+    public var instanceName: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.instanceName != nil {
+            map["InstanceName"] = self.instanceName!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["InstanceName"] as? String {
+            self.instanceName = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class ModifyInstanceMetadataResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ModifyInstanceMetadataResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyInstanceMetadataResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyInstanceMetadataResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ModifyInstanceMonitorTypeRequest : Tea.TeaModel {
+    public var instanceId: String?
+
+    public var monitorType: String?
+
+    public var regionId: String?
+
+    public var uid: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.monitorType != nil {
+            map["MonitorType"] = self.monitorType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.uid != nil {
+            map["Uid"] = self.uid!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["MonitorType"] as? String {
+            self.monitorType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Uid"] as? String {
+            self.uid = value
+        }
+    }
+}
+
+public class ModifyInstanceMonitorTypeResponseBody : Tea.TeaModel {
+    public var data: String?
+
+    public var requestId: String?
+
+    public var success: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? String {
+            self.data = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? String {
+            self.success = value
+        }
+    }
+}
+
+public class ModifyInstanceMonitorTypeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyInstanceMonitorTypeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyInstanceMonitorTypeResponseBody()
             model.fromMap(value)
             self.body = model
         }
