@@ -553,6 +553,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.knowledgeSemanticConfigList)) {
             request.knowledgeSemanticConfigListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.ontologyConfigList)) {
+            request.ontologyConfigListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.recommendQuestionList)) {
             request.recommendQuestionListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.recommendQuestionList, "RecommendQuestionList", "json")
         }
@@ -598,6 +601,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.name)) {
             query["Name"] = request.name ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ontologyConfigListShrink)) {
+            query["OntologyConfigList"] = request.ontologyConfigListShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.recommendQuestionListShrink)) {
             query["RecommendQuestionList"] = request.recommendQuestionListShrink ?? "";
@@ -3850,8 +3856,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func listDataAgentSessionWithOptions(_ request: ListDataAgentSessionRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListDataAgentSessionResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func listDataAgentSessionWithOptions(_ tmpReq: ListDataAgentSessionRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListDataAgentSessionResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListDataAgentSessionShrinkRequest = ListDataAgentSessionShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.excludeSessionEntries)) {
+            request.excludeSessionEntriesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.excludeSessionEntries, "ExcludeSessionEntries", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.createEndTime)) {
             query["CreateEndTime"] = request.createEndTime!;
@@ -3867,6 +3878,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.DMSUnit)) {
             query["DMSUnit"] = request.DMSUnit ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.excludeSessionEntriesShrink)) {
+            query["ExcludeSessionEntries"] = request.excludeSessionEntriesShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.isSaved)) {
             query["IsSaved"] = request.isSaved!;
@@ -4622,6 +4636,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.knowledgeSemanticConfigList)) {
             request.knowledgeSemanticConfigListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.ontologyConfigList)) {
+            request.ontologyConfigListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.recommendQuestionList)) {
             request.recommendQuestionListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.recommendQuestionList, "RecommendQuestionList", "json")
         }
@@ -4664,6 +4681,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.name)) {
             query["Name"] = request.name ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ontologyConfigListShrink)) {
+            query["OntologyConfigList"] = request.ontologyConfigListShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.recommendQuestionListShrink)) {
             query["RecommendQuestionList"] = request.recommendQuestionListShrink ?? "";

@@ -9881,6 +9881,52 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
             }
         }
     }
+    public class OntologyConfigList : Tea.TeaModel {
+        public var businessSpaceId: String?
+
+        public var instanceUuid: String?
+
+        public var knowledgeSpaceId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.businessSpaceId != nil {
+                map["BusinessSpaceId"] = self.businessSpaceId!
+            }
+            if self.instanceUuid != nil {
+                map["InstanceUuid"] = self.instanceUuid!
+            }
+            if self.knowledgeSpaceId != nil {
+                map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BusinessSpaceId"] as? String {
+                self.businessSpaceId = value
+            }
+            if let value = dict["InstanceUuid"] as? String {
+                self.instanceUuid = value
+            }
+            if let value = dict["KnowledgeSpaceId"] as? String {
+                self.knowledgeSpaceId = value
+            }
+        }
+    }
     public class ScheduleTaskConfig : Tea.TeaModel {
         public var cronExpression: String?
 
@@ -9950,6 +9996,8 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
     public var knowledgeSemanticConfigList: [CreateCustomAgentRequest.KnowledgeSemanticConfigList]?
 
     public var name: String?
+
+    public var ontologyConfigList: [CreateCustomAgentRequest.OntologyConfigList]?
 
     public var recommendQuestionList: [String]?
 
@@ -10027,6 +10075,13 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
         }
         if self.name != nil {
             map["Name"] = self.name!
+        }
+        if self.ontologyConfigList != nil {
+            var tmp : [Any] = []
+            for k in self.ontologyConfigList! {
+                tmp.append(k.toMap())
+            }
+            map["OntologyConfigList"] = tmp
         }
         if self.recommendQuestionList != nil {
             map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -10117,6 +10172,19 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
         if let value = dict["Name"] as? String {
             self.name = value
         }
+        if let value = dict["OntologyConfigList"] as? [Any?] {
+            var tmp : [CreateCustomAgentRequest.OntologyConfigList] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateCustomAgentRequest.OntologyConfigList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ontologyConfigList = tmp
+        }
         if let value = dict["RecommendQuestionList"] as? [String] {
             self.recommendQuestionList = value
         }
@@ -10170,6 +10238,8 @@ public class CreateCustomAgentShrinkRequest : Tea.TeaModel {
     public var knowledgeSemanticConfigListShrink: String?
 
     public var name: String?
+
+    public var ontologyConfigListShrink: String?
 
     public var recommendQuestionListShrink: String?
 
@@ -10237,6 +10307,9 @@ public class CreateCustomAgentShrinkRequest : Tea.TeaModel {
         if self.name != nil {
             map["Name"] = self.name!
         }
+        if self.ontologyConfigListShrink != nil {
+            map["OntologyConfigList"] = self.ontologyConfigListShrink!
+        }
         if self.recommendQuestionListShrink != nil {
             map["RecommendQuestionList"] = self.recommendQuestionListShrink!
         }
@@ -10301,6 +10374,9 @@ public class CreateCustomAgentShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Name"] as? String {
             self.name = value
+        }
+        if let value = dict["OntologyConfigList"] as? String {
+            self.ontologyConfigListShrink = value
         }
         if let value = dict["RecommendQuestionList"] as? String {
             self.recommendQuestionListShrink = value
@@ -10563,6 +10639,52 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class OntologyConfigList : Tea.TeaModel {
+            public var businessSpaceId: String?
+
+            public var instanceUuid: String?
+
+            public var knowledgeSpaceId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.businessSpaceId != nil {
+                    map["BusinessSpaceId"] = self.businessSpaceId!
+                }
+                if self.instanceUuid != nil {
+                    map["InstanceUuid"] = self.instanceUuid!
+                }
+                if self.knowledgeSpaceId != nil {
+                    map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BusinessSpaceId"] as? String {
+                    self.businessSpaceId = value
+                }
+                if let value = dict["InstanceUuid"] as? String {
+                    self.instanceUuid = value
+                }
+                if let value = dict["KnowledgeSpaceId"] as? String {
+                    self.knowledgeSpaceId = value
+                }
+            }
+        }
         public class ScheduleTaskConfig : Tea.TeaModel {
             public var cronExpression: String?
 
@@ -10654,6 +10776,8 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
         public var nextRuntime: Int64?
 
         public var offlineTime: String?
+
+        public var ontologyConfigList: [CreateCustomAgentResponseBody.Data.OntologyConfigList]?
 
         public var recommendQuestionList: [String]?
 
@@ -10770,6 +10894,13 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
             }
             if self.offlineTime != nil {
                 map["OfflineTime"] = self.offlineTime!
+            }
+            if self.ontologyConfigList != nil {
+                var tmp : [Any] = []
+                for k in self.ontologyConfigList! {
+                    tmp.append(k.toMap())
+                }
+                map["OntologyConfigList"] = tmp
             }
             if self.recommendQuestionList != nil {
                 map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -10901,6 +11032,19 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["OfflineTime"] as? String {
                 self.offlineTime = value
+            }
+            if let value = dict["OntologyConfigList"] as? [Any?] {
+                var tmp : [CreateCustomAgentResponseBody.Data.OntologyConfigList] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateCustomAgentResponseBody.Data.OntologyConfigList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.ontologyConfigList = tmp
             }
             if let value = dict["RecommendQuestionList"] as? [String] {
                 self.recommendQuestionList = value
@@ -16908,6 +17052,52 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class OntologyConfigList : Tea.TeaModel {
+            public var businessSpaceId: String?
+
+            public var instanceUuid: String?
+
+            public var knowledgeSpaceId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.businessSpaceId != nil {
+                    map["BusinessSpaceId"] = self.businessSpaceId!
+                }
+                if self.instanceUuid != nil {
+                    map["InstanceUuid"] = self.instanceUuid!
+                }
+                if self.knowledgeSpaceId != nil {
+                    map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BusinessSpaceId"] as? String {
+                    self.businessSpaceId = value
+                }
+                if let value = dict["InstanceUuid"] as? String {
+                    self.instanceUuid = value
+                }
+                if let value = dict["KnowledgeSpaceId"] as? String {
+                    self.knowledgeSpaceId = value
+                }
+            }
+        }
         public class ScheduleTaskConfig : Tea.TeaModel {
             public var cronExpression: String?
 
@@ -17001,6 +17191,8 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
         public var nextRuntime: Int64?
 
         public var offlineTime: String?
+
+        public var ontologyConfigList: [DescribeCustomAgentResponseBody.Data.OntologyConfigList]?
 
         public var recommendQuestionList: [String]?
 
@@ -17120,6 +17312,13 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
             }
             if self.offlineTime != nil {
                 map["OfflineTime"] = self.offlineTime!
+            }
+            if self.ontologyConfigList != nil {
+                var tmp : [Any] = []
+                for k in self.ontologyConfigList! {
+                    tmp.append(k.toMap())
+                }
+                map["OntologyConfigList"] = tmp
             }
             if self.recommendQuestionList != nil {
                 map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -17254,6 +17453,19 @@ public class DescribeCustomAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["OfflineTime"] as? String {
                 self.offlineTime = value
+            }
+            if let value = dict["OntologyConfigList"] as? [Any?] {
+                var tmp : [DescribeCustomAgentResponseBody.Data.OntologyConfigList] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeCustomAgentResponseBody.Data.OntologyConfigList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.ontologyConfigList = tmp
             }
             if let value = dict["RecommendQuestionList"] as? [String] {
                 self.recommendQuestionList = value
@@ -30682,6 +30894,52 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class OntologyConfigList : Tea.TeaModel {
+                public var businessSpaceId: String?
+
+                public var instanceUuid: String?
+
+                public var knowledgeSpaceId: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.businessSpaceId != nil {
+                        map["BusinessSpaceId"] = self.businessSpaceId!
+                    }
+                    if self.instanceUuid != nil {
+                        map["InstanceUuid"] = self.instanceUuid!
+                    }
+                    if self.knowledgeSpaceId != nil {
+                        map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["BusinessSpaceId"] as? String {
+                        self.businessSpaceId = value
+                    }
+                    if let value = dict["InstanceUuid"] as? String {
+                        self.instanceUuid = value
+                    }
+                    if let value = dict["KnowledgeSpaceId"] as? String {
+                        self.knowledgeSpaceId = value
+                    }
+                }
+            }
             public class ScheduleTaskConfig : Tea.TeaModel {
                 public var cronExpression: String?
 
@@ -30775,6 +31033,8 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
             public var nextRuntime: Int64?
 
             public var offlineTime: String?
+
+            public var ontologyConfigList: [ListCustomAgentResponseBody.Data.Content.OntologyConfigList]?
 
             public var recommendQuestionList: [String]?
 
@@ -30894,6 +31154,13 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
                 }
                 if self.offlineTime != nil {
                     map["OfflineTime"] = self.offlineTime!
+                }
+                if self.ontologyConfigList != nil {
+                    var tmp : [Any] = []
+                    for k in self.ontologyConfigList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["OntologyConfigList"] = tmp
                 }
                 if self.recommendQuestionList != nil {
                     map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -31028,6 +31295,19 @@ public class ListCustomAgentResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["OfflineTime"] as? String {
                     self.offlineTime = value
+                }
+                if let value = dict["OntologyConfigList"] as? [Any?] {
+                    var tmp : [ListCustomAgentResponseBody.Data.Content.OntologyConfigList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListCustomAgentResponseBody.Data.Content.OntologyConfigList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.ontologyConfigList = tmp
                 }
                 if let value = dict["RecommendQuestionList"] as? [String] {
                     self.recommendQuestionList = value
@@ -33515,6 +33795,8 @@ public class ListDataAgentSessionRequest : Tea.TeaModel {
 
     public var DMSUnit: String?
 
+    public var excludeSessionEntries: [String]?
+
     public var isSaved: Bool?
 
     public var mode: String?
@@ -33558,6 +33840,9 @@ public class ListDataAgentSessionRequest : Tea.TeaModel {
         if self.DMSUnit != nil {
             map["DMSUnit"] = self.DMSUnit!
         }
+        if self.excludeSessionEntries != nil {
+            map["ExcludeSessionEntries"] = self.excludeSessionEntries!
+        }
         if self.isSaved != nil {
             map["IsSaved"] = self.isSaved!
         }
@@ -33598,6 +33883,136 @@ public class ListDataAgentSessionRequest : Tea.TeaModel {
         }
         if let value = dict["DMSUnit"] as? String {
             self.DMSUnit = value
+        }
+        if let value = dict["ExcludeSessionEntries"] as? [String] {
+            self.excludeSessionEntries = value
+        }
+        if let value = dict["IsSaved"] as? Bool {
+            self.isSaved = value
+        }
+        if let value = dict["Mode"] as? String {
+            self.mode = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["QueryType"] as? String {
+            self.queryType = value
+        }
+        if let value = dict["Title"] as? String {
+            self.title = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class ListDataAgentSessionShrinkRequest : Tea.TeaModel {
+    public var createEndTime: Int64?
+
+    public var createStartTime: Int64?
+
+    public var creatorId: String?
+
+    public var customAgentId: String?
+
+    public var DMSUnit: String?
+
+    public var excludeSessionEntriesShrink: String?
+
+    public var isSaved: Bool?
+
+    public var mode: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var queryType: String?
+
+    public var title: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.createEndTime != nil {
+            map["CreateEndTime"] = self.createEndTime!
+        }
+        if self.createStartTime != nil {
+            map["CreateStartTime"] = self.createStartTime!
+        }
+        if self.creatorId != nil {
+            map["CreatorId"] = self.creatorId!
+        }
+        if self.customAgentId != nil {
+            map["CustomAgentId"] = self.customAgentId!
+        }
+        if self.DMSUnit != nil {
+            map["DMSUnit"] = self.DMSUnit!
+        }
+        if self.excludeSessionEntriesShrink != nil {
+            map["ExcludeSessionEntries"] = self.excludeSessionEntriesShrink!
+        }
+        if self.isSaved != nil {
+            map["IsSaved"] = self.isSaved!
+        }
+        if self.mode != nil {
+            map["Mode"] = self.mode!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.queryType != nil {
+            map["QueryType"] = self.queryType!
+        }
+        if self.title != nil {
+            map["Title"] = self.title!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CreateEndTime"] as? Int64 {
+            self.createEndTime = value
+        }
+        if let value = dict["CreateStartTime"] as? Int64 {
+            self.createStartTime = value
+        }
+        if let value = dict["CreatorId"] as? String {
+            self.creatorId = value
+        }
+        if let value = dict["CustomAgentId"] as? String {
+            self.customAgentId = value
+        }
+        if let value = dict["DMSUnit"] as? String {
+            self.DMSUnit = value
+        }
+        if let value = dict["ExcludeSessionEntries"] as? String {
+            self.excludeSessionEntriesShrink = value
         }
         if let value = dict["IsSaved"] as? Bool {
             self.isSaved = value
@@ -38549,6 +38964,52 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
             }
         }
     }
+    public class OntologyConfigList : Tea.TeaModel {
+        public var businessSpaceId: String?
+
+        public var instanceUuid: String?
+
+        public var knowledgeSpaceId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.businessSpaceId != nil {
+                map["BusinessSpaceId"] = self.businessSpaceId!
+            }
+            if self.instanceUuid != nil {
+                map["InstanceUuid"] = self.instanceUuid!
+            }
+            if self.knowledgeSpaceId != nil {
+                map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BusinessSpaceId"] as? String {
+                self.businessSpaceId = value
+            }
+            if let value = dict["InstanceUuid"] as? String {
+                self.instanceUuid = value
+            }
+            if let value = dict["KnowledgeSpaceId"] as? String {
+                self.knowledgeSpaceId = value
+            }
+        }
+    }
     public class ScheduleTaskConfig : Tea.TeaModel {
         public var cronExpression: String?
 
@@ -38616,6 +39077,8 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
     public var knowledgeSemanticConfigList: [ModifyCustomAgentRequest.KnowledgeSemanticConfigList]?
 
     public var name: String?
+
+    public var ontologyConfigList: [ModifyCustomAgentRequest.OntologyConfigList]?
 
     public var recommendQuestionList: [String]?
 
@@ -38690,6 +39153,13 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
         }
         if self.name != nil {
             map["Name"] = self.name!
+        }
+        if self.ontologyConfigList != nil {
+            var tmp : [Any] = []
+            for k in self.ontologyConfigList! {
+                tmp.append(k.toMap())
+            }
+            map["OntologyConfigList"] = tmp
         }
         if self.recommendQuestionList != nil {
             map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -38777,6 +39247,19 @@ public class ModifyCustomAgentRequest : Tea.TeaModel {
         if let value = dict["Name"] as? String {
             self.name = value
         }
+        if let value = dict["OntologyConfigList"] as? [Any?] {
+            var tmp : [ModifyCustomAgentRequest.OntologyConfigList] = []
+            for v in value {
+                if v != nil {
+                    var model = ModifyCustomAgentRequest.OntologyConfigList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ontologyConfigList = tmp
+        }
         if let value = dict["RecommendQuestionList"] as? [String] {
             self.recommendQuestionList = value
         }
@@ -38828,6 +39311,8 @@ public class ModifyCustomAgentShrinkRequest : Tea.TeaModel {
     public var knowledgeSemanticConfigListShrink: String?
 
     public var name: String?
+
+    public var ontologyConfigListShrink: String?
 
     public var recommendQuestionListShrink: String?
 
@@ -38892,6 +39377,9 @@ public class ModifyCustomAgentShrinkRequest : Tea.TeaModel {
         if self.name != nil {
             map["Name"] = self.name!
         }
+        if self.ontologyConfigListShrink != nil {
+            map["OntologyConfigList"] = self.ontologyConfigListShrink!
+        }
         if self.recommendQuestionListShrink != nil {
             map["RecommendQuestionList"] = self.recommendQuestionListShrink!
         }
@@ -38953,6 +39441,9 @@ public class ModifyCustomAgentShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Name"] as? String {
             self.name = value
+        }
+        if let value = dict["OntologyConfigList"] as? String {
+            self.ontologyConfigListShrink = value
         }
         if let value = dict["RecommendQuestionList"] as? String {
             self.recommendQuestionListShrink = value
@@ -39215,6 +39706,52 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class OntologyConfigList : Tea.TeaModel {
+            public var businessSpaceId: String?
+
+            public var instanceUuid: String?
+
+            public var knowledgeSpaceId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.businessSpaceId != nil {
+                    map["BusinessSpaceId"] = self.businessSpaceId!
+                }
+                if self.instanceUuid != nil {
+                    map["InstanceUuid"] = self.instanceUuid!
+                }
+                if self.knowledgeSpaceId != nil {
+                    map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BusinessSpaceId"] as? String {
+                    self.businessSpaceId = value
+                }
+                if let value = dict["InstanceUuid"] as? String {
+                    self.instanceUuid = value
+                }
+                if let value = dict["KnowledgeSpaceId"] as? String {
+                    self.knowledgeSpaceId = value
+                }
+            }
+        }
         public class ScheduleTaskConfig : Tea.TeaModel {
             public var cronExpression: String?
 
@@ -39306,6 +39843,8 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
         public var nextRuntime: Int64?
 
         public var offlineTime: String?
+
+        public var ontologyConfigList: [ModifyCustomAgentResponseBody.Data.OntologyConfigList]?
 
         public var recommendQuestionList: [String]?
 
@@ -39422,6 +39961,13 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
             }
             if self.offlineTime != nil {
                 map["OfflineTime"] = self.offlineTime!
+            }
+            if self.ontologyConfigList != nil {
+                var tmp : [Any] = []
+                for k in self.ontologyConfigList! {
+                    tmp.append(k.toMap())
+                }
+                map["OntologyConfigList"] = tmp
             }
             if self.recommendQuestionList != nil {
                 map["RecommendQuestionList"] = self.recommendQuestionList!
@@ -39553,6 +40099,19 @@ public class ModifyCustomAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["OfflineTime"] as? String {
                 self.offlineTime = value
+            }
+            if let value = dict["OntologyConfigList"] as? [Any?] {
+                var tmp : [ModifyCustomAgentResponseBody.Data.OntologyConfigList] = []
+                for v in value {
+                    if v != nil {
+                        var model = ModifyCustomAgentResponseBody.Data.OntologyConfigList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.ontologyConfigList = tmp
             }
             if let value = dict["RecommendQuestionList"] as? [String] {
                 self.recommendQuestionList = value
