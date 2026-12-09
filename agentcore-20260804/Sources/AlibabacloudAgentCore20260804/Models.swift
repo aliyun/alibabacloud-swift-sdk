@@ -7,13 +7,13 @@ import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
 
 public class DataResourceValue : Tea.TeaModel {
-    public var content: String?
-
-    public var metadata: [String: Any]?
-
     public var name: String?
 
     public var type: String?
+
+    public var content: String?
+
+    public var metadata: [String: Any]?
 
     public override init() {
         super.init()
@@ -29,34 +29,34 @@ public class DataResourceValue : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.content != nil {
-            map["content"] = self.content!
-        }
-        if self.metadata != nil {
-            map["metadata"] = self.metadata!
-        }
         if self.name != nil {
             map["name"] = self.name!
         }
         if self.type != nil {
             map["type"] = self.type!
         }
+        if self.content != nil {
+            map["content"] = self.content!
+        }
+        if self.metadata != nil {
+            map["metadata"] = self.metadata!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["content"] as? String {
-            self.content = value
-        }
-        if let value = dict["metadata"] as? [String: Any] {
-            self.metadata = value
-        }
         if let value = dict["name"] as? String {
             self.name = value
         }
         if let value = dict["type"] as? String {
             self.type = value
+        }
+        if let value = dict["content"] as? String {
+            self.content = value
+        }
+        if let value = dict["metadata"] as? [String: Any] {
+            self.metadata = value
         }
     }
 }
@@ -13223,6 +13223,10 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public var adoptRuntime: String?
+
+        public var adoptionMode: String?
+
         public var description_: String?
 
         public var environment: CreateExternalAgentRequest.Body.Environment?
@@ -13234,6 +13238,8 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
         public var modelSource: String?
 
         public var name: String?
+
+        public var operatingSystem: String?
 
         public var skills: [CreateExternalAgentRequest.Body.Skills]?
 
@@ -13258,6 +13264,12 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
+            if self.adoptionMode != nil {
+                map["adoptionMode"] = self.adoptionMode!
+            }
             if self.description_ != nil {
                 map["description"] = self.description_!
             }
@@ -13275,6 +13287,9 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
             }
             if self.name != nil {
                 map["name"] = self.name!
+            }
+            if self.operatingSystem != nil {
+                map["operatingSystem"] = self.operatingSystem!
             }
             if self.skills != nil {
                 var tmp : [Any] = []
@@ -13298,6 +13313,12 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
+            if let value = dict["adoptionMode"] as? String {
+                self.adoptionMode = value
+            }
             if let value = dict["description"] as? String {
                 self.description_ = value
             }
@@ -13319,6 +13340,9 @@ public class CreateExternalAgentRequest : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["operatingSystem"] as? String {
+                self.operatingSystem = value
             }
             if let value = dict["skills"] as? [Any?] {
                 var tmp : [CreateExternalAgentRequest.Body.Skills] = []
@@ -14021,6 +14045,10 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var adoptRuntime: String?
+
+        public var adoptionMode: String?
+
         public var agentId: String?
 
         public var configuredSkills: [CreateExternalAgentResponseBody.Data.ConfiguredSkills]?
@@ -14048,6 +14076,8 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
         public var modelSource: String?
 
         public var name: String?
+
+        public var operatingSystem: String?
 
         public var regionId: String?
 
@@ -14083,6 +14113,12 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
+            if self.adoptionMode != nil {
+                map["adoptionMode"] = self.adoptionMode!
+            }
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
             }
@@ -14129,6 +14165,9 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.operatingSystem != nil {
+                map["operatingSystem"] = self.operatingSystem!
+            }
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
@@ -14166,6 +14205,12 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
+            if let value = dict["adoptionMode"] as? String {
+                self.adoptionMode = value
+            }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
             }
@@ -14223,6 +14268,9 @@ public class CreateExternalAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["operatingSystem"] as? String {
+                self.operatingSystem = value
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
@@ -46752,6 +46800,10 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var adoptRuntime: String?
+
+        public var adoptionMode: String?
+
         public var agentId: String?
 
         public var configuredSkills: [GetExternalAgentResponseBody.Data.ConfiguredSkills]?
@@ -46779,6 +46831,8 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
         public var modelSource: String?
 
         public var name: String?
+
+        public var operatingSystem: String?
 
         public var regionId: String?
 
@@ -46814,6 +46868,12 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
+            if self.adoptionMode != nil {
+                map["adoptionMode"] = self.adoptionMode!
+            }
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
             }
@@ -46860,6 +46920,9 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.operatingSystem != nil {
+                map["operatingSystem"] = self.operatingSystem!
+            }
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
@@ -46897,6 +46960,12 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
+            if let value = dict["adoptionMode"] as? String {
+                self.adoptionMode = value
+            }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
             }
@@ -46954,6 +47023,9 @@ public class GetExternalAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["operatingSystem"] as? String {
+                self.operatingSystem = value
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
@@ -47157,6 +47229,8 @@ public class GetExternalAgentBootstrapOptionsResponseBody : Tea.TeaModel {
 
             public var networkType: String?
 
+            public var unavailableReasonCode: String?
+
             public override init() {
                 super.init()
             }
@@ -47177,6 +47251,9 @@ public class GetExternalAgentBootstrapOptionsResponseBody : Tea.TeaModel {
                 if self.networkType != nil {
                     map["networkType"] = self.networkType!
                 }
+                if self.unavailableReasonCode != nil {
+                    map["unavailableReasonCode"] = self.unavailableReasonCode!
+                }
                 return map
             }
 
@@ -47187,6 +47264,9 @@ public class GetExternalAgentBootstrapOptionsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["networkType"] as? String {
                     self.networkType = value
+                }
+                if let value = dict["unavailableReasonCode"] as? String {
+                    self.unavailableReasonCode = value
                 }
             }
         }
@@ -71645,6 +71725,10 @@ public class ListExternalAgentsRequest : Tea.TeaModel {
 
 public class ListExternalAgentsResponseBody : Tea.TeaModel {
     public class Items : Tea.TeaModel {
+        public var adoptRuntime: String?
+
+        public var adoptionMode: String?
+
         public var agentId: String?
 
         public var createMode: String?
@@ -71681,6 +71765,12 @@ public class ListExternalAgentsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
+            if self.adoptionMode != nil {
+                map["adoptionMode"] = self.adoptionMode!
+            }
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
             }
@@ -71719,6 +71809,12 @@ public class ListExternalAgentsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
+            if let value = dict["adoptionMode"] as? String {
+                self.adoptionMode = value
+            }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
             }
@@ -85922,6 +86018,8 @@ public class ListWorkspacesResponse : Tea.TeaModel {
 
 public class OfflineSkillRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
+        public var force: Bool?
+
         public var scope: String?
 
         public var skillVersion: String?
@@ -85940,6 +86038,9 @@ public class OfflineSkillRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.force != nil {
+                map["force"] = self.force!
+            }
             if self.scope != nil {
                 map["scope"] = self.scope!
             }
@@ -85951,6 +86052,9 @@ public class OfflineSkillRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["force"] as? Bool {
+                self.force = value
+            }
             if let value = dict["scope"] as? String {
                 self.scope = value
             }
@@ -98787,6 +98891,8 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public var adoptRuntime: String?
+
         public var description_: String?
 
         public var environment: UpdateExternalAgentRequest.Body.Environment?
@@ -98798,6 +98904,8 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
         public var modelSource: String?
 
         public var name: String?
+
+        public var operatingSystem: String?
 
         public var skills: [UpdateExternalAgentRequest.Body.Skills]?
 
@@ -98822,6 +98930,9 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
             if self.description_ != nil {
                 map["description"] = self.description_!
             }
@@ -98839,6 +98950,9 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
             }
             if self.name != nil {
                 map["name"] = self.name!
+            }
+            if self.operatingSystem != nil {
+                map["operatingSystem"] = self.operatingSystem!
             }
             if self.skills != nil {
                 var tmp : [Any] = []
@@ -98862,6 +98976,9 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
             if let value = dict["description"] as? String {
                 self.description_ = value
             }
@@ -98883,6 +99000,9 @@ public class UpdateExternalAgentRequest : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["operatingSystem"] as? String {
+                self.operatingSystem = value
             }
             if let value = dict["skills"] as? [Any?] {
                 var tmp : [UpdateExternalAgentRequest.Body.Skills] = []
@@ -99585,6 +99705,10 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var adoptRuntime: String?
+
+        public var adoptionMode: String?
+
         public var agentId: String?
 
         public var configuredSkills: [UpdateExternalAgentResponseBody.Data.ConfiguredSkills]?
@@ -99612,6 +99736,8 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
         public var modelSource: String?
 
         public var name: String?
+
+        public var operatingSystem: String?
 
         public var regionId: String?
 
@@ -99647,6 +99773,12 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adoptRuntime != nil {
+                map["adoptRuntime"] = self.adoptRuntime!
+            }
+            if self.adoptionMode != nil {
+                map["adoptionMode"] = self.adoptionMode!
+            }
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
             }
@@ -99693,6 +99825,9 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.operatingSystem != nil {
+                map["operatingSystem"] = self.operatingSystem!
+            }
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
@@ -99730,6 +99865,12 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["adoptRuntime"] as? String {
+                self.adoptRuntime = value
+            }
+            if let value = dict["adoptionMode"] as? String {
+                self.adoptionMode = value
+            }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
             }
@@ -99787,6 +99928,9 @@ public class UpdateExternalAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["operatingSystem"] as? String {
+                self.operatingSystem = value
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
