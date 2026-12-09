@@ -351,6 +351,43 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addressVerifyProWithOptions(_ request: AddressVerifyProRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddressVerifyProResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.allowedCountry)) {
+            body["AllowedCountry"] = request.allowedCountry ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.deviceToken)) {
+            body["DeviceToken"] = request.deviceToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productCode)) {
+            body["ProductCode"] = request.productCode ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddressVerifyPro",
+            "version": "2022-08-09",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddressVerifyProResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addressVerifyPro(_ request: AddressVerifyProRequest) async throws -> AddressVerifyProResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await addressVerifyProWithOptions(request as! AddressVerifyProRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func addressVerifyV2IntlWithOptions(_ request: AddressVerifyV2IntlRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddressVerifyV2IntlResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
