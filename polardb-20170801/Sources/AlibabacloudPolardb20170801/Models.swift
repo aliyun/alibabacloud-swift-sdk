@@ -6,6 +6,53 @@ import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
 
+public class ItemsEngineConfigsValue : Tea.TeaModel {
+    public var commandPreview: String?
+
+    public var directCommand: String?
+
+    public var modelParams: [String: Any]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commandPreview != nil {
+            map["CommandPreview"] = self.commandPreview!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
+        }
+        if self.modelParams != nil {
+            map["ModelParams"] = self.modelParams!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CommandPreview"] as? String {
+            self.commandPreview = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
+        }
+        if let value = dict["ModelParams"] as? [String: Any] {
+            self.modelParams = value
+        }
+    }
+}
+
 public class AbortDBClusterMigrationRequest : Tea.TeaModel {
     public var DBClusterId: String?
 
@@ -5704,6 +5751,8 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var containerEnv: [String: String]?
+
     public var createPublicEndpoint: String?
 
     public var DBClusterDescription: String?
@@ -5711,6 +5760,12 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
     public var DBClusterId: String?
 
     public var DBNodeClass: String?
+
+    public var deployForm: String?
+
+    public var directCommand: String?
+
+    public var displayModelName: String?
 
     public var extension_: String?
 
@@ -5795,6 +5850,9 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.containerEnv != nil {
+            map["ContainerEnv"] = self.containerEnv!
+        }
         if self.createPublicEndpoint != nil {
             map["CreatePublicEndpoint"] = self.createPublicEndpoint!
         }
@@ -5806,6 +5864,15 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
         }
         if self.DBNodeClass != nil {
             map["DBNodeClass"] = self.DBNodeClass!
+        }
+        if self.deployForm != nil {
+            map["DeployForm"] = self.deployForm!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
+        }
+        if self.displayModelName != nil {
+            map["DisplayModelName"] = self.displayModelName!
         }
         if self.extension_ != nil {
             map["Extension"] = self.extension_!
@@ -5912,6 +5979,9 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["ContainerEnv"] as? [String: String] {
+            self.containerEnv = value
+        }
         if let value = dict["CreatePublicEndpoint"] as? String {
             self.createPublicEndpoint = value
         }
@@ -5923,6 +5993,15 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
         }
         if let value = dict["DBNodeClass"] as? String {
             self.DBNodeClass = value
+        }
+        if let value = dict["DeployForm"] as? String {
+            self.deployForm = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
+        }
+        if let value = dict["DisplayModelName"] as? String {
+            self.displayModelName = value
         }
         if let value = dict["Extension"] as? String {
             self.extension_ = value
@@ -5995,6 +6074,401 @@ public class CreateAIDBClusterRequest : Tea.TeaModel {
             for v in value {
                 if v != nil {
                     var model = CreateAIDBClusterRequest.TimeSlices()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.timeSlices = tmp
+        }
+        if let value = dict["UsedTime"] as? String {
+            self.usedTime = value
+        }
+        if let value = dict["VPCId"] as? String {
+            self.VPCId = value
+        }
+        if let value = dict["VSwitchId"] as? String {
+            self.vSwitchId = value
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class CreateAIDBClusterShrinkRequest : Tea.TeaModel {
+    public class TimeSlices : Tea.TeaModel {
+        public var beginTime: Int64?
+
+        public var endTime: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.beginTime != nil {
+                map["BeginTime"] = self.beginTime!
+            }
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BeginTime"] as? Int64 {
+                self.beginTime = value
+            }
+            if let value = dict["EndTime"] as? Int64 {
+                self.endTime = value
+            }
+        }
+    }
+    public var ackAdmin: String?
+
+    public var autoRenew: String?
+
+    public var autoUseCoupon: Bool?
+
+    public var capacity: Int64?
+
+    public var clientToken: String?
+
+    public var containerEnvShrink: String?
+
+    public var createPublicEndpoint: String?
+
+    public var DBClusterDescription: String?
+
+    public var DBClusterId: String?
+
+    public var DBNodeClass: String?
+
+    public var deployForm: String?
+
+    public var directCommand: String?
+
+    public var displayModelName: String?
+
+    public var extension_: String?
+
+    public var inferenceEngine: String?
+
+    public var kubeClusterId: String?
+
+    public var kubeConfig: String?
+
+    public var kubeManagement: String?
+
+    public var kubeType: String?
+
+    public var kubernetesConfig: String?
+
+    public var managementMode: String?
+
+    public var modelName: String?
+
+    public var modelSpace: String?
+
+    public var ownerAccount: String?
+
+    public var ownerId: Int64?
+
+    public var password: String?
+
+    public var payType: String?
+
+    public var period: String?
+
+    public var promotionCode: String?
+
+    public var regionId: String?
+
+    public var resourceOwnerAccount: String?
+
+    public var resourceOwnerId: Int64?
+
+    public var securityGroupId: String?
+
+    public var storageSpace: Int32?
+
+    public var storageType: String?
+
+    public var timeSlices: [CreateAIDBClusterShrinkRequest.TimeSlices]?
+
+    public var usedTime: String?
+
+    public var VPCId: String?
+
+    public var vSwitchId: String?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.ackAdmin != nil {
+            map["AckAdmin"] = self.ackAdmin!
+        }
+        if self.autoRenew != nil {
+            map["AutoRenew"] = self.autoRenew!
+        }
+        if self.autoUseCoupon != nil {
+            map["AutoUseCoupon"] = self.autoUseCoupon!
+        }
+        if self.capacity != nil {
+            map["Capacity"] = self.capacity!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.containerEnvShrink != nil {
+            map["ContainerEnv"] = self.containerEnvShrink!
+        }
+        if self.createPublicEndpoint != nil {
+            map["CreatePublicEndpoint"] = self.createPublicEndpoint!
+        }
+        if self.DBClusterDescription != nil {
+            map["DBClusterDescription"] = self.DBClusterDescription!
+        }
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.DBNodeClass != nil {
+            map["DBNodeClass"] = self.DBNodeClass!
+        }
+        if self.deployForm != nil {
+            map["DeployForm"] = self.deployForm!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
+        }
+        if self.displayModelName != nil {
+            map["DisplayModelName"] = self.displayModelName!
+        }
+        if self.extension_ != nil {
+            map["Extension"] = self.extension_!
+        }
+        if self.inferenceEngine != nil {
+            map["InferenceEngine"] = self.inferenceEngine!
+        }
+        if self.kubeClusterId != nil {
+            map["KubeClusterId"] = self.kubeClusterId!
+        }
+        if self.kubeConfig != nil {
+            map["KubeConfig"] = self.kubeConfig!
+        }
+        if self.kubeManagement != nil {
+            map["KubeManagement"] = self.kubeManagement!
+        }
+        if self.kubeType != nil {
+            map["KubeType"] = self.kubeType!
+        }
+        if self.kubernetesConfig != nil {
+            map["KubernetesConfig"] = self.kubernetesConfig!
+        }
+        if self.managementMode != nil {
+            map["ManagementMode"] = self.managementMode!
+        }
+        if self.modelName != nil {
+            map["ModelName"] = self.modelName!
+        }
+        if self.modelSpace != nil {
+            map["ModelSpace"] = self.modelSpace!
+        }
+        if self.ownerAccount != nil {
+            map["OwnerAccount"] = self.ownerAccount!
+        }
+        if self.ownerId != nil {
+            map["OwnerId"] = self.ownerId!
+        }
+        if self.password != nil {
+            map["Password"] = self.password!
+        }
+        if self.payType != nil {
+            map["PayType"] = self.payType!
+        }
+        if self.period != nil {
+            map["Period"] = self.period!
+        }
+        if self.promotionCode != nil {
+            map["PromotionCode"] = self.promotionCode!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceOwnerAccount != nil {
+            map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
+        }
+        if self.resourceOwnerId != nil {
+            map["ResourceOwnerId"] = self.resourceOwnerId!
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
+        }
+        if self.storageSpace != nil {
+            map["StorageSpace"] = self.storageSpace!
+        }
+        if self.storageType != nil {
+            map["StorageType"] = self.storageType!
+        }
+        if self.timeSlices != nil {
+            var tmp : [Any] = []
+            for k in self.timeSlices! {
+                tmp.append(k.toMap())
+            }
+            map["TimeSlices"] = tmp
+        }
+        if self.usedTime != nil {
+            map["UsedTime"] = self.usedTime!
+        }
+        if self.VPCId != nil {
+            map["VPCId"] = self.VPCId!
+        }
+        if self.vSwitchId != nil {
+            map["VSwitchId"] = self.vSwitchId!
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AckAdmin"] as? String {
+            self.ackAdmin = value
+        }
+        if let value = dict["AutoRenew"] as? String {
+            self.autoRenew = value
+        }
+        if let value = dict["AutoUseCoupon"] as? Bool {
+            self.autoUseCoupon = value
+        }
+        if let value = dict["Capacity"] as? Int64 {
+            self.capacity = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["ContainerEnv"] as? String {
+            self.containerEnvShrink = value
+        }
+        if let value = dict["CreatePublicEndpoint"] as? String {
+            self.createPublicEndpoint = value
+        }
+        if let value = dict["DBClusterDescription"] as? String {
+            self.DBClusterDescription = value
+        }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+        if let value = dict["DBNodeClass"] as? String {
+            self.DBNodeClass = value
+        }
+        if let value = dict["DeployForm"] as? String {
+            self.deployForm = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
+        }
+        if let value = dict["DisplayModelName"] as? String {
+            self.displayModelName = value
+        }
+        if let value = dict["Extension"] as? String {
+            self.extension_ = value
+        }
+        if let value = dict["InferenceEngine"] as? String {
+            self.inferenceEngine = value
+        }
+        if let value = dict["KubeClusterId"] as? String {
+            self.kubeClusterId = value
+        }
+        if let value = dict["KubeConfig"] as? String {
+            self.kubeConfig = value
+        }
+        if let value = dict["KubeManagement"] as? String {
+            self.kubeManagement = value
+        }
+        if let value = dict["KubeType"] as? String {
+            self.kubeType = value
+        }
+        if let value = dict["KubernetesConfig"] as? String {
+            self.kubernetesConfig = value
+        }
+        if let value = dict["ManagementMode"] as? String {
+            self.managementMode = value
+        }
+        if let value = dict["ModelName"] as? String {
+            self.modelName = value
+        }
+        if let value = dict["ModelSpace"] as? String {
+            self.modelSpace = value
+        }
+        if let value = dict["OwnerAccount"] as? String {
+            self.ownerAccount = value
+        }
+        if let value = dict["OwnerId"] as? Int64 {
+            self.ownerId = value
+        }
+        if let value = dict["Password"] as? String {
+            self.password = value
+        }
+        if let value = dict["PayType"] as? String {
+            self.payType = value
+        }
+        if let value = dict["Period"] as? String {
+            self.period = value
+        }
+        if let value = dict["PromotionCode"] as? String {
+            self.promotionCode = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceOwnerAccount"] as? String {
+            self.resourceOwnerAccount = value
+        }
+        if let value = dict["ResourceOwnerId"] as? Int64 {
+            self.resourceOwnerId = value
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
+        }
+        if let value = dict["StorageSpace"] as? Int32 {
+            self.storageSpace = value
+        }
+        if let value = dict["StorageType"] as? String {
+            self.storageType = value
+        }
+        if let value = dict["TimeSlices"] as? [Any?] {
+            var tmp : [CreateAIDBClusterShrinkRequest.TimeSlices] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateAIDBClusterShrinkRequest.TimeSlices()
                     if v != nil {
                         model.fromMap(v as? [String: Any?])
                     }
@@ -9311,6 +9785,8 @@ public class CreateApplicationRequest : Tea.TeaModel {
 
     public var securityIPType: String?
 
+    public var shouldUseModelSpace: Bool?
+
     public var skillTemplateId: String?
 
     public var storages: [CreateApplicationRequest.Storages]?
@@ -9469,6 +9945,9 @@ public class CreateApplicationRequest : Tea.TeaModel {
         }
         if self.securityIPType != nil {
             map["SecurityIPType"] = self.securityIPType!
+        }
+        if self.shouldUseModelSpace != nil {
+            map["ShouldUseModelSpace"] = self.shouldUseModelSpace!
         }
         if self.skillTemplateId != nil {
             map["SkillTemplateId"] = self.skillTemplateId!
@@ -9664,6 +10143,9 @@ public class CreateApplicationRequest : Tea.TeaModel {
         if let value = dict["SecurityIPType"] as? String {
             self.securityIPType = value
         }
+        if let value = dict["ShouldUseModelSpace"] as? Bool {
+            self.shouldUseModelSpace = value
+        }
         if let value = dict["SkillTemplateId"] as? String {
             self.skillTemplateId = value
         }
@@ -9825,6 +10307,8 @@ public class CreateApplicationShrinkRequest : Tea.TeaModel {
 
     public var securityIPType: String?
 
+    public var shouldUseModelSpace: Bool?
+
     public var skillTemplateId: String?
 
     public var storagesShrink: String?
@@ -9964,6 +10448,9 @@ public class CreateApplicationShrinkRequest : Tea.TeaModel {
         }
         if self.securityIPType != nil {
             map["SecurityIPType"] = self.securityIPType!
+        }
+        if self.shouldUseModelSpace != nil {
+            map["ShouldUseModelSpace"] = self.shouldUseModelSpace!
         }
         if self.skillTemplateId != nil {
             map["SkillTemplateId"] = self.skillTemplateId!
@@ -10109,6 +10596,9 @@ public class CreateApplicationShrinkRequest : Tea.TeaModel {
         if let value = dict["SecurityIPType"] as? String {
             self.securityIPType = value
         }
+        if let value = dict["ShouldUseModelSpace"] as? Bool {
+            self.shouldUseModelSpace = value
+        }
         if let value = dict["SkillTemplateId"] as? String {
             self.skillTemplateId = value
         }
@@ -10194,6 +10684,8 @@ public class CreateApplicationResponseBody : Tea.TeaModel {
 
     public var resourceGroupId: String?
 
+    public var useModelSpace: Bool?
+
     public override init() {
         super.init()
     }
@@ -10233,6 +10725,9 @@ public class CreateApplicationResponseBody : Tea.TeaModel {
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
+        if self.useModelSpace != nil {
+            map["UseModelSpace"] = self.useModelSpace!
+        }
         return map
     }
 
@@ -10268,6 +10763,9 @@ public class CreateApplicationResponseBody : Tea.TeaModel {
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
+        }
+        if let value = dict["UseModelSpace"] as? Bool {
+            self.useModelSpace = value
         }
     }
 }
@@ -32683,9 +33181,15 @@ public class DescribeAIDBClusterApiKeysResponse : Tea.TeaModel {
 public class DescribeAIDBClusterAttributeRequest : Tea.TeaModel {
     public var DBClusterId: String?
 
+    public var modelSpaceName: String?
+
     public var ownerAccount: String?
 
     public var ownerId: Int64?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
 
     public var resourceOwnerAccount: String?
 
@@ -32708,11 +33212,20 @@ public class DescribeAIDBClusterAttributeRequest : Tea.TeaModel {
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
+        if self.modelSpaceName != nil {
+            map["ModelSpaceName"] = self.modelSpaceName!
+        }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
         }
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
         }
         if self.resourceOwnerAccount != nil {
             map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
@@ -32728,11 +33241,20 @@ public class DescribeAIDBClusterAttributeRequest : Tea.TeaModel {
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
+        if let value = dict["ModelSpaceName"] as? String {
+            self.modelSpaceName = value
+        }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
         }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
         }
         if let value = dict["ResourceOwnerAccount"] as? String {
             self.resourceOwnerAccount = value
@@ -32865,9 +33387,21 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
         public var command: String?
 
+        public var containerEnv: [String: String]?
+
         public var cpuCores: String?
 
         public var creationTime: String?
+
+        public var currentCapacity: Int64?
+
+        public var customModelName: String?
+
+        public var DBInstanceClass: String?
+
+        public var DBInstanceStatus: String?
+
+        public var DBInstanceStatusDesc: String?
 
         public var DBNodeClass: String?
 
@@ -32877,7 +33411,17 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
         public var DBNodeStatus: String?
 
+        public var dedicatedHostModel: Bool?
+
+        public var deployForm: String?
+
+        public var directCommand: String?
+
+        public var displayModelName: String?
+
         public var GPU: String?
+
+        public var imageName: String?
 
         public var linkIP: String?
 
@@ -32885,9 +33429,15 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
         public var memorySize: String?
 
+        public var modelId: Any?
+
         public var modelName: String?
 
+        public var modelParams: [String: Any]?
+
         public var modelSpaceName: String?
+
+        public var modelType: String?
 
         public var publicIp: String?
 
@@ -32925,11 +33475,29 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if self.command != nil {
                 map["Command"] = self.command!
             }
+            if self.containerEnv != nil {
+                map["ContainerEnv"] = self.containerEnv!
+            }
             if self.cpuCores != nil {
                 map["CpuCores"] = self.cpuCores!
             }
             if self.creationTime != nil {
                 map["CreationTime"] = self.creationTime!
+            }
+            if self.currentCapacity != nil {
+                map["CurrentCapacity"] = self.currentCapacity!
+            }
+            if self.customModelName != nil {
+                map["CustomModelName"] = self.customModelName!
+            }
+            if self.DBInstanceClass != nil {
+                map["DBInstanceClass"] = self.DBInstanceClass!
+            }
+            if self.DBInstanceStatus != nil {
+                map["DBInstanceStatus"] = self.DBInstanceStatus!
+            }
+            if self.DBInstanceStatusDesc != nil {
+                map["DBInstanceStatusDesc"] = self.DBInstanceStatusDesc!
             }
             if self.DBNodeClass != nil {
                 map["DBNodeClass"] = self.DBNodeClass!
@@ -32943,8 +33511,23 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if self.DBNodeStatus != nil {
                 map["DBNodeStatus"] = self.DBNodeStatus!
             }
+            if self.dedicatedHostModel != nil {
+                map["DedicatedHostModel"] = self.dedicatedHostModel!
+            }
+            if self.deployForm != nil {
+                map["DeployForm"] = self.deployForm!
+            }
+            if self.directCommand != nil {
+                map["DirectCommand"] = self.directCommand!
+            }
+            if self.displayModelName != nil {
+                map["DisplayModelName"] = self.displayModelName!
+            }
             if self.GPU != nil {
                 map["GPU"] = self.GPU!
+            }
+            if self.imageName != nil {
+                map["ImageName"] = self.imageName!
             }
             if self.linkIP != nil {
                 map["LinkIP"] = self.linkIP!
@@ -32955,11 +33538,20 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if self.memorySize != nil {
                 map["MemorySize"] = self.memorySize!
             }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
             if self.modelName != nil {
                 map["ModelName"] = self.modelName!
             }
+            if self.modelParams != nil {
+                map["ModelParams"] = self.modelParams!
+            }
             if self.modelSpaceName != nil {
                 map["ModelSpaceName"] = self.modelSpaceName!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
             }
             if self.publicIp != nil {
                 map["PublicIp"] = self.publicIp!
@@ -33004,11 +33596,29 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if let value = dict["Command"] as? String {
                 self.command = value
             }
+            if let value = dict["ContainerEnv"] as? [String: String] {
+                self.containerEnv = value
+            }
             if let value = dict["CpuCores"] as? String {
                 self.cpuCores = value
             }
             if let value = dict["CreationTime"] as? String {
                 self.creationTime = value
+            }
+            if let value = dict["CurrentCapacity"] as? Int64 {
+                self.currentCapacity = value
+            }
+            if let value = dict["CustomModelName"] as? String {
+                self.customModelName = value
+            }
+            if let value = dict["DBInstanceClass"] as? String {
+                self.DBInstanceClass = value
+            }
+            if let value = dict["DBInstanceStatus"] as? String {
+                self.DBInstanceStatus = value
+            }
+            if let value = dict["DBInstanceStatusDesc"] as? String {
+                self.DBInstanceStatusDesc = value
             }
             if let value = dict["DBNodeClass"] as? String {
                 self.DBNodeClass = value
@@ -33022,8 +33632,23 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if let value = dict["DBNodeStatus"] as? String {
                 self.DBNodeStatus = value
             }
+            if let value = dict["DedicatedHostModel"] as? Bool {
+                self.dedicatedHostModel = value
+            }
+            if let value = dict["DeployForm"] as? String {
+                self.deployForm = value
+            }
+            if let value = dict["DirectCommand"] as? String {
+                self.directCommand = value
+            }
+            if let value = dict["DisplayModelName"] as? String {
+                self.displayModelName = value
+            }
             if let value = dict["GPU"] as? String {
                 self.GPU = value
+            }
+            if let value = dict["ImageName"] as? String {
+                self.imageName = value
             }
             if let value = dict["LinkIP"] as? String {
                 self.linkIP = value
@@ -33034,11 +33659,20 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             if let value = dict["MemorySize"] as? String {
                 self.memorySize = value
             }
+            if let value = dict["ModelId"] as? Any {
+                self.modelId = value
+            }
             if let value = dict["ModelName"] as? String {
                 self.modelName = value
             }
+            if let value = dict["ModelParams"] as? [String: Any] {
+                self.modelParams = value
+            }
             if let value = dict["ModelSpaceName"] as? String {
                 self.modelSpaceName = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
             }
             if let value = dict["PublicIp"] as? String {
                 self.publicIp = value
@@ -33157,6 +33791,544 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
                     }
                 }
                 self.netInfoItems = tmp
+            }
+        }
+    }
+    public class Items : Tea.TeaModel {
+        public class ChildVolumes : Tea.TeaModel {
+            public var mountPath: String?
+
+            public var name: String?
+
+            public var sizeGB: String?
+
+            public var storageCategory: String?
+
+            public var storageType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.mountPath != nil {
+                    map["MountPath"] = self.mountPath!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.sizeGB != nil {
+                    map["SizeGB"] = self.sizeGB!
+                }
+                if self.storageCategory != nil {
+                    map["StorageCategory"] = self.storageCategory!
+                }
+                if self.storageType != nil {
+                    map["StorageType"] = self.storageType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["MountPath"] as? String {
+                    self.mountPath = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["SizeGB"] as? String {
+                    self.sizeGB = value
+                }
+                if let value = dict["StorageCategory"] as? String {
+                    self.storageCategory = value
+                }
+                if let value = dict["StorageType"] as? String {
+                    self.storageType = value
+                }
+            }
+        }
+        public class SupportedApis : Tea.TeaModel {
+            public var apiName: String?
+
+            public var generationMode: String?
+
+            public var path: String?
+
+            public var protocol_: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.apiName != nil {
+                    map["ApiName"] = self.apiName!
+                }
+                if self.generationMode != nil {
+                    map["GenerationMode"] = self.generationMode!
+                }
+                if self.path != nil {
+                    map["Path"] = self.path!
+                }
+                if self.protocol_ != nil {
+                    map["Protocol"] = self.protocol_!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApiName"] as? String {
+                    self.apiName = value
+                }
+                if let value = dict["GenerationMode"] as? String {
+                    self.generationMode = value
+                }
+                if let value = dict["Path"] as? String {
+                    self.path = value
+                }
+                if let value = dict["Protocol"] as? String {
+                    self.protocol_ = value
+                }
+            }
+        }
+        public var childVolumes: [DescribeAIDBClusterAttributeResponseBody.Items.ChildVolumes]?
+
+        public var command: String?
+
+        public var containerEnv: [String: String]?
+
+        public var cpuCores: String?
+
+        public var creationTime: String?
+
+        public var currentCapacity: Int64?
+
+        public var customModelName: String?
+
+        public var DBInstanceClass: String?
+
+        public var DBInstanceStatus: String?
+
+        public var DBInstanceStatusDesc: String?
+
+        public var DBNodeClass: String?
+
+        public var DBNodeDescription: String?
+
+        public var DBNodeId: String?
+
+        public var DBNodeStatus: String?
+
+        public var dedicatedHostModel: Bool?
+
+        public var deployForm: String?
+
+        public var directCommand: String?
+
+        public var displayModelName: String?
+
+        public var GPU: String?
+
+        public var imageName: String?
+
+        public var linkIP: String?
+
+        public var logIndex: String?
+
+        public var memorySize: String?
+
+        public var modelId: Any?
+
+        public var modelName: String?
+
+        public var modelParams: [String: Any]?
+
+        public var modelSpaceName: String?
+
+        public var modelType: String?
+
+        public var publicIp: String?
+
+        public var supportedApis: [DescribeAIDBClusterAttributeResponseBody.Items.SupportedApis]?
+
+        public var VNodeId: String?
+
+        public var VPCId: String?
+
+        public var vSwitchId: String?
+
+        public var zoneId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.childVolumes != nil {
+                var tmp : [Any] = []
+                for k in self.childVolumes! {
+                    tmp.append(k.toMap())
+                }
+                map["ChildVolumes"] = tmp
+            }
+            if self.command != nil {
+                map["Command"] = self.command!
+            }
+            if self.containerEnv != nil {
+                map["ContainerEnv"] = self.containerEnv!
+            }
+            if self.cpuCores != nil {
+                map["CpuCores"] = self.cpuCores!
+            }
+            if self.creationTime != nil {
+                map["CreationTime"] = self.creationTime!
+            }
+            if self.currentCapacity != nil {
+                map["CurrentCapacity"] = self.currentCapacity!
+            }
+            if self.customModelName != nil {
+                map["CustomModelName"] = self.customModelName!
+            }
+            if self.DBInstanceClass != nil {
+                map["DBInstanceClass"] = self.DBInstanceClass!
+            }
+            if self.DBInstanceStatus != nil {
+                map["DBInstanceStatus"] = self.DBInstanceStatus!
+            }
+            if self.DBInstanceStatusDesc != nil {
+                map["DBInstanceStatusDesc"] = self.DBInstanceStatusDesc!
+            }
+            if self.DBNodeClass != nil {
+                map["DBNodeClass"] = self.DBNodeClass!
+            }
+            if self.DBNodeDescription != nil {
+                map["DBNodeDescription"] = self.DBNodeDescription!
+            }
+            if self.DBNodeId != nil {
+                map["DBNodeId"] = self.DBNodeId!
+            }
+            if self.DBNodeStatus != nil {
+                map["DBNodeStatus"] = self.DBNodeStatus!
+            }
+            if self.dedicatedHostModel != nil {
+                map["DedicatedHostModel"] = self.dedicatedHostModel!
+            }
+            if self.deployForm != nil {
+                map["DeployForm"] = self.deployForm!
+            }
+            if self.directCommand != nil {
+                map["DirectCommand"] = self.directCommand!
+            }
+            if self.displayModelName != nil {
+                map["DisplayModelName"] = self.displayModelName!
+            }
+            if self.GPU != nil {
+                map["GPU"] = self.GPU!
+            }
+            if self.imageName != nil {
+                map["ImageName"] = self.imageName!
+            }
+            if self.linkIP != nil {
+                map["LinkIP"] = self.linkIP!
+            }
+            if self.logIndex != nil {
+                map["LogIndex"] = self.logIndex!
+            }
+            if self.memorySize != nil {
+                map["MemorySize"] = self.memorySize!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelName != nil {
+                map["ModelName"] = self.modelName!
+            }
+            if self.modelParams != nil {
+                map["ModelParams"] = self.modelParams!
+            }
+            if self.modelSpaceName != nil {
+                map["ModelSpaceName"] = self.modelSpaceName!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
+            }
+            if self.publicIp != nil {
+                map["PublicIp"] = self.publicIp!
+            }
+            if self.supportedApis != nil {
+                var tmp : [Any] = []
+                for k in self.supportedApis! {
+                    tmp.append(k.toMap())
+                }
+                map["SupportedApis"] = tmp
+            }
+            if self.VNodeId != nil {
+                map["VNodeId"] = self.VNodeId!
+            }
+            if self.VPCId != nil {
+                map["VPCId"] = self.VPCId!
+            }
+            if self.vSwitchId != nil {
+                map["VSwitchId"] = self.vSwitchId!
+            }
+            if self.zoneId != nil {
+                map["ZoneId"] = self.zoneId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ChildVolumes"] as? [Any?] {
+                var tmp : [DescribeAIDBClusterAttributeResponseBody.Items.ChildVolumes] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeAIDBClusterAttributeResponseBody.Items.ChildVolumes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.childVolumes = tmp
+            }
+            if let value = dict["Command"] as? String {
+                self.command = value
+            }
+            if let value = dict["ContainerEnv"] as? [String: String] {
+                self.containerEnv = value
+            }
+            if let value = dict["CpuCores"] as? String {
+                self.cpuCores = value
+            }
+            if let value = dict["CreationTime"] as? String {
+                self.creationTime = value
+            }
+            if let value = dict["CurrentCapacity"] as? Int64 {
+                self.currentCapacity = value
+            }
+            if let value = dict["CustomModelName"] as? String {
+                self.customModelName = value
+            }
+            if let value = dict["DBInstanceClass"] as? String {
+                self.DBInstanceClass = value
+            }
+            if let value = dict["DBInstanceStatus"] as? String {
+                self.DBInstanceStatus = value
+            }
+            if let value = dict["DBInstanceStatusDesc"] as? String {
+                self.DBInstanceStatusDesc = value
+            }
+            if let value = dict["DBNodeClass"] as? String {
+                self.DBNodeClass = value
+            }
+            if let value = dict["DBNodeDescription"] as? String {
+                self.DBNodeDescription = value
+            }
+            if let value = dict["DBNodeId"] as? String {
+                self.DBNodeId = value
+            }
+            if let value = dict["DBNodeStatus"] as? String {
+                self.DBNodeStatus = value
+            }
+            if let value = dict["DedicatedHostModel"] as? Bool {
+                self.dedicatedHostModel = value
+            }
+            if let value = dict["DeployForm"] as? String {
+                self.deployForm = value
+            }
+            if let value = dict["DirectCommand"] as? String {
+                self.directCommand = value
+            }
+            if let value = dict["DisplayModelName"] as? String {
+                self.displayModelName = value
+            }
+            if let value = dict["GPU"] as? String {
+                self.GPU = value
+            }
+            if let value = dict["ImageName"] as? String {
+                self.imageName = value
+            }
+            if let value = dict["LinkIP"] as? String {
+                self.linkIP = value
+            }
+            if let value = dict["LogIndex"] as? String {
+                self.logIndex = value
+            }
+            if let value = dict["MemorySize"] as? String {
+                self.memorySize = value
+            }
+            if let value = dict["ModelId"] as? Any {
+                self.modelId = value
+            }
+            if let value = dict["ModelName"] as? String {
+                self.modelName = value
+            }
+            if let value = dict["ModelParams"] as? [String: Any] {
+                self.modelParams = value
+            }
+            if let value = dict["ModelSpaceName"] as? String {
+                self.modelSpaceName = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
+            }
+            if let value = dict["PublicIp"] as? String {
+                self.publicIp = value
+            }
+            if let value = dict["SupportedApis"] as? [Any?] {
+                var tmp : [DescribeAIDBClusterAttributeResponseBody.Items.SupportedApis] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeAIDBClusterAttributeResponseBody.Items.SupportedApis()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.supportedApis = tmp
+            }
+            if let value = dict["VNodeId"] as? String {
+                self.VNodeId = value
+            }
+            if let value = dict["VPCId"] as? String {
+                self.VPCId = value
+            }
+            if let value = dict["VSwitchId"] as? String {
+                self.vSwitchId = value
+            }
+            if let value = dict["ZoneId"] as? String {
+                self.zoneId = value
+            }
+        }
+    }
+    public class SecurityIPGroups : Tea.TeaModel {
+        public var DBInstanceIPArrayAttribute: String?
+
+        public var DBInstanceIPArrayName: String?
+
+        public var securityIps: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.DBInstanceIPArrayAttribute != nil {
+                map["DBInstanceIPArrayAttribute"] = self.DBInstanceIPArrayAttribute!
+            }
+            if self.DBInstanceIPArrayName != nil {
+                map["DBInstanceIPArrayName"] = self.DBInstanceIPArrayName!
+            }
+            if self.securityIps != nil {
+                map["SecurityIps"] = self.securityIps!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DBInstanceIPArrayAttribute"] as? String {
+                self.DBInstanceIPArrayAttribute = value
+            }
+            if let value = dict["DBInstanceIPArrayName"] as? String {
+                self.DBInstanceIPArrayName = value
+            }
+            if let value = dict["SecurityIps"] as? String {
+                self.securityIps = value
+            }
+        }
+    }
+    public class SupportedApis : Tea.TeaModel {
+        public var apiName: String?
+
+        public var generationMode: String?
+
+        public var path: String?
+
+        public var protocol_: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.apiName != nil {
+                map["ApiName"] = self.apiName!
+            }
+            if self.generationMode != nil {
+                map["GenerationMode"] = self.generationMode!
+            }
+            if self.path != nil {
+                map["Path"] = self.path!
+            }
+            if self.protocol_ != nil {
+                map["Protocol"] = self.protocol_!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ApiName"] as? String {
+                self.apiName = value
+            }
+            if let value = dict["GenerationMode"] as? String {
+                self.generationMode = value
+            }
+            if let value = dict["Path"] as? String {
+                self.path = value
+            }
+            if let value = dict["Protocol"] as? String {
+                self.protocol_ = value
             }
         }
     }
@@ -33458,11 +34630,21 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
     public var apiKey: String?
 
+    public var baseModelName: String?
+
     public var command: String?
+
+    public var containerEnv: [String: String]?
 
     public var creationTime: String?
 
     public var currentCapacity: Int64?
+
+    public var customModelName: String?
+
+    public var customOssBucketName: String?
+
+    public var customOssBucketPath: String?
 
     public var customOssPath: String?
 
@@ -33480,9 +34662,17 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
     public var dedicatedHostModel: Bool?
 
+    public var deployForm: String?
+
+    public var directCommand: String?
+
+    public var displayModelName: String?
+
     public var ecsSecurityGroupId: String?
 
     public var endpointList: [DescribeAIDBClusterAttributeResponseBody.EndpointList]?
+
+    public var engineMetricCollectEnabled: Bool?
 
     public var expireTime: String?
 
@@ -33490,9 +34680,15 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
     public var gatewayId: String?
 
+    public var gpuMetricCollectEnabled: Bool?
+
+    public var imageName: String?
+
     public var inferenceEngine: String?
 
     public var internalIp: String?
+
+    public var items: [DescribeAIDBClusterAttributeResponseBody.Items]?
 
     public var KVCacheInstanceId: String?
 
@@ -33504,17 +34700,29 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
     public var maxTPM: String?
 
+    public var modelId: Any?
+
     public var modelName: String?
+
+    public var modelParams: [String: Any]?
 
     public var modelSpaceName: String?
 
     public var modelType: String?
 
+    public var ossPath: String?
+
     public var payType: String?
+
+    public var pfsInstanceId: String?
+
+    public var pfsPath: String?
 
     public var previousCustomOssPath: String?
 
     public var publicIp: String?
+
+    public var publicWeightId: String?
 
     public var regionId: String?
 
@@ -33522,7 +34730,13 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
 
     public var runType: String?
 
+    public var securityIPGroups: [DescribeAIDBClusterAttributeResponseBody.SecurityIPGroups]?
+
+    public var source: String?
+
     public var storageType: String?
+
+    public var supportedApis: [DescribeAIDBClusterAttributeResponseBody.SupportedApis]?
 
     public var timeSlicesInfo: DescribeAIDBClusterAttributeResponseBody.TimeSlicesInfo?
 
@@ -33562,14 +34776,29 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.apiKey != nil {
             map["ApiKey"] = self.apiKey!
         }
+        if self.baseModelName != nil {
+            map["BaseModelName"] = self.baseModelName!
+        }
         if self.command != nil {
             map["Command"] = self.command!
+        }
+        if self.containerEnv != nil {
+            map["ContainerEnv"] = self.containerEnv!
         }
         if self.creationTime != nil {
             map["CreationTime"] = self.creationTime!
         }
         if self.currentCapacity != nil {
             map["CurrentCapacity"] = self.currentCapacity!
+        }
+        if self.customModelName != nil {
+            map["CustomModelName"] = self.customModelName!
+        }
+        if self.customOssBucketName != nil {
+            map["CustomOssBucketName"] = self.customOssBucketName!
+        }
+        if self.customOssBucketPath != nil {
+            map["CustomOssBucketPath"] = self.customOssBucketPath!
         }
         if self.customOssPath != nil {
             map["CustomOssPath"] = self.customOssPath!
@@ -33599,6 +34828,15 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.dedicatedHostModel != nil {
             map["DedicatedHostModel"] = self.dedicatedHostModel!
         }
+        if self.deployForm != nil {
+            map["DeployForm"] = self.deployForm!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
+        }
+        if self.displayModelName != nil {
+            map["DisplayModelName"] = self.displayModelName!
+        }
         if self.ecsSecurityGroupId != nil {
             map["EcsSecurityGroupId"] = self.ecsSecurityGroupId!
         }
@@ -33609,6 +34847,9 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             }
             map["EndpointList"] = tmp
         }
+        if self.engineMetricCollectEnabled != nil {
+            map["EngineMetricCollectEnabled"] = self.engineMetricCollectEnabled!
+        }
         if self.expireTime != nil {
             map["ExpireTime"] = self.expireTime!
         }
@@ -33618,11 +34859,24 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.gatewayId != nil {
             map["GatewayId"] = self.gatewayId!
         }
+        if self.gpuMetricCollectEnabled != nil {
+            map["GpuMetricCollectEnabled"] = self.gpuMetricCollectEnabled!
+        }
+        if self.imageName != nil {
+            map["ImageName"] = self.imageName!
+        }
         if self.inferenceEngine != nil {
             map["InferenceEngine"] = self.inferenceEngine!
         }
         if self.internalIp != nil {
             map["InternalIp"] = self.internalIp!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["Items"] = tmp
         }
         if self.KVCacheInstanceId != nil {
             map["KVCacheInstanceId"] = self.KVCacheInstanceId!
@@ -33639,8 +34893,14 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.maxTPM != nil {
             map["MaxTPM"] = self.maxTPM!
         }
+        if self.modelId != nil {
+            map["ModelId"] = self.modelId!
+        }
         if self.modelName != nil {
             map["ModelName"] = self.modelName!
+        }
+        if self.modelParams != nil {
+            map["ModelParams"] = self.modelParams!
         }
         if self.modelSpaceName != nil {
             map["ModelSpaceName"] = self.modelSpaceName!
@@ -33648,14 +34908,26 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.modelType != nil {
             map["ModelType"] = self.modelType!
         }
+        if self.ossPath != nil {
+            map["OssPath"] = self.ossPath!
+        }
         if self.payType != nil {
             map["PayType"] = self.payType!
+        }
+        if self.pfsInstanceId != nil {
+            map["PfsInstanceId"] = self.pfsInstanceId!
+        }
+        if self.pfsPath != nil {
+            map["PfsPath"] = self.pfsPath!
         }
         if self.previousCustomOssPath != nil {
             map["PreviousCustomOssPath"] = self.previousCustomOssPath!
         }
         if self.publicIp != nil {
             map["PublicIp"] = self.publicIp!
+        }
+        if self.publicWeightId != nil {
+            map["PublicWeightId"] = self.publicWeightId!
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
@@ -33666,8 +34938,25 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if self.runType != nil {
             map["RunType"] = self.runType!
         }
+        if self.securityIPGroups != nil {
+            var tmp : [Any] = []
+            for k in self.securityIPGroups! {
+                tmp.append(k.toMap())
+            }
+            map["SecurityIPGroups"] = tmp
+        }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
         if self.storageType != nil {
             map["StorageType"] = self.storageType!
+        }
+        if self.supportedApis != nil {
+            var tmp : [Any] = []
+            for k in self.supportedApis! {
+                tmp.append(k.toMap())
+            }
+            map["SupportedApis"] = tmp
         }
         if self.timeSlicesInfo != nil {
             map["TimeSlicesInfo"] = self.timeSlicesInfo?.toMap()
@@ -33708,14 +34997,29 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["ApiKey"] as? String {
             self.apiKey = value
         }
+        if let value = dict["BaseModelName"] as? String {
+            self.baseModelName = value
+        }
         if let value = dict["Command"] as? String {
             self.command = value
+        }
+        if let value = dict["ContainerEnv"] as? [String: String] {
+            self.containerEnv = value
         }
         if let value = dict["CreationTime"] as? String {
             self.creationTime = value
         }
         if let value = dict["CurrentCapacity"] as? Int64 {
             self.currentCapacity = value
+        }
+        if let value = dict["CustomModelName"] as? String {
+            self.customModelName = value
+        }
+        if let value = dict["CustomOssBucketName"] as? String {
+            self.customOssBucketName = value
+        }
+        if let value = dict["CustomOssBucketPath"] as? String {
+            self.customOssBucketPath = value
         }
         if let value = dict["CustomOssPath"] as? String {
             self.customOssPath = value
@@ -33751,6 +35055,15 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["DedicatedHostModel"] as? Bool {
             self.dedicatedHostModel = value
         }
+        if let value = dict["DeployForm"] as? String {
+            self.deployForm = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
+        }
+        if let value = dict["DisplayModelName"] as? String {
+            self.displayModelName = value
+        }
         if let value = dict["EcsSecurityGroupId"] as? String {
             self.ecsSecurityGroupId = value
         }
@@ -33767,6 +35080,9 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
             }
             self.endpointList = tmp
         }
+        if let value = dict["EngineMetricCollectEnabled"] as? Bool {
+            self.engineMetricCollectEnabled = value
+        }
         if let value = dict["ExpireTime"] as? String {
             self.expireTime = value
         }
@@ -33776,11 +35092,30 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["GatewayId"] as? String {
             self.gatewayId = value
         }
+        if let value = dict["GpuMetricCollectEnabled"] as? Bool {
+            self.gpuMetricCollectEnabled = value
+        }
+        if let value = dict["ImageName"] as? String {
+            self.imageName = value
+        }
         if let value = dict["InferenceEngine"] as? String {
             self.inferenceEngine = value
         }
         if let value = dict["InternalIp"] as? String {
             self.internalIp = value
+        }
+        if let value = dict["Items"] as? [Any?] {
+            var tmp : [DescribeAIDBClusterAttributeResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeAIDBClusterAttributeResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
         }
         if let value = dict["KVCacheInstanceId"] as? String {
             self.KVCacheInstanceId = value
@@ -33797,8 +35132,14 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["MaxTPM"] as? String {
             self.maxTPM = value
         }
+        if let value = dict["ModelId"] as? Any {
+            self.modelId = value
+        }
         if let value = dict["ModelName"] as? String {
             self.modelName = value
+        }
+        if let value = dict["ModelParams"] as? [String: Any] {
+            self.modelParams = value
         }
         if let value = dict["ModelSpaceName"] as? String {
             self.modelSpaceName = value
@@ -33806,14 +35147,26 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["ModelType"] as? String {
             self.modelType = value
         }
+        if let value = dict["OssPath"] as? String {
+            self.ossPath = value
+        }
         if let value = dict["PayType"] as? String {
             self.payType = value
+        }
+        if let value = dict["PfsInstanceId"] as? String {
+            self.pfsInstanceId = value
+        }
+        if let value = dict["PfsPath"] as? String {
+            self.pfsPath = value
         }
         if let value = dict["PreviousCustomOssPath"] as? String {
             self.previousCustomOssPath = value
         }
         if let value = dict["PublicIp"] as? String {
             self.publicIp = value
+        }
+        if let value = dict["PublicWeightId"] as? String {
+            self.publicWeightId = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
@@ -33824,8 +35177,37 @@ public class DescribeAIDBClusterAttributeResponseBody : Tea.TeaModel {
         if let value = dict["RunType"] as? String {
             self.runType = value
         }
+        if let value = dict["SecurityIPGroups"] as? [Any?] {
+            var tmp : [DescribeAIDBClusterAttributeResponseBody.SecurityIPGroups] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeAIDBClusterAttributeResponseBody.SecurityIPGroups()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.securityIPGroups = tmp
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
+        }
         if let value = dict["StorageType"] as? String {
             self.storageType = value
+        }
+        if let value = dict["SupportedApis"] as? [Any?] {
+            var tmp : [DescribeAIDBClusterAttributeResponseBody.SupportedApis] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeAIDBClusterAttributeResponseBody.SupportedApis()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.supportedApis = tmp
         }
         if let value = dict["TimeSlicesInfo"] as? [String: Any?] {
             var model = DescribeAIDBClusterAttributeResponseBody.TimeSlicesInfo()
@@ -52598,11 +53980,19 @@ public class DescribeAvailableCrossRegionsResponse : Tea.TeaModel {
 }
 
 public class DescribeAvailableModelsRequest : Tea.TeaModel {
+    public var deployForm: String?
+
     public var kubeType: String?
+
+    public var modelName: String?
 
     public var modelType: String?
 
+    public var pricingOnly: Bool?
+
     public var regionId: String?
+
+    public var tuneArch: String?
 
     public override init() {
         super.init()
@@ -52618,28 +54008,52 @@ public class DescribeAvailableModelsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.deployForm != nil {
+            map["DeployForm"] = self.deployForm!
+        }
         if self.kubeType != nil {
             map["KubeType"] = self.kubeType!
+        }
+        if self.modelName != nil {
+            map["ModelName"] = self.modelName!
         }
         if self.modelType != nil {
             map["ModelType"] = self.modelType!
         }
+        if self.pricingOnly != nil {
+            map["PricingOnly"] = self.pricingOnly!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
+        }
+        if self.tuneArch != nil {
+            map["TuneArch"] = self.tuneArch!
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DeployForm"] as? String {
+            self.deployForm = value
+        }
         if let value = dict["KubeType"] as? String {
             self.kubeType = value
+        }
+        if let value = dict["ModelName"] as? String {
+            self.modelName = value
         }
         if let value = dict["ModelType"] as? String {
             self.modelType = value
         }
+        if let value = dict["PricingOnly"] as? Bool {
+            self.pricingOnly = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["TuneArch"] as? String {
+            self.tuneArch = value
         }
     }
 }
@@ -52684,13 +54098,23 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var baseModelName: String?
+
+        public var commandPreview: String?
+
         public var containerEnv: [String: String]?
 
         public var customImageSource: String?
 
         public var customModelName: String?
 
+        public var customOssBucketName: String?
+
+        public var customOssBucketPath: String?
+
         public var DBInstanceClass: String?
+
+        public var defaultModelInputRange: String?
 
         public var directCommand: String?
 
@@ -52710,15 +54134,33 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
 
         public var minimumMemory: Int64?
 
+        public var modelId: Int64?
+
+        public var modelInputRanges: [String]?
+
         public var modelName: String?
 
         public var modelParams: [String: String]?
 
         public var modelSeries: String?
 
+        public var modelSpec: String?
+
         public var modelType: String?
 
         public var ossPath: String?
+
+        public var pfsInstanceId: String?
+
+        public var pfsPath: String?
+
+        public var publicWeightId: String?
+
+        public var regionId: String?
+
+        public var registrationVersion: String?
+
+        public var source: String?
 
         public var supportedGpuModels: [String]?
 
@@ -52738,6 +54180,12 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.baseModelName != nil {
+                map["BaseModelName"] = self.baseModelName!
+            }
+            if self.commandPreview != nil {
+                map["CommandPreview"] = self.commandPreview!
+            }
             if self.containerEnv != nil {
                 map["ContainerEnv"] = self.containerEnv!
             }
@@ -52747,8 +54195,17 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if self.customModelName != nil {
                 map["CustomModelName"] = self.customModelName!
             }
+            if self.customOssBucketName != nil {
+                map["CustomOssBucketName"] = self.customOssBucketName!
+            }
+            if self.customOssBucketPath != nil {
+                map["CustomOssBucketPath"] = self.customOssBucketPath!
+            }
             if self.DBInstanceClass != nil {
                 map["DBInstanceClass"] = self.DBInstanceClass!
+            }
+            if self.defaultModelInputRange != nil {
+                map["DefaultModelInputRange"] = self.defaultModelInputRange!
             }
             if self.directCommand != nil {
                 map["DirectCommand"] = self.directCommand!
@@ -52781,6 +54238,12 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if self.minimumMemory != nil {
                 map["MinimumMemory"] = self.minimumMemory!
             }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelInputRanges != nil {
+                map["ModelInputRanges"] = self.modelInputRanges!
+            }
             if self.modelName != nil {
                 map["ModelName"] = self.modelName!
             }
@@ -52790,11 +54253,32 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if self.modelSeries != nil {
                 map["ModelSeries"] = self.modelSeries!
             }
+            if self.modelSpec != nil {
+                map["ModelSpec"] = self.modelSpec!
+            }
             if self.modelType != nil {
                 map["ModelType"] = self.modelType!
             }
             if self.ossPath != nil {
                 map["OssPath"] = self.ossPath!
+            }
+            if self.pfsInstanceId != nil {
+                map["PfsInstanceId"] = self.pfsInstanceId!
+            }
+            if self.pfsPath != nil {
+                map["PfsPath"] = self.pfsPath!
+            }
+            if self.publicWeightId != nil {
+                map["PublicWeightId"] = self.publicWeightId!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.registrationVersion != nil {
+                map["RegistrationVersion"] = self.registrationVersion!
+            }
+            if self.source != nil {
+                map["Source"] = self.source!
             }
             if self.supportedGpuModels != nil {
                 map["SupportedGpuModels"] = self.supportedGpuModels!
@@ -52807,6 +54291,12 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["BaseModelName"] as? String {
+                self.baseModelName = value
+            }
+            if let value = dict["CommandPreview"] as? String {
+                self.commandPreview = value
+            }
             if let value = dict["ContainerEnv"] as? [String: String] {
                 self.containerEnv = value
             }
@@ -52816,8 +54306,17 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if let value = dict["CustomModelName"] as? String {
                 self.customModelName = value
             }
+            if let value = dict["CustomOssBucketName"] as? String {
+                self.customOssBucketName = value
+            }
+            if let value = dict["CustomOssBucketPath"] as? String {
+                self.customOssBucketPath = value
+            }
             if let value = dict["DBInstanceClass"] as? String {
                 self.DBInstanceClass = value
+            }
+            if let value = dict["DefaultModelInputRange"] as? String {
+                self.defaultModelInputRange = value
             }
             if let value = dict["DirectCommand"] as? String {
                 self.directCommand = value
@@ -52856,6 +54355,12 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if let value = dict["MinimumMemory"] as? Int64 {
                 self.minimumMemory = value
             }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["ModelInputRanges"] as? [String] {
+                self.modelInputRanges = value
+            }
             if let value = dict["ModelName"] as? String {
                 self.modelName = value
             }
@@ -52865,11 +54370,32 @@ public class DescribeAvailableModelsResponseBody : Tea.TeaModel {
             if let value = dict["ModelSeries"] as? String {
                 self.modelSeries = value
             }
+            if let value = dict["ModelSpec"] as? String {
+                self.modelSpec = value
+            }
             if let value = dict["ModelType"] as? String {
                 self.modelType = value
             }
             if let value = dict["OssPath"] as? String {
                 self.ossPath = value
+            }
+            if let value = dict["PfsInstanceId"] as? String {
+                self.pfsInstanceId = value
+            }
+            if let value = dict["PfsPath"] as? String {
+                self.pfsPath = value
+            }
+            if let value = dict["PublicWeightId"] as? String {
+                self.publicWeightId = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["RegistrationVersion"] as? String {
+                self.registrationVersion = value
+            }
+            if let value = dict["Source"] as? String {
+                self.source = value
             }
             if let value = dict["SupportedGpuModels"] as? [String] {
                 self.supportedGpuModels = value
@@ -91530,6 +93056,294 @@ public class DescribeModelApisResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeModelClassListRequest : Tea.TeaModel {
+    public var classCode: String?
+
+    public var modelName: String?
+
+    public var modelType: String?
+
+    public var regionId: String?
+
+    public var relatedDBType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.classCode != nil {
+            map["ClassCode"] = self.classCode!
+        }
+        if self.modelName != nil {
+            map["ModelName"] = self.modelName!
+        }
+        if self.modelType != nil {
+            map["ModelType"] = self.modelType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.relatedDBType != nil {
+            map["RelatedDBType"] = self.relatedDBType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClassCode"] as? String {
+            self.classCode = value
+        }
+        if let value = dict["ModelName"] as? String {
+            self.modelName = value
+        }
+        if let value = dict["ModelType"] as? String {
+            self.modelType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RelatedDBType"] as? String {
+            self.relatedDBType = value
+        }
+    }
+}
+
+public class DescribeModelClassListResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public var classCode: String?
+
+        public var cpu: Int32?
+
+        public var defaultCapacity: Int64?
+
+        public var defaultEngine: String?
+
+        public var engineConfigs: [String: ItemsEngineConfigsValue]?
+
+        public var hourlyConvertedPrice: String?
+
+        public var memoryClass: Int32?
+
+        public var monthlyDiscountPrice: String?
+
+        public var monthlyOriginalPrice: String?
+
+        public var supportedEngines: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.classCode != nil {
+                map["ClassCode"] = self.classCode!
+            }
+            if self.cpu != nil {
+                map["Cpu"] = self.cpu!
+            }
+            if self.defaultCapacity != nil {
+                map["DefaultCapacity"] = self.defaultCapacity!
+            }
+            if self.defaultEngine != nil {
+                map["DefaultEngine"] = self.defaultEngine!
+            }
+            if self.engineConfigs != nil {
+                var tmp : [String: Any] = [:]
+                for (k, v) in self.engineConfigs! {
+                    tmp[k] = v.toMap()
+                }
+                map["EngineConfigs"] = tmp
+            }
+            if self.hourlyConvertedPrice != nil {
+                map["HourlyConvertedPrice"] = self.hourlyConvertedPrice!
+            }
+            if self.memoryClass != nil {
+                map["MemoryClass"] = self.memoryClass!
+            }
+            if self.monthlyDiscountPrice != nil {
+                map["MonthlyDiscountPrice"] = self.monthlyDiscountPrice!
+            }
+            if self.monthlyOriginalPrice != nil {
+                map["MonthlyOriginalPrice"] = self.monthlyOriginalPrice!
+            }
+            if self.supportedEngines != nil {
+                map["SupportedEngines"] = self.supportedEngines!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ClassCode"] as? String {
+                self.classCode = value
+            }
+            if let value = dict["Cpu"] as? Int32 {
+                self.cpu = value
+            }
+            if let value = dict["DefaultCapacity"] as? Int64 {
+                self.defaultCapacity = value
+            }
+            if let value = dict["DefaultEngine"] as? String {
+                self.defaultEngine = value
+            }
+            if let value = dict["EngineConfigs"] as? [String: Any?] {
+                var tmp : [String: ItemsEngineConfigsValue] = [:]
+                for (k, v) in value {
+                    if v != nil {
+                        var model = ItemsEngineConfigsValue()
+                        model.fromMap(v as? [String: Any?])
+                        tmp[k] = model
+                    }
+                }
+                self.engineConfigs = tmp
+            }
+            if let value = dict["HourlyConvertedPrice"] as? String {
+                self.hourlyConvertedPrice = value
+            }
+            if let value = dict["MemoryClass"] as? Int32 {
+                self.memoryClass = value
+            }
+            if let value = dict["MonthlyDiscountPrice"] as? String {
+                self.monthlyDiscountPrice = value
+            }
+            if let value = dict["MonthlyOriginalPrice"] as? String {
+                self.monthlyOriginalPrice = value
+            }
+            if let value = dict["SupportedEngines"] as? [String] {
+                self.supportedEngines = value
+            }
+        }
+    }
+    public var items: [DescribeModelClassListResponseBody.Items]?
+
+    public var regionId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["Items"] = tmp
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Items"] as? [Any?] {
+            var tmp : [DescribeModelClassListResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeModelClassListResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribeModelClassListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeModelClassListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeModelClassListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeModelServicesRequest : Tea.TeaModel {
     public var gwClusterId: String?
 
@@ -118623,17 +120437,39 @@ public class ModifyAIDBClusterDescriptionResponse : Tea.TeaModel {
 }
 
 public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
+    public var customOssBucketName: String?
+
+    public var customOssBucketPath: String?
+
     public var DBClusterId: String?
+
+    public var directCommand: String?
 
     public var displayModelName: String?
 
     public var dryRun: Bool?
 
+    public var environmentVariables: [String: String]?
+
+    public var expectedRegistrationVersion: String?
+
     public var modelName: String?
 
     public var regionId: String?
 
+    public var registryPassword: String?
+
+    public var registryUsername: String?
+
+    public var removeEnvironmentVariables: [String]?
+
+    public var resetInstanceOverride: Bool?
+
     public var restartMode: String?
+
+    public var scope: String?
+
+    public var userImage: String?
 
     public var workerBatchSize: Int64?
 
@@ -118651,8 +120487,17 @@ public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.customOssBucketName != nil {
+            map["CustomOssBucketName"] = self.customOssBucketName!
+        }
+        if self.customOssBucketPath != nil {
+            map["CustomOssBucketPath"] = self.customOssBucketPath!
+        }
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
         }
         if self.displayModelName != nil {
             map["DisplayModelName"] = self.displayModelName!
@@ -118660,14 +120505,38 @@ public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.environmentVariables != nil {
+            map["EnvironmentVariables"] = self.environmentVariables!
+        }
+        if self.expectedRegistrationVersion != nil {
+            map["ExpectedRegistrationVersion"] = self.expectedRegistrationVersion!
+        }
         if self.modelName != nil {
             map["ModelName"] = self.modelName!
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.registryPassword != nil {
+            map["RegistryPassword"] = self.registryPassword!
+        }
+        if self.registryUsername != nil {
+            map["RegistryUsername"] = self.registryUsername!
+        }
+        if self.removeEnvironmentVariables != nil {
+            map["RemoveEnvironmentVariables"] = self.removeEnvironmentVariables!
+        }
+        if self.resetInstanceOverride != nil {
+            map["ResetInstanceOverride"] = self.resetInstanceOverride!
+        }
         if self.restartMode != nil {
             map["RestartMode"] = self.restartMode!
+        }
+        if self.scope != nil {
+            map["Scope"] = self.scope!
+        }
+        if self.userImage != nil {
+            map["UserImage"] = self.userImage!
         }
         if self.workerBatchSize != nil {
             map["WorkerBatchSize"] = self.workerBatchSize!
@@ -118677,8 +120546,17 @@ public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CustomOssBucketName"] as? String {
+            self.customOssBucketName = value
+        }
+        if let value = dict["CustomOssBucketPath"] as? String {
+            self.customOssBucketPath = value
+        }
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
         }
         if let value = dict["DisplayModelName"] as? String {
             self.displayModelName = value
@@ -118686,14 +120564,205 @@ public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
+        if let value = dict["EnvironmentVariables"] as? [String: String] {
+            self.environmentVariables = value
+        }
+        if let value = dict["ExpectedRegistrationVersion"] as? String {
+            self.expectedRegistrationVersion = value
+        }
         if let value = dict["ModelName"] as? String {
             self.modelName = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
+        if let value = dict["RegistryPassword"] as? String {
+            self.registryPassword = value
+        }
+        if let value = dict["RegistryUsername"] as? String {
+            self.registryUsername = value
+        }
+        if let value = dict["RemoveEnvironmentVariables"] as? [String] {
+            self.removeEnvironmentVariables = value
+        }
+        if let value = dict["ResetInstanceOverride"] as? Bool {
+            self.resetInstanceOverride = value
+        }
         if let value = dict["RestartMode"] as? String {
             self.restartMode = value
+        }
+        if let value = dict["Scope"] as? String {
+            self.scope = value
+        }
+        if let value = dict["UserImage"] as? String {
+            self.userImage = value
+        }
+        if let value = dict["WorkerBatchSize"] as? Int64 {
+            self.workerBatchSize = value
+        }
+    }
+}
+
+public class ModifyAIDBClusterModelShrinkRequest : Tea.TeaModel {
+    public var customOssBucketName: String?
+
+    public var customOssBucketPath: String?
+
+    public var DBClusterId: String?
+
+    public var directCommand: String?
+
+    public var displayModelName: String?
+
+    public var dryRun: Bool?
+
+    public var environmentVariablesShrink: String?
+
+    public var expectedRegistrationVersion: String?
+
+    public var modelName: String?
+
+    public var regionId: String?
+
+    public var registryPassword: String?
+
+    public var registryUsername: String?
+
+    public var removeEnvironmentVariablesShrink: String?
+
+    public var resetInstanceOverride: Bool?
+
+    public var restartMode: String?
+
+    public var scope: String?
+
+    public var userImage: String?
+
+    public var workerBatchSize: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.customOssBucketName != nil {
+            map["CustomOssBucketName"] = self.customOssBucketName!
+        }
+        if self.customOssBucketPath != nil {
+            map["CustomOssBucketPath"] = self.customOssBucketPath!
+        }
+        if self.DBClusterId != nil {
+            map["DBClusterId"] = self.DBClusterId!
+        }
+        if self.directCommand != nil {
+            map["DirectCommand"] = self.directCommand!
+        }
+        if self.displayModelName != nil {
+            map["DisplayModelName"] = self.displayModelName!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
+        if self.environmentVariablesShrink != nil {
+            map["EnvironmentVariables"] = self.environmentVariablesShrink!
+        }
+        if self.expectedRegistrationVersion != nil {
+            map["ExpectedRegistrationVersion"] = self.expectedRegistrationVersion!
+        }
+        if self.modelName != nil {
+            map["ModelName"] = self.modelName!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.registryPassword != nil {
+            map["RegistryPassword"] = self.registryPassword!
+        }
+        if self.registryUsername != nil {
+            map["RegistryUsername"] = self.registryUsername!
+        }
+        if self.removeEnvironmentVariablesShrink != nil {
+            map["RemoveEnvironmentVariables"] = self.removeEnvironmentVariablesShrink!
+        }
+        if self.resetInstanceOverride != nil {
+            map["ResetInstanceOverride"] = self.resetInstanceOverride!
+        }
+        if self.restartMode != nil {
+            map["RestartMode"] = self.restartMode!
+        }
+        if self.scope != nil {
+            map["Scope"] = self.scope!
+        }
+        if self.userImage != nil {
+            map["UserImage"] = self.userImage!
+        }
+        if self.workerBatchSize != nil {
+            map["WorkerBatchSize"] = self.workerBatchSize!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CustomOssBucketName"] as? String {
+            self.customOssBucketName = value
+        }
+        if let value = dict["CustomOssBucketPath"] as? String {
+            self.customOssBucketPath = value
+        }
+        if let value = dict["DBClusterId"] as? String {
+            self.DBClusterId = value
+        }
+        if let value = dict["DirectCommand"] as? String {
+            self.directCommand = value
+        }
+        if let value = dict["DisplayModelName"] as? String {
+            self.displayModelName = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
+        if let value = dict["EnvironmentVariables"] as? String {
+            self.environmentVariablesShrink = value
+        }
+        if let value = dict["ExpectedRegistrationVersion"] as? String {
+            self.expectedRegistrationVersion = value
+        }
+        if let value = dict["ModelName"] as? String {
+            self.modelName = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RegistryPassword"] as? String {
+            self.registryPassword = value
+        }
+        if let value = dict["RegistryUsername"] as? String {
+            self.registryUsername = value
+        }
+        if let value = dict["RemoveEnvironmentVariables"] as? String {
+            self.removeEnvironmentVariablesShrink = value
+        }
+        if let value = dict["ResetInstanceOverride"] as? Bool {
+            self.resetInstanceOverride = value
+        }
+        if let value = dict["RestartMode"] as? String {
+            self.restartMode = value
+        }
+        if let value = dict["Scope"] as? String {
+            self.scope = value
+        }
+        if let value = dict["UserImage"] as? String {
+            self.userImage = value
         }
         if let value = dict["WorkerBatchSize"] as? Int64 {
             self.workerBatchSize = value
@@ -118702,11 +120771,115 @@ public class ModifyAIDBClusterModelRequest : Tea.TeaModel {
 }
 
 public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
+    public class HeadDiffs : Tea.TeaModel {
+        public var field: String?
+
+        public var newValue: String?
+
+        public var oldValue: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.field != nil {
+                map["Field"] = self.field!
+            }
+            if self.newValue != nil {
+                map["NewValue"] = self.newValue!
+            }
+            if self.oldValue != nil {
+                map["OldValue"] = self.oldValue!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Field"] as? String {
+                self.field = value
+            }
+            if let value = dict["NewValue"] as? String {
+                self.newValue = value
+            }
+            if let value = dict["OldValue"] as? String {
+                self.oldValue = value
+            }
+        }
+    }
+    public class WorkerDiffs : Tea.TeaModel {
+        public var field: String?
+
+        public var newValue: String?
+
+        public var oldValue: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.field != nil {
+                map["Field"] = self.field!
+            }
+            if self.newValue != nil {
+                map["NewValue"] = self.newValue!
+            }
+            if self.oldValue != nil {
+                map["OldValue"] = self.oldValue!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Field"] as? String {
+                self.field = value
+            }
+            if let value = dict["NewValue"] as? String {
+                self.newValue = value
+            }
+            if let value = dict["OldValue"] as? String {
+                self.oldValue = value
+            }
+        }
+    }
     public var dryRun: Bool?
+
+    public var environmentVariableRemovals: [String]?
+
+    public var environmentVariableUpserts: [String: String]?
+
+    public var headDiffs: [ModifyAIDBClusterModelResponseBody.HeadDiffs]?
 
     public var modelType: String?
 
+    public var preserveHeadPod: Bool?
+
+    public var previewSummary: [String]?
+
     public var requestId: String?
+
+    public var servedModelNameChanged: Bool?
 
     public var targetModelName: String?
 
@@ -118718,7 +120891,11 @@ public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
 
     public var totalMsds: Int64?
 
+    public var updateStrategy: String?
+
     public var warnings: [String]?
+
+    public var workerDiffs: [ModifyAIDBClusterModelResponseBody.WorkerDiffs]?
 
     public override init() {
         super.init()
@@ -118737,11 +120914,33 @@ public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.environmentVariableRemovals != nil {
+            map["EnvironmentVariableRemovals"] = self.environmentVariableRemovals!
+        }
+        if self.environmentVariableUpserts != nil {
+            map["EnvironmentVariableUpserts"] = self.environmentVariableUpserts!
+        }
+        if self.headDiffs != nil {
+            var tmp : [Any] = []
+            for k in self.headDiffs! {
+                tmp.append(k.toMap())
+            }
+            map["HeadDiffs"] = tmp
+        }
         if self.modelType != nil {
             map["ModelType"] = self.modelType!
         }
+        if self.preserveHeadPod != nil {
+            map["PreserveHeadPod"] = self.preserveHeadPod!
+        }
+        if self.previewSummary != nil {
+            map["PreviewSummary"] = self.previewSummary!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.servedModelNameChanged != nil {
+            map["ServedModelNameChanged"] = self.servedModelNameChanged!
         }
         if self.targetModelName != nil {
             map["TargetModelName"] = self.targetModelName!
@@ -118758,8 +120957,18 @@ public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
         if self.totalMsds != nil {
             map["TotalMsds"] = self.totalMsds!
         }
+        if self.updateStrategy != nil {
+            map["UpdateStrategy"] = self.updateStrategy!
+        }
         if self.warnings != nil {
             map["Warnings"] = self.warnings!
+        }
+        if self.workerDiffs != nil {
+            var tmp : [Any] = []
+            for k in self.workerDiffs! {
+                tmp.append(k.toMap())
+            }
+            map["WorkerDiffs"] = tmp
         }
         return map
     }
@@ -118769,11 +120978,39 @@ public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
+        if let value = dict["EnvironmentVariableRemovals"] as? [String] {
+            self.environmentVariableRemovals = value
+        }
+        if let value = dict["EnvironmentVariableUpserts"] as? [String: String] {
+            self.environmentVariableUpserts = value
+        }
+        if let value = dict["HeadDiffs"] as? [Any?] {
+            var tmp : [ModifyAIDBClusterModelResponseBody.HeadDiffs] = []
+            for v in value {
+                if v != nil {
+                    var model = ModifyAIDBClusterModelResponseBody.HeadDiffs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.headDiffs = tmp
+        }
         if let value = dict["ModelType"] as? String {
             self.modelType = value
         }
+        if let value = dict["PreserveHeadPod"] as? Bool {
+            self.preserveHeadPod = value
+        }
+        if let value = dict["PreviewSummary"] as? [String] {
+            self.previewSummary = value
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["ServedModelNameChanged"] as? Bool {
+            self.servedModelNameChanged = value
         }
         if let value = dict["TargetModelName"] as? String {
             self.targetModelName = value
@@ -118790,8 +121027,24 @@ public class ModifyAIDBClusterModelResponseBody : Tea.TeaModel {
         if let value = dict["TotalMsds"] as? Int64 {
             self.totalMsds = value
         }
+        if let value = dict["UpdateStrategy"] as? String {
+            self.updateStrategy = value
+        }
         if let value = dict["Warnings"] as? [String] {
             self.warnings = value
+        }
+        if let value = dict["WorkerDiffs"] as? [Any?] {
+            var tmp : [ModifyAIDBClusterModelResponseBody.WorkerDiffs] = []
+            for v in value {
+                if v != nil {
+                    var model = ModifyAIDBClusterModelResponseBody.WorkerDiffs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.workerDiffs = tmp
         }
     }
 }
@@ -136798,6 +139051,8 @@ public class RefreshProxyLevelResponse : Tea.TeaModel {
 }
 
 public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
+    public var baseModel: String?
+
     public var containerEnv: [String: String]?
 
     public var customOssBucketName: String?
@@ -136818,11 +139073,19 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
 
     public var modelParams: [String: String]?
 
+    public var pfsInstanceId: String?
+
+    public var pfsPath: String?
+
+    public var publicWeightId: String?
+
     public var regionId: String?
 
     public var registryPassword: String?
 
     public var registryUsername: String?
+
+    public var source: String?
 
     public override init() {
         super.init()
@@ -136838,6 +139101,9 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.baseModel != nil {
+            map["BaseModel"] = self.baseModel!
+        }
         if self.containerEnv != nil {
             map["ContainerEnv"] = self.containerEnv!
         }
@@ -136868,6 +139134,15 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
         if self.modelParams != nil {
             map["ModelParams"] = self.modelParams!
         }
+        if self.pfsInstanceId != nil {
+            map["PfsInstanceId"] = self.pfsInstanceId!
+        }
+        if self.pfsPath != nil {
+            map["PfsPath"] = self.pfsPath!
+        }
+        if self.publicWeightId != nil {
+            map["PublicWeightId"] = self.publicWeightId!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -136877,11 +139152,17 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
         if self.registryUsername != nil {
             map["RegistryUsername"] = self.registryUsername!
         }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["BaseModel"] as? String {
+            self.baseModel = value
+        }
         if let value = dict["ContainerEnv"] as? [String: String] {
             self.containerEnv = value
         }
@@ -136912,6 +139193,15 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
         if let value = dict["ModelParams"] as? [String: String] {
             self.modelParams = value
         }
+        if let value = dict["PfsInstanceId"] as? String {
+            self.pfsInstanceId = value
+        }
+        if let value = dict["PfsPath"] as? String {
+            self.pfsPath = value
+        }
+        if let value = dict["PublicWeightId"] as? String {
+            self.publicWeightId = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -136921,10 +139211,15 @@ public class RegisterAIDBClusterCustomModelRequest : Tea.TeaModel {
         if let value = dict["RegistryUsername"] as? String {
             self.registryUsername = value
         }
+        if let value = dict["Source"] as? String {
+            self.source = value
+        }
     }
 }
 
 public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
+    public var baseModel: String?
+
     public var containerEnvShrink: String?
 
     public var customOssBucketName: String?
@@ -136945,11 +139240,19 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
 
     public var modelParamsShrink: String?
 
+    public var pfsInstanceId: String?
+
+    public var pfsPath: String?
+
+    public var publicWeightId: String?
+
     public var regionId: String?
 
     public var registryPassword: String?
 
     public var registryUsername: String?
+
+    public var source: String?
 
     public override init() {
         super.init()
@@ -136965,6 +139268,9 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.baseModel != nil {
+            map["BaseModel"] = self.baseModel!
+        }
         if self.containerEnvShrink != nil {
             map["ContainerEnv"] = self.containerEnvShrink!
         }
@@ -136995,6 +139301,15 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
         if self.modelParamsShrink != nil {
             map["ModelParams"] = self.modelParamsShrink!
         }
+        if self.pfsInstanceId != nil {
+            map["PfsInstanceId"] = self.pfsInstanceId!
+        }
+        if self.pfsPath != nil {
+            map["PfsPath"] = self.pfsPath!
+        }
+        if self.publicWeightId != nil {
+            map["PublicWeightId"] = self.publicWeightId!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -137004,11 +139319,17 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
         if self.registryUsername != nil {
             map["RegistryUsername"] = self.registryUsername!
         }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["BaseModel"] as? String {
+            self.baseModel = value
+        }
         if let value = dict["ContainerEnv"] as? String {
             self.containerEnvShrink = value
         }
@@ -137039,6 +139360,15 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
         if let value = dict["ModelParams"] as? String {
             self.modelParamsShrink = value
         }
+        if let value = dict["PfsInstanceId"] as? String {
+            self.pfsInstanceId = value
+        }
+        if let value = dict["PfsPath"] as? String {
+            self.pfsPath = value
+        }
+        if let value = dict["PublicWeightId"] as? String {
+            self.publicWeightId = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -137047,6 +139377,9 @@ public class RegisterAIDBClusterCustomModelShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["RegistryUsername"] as? String {
             self.registryUsername = value
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
         }
     }
 }
@@ -137066,7 +139399,15 @@ public class RegisterAIDBClusterCustomModelResponseBody : Tea.TeaModel {
 
     public var ossPath: String?
 
+    public var pfsInstanceId: String?
+
+    public var pfsPath: String?
+
+    public var publicWeightId: String?
+
     public var requestId: String?
+
+    public var source: String?
 
     public override init() {
         super.init()
@@ -137103,8 +139444,20 @@ public class RegisterAIDBClusterCustomModelResponseBody : Tea.TeaModel {
         if self.ossPath != nil {
             map["OssPath"] = self.ossPath!
         }
+        if self.pfsInstanceId != nil {
+            map["PfsInstanceId"] = self.pfsInstanceId!
+        }
+        if self.pfsPath != nil {
+            map["PfsPath"] = self.pfsPath!
+        }
+        if self.publicWeightId != nil {
+            map["PublicWeightId"] = self.publicWeightId!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.source != nil {
+            map["Source"] = self.source!
         }
         return map
     }
@@ -137132,8 +139485,20 @@ public class RegisterAIDBClusterCustomModelResponseBody : Tea.TeaModel {
         if let value = dict["OssPath"] as? String {
             self.ossPath = value
         }
+        if let value = dict["PfsInstanceId"] as? String {
+            self.pfsInstanceId = value
+        }
+        if let value = dict["PfsPath"] as? String {
+            self.pfsPath = value
+        }
+        if let value = dict["PublicWeightId"] as? String {
+            self.publicWeightId = value
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
         }
     }
 }
@@ -139403,15 +141768,73 @@ public class ResizeAIDBClusterModelRequest : Tea.TeaModel {
 }
 
 public class ResizeAIDBClusterModelResponseBody : Tea.TeaModel {
+    public class PricingPreview : Tea.TeaModel {
+        public var currency: String?
+
+        public var currentPrice: String?
+
+        public var plannedPrice: String?
+
+        public var pricingCycle: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.currency != nil {
+                map["Currency"] = self.currency!
+            }
+            if self.currentPrice != nil {
+                map["CurrentPrice"] = self.currentPrice!
+            }
+            if self.plannedPrice != nil {
+                map["PlannedPrice"] = self.plannedPrice!
+            }
+            if self.pricingCycle != nil {
+                map["PricingCycle"] = self.pricingCycle!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Currency"] as? String {
+                self.currency = value
+            }
+            if let value = dict["CurrentPrice"] as? String {
+                self.currentPrice = value
+            }
+            if let value = dict["PlannedPrice"] as? String {
+                self.plannedPrice = value
+            }
+            if let value = dict["PricingCycle"] as? String {
+                self.pricingCycle = value
+            }
+        }
+    }
     public var currentCapacity: Int64?
 
     public var DBClusterId: String?
 
     public var dryRun: Bool?
 
+    public var plannedCapacity: Int64?
+
     public var poolHitCapacity: Int64?
 
     public var poolHitRatio: Double?
+
+    public var pricingPreview: ResizeAIDBClusterModelResponseBody.PricingPreview?
 
     public var requestId: String?
 
@@ -139429,6 +141852,7 @@ public class ResizeAIDBClusterModelResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.pricingPreview?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -139442,11 +141866,17 @@ public class ResizeAIDBClusterModelResponseBody : Tea.TeaModel {
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
+        if self.plannedCapacity != nil {
+            map["PlannedCapacity"] = self.plannedCapacity!
+        }
         if self.poolHitCapacity != nil {
             map["PoolHitCapacity"] = self.poolHitCapacity!
         }
         if self.poolHitRatio != nil {
             map["PoolHitRatio"] = self.poolHitRatio!
+        }
+        if self.pricingPreview != nil {
+            map["PricingPreview"] = self.pricingPreview?.toMap()
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
@@ -139471,11 +141901,19 @@ public class ResizeAIDBClusterModelResponseBody : Tea.TeaModel {
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
+        if let value = dict["PlannedCapacity"] as? Int64 {
+            self.plannedCapacity = value
+        }
         if let value = dict["PoolHitCapacity"] as? Int64 {
             self.poolHitCapacity = value
         }
         if let value = dict["PoolHitRatio"] as? Double {
             self.poolHitRatio = value
+        }
+        if let value = dict["PricingPreview"] as? [String: Any?] {
+            var model = ResizeAIDBClusterModelResponseBody.PricingPreview()
+            model.fromMap(value)
+            self.pricingPreview = model
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value

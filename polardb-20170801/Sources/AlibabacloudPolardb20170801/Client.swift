@@ -1512,8 +1512,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createAIDBClusterWithOptions(_ request: CreateAIDBClusterRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAIDBClusterResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createAIDBClusterWithOptions(_ tmpReq: CreateAIDBClusterRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAIDBClusterResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateAIDBClusterShrinkRequest = CreateAIDBClusterShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.containerEnv)) {
+            request.containerEnvShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.containerEnv, "ContainerEnv", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.ackAdmin)) {
             query["AckAdmin"] = request.ackAdmin ?? "";
@@ -1530,6 +1535,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.containerEnvShrink)) {
+            query["ContainerEnv"] = request.containerEnvShrink ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.createPublicEndpoint)) {
             query["CreatePublicEndpoint"] = request.createPublicEndpoint ?? "";
         }
@@ -1541,6 +1549,15 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.DBNodeClass)) {
             query["DBNodeClass"] = request.DBNodeClass ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.deployForm)) {
+            query["DeployForm"] = request.deployForm ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.directCommand)) {
+            query["DirectCommand"] = request.directCommand ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.displayModelName)) {
+            query["DisplayModelName"] = request.displayModelName ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.extension_)) {
             query["Extension"] = request.extension_ ?? "";
@@ -2395,6 +2412,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.securityIPType)) {
             query["SecurityIPType"] = request.securityIPType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.shouldUseModelSpace)) {
+            query["ShouldUseModelSpace"] = request.shouldUseModelSpace!;
         }
         if (!TeaUtils.Client.isUnset(request.skillTemplateId)) {
             query["SkillTemplateId"] = request.skillTemplateId ?? "";
@@ -8112,11 +8132,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.DBClusterId)) {
             query["DBClusterId"] = request.DBClusterId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.modelSpaceName)) {
+            query["ModelSpaceName"] = request.modelSpaceName ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.ownerAccount)) {
             query["OwnerAccount"] = request.ownerAccount ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.ownerId)) {
             query["OwnerId"] = request.ownerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNumber)) {
+            query["PageNumber"] = request.pageNumber!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
         }
         if (!TeaUtils.Client.isUnset(request.resourceOwnerAccount)) {
             query["ResourceOwnerAccount"] = request.resourceOwnerAccount ?? "";
@@ -10443,14 +10472,26 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeAvailableModelsWithOptions(_ request: DescribeAvailableModelsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeAvailableModelsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.deployForm)) {
+            query["DeployForm"] = request.deployForm ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.kubeType)) {
             query["KubeType"] = request.kubeType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.modelName)) {
+            query["ModelName"] = request.modelName ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.modelType)) {
             query["ModelType"] = request.modelType ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.pricingOnly)) {
+            query["PricingOnly"] = request.pricingOnly!;
+        }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tuneArch)) {
+            query["TuneArch"] = request.tuneArch ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -15579,6 +15620,49 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeModelClassListWithOptions(_ request: DescribeModelClassListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeModelClassListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.classCode)) {
+            query["ClassCode"] = request.classCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.modelName)) {
+            query["ModelName"] = request.modelName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.modelType)) {
+            query["ModelType"] = request.modelType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.relatedDBType)) {
+            query["RelatedDBType"] = request.relatedDBType ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeModelClassList",
+            "version": "2017-08-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeModelClassListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeModelClassList(_ request: DescribeModelClassListRequest) async throws -> DescribeModelClassListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeModelClassListWithOptions(request as! DescribeModelClassListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func describeModelServicesWithOptions(_ request: DescribeModelServicesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeModelServicesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -20093,11 +20177,28 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func modifyAIDBClusterModelWithOptions(_ request: ModifyAIDBClusterModelRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyAIDBClusterModelResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func modifyAIDBClusterModelWithOptions(_ tmpReq: ModifyAIDBClusterModelRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyAIDBClusterModelResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ModifyAIDBClusterModelShrinkRequest = ModifyAIDBClusterModelShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.environmentVariables)) {
+            request.environmentVariablesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.environmentVariables, "EnvironmentVariables", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.removeEnvironmentVariables)) {
+            request.removeEnvironmentVariablesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.removeEnvironmentVariables, "RemoveEnvironmentVariables", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.customOssBucketName)) {
+            query["CustomOssBucketName"] = request.customOssBucketName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customOssBucketPath)) {
+            query["CustomOssBucketPath"] = request.customOssBucketPath ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.DBClusterId)) {
             query["DBClusterId"] = request.DBClusterId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.directCommand)) {
+            query["DirectCommand"] = request.directCommand ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.displayModelName)) {
             query["DisplayModelName"] = request.displayModelName ?? "";
@@ -20105,14 +20206,38 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.dryRun)) {
             query["DryRun"] = request.dryRun!;
         }
+        if (!TeaUtils.Client.isUnset(request.environmentVariablesShrink)) {
+            query["EnvironmentVariables"] = request.environmentVariablesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedRegistrationVersion)) {
+            query["ExpectedRegistrationVersion"] = request.expectedRegistrationVersion ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.modelName)) {
             query["ModelName"] = request.modelName ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.registryPassword)) {
+            query["RegistryPassword"] = request.registryPassword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.registryUsername)) {
+            query["RegistryUsername"] = request.registryUsername ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.removeEnvironmentVariablesShrink)) {
+            query["RemoveEnvironmentVariables"] = request.removeEnvironmentVariablesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resetInstanceOverride)) {
+            query["ResetInstanceOverride"] = request.resetInstanceOverride!;
+        }
         if (!TeaUtils.Client.isUnset(request.restartMode)) {
             query["RestartMode"] = request.restartMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scope)) {
+            query["Scope"] = request.scope ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userImage)) {
+            query["UserImage"] = request.userImage ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.workerBatchSize)) {
             query["WorkerBatchSize"] = request.workerBatchSize!;
@@ -25098,6 +25223,9 @@ open class Client : AlibabacloudOpenApi.Client {
             request.modelParamsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.modelParams, "ModelParams", "json")
         }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.baseModel)) {
+            query["BaseModel"] = request.baseModel ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.containerEnvShrink)) {
             query["ContainerEnv"] = request.containerEnvShrink ?? "";
         }
@@ -25128,6 +25256,15 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.modelParamsShrink)) {
             query["ModelParams"] = request.modelParamsShrink ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.pfsInstanceId)) {
+            query["PfsInstanceId"] = request.pfsInstanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.pfsPath)) {
+            query["PfsPath"] = request.pfsPath ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.publicWeightId)) {
+            query["PublicWeightId"] = request.publicWeightId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
@@ -25136,6 +25273,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.registryUsername)) {
             query["RegistryUsername"] = request.registryUsername ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.source)) {
+            query["Source"] = request.source ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
