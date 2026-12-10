@@ -566,6 +566,8 @@ public class BackupAndroidInstanceRequest : Tea.TeaModel {
 
     public var backupFilePath: String?
 
+    public var backupType: String?
+
     public var description_: String?
 
     public var excludeAppList: [String]?
@@ -595,6 +597,9 @@ public class BackupAndroidInstanceRequest : Tea.TeaModel {
         if self.backupFilePath != nil {
             map["BackupFilePath"] = self.backupFilePath!
         }
+        if self.backupType != nil {
+            map["BackupType"] = self.backupType!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
@@ -617,6 +622,9 @@ public class BackupAndroidInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["BackupFilePath"] as? String {
             self.backupFilePath = value
+        }
+        if let value = dict["BackupType"] as? String {
+            self.backupType = value
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
@@ -1118,6 +1126,8 @@ public class BackupFileRequest : Tea.TeaModel {
 
     public var backupFilePath: String?
 
+    public var backupType: String?
+
     public var customScripts: [BackupFileRequest.CustomScripts]?
 
     public var description_: String?
@@ -1159,6 +1169,9 @@ public class BackupFileRequest : Tea.TeaModel {
         }
         if self.backupFilePath != nil {
             map["BackupFilePath"] = self.backupFilePath!
+        }
+        if self.backupType != nil {
+            map["BackupType"] = self.backupType!
         }
         if self.customScripts != nil {
             var tmp : [Any] = []
@@ -1204,6 +1217,9 @@ public class BackupFileRequest : Tea.TeaModel {
         }
         if let value = dict["BackupFilePath"] as? String {
             self.backupFilePath = value
+        }
+        if let value = dict["BackupType"] as? String {
+            self.backupType = value
         }
         if let value = dict["CustomScripts"] as? [Any?] {
             var tmp : [BackupFileRequest.CustomScripts] = []
