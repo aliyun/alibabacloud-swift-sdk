@@ -6878,6 +6878,8 @@ public class CreateAgentIMChannelRequest : Tea.TeaModel {
 
         public var enabled: Bool?
 
+        public var protocolType: String?
+
         public var serviceEndpointId: String?
 
         public override init() {
@@ -6907,6 +6909,9 @@ public class CreateAgentIMChannelRequest : Tea.TeaModel {
             if self.enabled != nil {
                 map["enabled"] = self.enabled!
             }
+            if self.protocolType != nil {
+                map["protocolType"] = self.protocolType!
+            }
             if self.serviceEndpointId != nil {
                 map["serviceEndpointId"] = self.serviceEndpointId!
             }
@@ -6928,6 +6933,9 @@ public class CreateAgentIMChannelRequest : Tea.TeaModel {
             }
             if let value = dict["enabled"] as? Bool {
                 self.enabled = value
+            }
+            if let value = dict["protocolType"] as? String {
+                self.protocolType = value
             }
             if let value = dict["serviceEndpointId"] as? String {
                 self.serviceEndpointId = value
@@ -7094,6 +7102,8 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
         }
         public var agentId: String?
 
+        public var appliedProtocolType: String?
+
         public var channelConfig: CreateAgentIMChannelResponseBody.Data.ChannelConfig?
 
         public var channelType: String?
@@ -7136,6 +7146,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
+            }
+            if self.appliedProtocolType != nil {
+                map["appliedProtocolType"] = self.appliedProtocolType!
             }
             if self.channelConfig != nil {
                 map["channelConfig"] = self.channelConfig?.toMap()
@@ -7180,6 +7193,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
+            }
+            if let value = dict["appliedProtocolType"] as? String {
+                self.appliedProtocolType = value
             }
             if let value = dict["channelConfig"] as? [String: Any?] {
                 var model = CreateAgentIMChannelResponseBody.Data.ChannelConfig()
@@ -17803,6 +17819,69 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Hitl : Tea.TeaModel {
+            public class AskUser : Tea.TeaModel {
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var askUser: CreateManagedAgentRequest.Body.Hitl.AskUser?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.askUser?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.askUser != nil {
+                    map["askUser"] = self.askUser?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["askUser"] as? [String: Any?] {
+                    var model = CreateManagedAgentRequest.Body.Hitl.AskUser()
+                    model.fromMap(value)
+                    self.askUser = model
+                }
+            }
+        }
         public class Model : Tea.TeaModel {
             public class Quota : Tea.TeaModel {
                 public var enabled: Bool?
@@ -18619,6 +18698,8 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
 
         public var harness: CreateManagedAgentRequest.Body.Harness?
 
+        public var hitl: CreateManagedAgentRequest.Body.Hitl?
+
         public var instruction: String?
 
         public var model: CreateManagedAgentRequest.Body.Model?
@@ -18654,6 +18735,7 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
             try self.contextConfiguration?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
+            try self.hitl?.validate()
             try self.model?.validate()
             try self.network?.validate()
             try self.runtime?.validate()
@@ -18686,6 +18768,9 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
             }
             if self.harness != nil {
                 map["harness"] = self.harness?.toMap()
+            }
+            if self.hitl != nil {
+                map["hitl"] = self.hitl?.toMap()
             }
             if self.instruction != nil {
                 map["instruction"] = self.instruction!
@@ -18781,6 +18866,11 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
                 var model = CreateManagedAgentRequest.Body.Harness()
                 model.fromMap(value)
                 self.harness = model
+            }
+            if let value = dict["hitl"] as? [String: Any?] {
+                var model = CreateManagedAgentRequest.Body.Hitl()
+                model.fromMap(value)
+                self.hitl = model
             }
             if let value = dict["instruction"] as? String {
                 self.instruction = value
@@ -19512,6 +19602,69 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["version"] as? String {
                     self.version = value
+                }
+            }
+        }
+        public class Hitl : Tea.TeaModel {
+            public class AskUser : Tea.TeaModel {
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var askUser: CreateManagedAgentResponseBody.Data.Hitl.AskUser?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.askUser?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.askUser != nil {
+                    map["askUser"] = self.askUser?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["askUser"] as? [String: Any?] {
+                    var model = CreateManagedAgentResponseBody.Data.Hitl.AskUser()
+                    model.fromMap(value)
+                    self.askUser = model
                 }
             }
         }
@@ -20391,6 +20544,8 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
 
         public var harness: CreateManagedAgentResponseBody.Data.Harness?
 
+        public var hitl: CreateManagedAgentResponseBody.Data.Hitl?
+
         public var instruction: String?
 
         public var latestSpecVersion: Int64?
@@ -20441,6 +20596,7 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
             try self.effectiveContextConfiguration?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
+            try self.hitl?.validate()
             try self.model?.validate()
             try self.network?.validate()
             try self.runtime?.validate()
@@ -20495,6 +20651,9 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
             }
             if self.harness != nil {
                 map["harness"] = self.harness?.toMap()
+            }
+            if self.hitl != nil {
+                map["hitl"] = self.hitl?.toMap()
             }
             if self.instruction != nil {
                 map["instruction"] = self.instruction!
@@ -20641,6 +20800,11 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
                 var model = CreateManagedAgentResponseBody.Data.Harness()
                 model.fromMap(value)
                 self.harness = model
+            }
+            if let value = dict["hitl"] as? [String: Any?] {
+                var model = CreateManagedAgentResponseBody.Data.Hitl()
+                model.fromMap(value)
+                self.hitl = model
             }
             if let value = dict["instruction"] as? String {
                 self.instruction = value
@@ -26646,11 +26810,330 @@ public class CreateModelResponse : Tea.TeaModel {
 
 public class CreateModelConnectionRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
+        public class Governance : Tea.TeaModel {
+            public class Fallback : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public class Target : Tea.TeaModel {
+                        public var connectionId: String?
+
+                        public var modelId: String?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.connectionId != nil {
+                                map["connectionId"] = self.connectionId!
+                            }
+                            if self.modelId != nil {
+                                map["modelId"] = self.modelId!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["connectionId"] as? String {
+                                self.connectionId = value
+                            }
+                            if let value = dict["modelId"] as? String {
+                                self.modelId = value
+                            }
+                        }
+                    }
+                    public var target: CreateModelConnectionRequest.Body.Governance.Fallback.Config.Target?
+
+                    public var triggerScope: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.target?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.target != nil {
+                            map["target"] = self.target?.toMap()
+                        }
+                        if self.triggerScope != nil {
+                            map["triggerScope"] = self.triggerScope!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["target"] as? [String: Any?] {
+                            var model = CreateModelConnectionRequest.Body.Governance.Fallback.Config.Target()
+                            model.fromMap(value)
+                            self.target = model
+                        }
+                        if let value = dict["triggerScope"] as? String {
+                            self.triggerScope = value
+                        }
+                    }
+                }
+                public var config: CreateModelConnectionRequest.Body.Governance.Fallback.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = CreateModelConnectionRequest.Body.Governance.Fallback.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Retry : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var maxRetries: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.maxRetries != nil {
+                            map["maxRetries"] = self.maxRetries!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["maxRetries"] as? Int32 {
+                            self.maxRetries = value
+                        }
+                    }
+                }
+                public var config: CreateModelConnectionRequest.Body.Governance.Retry.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = CreateModelConnectionRequest.Body.Governance.Retry.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Timeout : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var seconds: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.seconds != nil {
+                            map["seconds"] = self.seconds!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["seconds"] as? Int32 {
+                            self.seconds = value
+                        }
+                    }
+                }
+                public var config: CreateModelConnectionRequest.Body.Governance.Timeout.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = CreateModelConnectionRequest.Body.Governance.Timeout.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var fallback: CreateModelConnectionRequest.Body.Governance.Fallback?
+
+            public var retry: CreateModelConnectionRequest.Body.Governance.Retry?
+
+            public var timeout: CreateModelConnectionRequest.Body.Governance.Timeout?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.fallback?.validate()
+                try self.retry?.validate()
+                try self.timeout?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.fallback != nil {
+                    map["fallback"] = self.fallback?.toMap()
+                }
+                if self.retry != nil {
+                    map["retry"] = self.retry?.toMap()
+                }
+                if self.timeout != nil {
+                    map["timeout"] = self.timeout?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["fallback"] as? [String: Any?] {
+                    var model = CreateModelConnectionRequest.Body.Governance.Fallback()
+                    model.fromMap(value)
+                    self.fallback = model
+                }
+                if let value = dict["retry"] as? [String: Any?] {
+                    var model = CreateModelConnectionRequest.Body.Governance.Retry()
+                    model.fromMap(value)
+                    self.retry = model
+                }
+                if let value = dict["timeout"] as? [String: Any?] {
+                    var model = CreateModelConnectionRequest.Body.Governance.Timeout()
+                    model.fromMap(value)
+                    self.timeout = model
+                }
+            }
+        }
         public var apiKeys: [String]?
 
         public var description_: String?
 
         public var endpoint: String?
+
+        public var governance: CreateModelConnectionRequest.Body.Governance?
 
         public var name: String?
 
@@ -26668,6 +27151,7 @@ public class CreateModelConnectionRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.governance?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -26680,6 +27164,9 @@ public class CreateModelConnectionRequest : Tea.TeaModel {
             }
             if self.endpoint != nil {
                 map["endpoint"] = self.endpoint!
+            }
+            if self.governance != nil {
+                map["governance"] = self.governance?.toMap()
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -26703,6 +27190,11 @@ public class CreateModelConnectionRequest : Tea.TeaModel {
             }
             if let value = dict["endpoint"] as? String {
                 self.endpoint = value
+            }
+            if let value = dict["governance"] as? [String: Any?] {
+                var model = CreateModelConnectionRequest.Body.Governance()
+                model.fromMap(value)
+                self.governance = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -41076,6 +41568,8 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
         }
         public var agentId: String?
 
+        public var appliedProtocolType: String?
+
         public var channelConfig: GetAgentIMChannelResponseBody.Data.ChannelConfig?
 
         public var channelType: String?
@@ -41118,6 +41612,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
+            }
+            if self.appliedProtocolType != nil {
+                map["appliedProtocolType"] = self.appliedProtocolType!
             }
             if self.channelConfig != nil {
                 map["channelConfig"] = self.channelConfig?.toMap()
@@ -41162,6 +41659,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
+            }
+            if let value = dict["appliedProtocolType"] as? String {
+                self.appliedProtocolType = value
             }
             if let value = dict["channelConfig"] as? [String: Any?] {
                 var model = GetAgentIMChannelResponseBody.Data.ChannelConfig()
@@ -45511,6 +46011,8 @@ public class GetCustomAgentResponseBody : Tea.TeaModel {
 
         public var workspaceId: String?
 
+        public var workspaceStorageMountEnabled: Bool?
+
         public override init() {
             super.init()
         }
@@ -45650,6 +46152,9 @@ public class GetCustomAgentResponseBody : Tea.TeaModel {
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
+            }
+            if self.workspaceStorageMountEnabled != nil {
+                map["workspaceStorageMountEnabled"] = self.workspaceStorageMountEnabled!
             }
             return map
         }
@@ -45811,6 +46316,9 @@ public class GetCustomAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
+            }
+            if let value = dict["workspaceStorageMountEnabled"] as? Bool {
+                self.workspaceStorageMountEnabled = value
             }
         }
     }
@@ -50741,6 +51249,69 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Hitl : Tea.TeaModel {
+            public class AskUser : Tea.TeaModel {
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var askUser: GetManagedAgentResponseBody.Data.Hitl.AskUser?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.askUser?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.askUser != nil {
+                    map["askUser"] = self.askUser?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["askUser"] as? [String: Any?] {
+                    var model = GetManagedAgentResponseBody.Data.Hitl.AskUser()
+                    model.fromMap(value)
+                    self.askUser = model
+                }
+            }
+        }
         public class Model : Tea.TeaModel {
             public class Quota : Tea.TeaModel {
                 public var enabled: Bool?
@@ -51617,6 +52188,8 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
 
         public var harness: GetManagedAgentResponseBody.Data.Harness?
 
+        public var hitl: GetManagedAgentResponseBody.Data.Hitl?
+
         public var instruction: String?
 
         public var latestSpecVersion: Int64?
@@ -51667,6 +52240,7 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
             try self.effectiveContextConfiguration?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
+            try self.hitl?.validate()
             try self.model?.validate()
             try self.network?.validate()
             try self.runtime?.validate()
@@ -51721,6 +52295,9 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
             }
             if self.harness != nil {
                 map["harness"] = self.harness?.toMap()
+            }
+            if self.hitl != nil {
+                map["hitl"] = self.hitl?.toMap()
             }
             if self.instruction != nil {
                 map["instruction"] = self.instruction!
@@ -51867,6 +52444,11 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
                 var model = GetManagedAgentResponseBody.Data.Harness()
                 model.fromMap(value)
                 self.harness = model
+            }
+            if let value = dict["hitl"] as? [String: Any?] {
+                var model = GetManagedAgentResponseBody.Data.Hitl()
+                model.fromMap(value)
+                self.hitl = model
             }
             if let value = dict["instruction"] as? String {
                 self.instruction = value
@@ -57904,6 +58486,323 @@ public class GetModelConnectionRequest : Tea.TeaModel {
 
 public class GetModelConnectionResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class Governance : Tea.TeaModel {
+            public class Fallback : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public class Target : Tea.TeaModel {
+                        public var connectionId: String?
+
+                        public var modelId: String?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.connectionId != nil {
+                                map["connectionId"] = self.connectionId!
+                            }
+                            if self.modelId != nil {
+                                map["modelId"] = self.modelId!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["connectionId"] as? String {
+                                self.connectionId = value
+                            }
+                            if let value = dict["modelId"] as? String {
+                                self.modelId = value
+                            }
+                        }
+                    }
+                    public var target: GetModelConnectionResponseBody.Data.Governance.Fallback.Config.Target?
+
+                    public var triggerScope: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.target?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.target != nil {
+                            map["target"] = self.target?.toMap()
+                        }
+                        if self.triggerScope != nil {
+                            map["triggerScope"] = self.triggerScope!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["target"] as? [String: Any?] {
+                            var model = GetModelConnectionResponseBody.Data.Governance.Fallback.Config.Target()
+                            model.fromMap(value)
+                            self.target = model
+                        }
+                        if let value = dict["triggerScope"] as? String {
+                            self.triggerScope = value
+                        }
+                    }
+                }
+                public var config: GetModelConnectionResponseBody.Data.Governance.Fallback.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = GetModelConnectionResponseBody.Data.Governance.Fallback.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Retry : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var maxRetries: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.maxRetries != nil {
+                            map["maxRetries"] = self.maxRetries!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["maxRetries"] as? Int32 {
+                            self.maxRetries = value
+                        }
+                    }
+                }
+                public var config: GetModelConnectionResponseBody.Data.Governance.Retry.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = GetModelConnectionResponseBody.Data.Governance.Retry.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Timeout : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var seconds: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.seconds != nil {
+                            map["seconds"] = self.seconds!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["seconds"] as? Int32 {
+                            self.seconds = value
+                        }
+                    }
+                }
+                public var config: GetModelConnectionResponseBody.Data.Governance.Timeout.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = GetModelConnectionResponseBody.Data.Governance.Timeout.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var fallback: GetModelConnectionResponseBody.Data.Governance.Fallback?
+
+            public var retry: GetModelConnectionResponseBody.Data.Governance.Retry?
+
+            public var timeout: GetModelConnectionResponseBody.Data.Governance.Timeout?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.fallback?.validate()
+                try self.retry?.validate()
+                try self.timeout?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.fallback != nil {
+                    map["fallback"] = self.fallback?.toMap()
+                }
+                if self.retry != nil {
+                    map["retry"] = self.retry?.toMap()
+                }
+                if self.timeout != nil {
+                    map["timeout"] = self.timeout?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["fallback"] as? [String: Any?] {
+                    var model = GetModelConnectionResponseBody.Data.Governance.Fallback()
+                    model.fromMap(value)
+                    self.fallback = model
+                }
+                if let value = dict["retry"] as? [String: Any?] {
+                    var model = GetModelConnectionResponseBody.Data.Governance.Retry()
+                    model.fromMap(value)
+                    self.retry = model
+                }
+                if let value = dict["timeout"] as? [String: Any?] {
+                    var model = GetModelConnectionResponseBody.Data.Governance.Timeout()
+                    model.fromMap(value)
+                    self.timeout = model
+                }
+            }
+        }
         public var apiKeyCount: Int32?
 
         public var apiKeys: [String]?
@@ -57917,6 +58816,8 @@ public class GetModelConnectionResponseBody : Tea.TeaModel {
         public var description_: String?
 
         public var endpoint: String?
+
+        public var governance: GetModelConnectionResponseBody.Data.Governance?
 
         public var name: String?
 
@@ -57944,6 +58845,7 @@ public class GetModelConnectionResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.governance?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -57968,6 +58870,9 @@ public class GetModelConnectionResponseBody : Tea.TeaModel {
             }
             if self.endpoint != nil {
                 map["endpoint"] = self.endpoint!
+            }
+            if self.governance != nil {
+                map["governance"] = self.governance?.toMap()
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -58018,6 +58923,11 @@ public class GetModelConnectionResponseBody : Tea.TeaModel {
             }
             if let value = dict["endpoint"] as? String {
                 self.endpoint = value
+            }
+            if let value = dict["governance"] as? [String: Any?] {
+                var model = GetModelConnectionResponseBody.Data.Governance()
+                model.fromMap(value)
+                self.governance = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -58927,6 +59837,8 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
 
         public var statusReason: String?
 
+        public var supportedProtocols: [String]?
+
         public var target: GetServiceEndpointResponseBody.Data.Target?
 
         public var updatedAt: String?
@@ -58996,6 +59908,9 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
             }
             if self.statusReason != nil {
                 map["statusReason"] = self.statusReason!
+            }
+            if self.supportedProtocols != nil {
+                map["supportedProtocols"] = self.supportedProtocols!
             }
             if self.target != nil {
                 map["target"] = self.target?.toMap()
@@ -59068,6 +59983,9 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
             }
             if let value = dict["statusReason"] as? String {
                 self.statusReason = value
+            }
+            if let value = dict["supportedProtocols"] as? [String] {
+                self.supportedProtocols = value
             }
             if let value = dict["target"] as? [String: Any?] {
                 var model = GetServiceEndpointResponseBody.Data.Target()
@@ -67101,6 +68019,8 @@ public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
         }
         public var agentId: String?
 
+        public var appliedProtocolType: String?
+
         public var channelConfig: ListAgentIMChannelsResponseBody.Items.ChannelConfig?
 
         public var channelType: String?
@@ -67143,6 +68063,9 @@ public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
+            }
+            if self.appliedProtocolType != nil {
+                map["appliedProtocolType"] = self.appliedProtocolType!
             }
             if self.channelConfig != nil {
                 map["channelConfig"] = self.channelConfig?.toMap()
@@ -67187,6 +68110,9 @@ public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
+            }
+            if let value = dict["appliedProtocolType"] as? String {
+                self.appliedProtocolType = value
             }
             if let value = dict["channelConfig"] as? [String: Any?] {
                 var model = ListAgentIMChannelsResponseBody.Items.ChannelConfig()
@@ -91892,6 +92818,8 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
         }
         public var agentId: String?
 
+        public var appliedProtocolType: String?
+
         public var channelConfig: UpdateAgentIMChannelResponseBody.Data.ChannelConfig?
 
         public var channelType: String?
@@ -91934,6 +92862,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.agentId != nil {
                 map["agentId"] = self.agentId!
+            }
+            if self.appliedProtocolType != nil {
+                map["appliedProtocolType"] = self.appliedProtocolType!
             }
             if self.channelConfig != nil {
                 map["channelConfig"] = self.channelConfig?.toMap()
@@ -91978,6 +92909,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["agentId"] as? String {
                 self.agentId = value
+            }
+            if let value = dict["appliedProtocolType"] as? String {
+                self.appliedProtocolType = value
             }
             if let value = dict["channelConfig"] as? [String: Any?] {
                 var model = UpdateAgentIMChannelResponseBody.Data.ChannelConfig()
@@ -96314,6 +97248,8 @@ public class UpdateCustomAgentRequest : Tea.TeaModel {
 
         public var useImageCache: Bool?
 
+        public var workspaceStorageMountEnabled: Bool?
+
         public override init() {
             super.init()
         }
@@ -96398,6 +97334,9 @@ public class UpdateCustomAgentRequest : Tea.TeaModel {
             }
             if self.useImageCache != nil {
                 map["useImageCache"] = self.useImageCache!
+            }
+            if self.workspaceStorageMountEnabled != nil {
+                map["workspaceStorageMountEnabled"] = self.workspaceStorageMountEnabled!
             }
             return map
         }
@@ -96500,6 +97439,9 @@ public class UpdateCustomAgentRequest : Tea.TeaModel {
             }
             if let value = dict["useImageCache"] as? Bool {
                 self.useImageCache = value
+            }
+            if let value = dict["workspaceStorageMountEnabled"] as? Bool {
+                self.workspaceStorageMountEnabled = value
             }
         }
     }
@@ -102960,6 +103902,69 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Hitl : Tea.TeaModel {
+            public class AskUser : Tea.TeaModel {
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var askUser: UpdateManagedAgentRequest.Body.Hitl.AskUser?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.askUser?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.askUser != nil {
+                    map["askUser"] = self.askUser?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["askUser"] as? [String: Any?] {
+                    var model = UpdateManagedAgentRequest.Body.Hitl.AskUser()
+                    model.fromMap(value)
+                    self.askUser = model
+                }
+            }
+        }
         public class Model : Tea.TeaModel {
             public class Quota : Tea.TeaModel {
                 public var enabled: Bool?
@@ -103776,6 +104781,8 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
 
         public var harness: UpdateManagedAgentRequest.Body.Harness?
 
+        public var hitl: UpdateManagedAgentRequest.Body.Hitl?
+
         public var instruction: String?
 
         public var model: UpdateManagedAgentRequest.Body.Model?
@@ -103811,6 +104818,7 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
             try self.contextConfiguration?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
+            try self.hitl?.validate()
             try self.model?.validate()
             try self.network?.validate()
             try self.runtime?.validate()
@@ -103843,6 +104851,9 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
             }
             if self.harness != nil {
                 map["harness"] = self.harness?.toMap()
+            }
+            if self.hitl != nil {
+                map["hitl"] = self.hitl?.toMap()
             }
             if self.instruction != nil {
                 map["instruction"] = self.instruction!
@@ -103938,6 +104949,11 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
                 var model = UpdateManagedAgentRequest.Body.Harness()
                 model.fromMap(value)
                 self.harness = model
+            }
+            if let value = dict["hitl"] as? [String: Any?] {
+                var model = UpdateManagedAgentRequest.Body.Hitl()
+                model.fromMap(value)
+                self.hitl = model
             }
             if let value = dict["instruction"] as? String {
                 self.instruction = value
@@ -104669,6 +105685,69 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["version"] as? String {
                     self.version = value
+                }
+            }
+        }
+        public class Hitl : Tea.TeaModel {
+            public class AskUser : Tea.TeaModel {
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var askUser: UpdateManagedAgentResponseBody.Data.Hitl.AskUser?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.askUser?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.askUser != nil {
+                    map["askUser"] = self.askUser?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["askUser"] as? [String: Any?] {
+                    var model = UpdateManagedAgentResponseBody.Data.Hitl.AskUser()
+                    model.fromMap(value)
+                    self.askUser = model
                 }
             }
         }
@@ -105548,6 +106627,8 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
 
         public var harness: UpdateManagedAgentResponseBody.Data.Harness?
 
+        public var hitl: UpdateManagedAgentResponseBody.Data.Hitl?
+
         public var instruction: String?
 
         public var latestSpecVersion: Int64?
@@ -105598,6 +106679,7 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
             try self.effectiveContextConfiguration?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
+            try self.hitl?.validate()
             try self.model?.validate()
             try self.network?.validate()
             try self.runtime?.validate()
@@ -105652,6 +106734,9 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
             }
             if self.harness != nil {
                 map["harness"] = self.harness?.toMap()
+            }
+            if self.hitl != nil {
+                map["hitl"] = self.hitl?.toMap()
             }
             if self.instruction != nil {
                 map["instruction"] = self.instruction!
@@ -105798,6 +106883,11 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
                 var model = UpdateManagedAgentResponseBody.Data.Harness()
                 model.fromMap(value)
                 self.harness = model
+            }
+            if let value = dict["hitl"] as? [String: Any?] {
+                var model = UpdateManagedAgentResponseBody.Data.Hitl()
+                model.fromMap(value)
+                self.hitl = model
             }
             if let value = dict["instruction"] as? String {
                 self.instruction = value
@@ -112964,11 +114054,330 @@ public class UpdateModelResponse : Tea.TeaModel {
 
 public class UpdateModelConnectionRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
+        public class Governance : Tea.TeaModel {
+            public class Fallback : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public class Target : Tea.TeaModel {
+                        public var connectionId: String?
+
+                        public var modelId: String?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.connectionId != nil {
+                                map["connectionId"] = self.connectionId!
+                            }
+                            if self.modelId != nil {
+                                map["modelId"] = self.modelId!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["connectionId"] as? String {
+                                self.connectionId = value
+                            }
+                            if let value = dict["modelId"] as? String {
+                                self.modelId = value
+                            }
+                        }
+                    }
+                    public var target: UpdateModelConnectionRequest.Body.Governance.Fallback.Config.Target?
+
+                    public var triggerScope: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.target?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.target != nil {
+                            map["target"] = self.target?.toMap()
+                        }
+                        if self.triggerScope != nil {
+                            map["triggerScope"] = self.triggerScope!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["target"] as? [String: Any?] {
+                            var model = UpdateModelConnectionRequest.Body.Governance.Fallback.Config.Target()
+                            model.fromMap(value)
+                            self.target = model
+                        }
+                        if let value = dict["triggerScope"] as? String {
+                            self.triggerScope = value
+                        }
+                    }
+                }
+                public var config: UpdateModelConnectionRequest.Body.Governance.Fallback.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = UpdateModelConnectionRequest.Body.Governance.Fallback.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Retry : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var maxRetries: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.maxRetries != nil {
+                            map["maxRetries"] = self.maxRetries!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["maxRetries"] as? Int32 {
+                            self.maxRetries = value
+                        }
+                    }
+                }
+                public var config: UpdateModelConnectionRequest.Body.Governance.Retry.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = UpdateModelConnectionRequest.Body.Governance.Retry.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public class Timeout : Tea.TeaModel {
+                public class Config : Tea.TeaModel {
+                    public var seconds: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.seconds != nil {
+                            map["seconds"] = self.seconds!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["seconds"] as? Int32 {
+                            self.seconds = value
+                        }
+                    }
+                }
+                public var config: UpdateModelConnectionRequest.Body.Governance.Timeout.Config?
+
+                public var enabled: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.config?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.config != nil {
+                        map["config"] = self.config?.toMap()
+                    }
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["config"] as? [String: Any?] {
+                        var model = UpdateModelConnectionRequest.Body.Governance.Timeout.Config()
+                        model.fromMap(value)
+                        self.config = model
+                    }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                }
+            }
+            public var fallback: UpdateModelConnectionRequest.Body.Governance.Fallback?
+
+            public var retry: UpdateModelConnectionRequest.Body.Governance.Retry?
+
+            public var timeout: UpdateModelConnectionRequest.Body.Governance.Timeout?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.fallback?.validate()
+                try self.retry?.validate()
+                try self.timeout?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.fallback != nil {
+                    map["fallback"] = self.fallback?.toMap()
+                }
+                if self.retry != nil {
+                    map["retry"] = self.retry?.toMap()
+                }
+                if self.timeout != nil {
+                    map["timeout"] = self.timeout?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["fallback"] as? [String: Any?] {
+                    var model = UpdateModelConnectionRequest.Body.Governance.Fallback()
+                    model.fromMap(value)
+                    self.fallback = model
+                }
+                if let value = dict["retry"] as? [String: Any?] {
+                    var model = UpdateModelConnectionRequest.Body.Governance.Retry()
+                    model.fromMap(value)
+                    self.retry = model
+                }
+                if let value = dict["timeout"] as? [String: Any?] {
+                    var model = UpdateModelConnectionRequest.Body.Governance.Timeout()
+                    model.fromMap(value)
+                    self.timeout = model
+                }
+            }
+        }
         public var apiKeys: [String]?
 
         public var description_: String?
 
         public var endpoint: String?
+
+        public var governance: UpdateModelConnectionRequest.Body.Governance?
 
         public var name: String?
 
@@ -112986,6 +114395,7 @@ public class UpdateModelConnectionRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.governance?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -112998,6 +114408,9 @@ public class UpdateModelConnectionRequest : Tea.TeaModel {
             }
             if self.endpoint != nil {
                 map["endpoint"] = self.endpoint!
+            }
+            if self.governance != nil {
+                map["governance"] = self.governance?.toMap()
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -113021,6 +114434,11 @@ public class UpdateModelConnectionRequest : Tea.TeaModel {
             }
             if let value = dict["endpoint"] as? String {
                 self.endpoint = value
+            }
+            if let value = dict["governance"] as? [String: Any?] {
+                var model = UpdateModelConnectionRequest.Body.Governance()
+                model.fromMap(value)
+                self.governance = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
