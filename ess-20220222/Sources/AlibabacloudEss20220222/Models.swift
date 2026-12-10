@@ -6575,6 +6575,8 @@ public class CreateScalingConfigurationRequest : Tea.TeaModel {
     public class SecurityOptions : Tea.TeaModel {
         public var confidentialComputingMode: String?
 
+        public var trustedSystemMode: String?
+
         public override init() {
             super.init()
         }
@@ -6592,6 +6594,9 @@ public class CreateScalingConfigurationRequest : Tea.TeaModel {
             if self.confidentialComputingMode != nil {
                 map["ConfidentialComputingMode"] = self.confidentialComputingMode!
             }
+            if self.trustedSystemMode != nil {
+                map["TrustedSystemMode"] = self.trustedSystemMode!
+            }
             return map
         }
 
@@ -6599,6 +6604,9 @@ public class CreateScalingConfigurationRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ConfidentialComputingMode"] as? String {
                 self.confidentialComputingMode = value
+            }
+            if let value = dict["TrustedSystemMode"] as? String {
+                self.trustedSystemMode = value
             }
         }
     }
@@ -8096,6 +8104,8 @@ public class CreateScalingConfigurationShrinkRequest : Tea.TeaModel {
     public class SecurityOptions : Tea.TeaModel {
         public var confidentialComputingMode: String?
 
+        public var trustedSystemMode: String?
+
         public override init() {
             super.init()
         }
@@ -8113,6 +8123,9 @@ public class CreateScalingConfigurationShrinkRequest : Tea.TeaModel {
             if self.confidentialComputingMode != nil {
                 map["ConfidentialComputingMode"] = self.confidentialComputingMode!
             }
+            if self.trustedSystemMode != nil {
+                map["TrustedSystemMode"] = self.trustedSystemMode!
+            }
             return map
         }
 
@@ -8120,6 +8133,9 @@ public class CreateScalingConfigurationShrinkRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ConfidentialComputingMode"] as? String {
                 self.confidentialComputingMode = value
+            }
+            if let value = dict["TrustedSystemMode"] as? String {
+                self.trustedSystemMode = value
             }
         }
     }
@@ -23662,6 +23678,8 @@ public class DescribeScalingConfigurationsResponseBody : Tea.TeaModel {
         public class SecurityOptions : Tea.TeaModel {
             public var confidentialComputingMode: String?
 
+            public var trustedSystemMode: String?
+
             public override init() {
                 super.init()
             }
@@ -23679,6 +23697,9 @@ public class DescribeScalingConfigurationsResponseBody : Tea.TeaModel {
                 if self.confidentialComputingMode != nil {
                     map["ConfidentialComputingMode"] = self.confidentialComputingMode!
                 }
+                if self.trustedSystemMode != nil {
+                    map["TrustedSystemMode"] = self.trustedSystemMode!
+                }
                 return map
             }
 
@@ -23686,6 +23707,9 @@ public class DescribeScalingConfigurationsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["ConfidentialComputingMode"] as? String {
                     self.confidentialComputingMode = value
+                }
+                if let value = dict["TrustedSystemMode"] as? String {
+                    self.trustedSystemMode = value
                 }
             }
         }
@@ -37448,6 +37472,8 @@ public class ModifyScalingConfigurationRequest : Tea.TeaModel {
     public class SecurityOptions : Tea.TeaModel {
         public var confidentialComputingMode: String?
 
+        public var trustedSystemMode: String?
+
         public override init() {
             super.init()
         }
@@ -37465,6 +37491,9 @@ public class ModifyScalingConfigurationRequest : Tea.TeaModel {
             if self.confidentialComputingMode != nil {
                 map["ConfidentialComputingMode"] = self.confidentialComputingMode!
             }
+            if self.trustedSystemMode != nil {
+                map["TrustedSystemMode"] = self.trustedSystemMode!
+            }
             return map
         }
 
@@ -37472,6 +37501,9 @@ public class ModifyScalingConfigurationRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ConfidentialComputingMode"] as? String {
                 self.confidentialComputingMode = value
+            }
+            if let value = dict["TrustedSystemMode"] as? String {
+                self.trustedSystemMode = value
             }
         }
     }
@@ -38953,6 +38985,8 @@ public class ModifyScalingConfigurationShrinkRequest : Tea.TeaModel {
     public class SecurityOptions : Tea.TeaModel {
         public var confidentialComputingMode: String?
 
+        public var trustedSystemMode: String?
+
         public override init() {
             super.init()
         }
@@ -38970,6 +39004,9 @@ public class ModifyScalingConfigurationShrinkRequest : Tea.TeaModel {
             if self.confidentialComputingMode != nil {
                 map["ConfidentialComputingMode"] = self.confidentialComputingMode!
             }
+            if self.trustedSystemMode != nil {
+                map["TrustedSystemMode"] = self.trustedSystemMode!
+            }
             return map
         }
 
@@ -38977,6 +39014,9 @@ public class ModifyScalingConfigurationShrinkRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ConfidentialComputingMode"] as? String {
                 self.confidentialComputingMode = value
+            }
+            if let value = dict["TrustedSystemMode"] as? String {
+                self.trustedSystemMode = value
             }
         }
     }
