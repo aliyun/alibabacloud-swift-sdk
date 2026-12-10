@@ -25479,6 +25479,44 @@ public class GetDasProServiceUsageResponse : Tea.TeaModel {
 }
 
 public class GetDasSQLLogHotDataRequest : Tea.TeaModel {
+    public class Filters : Tea.TeaModel {
+        public var key: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.key != nil {
+                map["Key"] = self.key!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Key"] as? String {
+                self.key = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
     public var accountName: String?
 
     public var childDBInstanceIDs: String?
@@ -25488,6 +25526,8 @@ public class GetDasSQLLogHotDataRequest : Tea.TeaModel {
     public var end: Int64?
 
     public var fail: String?
+
+    public var filters: [GetDasSQLLogHotDataRequest.Filters]?
 
     public var hostAddress: String?
 
@@ -25563,6 +25603,13 @@ public class GetDasSQLLogHotDataRequest : Tea.TeaModel {
         }
         if self.fail != nil {
             map["Fail"] = self.fail!
+        }
+        if self.filters != nil {
+            var tmp : [Any] = []
+            for k in self.filters! {
+                tmp.append(k.toMap())
+            }
+            map["Filters"] = tmp
         }
         if self.hostAddress != nil {
             map["HostAddress"] = self.hostAddress!
@@ -25652,6 +25699,19 @@ public class GetDasSQLLogHotDataRequest : Tea.TeaModel {
         }
         if let value = dict["Fail"] as? String {
             self.fail = value
+        }
+        if let value = dict["Filters"] as? [Any?] {
+            var tmp : [GetDasSQLLogHotDataRequest.Filters] = []
+            for v in value {
+                if v != nil {
+                    var model = GetDasSQLLogHotDataRequest.Filters()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.filters = tmp
         }
         if let value = dict["HostAddress"] as? String {
             self.hostAddress = value

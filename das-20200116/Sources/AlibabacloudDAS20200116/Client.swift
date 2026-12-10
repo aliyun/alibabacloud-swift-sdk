@@ -2900,6 +2900,10 @@ open class Client : AlibabacloudOpenApi.Client {
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getDasSQLLogHotDataWithOptions(_ request: GetDasSQLLogHotDataRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetDasSQLLogHotDataResponse {
         try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.filters)) {
+            query["Filters"] = request.filters ?? [];
+        }
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.accountName)) {
             body["AccountName"] = request.accountName ?? "";
@@ -2986,6 +2990,7 @@ open class Client : AlibabacloudOpenApi.Client {
             body["TransactionId"] = request.transactionId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
             "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
