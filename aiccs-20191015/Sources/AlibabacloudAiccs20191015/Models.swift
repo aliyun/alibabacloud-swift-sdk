@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -35339,6 +35340,10 @@ public class QueryAiCallDetailPageResponseBody : Tea.TeaModel {
 
             public var encryptionType: Int64?
 
+            public var experimentGroupName: String?
+
+            public var experimentName: String?
+
             public var failedReason: String?
 
             public var importedTime: Int64?
@@ -35414,6 +35419,12 @@ public class QueryAiCallDetailPageResponseBody : Tea.TeaModel {
                 }
                 if self.encryptionType != nil {
                     map["EncryptionType"] = self.encryptionType!
+                }
+                if self.experimentGroupName != nil {
+                    map["ExperimentGroupName"] = self.experimentGroupName!
+                }
+                if self.experimentName != nil {
+                    map["ExperimentName"] = self.experimentName!
                 }
                 if self.failedReason != nil {
                     map["FailedReason"] = self.failedReason!
@@ -35491,6 +35502,12 @@ public class QueryAiCallDetailPageResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["EncryptionType"] as? Int64 {
                     self.encryptionType = value
+                }
+                if let value = dict["ExperimentGroupName"] as? String {
+                    self.experimentGroupName = value
+                }
+                if let value = dict["ExperimentName"] as? String {
+                    self.experimentName = value
                 }
                 if let value = dict["FailedReason"] as? String {
                     self.failedReason = value
@@ -36864,6 +36881,68 @@ public class QueryAiVoiceAgentDetailResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class HangupConfig : Tea.TeaModel {
+                public var allowInterrupt: Bool?
+
+                public var customJudgePrompt: String?
+
+                public var judgeMode: String?
+
+                public var keywords: [String]?
+
+                public var modelJudgeTiming: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.allowInterrupt != nil {
+                        map["AllowInterrupt"] = self.allowInterrupt!
+                    }
+                    if self.customJudgePrompt != nil {
+                        map["CustomJudgePrompt"] = self.customJudgePrompt!
+                    }
+                    if self.judgeMode != nil {
+                        map["JudgeMode"] = self.judgeMode!
+                    }
+                    if self.keywords != nil {
+                        map["Keywords"] = self.keywords!
+                    }
+                    if self.modelJudgeTiming != nil {
+                        map["ModelJudgeTiming"] = self.modelJudgeTiming!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AllowInterrupt"] as? Bool {
+                        self.allowInterrupt = value
+                    }
+                    if let value = dict["CustomJudgePrompt"] as? String {
+                        self.customJudgePrompt = value
+                    }
+                    if let value = dict["JudgeMode"] as? String {
+                        self.judgeMode = value
+                    }
+                    if let value = dict["Keywords"] as? [String] {
+                        self.keywords = value
+                    }
+                    if let value = dict["ModelJudgeTiming"] as? String {
+                        self.modelJudgeTiming = value
+                    }
+                }
+            }
             public class TtsConfig : Tea.TeaModel {
                 public var backgroundEnabled: Bool?
 
@@ -36968,6 +37047,8 @@ public class QueryAiVoiceAgentDetailResponseBody : Tea.TeaModel {
             }
             public var eventConfig: QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.EventConfig?
 
+            public var hangupConfig: QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.HangupConfig?
+
             public var ttsConfig: QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.TtsConfig?
 
             public var vocabId: String?
@@ -36983,6 +37064,7 @@ public class QueryAiVoiceAgentDetailResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.eventConfig?.validate()
+                try self.hangupConfig?.validate()
                 try self.ttsConfig?.validate()
             }
 
@@ -36990,6 +37072,9 @@ public class QueryAiVoiceAgentDetailResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.eventConfig != nil {
                     map["EventConfig"] = self.eventConfig?.toMap()
+                }
+                if self.hangupConfig != nil {
+                    map["HangupConfig"] = self.hangupConfig?.toMap()
                 }
                 if self.ttsConfig != nil {
                     map["TtsConfig"] = self.ttsConfig?.toMap()
@@ -37006,6 +37091,11 @@ public class QueryAiVoiceAgentDetailResponseBody : Tea.TeaModel {
                     var model = QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.EventConfig()
                     model.fromMap(value)
                     self.eventConfig = model
+                }
+                if let value = dict["HangupConfig"] as? [String: Any?] {
+                    var model = QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.HangupConfig()
+                    model.fromMap(value)
+                    self.hangupConfig = model
                 }
                 if let value = dict["TtsConfig"] as? [String: Any?] {
                     var model = QueryAiVoiceAgentDetailResponseBody.Data.AiVoiceAgentCallConfig.TtsConfig()
@@ -38122,6 +38212,68 @@ public class QueryAiVoiceAgentDetailNewResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class HangupConfig : Tea.TeaModel {
+                public var allowInterrupt: Bool?
+
+                public var customJudgePrompt: String?
+
+                public var judgeMode: String?
+
+                public var keywords: [String]?
+
+                public var modelJudgeTiming: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.allowInterrupt != nil {
+                        map["AllowInterrupt"] = self.allowInterrupt!
+                    }
+                    if self.customJudgePrompt != nil {
+                        map["CustomJudgePrompt"] = self.customJudgePrompt!
+                    }
+                    if self.judgeMode != nil {
+                        map["JudgeMode"] = self.judgeMode!
+                    }
+                    if self.keywords != nil {
+                        map["Keywords"] = self.keywords!
+                    }
+                    if self.modelJudgeTiming != nil {
+                        map["ModelJudgeTiming"] = self.modelJudgeTiming!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AllowInterrupt"] as? Bool {
+                        self.allowInterrupt = value
+                    }
+                    if let value = dict["CustomJudgePrompt"] as? String {
+                        self.customJudgePrompt = value
+                    }
+                    if let value = dict["JudgeMode"] as? String {
+                        self.judgeMode = value
+                    }
+                    if let value = dict["Keywords"] as? [String] {
+                        self.keywords = value
+                    }
+                    if let value = dict["ModelJudgeTiming"] as? String {
+                        self.modelJudgeTiming = value
+                    }
+                }
+            }
             public class TransferConfig : Tea.TeaModel {
                 public var calledNumber: String?
 
@@ -38376,6 +38528,8 @@ public class QueryAiVoiceAgentDetailNewResponseBody : Tea.TeaModel {
             }
             public var eventConfig: QueryAiVoiceAgentDetailNewResponseBody.Data.AgentCallConfig.EventConfig?
 
+            public var hangupConfig: QueryAiVoiceAgentDetailNewResponseBody.Data.AgentCallConfig.HangupConfig?
+
             public var prologue: String?
 
             public var recordingFile: String?
@@ -38399,6 +38553,7 @@ public class QueryAiVoiceAgentDetailNewResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.eventConfig?.validate()
+                try self.hangupConfig?.validate()
                 try self.transferConfig?.validate()
                 try self.ttsConfig?.validate()
             }
@@ -38407,6 +38562,9 @@ public class QueryAiVoiceAgentDetailNewResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.eventConfig != nil {
                     map["EventConfig"] = self.eventConfig?.toMap()
+                }
+                if self.hangupConfig != nil {
+                    map["HangupConfig"] = self.hangupConfig?.toMap()
                 }
                 if self.prologue != nil {
                     map["Prologue"] = self.prologue!
@@ -38435,6 +38593,11 @@ public class QueryAiVoiceAgentDetailNewResponseBody : Tea.TeaModel {
                     var model = QueryAiVoiceAgentDetailNewResponseBody.Data.AgentCallConfig.EventConfig()
                     model.fromMap(value)
                     self.eventConfig = model
+                }
+                if let value = dict["HangupConfig"] as? [String: Any?] {
+                    var model = QueryAiVoiceAgentDetailNewResponseBody.Data.AgentCallConfig.HangupConfig()
+                    model.fromMap(value)
+                    self.hangupConfig = model
                 }
                 if let value = dict["Prologue"] as? String {
                     self.prologue = value
@@ -40120,6 +40283,68 @@ public class QueryConversationDetailInfoNewRequest : Tea.TeaModel {
 
 public class QueryConversationDetailInfoNewResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class FrozenSkills : Tea.TeaModel {
+            public var loadMode: String?
+
+            public var skillId: String?
+
+            public var skillName: String?
+
+            public var skillVersion: String?
+
+            public var versionPolicy: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.loadMode != nil {
+                    map["LoadMode"] = self.loadMode!
+                }
+                if self.skillId != nil {
+                    map["SkillId"] = self.skillId!
+                }
+                if self.skillName != nil {
+                    map["SkillName"] = self.skillName!
+                }
+                if self.skillVersion != nil {
+                    map["SkillVersion"] = self.skillVersion!
+                }
+                if self.versionPolicy != nil {
+                    map["VersionPolicy"] = self.versionPolicy!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["LoadMode"] as? String {
+                    self.loadMode = value
+                }
+                if let value = dict["SkillId"] as? String {
+                    self.skillId = value
+                }
+                if let value = dict["SkillName"] as? String {
+                    self.skillName = value
+                }
+                if let value = dict["SkillVersion"] as? String {
+                    self.skillVersion = value
+                }
+                if let value = dict["VersionPolicy"] as? String {
+                    self.versionPolicy = value
+                }
+            }
+        }
         public class OutputTags : Tea.TeaModel {
             public var id: String?
 
@@ -40268,6 +40493,8 @@ public class QueryConversationDetailInfoNewResponseBody : Tea.TeaModel {
 
         public var failedReason: String?
 
+        public var frozenSkills: [QueryConversationDetailInfoNewResponseBody.Data.FrozenSkills]?
+
         public var hangupDirection: String?
 
         public var importedTime: Int64?
@@ -40347,6 +40574,13 @@ public class QueryConversationDetailInfoNewResponseBody : Tea.TeaModel {
             }
             if self.failedReason != nil {
                 map["FailedReason"] = self.failedReason!
+            }
+            if self.frozenSkills != nil {
+                var tmp : [Any] = []
+                for k in self.frozenSkills! {
+                    tmp.append(k.toMap())
+                }
+                map["FrozenSkills"] = tmp
             }
             if self.hangupDirection != nil {
                 map["HangupDirection"] = self.hangupDirection!
@@ -40441,6 +40675,19 @@ public class QueryConversationDetailInfoNewResponseBody : Tea.TeaModel {
             }
             if let value = dict["FailedReason"] as? String {
                 self.failedReason = value
+            }
+            if let value = dict["FrozenSkills"] as? [Any?] {
+                var tmp : [QueryConversationDetailInfoNewResponseBody.Data.FrozenSkills] = []
+                for v in value {
+                    if v != nil {
+                        var model = QueryConversationDetailInfoNewResponseBody.Data.FrozenSkills()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.frozenSkills = tmp
             }
             if let value = dict["HangupDirection"] as? String {
                 self.hangupDirection = value
