@@ -366,6 +366,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.dataSetFieldKeyName)) {
             body["DataSetFieldKeyName"] = request.dataSetFieldKeyName ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.dataSetFieldNames)) {
+            body["DataSetFieldNames"] = request.dataSetFieldNames ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.dataSetFileName)) {
             body["DataSetFileName"] = request.dataSetFileName ?? "";
         }
@@ -414,6 +417,46 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createDataSet(_ request: CreateDataSetRequest) async throws -> CreateDataSetResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await createDataSetWithOptions(request as! CreateDataSetRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createDataSetRecordWithOptions(_ request: CreateDataSetRecordRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateDataSetRecordResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            body["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSetId)) {
+            body["DataSetId"] = request.dataSetId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSetRecordValues)) {
+            body["DataSetRecordValues"] = request.dataSetRecordValues ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lang)) {
+            body["Lang"] = request.lang ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateDataSetRecord",
+            "version": "2024-12-12",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateDataSetRecordResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createDataSetRecord(_ request: CreateDataSetRecordRequest) async throws -> CreateDataSetRecordResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createDataSetRecordWithOptions(request as! CreateDataSetRecordRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -2919,6 +2962,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.dataSetId)) {
             body["DataSetId"] = request.dataSetId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSetRecordId)) {
+            body["DataSetRecordId"] = request.dataSetRecordId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.filter)) {
             body["Filter"] = request.filter ?? "";

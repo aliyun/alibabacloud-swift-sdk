@@ -1654,6 +1654,8 @@ public class CreateDataSetRequest : Tea.TeaModel {
 
     public var dataSetFieldKeyName: String?
 
+    public var dataSetFieldNames: String?
+
     public var dataSetFileName: String?
 
     public var dataSetName: String?
@@ -1689,6 +1691,9 @@ public class CreateDataSetRequest : Tea.TeaModel {
         }
         if self.dataSetFieldKeyName != nil {
             map["DataSetFieldKeyName"] = self.dataSetFieldKeyName!
+        }
+        if self.dataSetFieldNames != nil {
+            map["DataSetFieldNames"] = self.dataSetFieldNames!
         }
         if self.dataSetFileName != nil {
             map["DataSetFileName"] = self.dataSetFileName!
@@ -1728,6 +1733,9 @@ public class CreateDataSetRequest : Tea.TeaModel {
         }
         if let value = dict["DataSetFieldKeyName"] as? String {
             self.dataSetFieldKeyName = value
+        }
+        if let value = dict["DataSetFieldNames"] as? String {
+            self.dataSetFieldNames = value
         }
         if let value = dict["DataSetFileName"] as? String {
             self.dataSetFileName = value
@@ -1890,6 +1898,150 @@ public class CreateDataSetResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = CreateDataSetResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class CreateDataSetRecordRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var dataSetId: String?
+
+    public var dataSetRecordValues: String?
+
+    public var lang: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.dataSetId != nil {
+            map["DataSetId"] = self.dataSetId!
+        }
+        if self.dataSetRecordValues != nil {
+            map["DataSetRecordValues"] = self.dataSetRecordValues!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DataSetId"] as? String {
+            self.dataSetId = value
+        }
+        if let value = dict["DataSetRecordValues"] as? String {
+            self.dataSetRecordValues = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+    }
+}
+
+public class CreateDataSetRecordResponseBody : Tea.TeaModel {
+    public var data: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? String {
+            self.data = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateDataSetRecordResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateDataSetRecordResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateDataSetRecordResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -15510,6 +15662,8 @@ public class ListDataIngestionsResponse : Tea.TeaModel {
 public class ListDataSetRecordsRequest : Tea.TeaModel {
     public var dataSetId: String?
 
+    public var dataSetRecordId: String?
+
     public var filter: String?
 
     public var lang: String?
@@ -15546,6 +15700,9 @@ public class ListDataSetRecordsRequest : Tea.TeaModel {
         var map = super.toMap()
         if self.dataSetId != nil {
             map["DataSetId"] = self.dataSetId!
+        }
+        if self.dataSetRecordId != nil {
+            map["DataSetRecordId"] = self.dataSetRecordId!
         }
         if self.filter != nil {
             map["Filter"] = self.filter!
@@ -15584,6 +15741,9 @@ public class ListDataSetRecordsRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["DataSetId"] as? String {
             self.dataSetId = value
+        }
+        if let value = dict["DataSetRecordId"] as? String {
+            self.dataSetRecordId = value
         }
         if let value = dict["Filter"] as? String {
             self.filter = value
