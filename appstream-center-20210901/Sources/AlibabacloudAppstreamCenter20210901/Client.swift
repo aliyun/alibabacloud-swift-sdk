@@ -28,6 +28,40 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addProviderTemplateToModelTemplateWithOptions(_ request: AddProviderTemplateToModelTemplateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddProviderTemplateToModelTemplateResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.modelTemplateId)) {
+            query["ModelTemplateId"] = request.modelTemplateId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.providerTemplateId)) {
+            query["ProviderTemplateId"] = request.providerTemplateId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddProviderTemplateToModelTemplate",
+            "version": "2021-09-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddProviderTemplateToModelTemplateResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addProviderTemplateToModelTemplate(_ request: AddProviderTemplateToModelTemplateRequest) async throws -> AddProviderTemplateToModelTemplateResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await addProviderTemplateToModelTemplateWithOptions(request as! AddProviderTemplateToModelTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func approveOtaTaskWithOptions(_ request: ApproveOtaTaskRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ApproveOtaTaskResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -271,6 +305,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.modelTemplateId)) {
             body["ModelTemplateId"] = request.modelTemplateId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.providerName)) {
+            body["ProviderName"] = request.providerName ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.providerTemplateId)) {
             body["ProviderTemplateId"] = request.providerTemplateId ?? "";
@@ -1433,6 +1470,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.llmTemplateId)) {
             query["LlmTemplateId"] = request.llmTemplateId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.modelTemplateId)) {
+            query["ModelTemplateId"] = request.modelTemplateId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -4252,6 +4292,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bizType)) {
             query["BizType"] = request.bizType!;
         }
+        if (!TeaUtils.Client.isUnset(request.language)) {
+            query["Language"] = request.language ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.providerName)) {
             query["ProviderName"] = request.providerName ?? "";
         }
@@ -4283,6 +4326,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listModelProviderLlmCodesWithOptions(_ request: ListModelProviderLlmCodesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListModelProviderLlmCodesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.capabilities)) {
+            query["Capabilities"] = request.capabilities ?? [];
+        }
         if (!TeaUtils.Client.isUnset(request.language)) {
             query["Language"] = request.language ?? "";
         }
@@ -4367,6 +4413,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.providerTemplateIdsShrink)) {
             query["ProviderTemplateIds"] = request.providerTemplateIdsShrink ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.providerTypes)) {
+            query["ProviderTypes"] = request.providerTypes ?? [];
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -4389,6 +4438,37 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listModelProviderTemplates(_ request: ListModelProviderTemplatesRequest) async throws -> ListModelProviderTemplatesResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await listModelProviderTemplatesWithOptions(request as! ListModelProviderTemplatesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listModelProvidersForRoutingWithOptions(_ request: ListModelProvidersForRoutingRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListModelProvidersForRoutingResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.routingScene)) {
+            query["RoutingScene"] = request.routingScene ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListModelProvidersForRouting",
+            "version": "2021-09-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListModelProvidersForRoutingResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listModelProvidersForRouting(_ request: ListModelProvidersForRoutingRequest) async throws -> ListModelProvidersForRoutingResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listModelProvidersForRoutingWithOptions(request as! ListModelProvidersForRoutingRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -4457,6 +4537,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.hasModel)) {
             query["HasModel"] = request.hasModel!;
+        }
+        if (!TeaUtils.Client.isUnset(request.includeSystemDefaultGroup)) {
+            query["IncludeSystemDefaultGroup"] = request.includeSystemDefaultGroup!;
+        }
+        if (!TeaUtils.Client.isUnset(request.language)) {
+            query["Language"] = request.language ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.modelTemplateIdListShrink)) {
             query["ModelTemplateIdList"] = request.modelTemplateIdListShrink ?? "";
@@ -6534,6 +6620,40 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeProviderTemplateFromModelTemplateWithOptions(_ request: RemoveProviderTemplateFromModelTemplateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveProviderTemplateFromModelTemplateResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.modelTemplateId)) {
+            query["ModelTemplateId"] = request.modelTemplateId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.providerTemplateId)) {
+            query["ProviderTemplateId"] = request.providerTemplateId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RemoveProviderTemplateFromModelTemplate",
+            "version": "2021-09-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RemoveProviderTemplateFromModelTemplateResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeProviderTemplateFromModelTemplate(_ request: RemoveProviderTemplateFromModelTemplateRequest) async throws -> RemoveProviderTemplateFromModelTemplateResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await removeProviderTemplateFromModelTemplateWithOptions(request as! RemoveProviderTemplateFromModelTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func removeResourceGroupModelTemplateWithOptions(_ request: RemoveResourceGroupModelTemplateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveResourceGroupModelTemplateResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -7280,6 +7400,37 @@ open class Client : AlibabacloudOpenApi.Client {
     public func tagResources(_ request: TagResourcesRequest) async throws -> TagResourcesResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await tagResourcesWithOptions(request as! TagResourcesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func testModelProviderConnectionWithOptions(_ request: TestModelProviderConnectionRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> TestModelProviderConnectionResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.providerTemplateId)) {
+            query["ProviderTemplateId"] = request.providerTemplateId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "TestModelProviderConnection",
+            "version": "2021-09-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TestModelProviderConnectionResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func testModelProviderConnection(_ request: TestModelProviderConnectionRequest) async throws -> TestModelProviderConnectionResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await testModelProviderConnectionWithOptions(request as! TestModelProviderConnectionRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)

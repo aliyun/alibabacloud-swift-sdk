@@ -6,6 +6,126 @@ import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
 
+public class AddProviderTemplateToModelTemplateRequest : Tea.TeaModel {
+    public var modelTemplateId: String?
+
+    public var providerTemplateId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.modelTemplateId != nil {
+            map["ModelTemplateId"] = self.modelTemplateId!
+        }
+        if self.providerTemplateId != nil {
+            map["ProviderTemplateId"] = self.providerTemplateId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ModelTemplateId"] as? String {
+            self.modelTemplateId = value
+        }
+        if let value = dict["ProviderTemplateId"] as? String {
+            self.providerTemplateId = value
+        }
+    }
+}
+
+public class AddProviderTemplateToModelTemplateResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class AddProviderTemplateToModelTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AddProviderTemplateToModelTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AddProviderTemplateToModelTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ApproveOtaTaskRequest : Tea.TeaModel {
     public var appInstanceGroupId: String?
 
@@ -1257,6 +1377,8 @@ public class BatchCreateLlmTemplatesRequest : Tea.TeaModel {
 
     public var modelTemplateId: String?
 
+    public var providerName: String?
+
     public var providerTemplateId: String?
 
     public override init() {
@@ -1283,6 +1405,9 @@ public class BatchCreateLlmTemplatesRequest : Tea.TeaModel {
         if self.modelTemplateId != nil {
             map["ModelTemplateId"] = self.modelTemplateId!
         }
+        if self.providerName != nil {
+            map["ProviderName"] = self.providerName!
+        }
         if self.providerTemplateId != nil {
             map["ProviderTemplateId"] = self.providerTemplateId!
         }
@@ -1306,6 +1431,9 @@ public class BatchCreateLlmTemplatesRequest : Tea.TeaModel {
         }
         if let value = dict["ModelTemplateId"] as? String {
             self.modelTemplateId = value
+        }
+        if let value = dict["ProviderName"] as? String {
+            self.providerName = value
         }
         if let value = dict["ProviderTemplateId"] as? String {
             self.providerTemplateId = value
@@ -8885,6 +9013,8 @@ public class DeleteImageResponse : Tea.TeaModel {
 public class DeleteLlmTemplateRequest : Tea.TeaModel {
     public var llmTemplateId: String?
 
+    public var modelTemplateId: String?
+
     public override init() {
         super.init()
     }
@@ -8902,6 +9032,9 @@ public class DeleteLlmTemplateRequest : Tea.TeaModel {
         if self.llmTemplateId != nil {
             map["LlmTemplateId"] = self.llmTemplateId!
         }
+        if self.modelTemplateId != nil {
+            map["ModelTemplateId"] = self.modelTemplateId!
+        }
         return map
     }
 
@@ -8909,6 +9042,9 @@ public class DeleteLlmTemplateRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["LlmTemplateId"] as? String {
             self.llmTemplateId = value
+        }
+        if let value = dict["ModelTemplateId"] as? String {
+            self.modelTemplateId = value
         }
     }
 }
@@ -32875,6 +33011,8 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
 
         public var routePolicyCount: Int32?
 
+        public var status: String?
+
         public override init() {
             super.init()
         }
@@ -32940,6 +33078,9 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
             if self.routePolicyCount != nil {
                 map["RoutePolicyCount"] = self.routePolicyCount!
             }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
             return map
         }
 
@@ -33003,6 +33144,9 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
             }
             if let value = dict["RoutePolicyCount"] as? Int32 {
                 self.routePolicyCount = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
             }
         }
     }
@@ -33139,6 +33283,8 @@ public class ListModelProviderEndpointsRequest : Tea.TeaModel {
 
     public var bizType: Int32?
 
+    public var language: String?
+
     public var providerName: String?
 
     public override init() {
@@ -33164,6 +33310,9 @@ public class ListModelProviderEndpointsRequest : Tea.TeaModel {
         if self.bizType != nil {
             map["BizType"] = self.bizType!
         }
+        if self.language != nil {
+            map["Language"] = self.language!
+        }
         if self.providerName != nil {
             map["ProviderName"] = self.providerName!
         }
@@ -33180,6 +33329,9 @@ public class ListModelProviderEndpointsRequest : Tea.TeaModel {
         }
         if let value = dict["BizType"] as? Int32 {
             self.bizType = value
+        }
+        if let value = dict["Language"] as? String {
+            self.language = value
         }
         if let value = dict["ProviderName"] as? String {
             self.providerName = value
@@ -33429,6 +33581,8 @@ public class ListModelProviderEndpointsResponse : Tea.TeaModel {
 }
 
 public class ListModelProviderLlmCodesRequest : Tea.TeaModel {
+    public var capabilities: [String]?
+
     public var language: String?
 
     public var llmCode: String?
@@ -33461,6 +33615,9 @@ public class ListModelProviderLlmCodesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.capabilities != nil {
+            map["Capabilities"] = self.capabilities!
+        }
         if self.language != nil {
             map["Language"] = self.language!
         }
@@ -33493,6 +33650,9 @@ public class ListModelProviderLlmCodesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Capabilities"] as? [String] {
+            self.capabilities = value
+        }
         if let value = dict["Language"] as? String {
             self.language = value
         }
@@ -33700,6 +33860,8 @@ public class ListModelProviderLlmCodesResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var capabilities: [String]?
+
             public var creditMultiplier: ListModelProviderLlmCodesResponseBody.Data.LlmInfoList.CreditMultiplier?
 
             public var description_: String?
@@ -33742,6 +33904,9 @@ public class ListModelProviderLlmCodesResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.capabilities != nil {
+                    map["Capabilities"] = self.capabilities!
+                }
                 if self.creditMultiplier != nil {
                     map["CreditMultiplier"] = self.creditMultiplier?.toMap()
                 }
@@ -33790,6 +33955,9 @@ public class ListModelProviderLlmCodesResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["Capabilities"] as? [String] {
+                    self.capabilities = value
+                }
                 if let value = dict["CreditMultiplier"] as? [String: Any?] {
                     var model = ListModelProviderLlmCodesResponseBody.Data.LlmInfoList.CreditMultiplier()
                     model.fromMap(value)
@@ -34020,6 +34188,8 @@ public class ListModelProviderTemplatesRequest : Tea.TeaModel {
 
     public var providerTemplateIds: [String]?
 
+    public var providerTypes: [String]?
+
     public override init() {
         super.init()
     }
@@ -34058,6 +34228,9 @@ public class ListModelProviderTemplatesRequest : Tea.TeaModel {
         if self.providerTemplateIds != nil {
             map["ProviderTemplateIds"] = self.providerTemplateIds!
         }
+        if self.providerTypes != nil {
+            map["ProviderTypes"] = self.providerTypes!
+        }
         return map
     }
 
@@ -34087,6 +34260,9 @@ public class ListModelProviderTemplatesRequest : Tea.TeaModel {
         if let value = dict["ProviderTemplateIds"] as? [String] {
             self.providerTemplateIds = value
         }
+        if let value = dict["ProviderTypes"] as? [String] {
+            self.providerTypes = value
+        }
     }
 }
 
@@ -34106,6 +34282,8 @@ public class ListModelProviderTemplatesShrinkRequest : Tea.TeaModel {
     public var providerName: String?
 
     public var providerTemplateIdsShrink: String?
+
+    public var providerTypes: [String]?
 
     public override init() {
         super.init()
@@ -34145,6 +34323,9 @@ public class ListModelProviderTemplatesShrinkRequest : Tea.TeaModel {
         if self.providerTemplateIdsShrink != nil {
             map["ProviderTemplateIds"] = self.providerTemplateIdsShrink!
         }
+        if self.providerTypes != nil {
+            map["ProviderTypes"] = self.providerTypes!
+        }
         return map
     }
 
@@ -34174,16 +34355,61 @@ public class ListModelProviderTemplatesShrinkRequest : Tea.TeaModel {
         if let value = dict["ProviderTemplateIds"] as? String {
             self.providerTemplateIdsShrink = value
         }
+        if let value = dict["ProviderTypes"] as? [String] {
+            self.providerTypes = value
+        }
     }
 }
 
 public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ModelTemplates : Tea.TeaModel {
+            public var modelTemplateId: String?
+
+            public var modelTemplateName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.modelTemplateId != nil {
+                    map["ModelTemplateId"] = self.modelTemplateId!
+                }
+                if self.modelTemplateName != nil {
+                    map["ModelTemplateName"] = self.modelTemplateName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ModelTemplateId"] as? String {
+                    self.modelTemplateId = value
+                }
+                if let value = dict["ModelTemplateName"] as? String {
+                    self.modelTemplateName = value
+                }
+            }
+        }
         public var config: String?
 
         public var description_: String?
 
         public var enableWuyingProxy: Bool?
+
+        public var modelCount: Int32?
+
+        public var modelTemplates: [ListModelProviderTemplatesResponseBody.Data.ModelTemplates]?
 
         public var name: String?
 
@@ -34192,6 +34418,8 @@ public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
         public var providerTemplateId: String?
 
         public var providerType: String?
+
+        public var supportConnectionTest: Bool?
 
         public var wuyingProviderKey: String?
 
@@ -34218,6 +34446,16 @@ public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
             if self.enableWuyingProxy != nil {
                 map["EnableWuyingProxy"] = self.enableWuyingProxy!
             }
+            if self.modelCount != nil {
+                map["ModelCount"] = self.modelCount!
+            }
+            if self.modelTemplates != nil {
+                var tmp : [Any] = []
+                for k in self.modelTemplates! {
+                    tmp.append(k.toMap())
+                }
+                map["ModelTemplates"] = tmp
+            }
             if self.name != nil {
                 map["Name"] = self.name!
             }
@@ -34229,6 +34467,9 @@ public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
             }
             if self.providerType != nil {
                 map["ProviderType"] = self.providerType!
+            }
+            if self.supportConnectionTest != nil {
+                map["SupportConnectionTest"] = self.supportConnectionTest!
             }
             if self.wuyingProviderKey != nil {
                 map["WuyingProviderKey"] = self.wuyingProviderKey!
@@ -34247,6 +34488,22 @@ public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
             if let value = dict["EnableWuyingProxy"] as? Bool {
                 self.enableWuyingProxy = value
             }
+            if let value = dict["ModelCount"] as? Int32 {
+                self.modelCount = value
+            }
+            if let value = dict["ModelTemplates"] as? [Any?] {
+                var tmp : [ListModelProviderTemplatesResponseBody.Data.ModelTemplates] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListModelProviderTemplatesResponseBody.Data.ModelTemplates()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.modelTemplates = tmp
+            }
             if let value = dict["Name"] as? String {
                 self.name = value
             }
@@ -34258,6 +34515,9 @@ public class ListModelProviderTemplatesResponseBody : Tea.TeaModel {
             }
             if let value = dict["ProviderType"] as? String {
                 self.providerType = value
+            }
+            if let value = dict["SupportConnectionTest"] as? Bool {
+                self.supportConnectionTest = value
             }
             if let value = dict["WuyingProviderKey"] as? String {
                 self.wuyingProviderKey = value
@@ -34384,6 +34644,219 @@ public class ListModelProviderTemplatesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListModelProviderTemplatesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListModelProvidersForRoutingRequest : Tea.TeaModel {
+    public var routingScene: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.routingScene != nil {
+            map["RoutingScene"] = self.routingScene!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RoutingScene"] as? String {
+            self.routingScene = value
+        }
+    }
+}
+
+public class ListModelProvidersForRoutingResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class ProviderList : Tea.TeaModel {
+            public var name: String?
+
+            public var providerName: String?
+
+            public var providerType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.providerName != nil {
+                    map["ProviderName"] = self.providerName!
+                }
+                if self.providerType != nil {
+                    map["ProviderType"] = self.providerType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["ProviderName"] as? String {
+                    self.providerName = value
+                }
+                if let value = dict["ProviderType"] as? String {
+                    self.providerType = value
+                }
+            }
+        }
+        public var providerList: [ListModelProvidersForRoutingResponseBody.Data.ProviderList]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.providerList != nil {
+                var tmp : [Any] = []
+                for k in self.providerList! {
+                    tmp.append(k.toMap())
+                }
+                map["ProviderList"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ProviderList"] as? [Any?] {
+                var tmp : [ListModelProvidersForRoutingResponseBody.Data.ProviderList] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListModelProvidersForRoutingResponseBody.Data.ProviderList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.providerList = tmp
+            }
+        }
+    }
+    public var data: ListModelProvidersForRoutingResponseBody.Data?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = ListModelProvidersForRoutingResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ListModelProvidersForRoutingResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListModelProvidersForRoutingResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListModelProvidersForRoutingResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -34615,6 +35088,10 @@ public class ListModelTemplatesRequest : Tea.TeaModel {
 
     public var hasModel: Bool?
 
+    public var includeSystemDefaultGroup: Bool?
+
+    public var language: String?
+
     public var modelTemplateIdList: [String]?
 
     public var name: String?
@@ -34659,6 +35136,12 @@ public class ListModelTemplatesRequest : Tea.TeaModel {
         if self.hasModel != nil {
             map["HasModel"] = self.hasModel!
         }
+        if self.includeSystemDefaultGroup != nil {
+            map["IncludeSystemDefaultGroup"] = self.includeSystemDefaultGroup!
+        }
+        if self.language != nil {
+            map["Language"] = self.language!
+        }
         if self.modelTemplateIdList != nil {
             map["ModelTemplateIdList"] = self.modelTemplateIdList!
         }
@@ -34700,6 +35183,12 @@ public class ListModelTemplatesRequest : Tea.TeaModel {
         if let value = dict["HasModel"] as? Bool {
             self.hasModel = value
         }
+        if let value = dict["IncludeSystemDefaultGroup"] as? Bool {
+            self.includeSystemDefaultGroup = value
+        }
+        if let value = dict["Language"] as? String {
+            self.language = value
+        }
         if let value = dict["ModelTemplateIdList"] as? [String] {
             self.modelTemplateIdList = value
         }
@@ -34733,6 +35222,10 @@ public class ListModelTemplatesShrinkRequest : Tea.TeaModel {
     public var bizType: Int32?
 
     public var hasModel: Bool?
+
+    public var includeSystemDefaultGroup: Bool?
+
+    public var language: String?
 
     public var modelTemplateIdListShrink: String?
 
@@ -34778,6 +35271,12 @@ public class ListModelTemplatesShrinkRequest : Tea.TeaModel {
         if self.hasModel != nil {
             map["HasModel"] = self.hasModel!
         }
+        if self.includeSystemDefaultGroup != nil {
+            map["IncludeSystemDefaultGroup"] = self.includeSystemDefaultGroup!
+        }
+        if self.language != nil {
+            map["Language"] = self.language!
+        }
         if self.modelTemplateIdListShrink != nil {
             map["ModelTemplateIdList"] = self.modelTemplateIdListShrink!
         }
@@ -34819,6 +35318,12 @@ public class ListModelTemplatesShrinkRequest : Tea.TeaModel {
         if let value = dict["HasModel"] as? Bool {
             self.hasModel = value
         }
+        if let value = dict["IncludeSystemDefaultGroup"] as? Bool {
+            self.includeSystemDefaultGroup = value
+        }
+        if let value = dict["Language"] as? String {
+            self.language = value
+        }
         if let value = dict["ModelTemplateIdList"] as? String {
             self.modelTemplateIdListShrink = value
         }
@@ -34859,6 +35364,8 @@ public class ListModelTemplatesResponseBody : Tea.TeaModel {
         public var name: String?
 
         public var refScope: String?
+
+        public var source: String?
 
         public var userCount: Int32?
 
@@ -34905,6 +35412,9 @@ public class ListModelTemplatesResponseBody : Tea.TeaModel {
             if self.refScope != nil {
                 map["RefScope"] = self.refScope!
             }
+            if self.source != nil {
+                map["Source"] = self.source!
+            }
             if self.userCount != nil {
                 map["UserCount"] = self.userCount!
             }
@@ -34942,6 +35452,9 @@ public class ListModelTemplatesResponseBody : Tea.TeaModel {
             }
             if let value = dict["RefScope"] as? String {
                 self.refScope = value
+            }
+            if let value = dict["Source"] as? String {
+                self.source = value
             }
             if let value = dict["UserCount"] as? Int32 {
                 self.userCount = value
@@ -48060,6 +48573,126 @@ public class QueryUserUsageReportResponse : Tea.TeaModel {
     }
 }
 
+public class RemoveProviderTemplateFromModelTemplateRequest : Tea.TeaModel {
+    public var modelTemplateId: String?
+
+    public var providerTemplateId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.modelTemplateId != nil {
+            map["ModelTemplateId"] = self.modelTemplateId!
+        }
+        if self.providerTemplateId != nil {
+            map["ProviderTemplateId"] = self.providerTemplateId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ModelTemplateId"] as? String {
+            self.modelTemplateId = value
+        }
+        if let value = dict["ProviderTemplateId"] as? String {
+            self.providerTemplateId = value
+        }
+    }
+}
+
+public class RemoveProviderTemplateFromModelTemplateResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RemoveProviderTemplateFromModelTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RemoveProviderTemplateFromModelTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RemoveProviderTemplateFromModelTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class RemoveResourceGroupModelTemplateRequest : Tea.TeaModel {
     public var modelTemplateId: String?
 
@@ -51514,6 +52147,118 @@ public class TagResourcesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = TagResourcesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class TestModelProviderConnectionRequest : Tea.TeaModel {
+    public var providerTemplateId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.providerTemplateId != nil {
+            map["ProviderTemplateId"] = self.providerTemplateId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ProviderTemplateId"] as? String {
+            self.providerTemplateId = value
+        }
+    }
+}
+
+public class TestModelProviderConnectionResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class TestModelProviderConnectionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: TestModelProviderConnectionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = TestModelProviderConnectionResponseBody()
             model.fromMap(value)
             self.body = model
         }
