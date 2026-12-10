@@ -11246,6 +11246,60 @@ public class GetConversationMessagesRequest : Tea.TeaModel {
 
 public class GetConversationMessagesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ExecutionError : Tea.TeaModel {
+            public var code: String?
+
+            public var message: String?
+
+            public var requestId: String?
+
+            public var retryable: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.code != nil {
+                    map["code"] = self.code!
+                }
+                if self.message != nil {
+                    map["message"] = self.message!
+                }
+                if self.requestId != nil {
+                    map["requestId"] = self.requestId!
+                }
+                if self.retryable != nil {
+                    map["retryable"] = self.retryable!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["code"] as? String {
+                    self.code = value
+                }
+                if let value = dict["message"] as? String {
+                    self.message = value
+                }
+                if let value = dict["requestId"] as? String {
+                    self.requestId = value
+                }
+                if let value = dict["retryable"] as? Bool {
+                    self.retryable = value
+                }
+            }
+        }
         public class Messages : Tea.TeaModel {
             public class Blocks : Tea.TeaModel {
                 public var content: String?
@@ -11615,6 +11669,8 @@ public class GetConversationMessagesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var executionError: GetConversationMessagesResponseBody.Data.ExecutionError?
+
         public var maxResults: Int32?
 
         public var messages: [GetConversationMessagesResponseBody.Data.Messages]?
@@ -11635,11 +11691,15 @@ public class GetConversationMessagesResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.executionError?.validate()
             try self.runRefresh?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.executionError != nil {
+                map["executionError"] = self.executionError?.toMap()
+            }
             if self.maxResults != nil {
                 map["maxResults"] = self.maxResults!
             }
@@ -11664,6 +11724,11 @@ public class GetConversationMessagesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["executionError"] as? [String: Any?] {
+                var model = GetConversationMessagesResponseBody.Data.ExecutionError()
+                model.fromMap(value)
+                self.executionError = model
+            }
             if let value = dict["maxResults"] as? Int32 {
                 self.maxResults = value
             }
@@ -38477,6 +38542,8 @@ public class ListArtifactsRequest : Tea.TeaModel {
 
     public var nextToken: String?
 
+    public var reportPath: String?
+
     public var search: String?
 
     public var type: String?
@@ -38510,6 +38577,9 @@ public class ListArtifactsRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["nextToken"] = self.nextToken!
         }
+        if self.reportPath != nil {
+            map["reportPath"] = self.reportPath!
+        }
         if self.search != nil {
             map["search"] = self.search!
         }
@@ -38535,6 +38605,9 @@ public class ListArtifactsRequest : Tea.TeaModel {
         }
         if let value = dict["nextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["reportPath"] as? String {
+            self.reportPath = value
         }
         if let value = dict["search"] as? String {
             self.search = value
@@ -38655,6 +38728,10 @@ public class ListArtifactsResponseBody : Tea.TeaModel {
 
         public var nextToken: String?
 
+        public var reportContent: String?
+
+        public var sharedSystemTask: Bool?
+
         public override init() {
             super.init()
         }
@@ -38682,6 +38759,12 @@ public class ListArtifactsResponseBody : Tea.TeaModel {
             if self.nextToken != nil {
                 map["nextToken"] = self.nextToken!
             }
+            if self.reportContent != nil {
+                map["reportContent"] = self.reportContent!
+            }
+            if self.sharedSystemTask != nil {
+                map["sharedSystemTask"] = self.sharedSystemTask!
+            }
             return map
         }
 
@@ -38705,6 +38788,12 @@ public class ListArtifactsResponseBody : Tea.TeaModel {
             }
             if let value = dict["nextToken"] as? String {
                 self.nextToken = value
+            }
+            if let value = dict["reportContent"] as? String {
+                self.reportContent = value
+            }
+            if let value = dict["sharedSystemTask"] as? Bool {
+                self.sharedSystemTask = value
             }
         }
     }
