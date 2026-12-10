@@ -151,6 +151,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.modelTier)) {
+            query["ModelTier"] = request.modelTier ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.thinkingOption)) {
+            query["ThinkingOption"] = request.thinkingOption ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.title)) {
             query["Title"] = request.title ?? "";
         }
@@ -506,6 +512,9 @@ open class Client : AlibabacloudOpenApi.Client {
             request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
         }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.includeOverviewMetrics)) {
+            query["IncludeOverviewMetrics"] = request.includeOverviewMetrics!;
+        }
         if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
             query["TestObjectRef"] = request.testObjectRefShrink ?? "";
         }
@@ -534,6 +543,54 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getTestObject(_ request: GetTestObjectRequest) async throws -> GetTestObjectResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getTestObjectWithOptions(request as! GetTestObjectRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getTestObjectCaseWithOptions(_ tmpReq: GetTestObjectCaseRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetTestObjectCaseResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: GetTestObjectCaseShrinkRequest = GetTestObjectCaseShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.caseId)) {
+            query["CaseId"] = request.caseId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.caseVersion)) {
+            query["CaseVersion"] = request.caseVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.contentDigest)) {
+            query["ContentDigest"] = request.contentDigest ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetTestObjectCase",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetTestObjectCaseResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getTestObjectCase(_ request: GetTestObjectCaseRequest) async throws -> GetTestObjectCaseResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getTestObjectCaseWithOptions(request as! GetTestObjectCaseRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -574,6 +631,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getWorkspaceWithOptions(_ request: GetWorkspaceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetWorkspaceResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.refreshRuntime)) {
+            query["RefreshRuntime"] = request.refreshRuntime!;
+        }
         if (!TeaUtils.Client.isUnset(request.workspaceId)) {
             query["WorkspaceId"] = request.workspaceId ?? "";
         }
@@ -599,6 +659,105 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getWorkspace(_ request: GetWorkspaceRequest) async throws -> GetWorkspaceResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getWorkspaceWithOptions(request as! GetWorkspaceRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listFeatureDesignCasesWithOptions(_ tmpReq: ListFeatureDesignCasesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListFeatureDesignCasesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListFeatureDesignCasesShrinkRequest = ListFeatureDesignCasesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.featureId)) {
+            query["FeatureId"] = request.featureId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListFeatureDesignCases",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListFeatureDesignCasesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listFeatureDesignCases(_ request: ListFeatureDesignCasesRequest) async throws -> ListFeatureDesignCasesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listFeatureDesignCasesWithOptions(request as! ListFeatureDesignCasesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listFeatureTestingReferencesWithOptions(_ tmpReq: ListFeatureTestingReferencesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListFeatureTestingReferencesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListFeatureTestingReferencesShrinkRequest = ListFeatureTestingReferencesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.featureId)) {
+            query["FeatureId"] = request.featureId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.referenceType)) {
+            query["ReferenceType"] = request.referenceType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListFeatureTestingReferences",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListFeatureTestingReferencesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listFeatureTestingReferences(_ request: ListFeatureTestingReferencesRequest) async throws -> ListFeatureTestingReferencesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listFeatureTestingReferencesWithOptions(request as! ListFeatureTestingReferencesRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -771,6 +930,150 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectCaseSetsWithOptions(_ tmpReq: ListTestObjectCaseSetsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTestObjectCaseSetsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListTestObjectCaseSetsShrinkRequest = ListTestObjectCaseSetsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListTestObjectCaseSets",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListTestObjectCaseSetsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectCaseSets(_ request: ListTestObjectCaseSetsRequest) async throws -> ListTestObjectCaseSetsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listTestObjectCaseSetsWithOptions(request as! ListTestObjectCaseSetsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectCasesWithOptions(_ tmpReq: ListTestObjectCasesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTestObjectCasesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListTestObjectCasesShrinkRequest = ListTestObjectCasesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.caseSetId)) {
+            query["CaseSetId"] = request.caseSetId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListTestObjectCases",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListTestObjectCasesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectCases(_ request: ListTestObjectCasesRequest) async throws -> ListTestObjectCasesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listTestObjectCasesWithOptions(request as! ListTestObjectCasesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectFeaturesWithOptions(_ tmpReq: ListTestObjectFeaturesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTestObjectFeaturesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListTestObjectFeaturesShrinkRequest = ListTestObjectFeaturesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.moduleId)) {
+            query["ModuleId"] = request.moduleId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetId)) {
+            query["TargetId"] = request.targetId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.testObjectRefShrink)) {
+            query["TestObjectRef"] = request.testObjectRefShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListTestObjectFeatures",
+            "version": "2026-11-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListTestObjectFeaturesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTestObjectFeatures(_ request: ListTestObjectFeaturesRequest) async throws -> ListTestObjectFeaturesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listTestObjectFeaturesWithOptions(request as! ListTestObjectFeaturesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listTestObjectsWithOptions(_ request: ListTestObjectsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTestObjectsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -865,9 +1168,6 @@ open class Client : AlibabacloudOpenApi.Client {
             request.resumeShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.resume, "Resume", "json")
         }
         var query: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.messageShrink)) {
-            query["Message"] = request.messageShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.resourcesShrink)) {
             query["Resources"] = request.resourcesShrink ?? "";
         }
@@ -883,8 +1183,13 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.workspaceId)) {
             query["WorkspaceId"] = request.workspaceId ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.messageShrink)) {
+            body["Message"] = request.messageShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "StartSessionRun",
