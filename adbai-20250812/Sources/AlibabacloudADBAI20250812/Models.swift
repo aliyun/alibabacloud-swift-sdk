@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -600,6 +601,10 @@ public class CreateEmbodiedAIPlatformRequest : Tea.TeaModel {
 
     public var deviceCount: Int32?
 
+    public var enableLakeCache: Bool?
+
+    public var lakeCacheCapacityTB: Int64?
+
     public var platformName: String?
 
     public var rayConfig: CreateEmbodiedAIPlatformRequest.RayConfig?
@@ -632,6 +637,12 @@ public class CreateEmbodiedAIPlatformRequest : Tea.TeaModel {
         if self.deviceCount != nil {
             map["DeviceCount"] = self.deviceCount!
         }
+        if self.enableLakeCache != nil {
+            map["EnableLakeCache"] = self.enableLakeCache!
+        }
+        if self.lakeCacheCapacityTB != nil {
+            map["LakeCacheCapacityTB"] = self.lakeCacheCapacityTB!
+        }
         if self.platformName != nil {
             map["PlatformName"] = self.platformName!
         }
@@ -657,6 +668,12 @@ public class CreateEmbodiedAIPlatformRequest : Tea.TeaModel {
         }
         if let value = dict["DeviceCount"] as? Int32 {
             self.deviceCount = value
+        }
+        if let value = dict["EnableLakeCache"] as? Bool {
+            self.enableLakeCache = value
+        }
+        if let value = dict["LakeCacheCapacityTB"] as? Int64 {
+            self.lakeCacheCapacityTB = value
         }
         if let value = dict["PlatformName"] as? String {
             self.platformName = value
@@ -684,6 +701,10 @@ public class CreateEmbodiedAIPlatformShrinkRequest : Tea.TeaModel {
     public var DBClusterId: String?
 
     public var deviceCount: Int32?
+
+    public var enableLakeCache: Bool?
+
+    public var lakeCacheCapacityTB: Int64?
 
     public var platformName: String?
 
@@ -715,6 +736,12 @@ public class CreateEmbodiedAIPlatformShrinkRequest : Tea.TeaModel {
         if self.deviceCount != nil {
             map["DeviceCount"] = self.deviceCount!
         }
+        if self.enableLakeCache != nil {
+            map["EnableLakeCache"] = self.enableLakeCache!
+        }
+        if self.lakeCacheCapacityTB != nil {
+            map["LakeCacheCapacityTB"] = self.lakeCacheCapacityTB!
+        }
         if self.platformName != nil {
             map["PlatformName"] = self.platformName!
         }
@@ -740,6 +767,12 @@ public class CreateEmbodiedAIPlatformShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DeviceCount"] as? Int32 {
             self.deviceCount = value
+        }
+        if let value = dict["EnableLakeCache"] as? Bool {
+            self.enableLakeCache = value
+        }
+        if let value = dict["LakeCacheCapacityTB"] as? Int64 {
+            self.lakeCacheCapacityTB = value
         }
         if let value = dict["PlatformName"] as? String {
             self.platformName = value
@@ -2747,6 +2780,8 @@ public class DescribeEmbodiedAIPlatformsResponseBody : Tea.TeaModel {
 
         public var eapConfig: DescribeEmbodiedAIPlatformsResponseBody.Platforms.EapConfig?
 
+        public var lakeCacheClusterName: String?
+
         public var ossBucketName: String?
 
         public var platformName: String?
@@ -2780,6 +2815,9 @@ public class DescribeEmbodiedAIPlatformsResponseBody : Tea.TeaModel {
             if self.eapConfig != nil {
                 map["EapConfig"] = self.eapConfig?.toMap()
             }
+            if self.lakeCacheClusterName != nil {
+                map["LakeCacheClusterName"] = self.lakeCacheClusterName!
+            }
             if self.ossBucketName != nil {
                 map["OssBucketName"] = self.ossBucketName!
             }
@@ -2807,6 +2845,9 @@ public class DescribeEmbodiedAIPlatformsResponseBody : Tea.TeaModel {
                 var model = DescribeEmbodiedAIPlatformsResponseBody.Platforms.EapConfig()
                 model.fromMap(value)
                 self.eapConfig = model
+            }
+            if let value = dict["LakeCacheClusterName"] as? String {
+                self.lakeCacheClusterName = value
             }
             if let value = dict["OssBucketName"] as? String {
                 self.ossBucketName = value
