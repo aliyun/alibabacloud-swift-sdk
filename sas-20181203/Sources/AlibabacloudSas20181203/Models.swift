@@ -89190,6 +89190,8 @@ public class DescribePropertySoftwareDetailRequest : Tea.TeaModel {
 
     public var remark: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var softwareVersion: String?
 
     public var useNextToken: Bool?
@@ -89237,6 +89239,9 @@ public class DescribePropertySoftwareDetailRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.softwareVersion != nil {
             map["SoftwareVersion"] = self.softwareVersion!
         }
@@ -89277,6 +89282,9 @@ public class DescribePropertySoftwareDetailRequest : Tea.TeaModel {
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SoftwareVersion"] as? String {
             self.softwareVersion = value
@@ -89593,6 +89601,8 @@ public class DescribePropertySoftwareItemRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -89619,6 +89629,9 @@ public class DescribePropertySoftwareItemRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -89635,6 +89648,9 @@ public class DescribePropertySoftwareItemRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -127588,6 +127604,8 @@ public class GetAssetsPropertyDetailRequest : Tea.TeaModel {
 
     public var remark: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var searchCriteriaList: [GetAssetsPropertyDetailRequest.SearchCriteriaList]?
 
     public var useNextToken: Bool?
@@ -127629,6 +127647,9 @@ public class GetAssetsPropertyDetailRequest : Tea.TeaModel {
         if self.remark != nil {
             map["Remark"] = self.remark!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.searchCriteriaList != nil {
             var tmp : [Any] = []
             for k in self.searchCriteriaList! {
@@ -127667,6 +127688,9 @@ public class GetAssetsPropertyDetailRequest : Tea.TeaModel {
         }
         if let value = dict["Remark"] as? String {
             self.remark = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SearchCriteriaList"] as? [Any?] {
             var tmp : [GetAssetsPropertyDetailRequest.SearchCriteriaList] = []
@@ -128211,6 +128235,8 @@ public class GetAssetsPropertyItemRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public var searchInfo: String?
 
     public var searchItem: String?
@@ -128244,6 +128270,9 @@ public class GetAssetsPropertyItemRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         if self.searchInfo != nil {
             map["SearchInfo"] = self.searchInfo!
         }
@@ -128269,6 +128298,9 @@ public class GetAssetsPropertyItemRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
         if let value = dict["SearchInfo"] as? String {
             self.searchInfo = value
