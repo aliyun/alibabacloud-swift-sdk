@@ -315,6 +315,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.endpointType)) {
             query["EndpointType"] = request.endpointType ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.linkType)) {
+            query["LinkType"] = request.linkType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.policyDocument)) {
             query["PolicyDocument"] = request.policyDocument ?? "";
         }
@@ -326,6 +329,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceConfigurationId)) {
+            query["ResourceConfigurationId"] = request.resourceConfigurationId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.resourceGroupId)) {
             query["ResourceGroupId"] = request.resourceGroupId ?? "";
@@ -1447,6 +1453,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.resourceConfigurationId)) {
+            query["ResourceConfigurationId"] = request.resourceConfigurationId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.resourceGroupId)) {
             query["ResourceGroupId"] = request.resourceGroupId ?? "";
         }
@@ -1738,6 +1747,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.endpointName)) {
             query["EndpointName"] = request.endpointName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.linkType)) {
+            query["LinkType"] = request.linkType ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.policyDocument)) {
             query["PolicyDocument"] = request.policyDocument ?? "";

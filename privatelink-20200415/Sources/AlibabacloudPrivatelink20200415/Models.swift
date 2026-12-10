@@ -970,11 +970,15 @@ public class CreateVpcEndpointRequest : Tea.TeaModel {
 
     public var endpointType: String?
 
+    public var linkType: String?
+
     public var policyDocument: String?
 
     public var protectedEnabled: Bool?
 
     public var regionId: String?
+
+    public var resourceConfigurationId: String?
 
     public var resourceGroupId: String?
 
@@ -1031,6 +1035,9 @@ public class CreateVpcEndpointRequest : Tea.TeaModel {
         if self.endpointType != nil {
             map["EndpointType"] = self.endpointType!
         }
+        if self.linkType != nil {
+            map["LinkType"] = self.linkType!
+        }
         if self.policyDocument != nil {
             map["PolicyDocument"] = self.policyDocument!
         }
@@ -1039,6 +1046,9 @@ public class CreateVpcEndpointRequest : Tea.TeaModel {
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
+        }
+        if self.resourceConfigurationId != nil {
+            map["ResourceConfigurationId"] = self.resourceConfigurationId!
         }
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
@@ -1104,6 +1114,9 @@ public class CreateVpcEndpointRequest : Tea.TeaModel {
         if let value = dict["EndpointType"] as? String {
             self.endpointType = value
         }
+        if let value = dict["LinkType"] as? String {
+            self.linkType = value
+        }
         if let value = dict["PolicyDocument"] as? String {
             self.policyDocument = value
         }
@@ -1112,6 +1125,9 @@ public class CreateVpcEndpointRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceConfigurationId"] as? String {
+            self.resourceConfigurationId = value
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
@@ -3622,6 +3638,8 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
 
     public var endpointType: String?
 
+    public var linkType: String?
+
     public var payer: String?
 
     public var policyDocument: String?
@@ -3631,6 +3649,8 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
     public var regionId: String?
 
     public var requestId: String?
+
+    public var resourceConfigurationId: String?
 
     public var resourceGroupId: String?
 
@@ -3698,6 +3718,9 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
         if self.endpointType != nil {
             map["EndpointType"] = self.endpointType!
         }
+        if self.linkType != nil {
+            map["LinkType"] = self.linkType!
+        }
         if self.payer != nil {
             map["Payer"] = self.payer!
         }
@@ -3712,6 +3735,9 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.resourceConfigurationId != nil {
+            map["ResourceConfigurationId"] = self.resourceConfigurationId!
         }
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
@@ -3778,6 +3804,9 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
         if let value = dict["EndpointType"] as? String {
             self.endpointType = value
         }
+        if let value = dict["LinkType"] as? String {
+            self.linkType = value
+        }
         if let value = dict["Payer"] as? String {
             self.payer = value
         }
@@ -3792,6 +3821,9 @@ public class GetVpcEndpointAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["ResourceConfigurationId"] as? String {
+            self.resourceConfigurationId = value
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
@@ -7187,6 +7219,8 @@ public class ListVpcEndpointsRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceConfigurationId: String?
+
     public var resourceGroupId: String?
 
     public var serviceName: String?
@@ -7238,6 +7272,9 @@ public class ListVpcEndpointsRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceConfigurationId != nil {
+            map["ResourceConfigurationId"] = self.resourceConfigurationId!
+        }
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
@@ -7288,6 +7325,9 @@ public class ListVpcEndpointsRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceConfigurationId"] as? String {
+            self.resourceConfigurationId = value
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
@@ -7381,11 +7421,15 @@ public class ListVpcEndpointsResponseBody : Tea.TeaModel {
 
         public var endpointType: String?
 
+        public var linkType: String?
+
         public var policyDocument: String?
 
         public var protectedEnabled: Bool?
 
         public var regionId: String?
+
+        public var resourceConfigurationId: String?
 
         public var resourceGroupId: String?
 
@@ -7453,6 +7497,9 @@ public class ListVpcEndpointsResponseBody : Tea.TeaModel {
             if self.endpointType != nil {
                 map["EndpointType"] = self.endpointType!
             }
+            if self.linkType != nil {
+                map["LinkType"] = self.linkType!
+            }
             if self.policyDocument != nil {
                 map["PolicyDocument"] = self.policyDocument!
             }
@@ -7461,6 +7508,9 @@ public class ListVpcEndpointsResponseBody : Tea.TeaModel {
             }
             if self.regionId != nil {
                 map["RegionId"] = self.regionId!
+            }
+            if self.resourceConfigurationId != nil {
+                map["ResourceConfigurationId"] = self.resourceConfigurationId!
             }
             if self.resourceGroupId != nil {
                 map["ResourceGroupId"] = self.resourceGroupId!
@@ -7531,6 +7581,9 @@ public class ListVpcEndpointsResponseBody : Tea.TeaModel {
             if let value = dict["EndpointType"] as? String {
                 self.endpointType = value
             }
+            if let value = dict["LinkType"] as? String {
+                self.linkType = value
+            }
             if let value = dict["PolicyDocument"] as? String {
                 self.policyDocument = value
             }
@@ -7539,6 +7592,9 @@ public class ListVpcEndpointsResponseBody : Tea.TeaModel {
             }
             if let value = dict["RegionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["ResourceConfigurationId"] as? String {
+                self.resourceConfigurationId = value
             }
             if let value = dict["ResourceGroupId"] as? String {
                 self.resourceGroupId = value
@@ -8497,6 +8553,8 @@ public class UpdateVpcEndpointAttributeRequest : Tea.TeaModel {
 
     public var endpointName: String?
 
+    public var linkType: String?
+
     public var policyDocument: String?
 
     public var regionId: String?
@@ -8540,6 +8598,9 @@ public class UpdateVpcEndpointAttributeRequest : Tea.TeaModel {
         if self.endpointName != nil {
             map["EndpointName"] = self.endpointName!
         }
+        if self.linkType != nil {
+            map["LinkType"] = self.linkType!
+        }
         if self.policyDocument != nil {
             map["PolicyDocument"] = self.policyDocument!
         }
@@ -8577,6 +8638,9 @@ public class UpdateVpcEndpointAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["EndpointName"] as? String {
             self.endpointName = value
+        }
+        if let value = dict["LinkType"] as? String {
+            self.linkType = value
         }
         if let value = dict["PolicyDocument"] as? String {
             self.policyDocument = value
