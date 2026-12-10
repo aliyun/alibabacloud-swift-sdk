@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -52,6 +53,8 @@ public class AddClientIdToOIDCProviderResponseBody : Tea.TeaModel {
 
         public var createDate: String?
 
+        public var customConditionClaims: String?
+
         public var description_: String?
 
         public var fingerprints: String?
@@ -91,6 +94,9 @@ public class AddClientIdToOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -128,6 +134,9 @@ public class AddClientIdToOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -293,6 +302,8 @@ public class AddFingerprintToOIDCProviderResponseBody : Tea.TeaModel {
 
         public var createDate: String?
 
+        public var customConditionClaims: String?
+
         public var description_: String?
 
         public var fingerprints: String?
@@ -332,6 +343,9 @@ public class AddFingerprintToOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -369,6 +383,9 @@ public class AddFingerprintToOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -2310,6 +2327,8 @@ public class CreateLoginProfileResponse : Tea.TeaModel {
 public class CreateOIDCProviderRequest : Tea.TeaModel {
     public var clientIds: String?
 
+    public var customConditionClaims: String?
+
     public var description_: String?
 
     public var fingerprints: String?
@@ -2337,6 +2356,9 @@ public class CreateOIDCProviderRequest : Tea.TeaModel {
         if self.clientIds != nil {
             map["ClientIds"] = self.clientIds!
         }
+        if self.customConditionClaims != nil {
+            map["CustomConditionClaims"] = self.customConditionClaims!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
@@ -2359,6 +2381,9 @@ public class CreateOIDCProviderRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ClientIds"] as? String {
             self.clientIds = value
+        }
+        if let value = dict["CustomConditionClaims"] as? String {
+            self.customConditionClaims = value
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
@@ -2385,6 +2410,8 @@ public class CreateOIDCProviderResponseBody : Tea.TeaModel {
         public var clientIds: String?
 
         public var createDate: String?
+
+        public var customConditionClaims: String?
 
         public var description_: String?
 
@@ -2425,6 +2452,9 @@ public class CreateOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -2462,6 +2492,9 @@ public class CreateOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -9501,6 +9534,8 @@ public class GetOIDCProviderResponseBody : Tea.TeaModel {
 
         public var createDate: String?
 
+        public var customConditionClaims: String?
+
         public var description_: String?
 
         public var fingerprints: String?
@@ -9540,6 +9575,9 @@ public class GetOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -9577,6 +9615,9 @@ public class GetOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -14718,6 +14759,8 @@ public class ListOIDCProvidersResponseBody : Tea.TeaModel {
 
             public var createDate: String?
 
+            public var customConditionClaims: String?
+
             public var description_: String?
 
             public var fingerprints: String?
@@ -14757,6 +14800,9 @@ public class ListOIDCProvidersResponseBody : Tea.TeaModel {
                 if self.createDate != nil {
                     map["CreateDate"] = self.createDate!
                 }
+                if self.customConditionClaims != nil {
+                    map["CustomConditionClaims"] = self.customConditionClaims!
+                }
                 if self.description_ != nil {
                     map["Description"] = self.description_!
                 }
@@ -14794,6 +14840,9 @@ public class ListOIDCProvidersResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["CreateDate"] as? String {
                     self.createDate = value
+                }
+                if let value = dict["CustomConditionClaims"] as? String {
+                    self.customConditionClaims = value
                 }
                 if let value = dict["Description"] as? String {
                     self.description_ = value
@@ -18704,6 +18753,8 @@ public class RemoveClientIdFromOIDCProviderResponseBody : Tea.TeaModel {
 
         public var createDate: String?
 
+        public var customConditionClaims: String?
+
         public var description_: String?
 
         public var fingerprints: String?
@@ -18743,6 +18794,9 @@ public class RemoveClientIdFromOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -18780,6 +18834,9 @@ public class RemoveClientIdFromOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -18945,6 +19002,8 @@ public class RemoveFingerprintFromOIDCProviderResponseBody : Tea.TeaModel {
 
         public var createDate: String?
 
+        public var customConditionClaims: String?
+
         public var description_: String?
 
         public var fingerprints: String?
@@ -18984,6 +19043,9 @@ public class RemoveFingerprintFromOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -19021,6 +19083,9 @@ public class RemoveFingerprintFromOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -22981,6 +23046,8 @@ public class UpdateLoginProfileResponse : Tea.TeaModel {
 public class UpdateOIDCProviderRequest : Tea.TeaModel {
     public var clientIds: String?
 
+    public var customConditionClaims: String?
+
     public var issuanceLimitTime: Int64?
 
     public var newDescription: String?
@@ -23004,6 +23071,9 @@ public class UpdateOIDCProviderRequest : Tea.TeaModel {
         if self.clientIds != nil {
             map["ClientIds"] = self.clientIds!
         }
+        if self.customConditionClaims != nil {
+            map["CustomConditionClaims"] = self.customConditionClaims!
+        }
         if self.issuanceLimitTime != nil {
             map["IssuanceLimitTime"] = self.issuanceLimitTime!
         }
@@ -23020,6 +23090,9 @@ public class UpdateOIDCProviderRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ClientIds"] as? String {
             self.clientIds = value
+        }
+        if let value = dict["CustomConditionClaims"] as? String {
+            self.customConditionClaims = value
         }
         if let value = dict["IssuanceLimitTime"] as? Int64 {
             self.issuanceLimitTime = value
@@ -23040,6 +23113,8 @@ public class UpdateOIDCProviderResponseBody : Tea.TeaModel {
         public var clientIds: String?
 
         public var createDate: String?
+
+        public var customConditionClaims: String?
 
         public var description_: String?
 
@@ -23080,6 +23155,9 @@ public class UpdateOIDCProviderResponseBody : Tea.TeaModel {
             if self.createDate != nil {
                 map["CreateDate"] = self.createDate!
             }
+            if self.customConditionClaims != nil {
+                map["CustomConditionClaims"] = self.customConditionClaims!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -23117,6 +23195,9 @@ public class UpdateOIDCProviderResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateDate"] as? String {
                 self.createDate = value
+            }
+            if let value = dict["CustomConditionClaims"] as? String {
+                self.customConditionClaims = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value

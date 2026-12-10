@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "Ims"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "central"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("ims", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -451,6 +455,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clientIds)) {
             query["ClientIds"] = request.clientIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customConditionClaims)) {
+            query["CustomConditionClaims"] = request.customConditionClaims ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
@@ -3697,6 +3704,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clientIds)) {
             query["ClientIds"] = request.clientIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customConditionClaims)) {
+            query["CustomConditionClaims"] = request.customConditionClaims ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.issuanceLimitTime)) {
             query["IssuanceLimitTime"] = request.issuanceLimitTime!;
