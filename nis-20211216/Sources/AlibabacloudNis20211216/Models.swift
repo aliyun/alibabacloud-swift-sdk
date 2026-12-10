@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -318,6 +319,8 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
 
     public var resourceGroupId: String?
 
+    public var sourceAliUid: Int64?
+
     public var sourceId: String?
 
     public var sourceIpAddress: String?
@@ -328,6 +331,8 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
 
     public var tag: [CreateNetworkPathRequest.Tag]?
 
+    public var targetAliUid: Int64?
+
     public var targetId: String?
 
     public var targetIpAddress: String?
@@ -335,6 +340,8 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
     public var targetPort: Int32?
 
     public var targetType: String?
+
+    public var useMultiAccount: Bool?
 
     public override init() {
         super.init()
@@ -365,6 +372,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
+        if self.sourceAliUid != nil {
+            map["SourceAliUid"] = self.sourceAliUid!
+        }
         if self.sourceId != nil {
             map["SourceId"] = self.sourceId!
         }
@@ -384,6 +394,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
             }
             map["Tag"] = tmp
         }
+        if self.targetAliUid != nil {
+            map["TargetAliUid"] = self.targetAliUid!
+        }
         if self.targetId != nil {
             map["TargetId"] = self.targetId!
         }
@@ -395,6 +408,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
         }
         if self.targetType != nil {
             map["TargetType"] = self.targetType!
+        }
+        if self.useMultiAccount != nil {
+            map["UseMultiAccount"] = self.useMultiAccount!
         }
         return map
     }
@@ -415,6 +431,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
+        }
+        if let value = dict["SourceAliUid"] as? Int64 {
+            self.sourceAliUid = value
         }
         if let value = dict["SourceId"] as? String {
             self.sourceId = value
@@ -441,6 +460,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
             }
             self.tag = tmp
         }
+        if let value = dict["TargetAliUid"] as? Int64 {
+            self.targetAliUid = value
+        }
         if let value = dict["TargetId"] as? String {
             self.targetId = value
         }
@@ -452,6 +474,9 @@ public class CreateNetworkPathRequest : Tea.TeaModel {
         }
         if let value = dict["TargetType"] as? String {
             self.targetType = value
+        }
+        if let value = dict["UseMultiAccount"] as? Bool {
+            self.useMultiAccount = value
         }
     }
 }
@@ -9145,11 +9170,43 @@ public class SendNapalStreamMessageResponseBody : Tea.TeaModel {
     public class TaskArtifactUpdate : Tea.TeaModel {
         public class Artifact : Tea.TeaModel {
             public class Parts : Tea.TeaModel {
+                public class Metadata : Tea.TeaModel {
+                    public var thought: Bool?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.thought != nil {
+                            map["Thought"] = self.thought!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Thought"] as? Bool {
+                            self.thought = value
+                        }
+                    }
+                }
                 public var data: Any?
 
                 public var filename: String?
 
                 public var mediaType: String?
+
+                public var metadata: SendNapalStreamMessageResponseBody.TaskArtifactUpdate.Artifact.Parts.Metadata?
 
                 public var raw: String?
 
@@ -9167,6 +9224,7 @@ public class SendNapalStreamMessageResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.metadata?.validate()
                 }
 
                 public override func toMap() -> [String : Any] {
@@ -9179,6 +9237,9 @@ public class SendNapalStreamMessageResponseBody : Tea.TeaModel {
                     }
                     if self.mediaType != nil {
                         map["MediaType"] = self.mediaType!
+                    }
+                    if self.metadata != nil {
+                        map["Metadata"] = self.metadata?.toMap()
                     }
                     if self.raw != nil {
                         map["Raw"] = self.raw!
@@ -9202,6 +9263,11 @@ public class SendNapalStreamMessageResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["MediaType"] as? String {
                         self.mediaType = value
+                    }
+                    if let value = dict["Metadata"] as? [String: Any?] {
+                        var model = SendNapalStreamMessageResponseBody.TaskArtifactUpdate.Artifact.Parts.Metadata()
+                        model.fromMap(value)
+                        self.metadata = model
                     }
                     if let value = dict["Raw"] as? String {
                         self.raw = value
