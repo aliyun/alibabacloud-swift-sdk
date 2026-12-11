@@ -4132,3 +4132,780 @@ public class GetSubPartnerOrderListResponse : Tea.TeaModel {
         }
     }
 }
+
+public class VisitDetailRequest : Tea.TeaModel {
+    public var visitId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.visitId != nil {
+            map["VisitId"] = self.visitId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["VisitId"] as? Int64 {
+            self.visitId = value
+        }
+    }
+}
+
+public class VisitDetailResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class NoteList : Tea.TeaModel {
+            public var bizProgress: String?
+
+            public var contacts: String?
+
+            public var noteId: String?
+
+            public var noteTime: String?
+
+            public var phoneNumber: String?
+
+            public var pushPlan: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizProgress != nil {
+                    map["BizProgress"] = self.bizProgress!
+                }
+                if self.contacts != nil {
+                    map["Contacts"] = self.contacts!
+                }
+                if self.noteId != nil {
+                    map["NoteId"] = self.noteId!
+                }
+                if self.noteTime != nil {
+                    map["NoteTime"] = self.noteTime!
+                }
+                if self.phoneNumber != nil {
+                    map["PhoneNumber"] = self.phoneNumber!
+                }
+                if self.pushPlan != nil {
+                    map["PushPlan"] = self.pushPlan!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizProgress"] as? String {
+                    self.bizProgress = value
+                }
+                if let value = dict["Contacts"] as? String {
+                    self.contacts = value
+                }
+                if let value = dict["NoteId"] as? String {
+                    self.noteId = value
+                }
+                if let value = dict["NoteTime"] as? String {
+                    self.noteTime = value
+                }
+                if let value = dict["PhoneNumber"] as? String {
+                    self.phoneNumber = value
+                }
+                if let value = dict["PushPlan"] as? String {
+                    self.pushPlan = value
+                }
+            }
+        }
+        public var checkInTime: String?
+
+        public var creatorId: Int64?
+
+        public var creatorName: String?
+
+        public var customerAccount: String?
+
+        public var customerName: String?
+
+        public var customerUid: Int64?
+
+        public var noteList: [VisitDetailResponseBody.Data.NoteList]?
+
+        public var partnerUid: Int64?
+
+        public var status: Int32?
+
+        public var visitAddress: String?
+
+        public var visitDate: String?
+
+        public var visitId: Int64?
+
+        public var visitTitle: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkInTime != nil {
+                map["CheckInTime"] = self.checkInTime!
+            }
+            if self.creatorId != nil {
+                map["CreatorId"] = self.creatorId!
+            }
+            if self.creatorName != nil {
+                map["CreatorName"] = self.creatorName!
+            }
+            if self.customerAccount != nil {
+                map["CustomerAccount"] = self.customerAccount!
+            }
+            if self.customerName != nil {
+                map["CustomerName"] = self.customerName!
+            }
+            if self.customerUid != nil {
+                map["CustomerUid"] = self.customerUid!
+            }
+            if self.noteList != nil {
+                var tmp : [Any] = []
+                for k in self.noteList! {
+                    tmp.append(k.toMap())
+                }
+                map["NoteList"] = tmp
+            }
+            if self.partnerUid != nil {
+                map["PartnerUid"] = self.partnerUid!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.visitAddress != nil {
+                map["VisitAddress"] = self.visitAddress!
+            }
+            if self.visitDate != nil {
+                map["VisitDate"] = self.visitDate!
+            }
+            if self.visitId != nil {
+                map["VisitId"] = self.visitId!
+            }
+            if self.visitTitle != nil {
+                map["VisitTitle"] = self.visitTitle!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckInTime"] as? String {
+                self.checkInTime = value
+            }
+            if let value = dict["CreatorId"] as? Int64 {
+                self.creatorId = value
+            }
+            if let value = dict["CreatorName"] as? String {
+                self.creatorName = value
+            }
+            if let value = dict["CustomerAccount"] as? String {
+                self.customerAccount = value
+            }
+            if let value = dict["CustomerName"] as? String {
+                self.customerName = value
+            }
+            if let value = dict["CustomerUid"] as? Int64 {
+                self.customerUid = value
+            }
+            if let value = dict["NoteList"] as? [Any?] {
+                var tmp : [VisitDetailResponseBody.Data.NoteList] = []
+                for v in value {
+                    if v != nil {
+                        var model = VisitDetailResponseBody.Data.NoteList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.noteList = tmp
+            }
+            if let value = dict["PartnerUid"] as? Int64 {
+                self.partnerUid = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["VisitAddress"] as? String {
+                self.visitAddress = value
+            }
+            if let value = dict["VisitDate"] as? String {
+                self.visitDate = value
+            }
+            if let value = dict["VisitId"] as? Int64 {
+                self.visitId = value
+            }
+            if let value = dict["VisitTitle"] as? String {
+                self.visitTitle = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: VisitDetailResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var msg: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.msg != nil {
+            map["Msg"] = self.msg!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = VisitDetailResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["Msg"] as? String {
+            self.msg = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class VisitDetailResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: VisitDetailResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = VisitDetailResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class VisitListRequest : Tea.TeaModel {
+    public var creatorName: String?
+
+    public var customerName: String?
+
+    public var customerUid: Int64?
+
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var status: Int32?
+
+    public var visitBeginDate: String?
+
+    public var visitEndDate: String?
+
+    public var visitId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.creatorName != nil {
+            map["CreatorName"] = self.creatorName!
+        }
+        if self.customerName != nil {
+            map["CustomerName"] = self.customerName!
+        }
+        if self.customerUid != nil {
+            map["CustomerUid"] = self.customerUid!
+        }
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.visitBeginDate != nil {
+            map["VisitBeginDate"] = self.visitBeginDate!
+        }
+        if self.visitEndDate != nil {
+            map["VisitEndDate"] = self.visitEndDate!
+        }
+        if self.visitId != nil {
+            map["VisitId"] = self.visitId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CreatorName"] as? String {
+            self.creatorName = value
+        }
+        if let value = dict["CustomerName"] as? String {
+            self.customerName = value
+        }
+        if let value = dict["CustomerUid"] as? Int64 {
+            self.customerUid = value
+        }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["Status"] as? Int32 {
+            self.status = value
+        }
+        if let value = dict["VisitBeginDate"] as? String {
+            self.visitBeginDate = value
+        }
+        if let value = dict["VisitEndDate"] as? String {
+            self.visitEndDate = value
+        }
+        if let value = dict["VisitId"] as? Int64 {
+            self.visitId = value
+        }
+    }
+}
+
+public class VisitListResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var checkInTime: String?
+
+        public var creatorId: Int64?
+
+        public var creatorName: String?
+
+        public var customerAccount: String?
+
+        public var customerName: String?
+
+        public var customerUid: Int64?
+
+        public var evolveId: Int64?
+
+        public var evolveTime: String?
+
+        public var partnerUid: Int64?
+
+        public var status: Int32?
+
+        public var visitAddress: String?
+
+        public var visitDate: String?
+
+        public var visitId: Int64?
+
+        public var visitTitle: String?
+
+        public var visitType: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.checkInTime != nil {
+                map["CheckInTime"] = self.checkInTime!
+            }
+            if self.creatorId != nil {
+                map["CreatorId"] = self.creatorId!
+            }
+            if self.creatorName != nil {
+                map["CreatorName"] = self.creatorName!
+            }
+            if self.customerAccount != nil {
+                map["CustomerAccount"] = self.customerAccount!
+            }
+            if self.customerName != nil {
+                map["CustomerName"] = self.customerName!
+            }
+            if self.customerUid != nil {
+                map["CustomerUid"] = self.customerUid!
+            }
+            if self.evolveId != nil {
+                map["EvolveId"] = self.evolveId!
+            }
+            if self.evolveTime != nil {
+                map["EvolveTime"] = self.evolveTime!
+            }
+            if self.partnerUid != nil {
+                map["PartnerUid"] = self.partnerUid!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.visitAddress != nil {
+                map["VisitAddress"] = self.visitAddress!
+            }
+            if self.visitDate != nil {
+                map["VisitDate"] = self.visitDate!
+            }
+            if self.visitId != nil {
+                map["VisitId"] = self.visitId!
+            }
+            if self.visitTitle != nil {
+                map["VisitTitle"] = self.visitTitle!
+            }
+            if self.visitType != nil {
+                map["VisitType"] = self.visitType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CheckInTime"] as? String {
+                self.checkInTime = value
+            }
+            if let value = dict["CreatorId"] as? Int64 {
+                self.creatorId = value
+            }
+            if let value = dict["CreatorName"] as? String {
+                self.creatorName = value
+            }
+            if let value = dict["CustomerAccount"] as? String {
+                self.customerAccount = value
+            }
+            if let value = dict["CustomerName"] as? String {
+                self.customerName = value
+            }
+            if let value = dict["CustomerUid"] as? Int64 {
+                self.customerUid = value
+            }
+            if let value = dict["EvolveId"] as? Int64 {
+                self.evolveId = value
+            }
+            if let value = dict["EvolveTime"] as? String {
+                self.evolveTime = value
+            }
+            if let value = dict["PartnerUid"] as? Int64 {
+                self.partnerUid = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["VisitAddress"] as? String {
+                self.visitAddress = value
+            }
+            if let value = dict["VisitDate"] as? String {
+                self.visitDate = value
+            }
+            if let value = dict["VisitId"] as? Int64 {
+                self.visitId = value
+            }
+            if let value = dict["VisitTitle"] as? String {
+                self.visitTitle = value
+            }
+            if let value = dict["VisitType"] as? Int32 {
+                self.visitType = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: [VisitListResponseBody.Data]?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var msg: String?
+
+    public var pageNo: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var total: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["Data"] = tmp
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.msg != nil {
+            map["Msg"] = self.msg!
+        }
+        if self.pageNo != nil {
+            map["PageNo"] = self.pageNo!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.total != nil {
+            map["Total"] = self.total!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [Any?] {
+            var tmp : [VisitListResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = VisitListResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["Msg"] as? String {
+            self.msg = value
+        }
+        if let value = dict["PageNo"] as? Int32 {
+            self.pageNo = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Total"] as? Int32 {
+            self.total = value
+        }
+    }
+}
+
+public class VisitListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: VisitListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = VisitListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
