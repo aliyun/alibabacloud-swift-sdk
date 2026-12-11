@@ -13199,6 +13199,330 @@ public class GetQuotaResponse : Tea.TeaModel {
     }
 }
 
+public class GetQuotaWorkloadDiagnosisRequest : Tea.TeaModel {
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+    }
+}
+
+public class GetQuotaWorkloadDiagnosisResponseBody : Tea.TeaModel {
+    public class Diagnosis : Tea.TeaModel {
+        public class ResourceDiagnosis : Tea.TeaModel {
+            public var ancestorQuotaLimit: ResourceDiagnosisDetail?
+
+            public var queueStrategyLimit: ResourceDiagnosisDetail?
+
+            public var selfQuotaLimit: ResourceDiagnosisDetail?
+
+            public var userLimit: ResourceDiagnosisDetail?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.ancestorQuotaLimit?.validate()
+                try self.queueStrategyLimit?.validate()
+                try self.selfQuotaLimit?.validate()
+                try self.userLimit?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.ancestorQuotaLimit != nil {
+                    map["AncestorQuotaLimit"] = self.ancestorQuotaLimit?.toMap()
+                }
+                if self.queueStrategyLimit != nil {
+                    map["QueueStrategyLimit"] = self.queueStrategyLimit?.toMap()
+                }
+                if self.selfQuotaLimit != nil {
+                    map["SelfQuotaLimit"] = self.selfQuotaLimit?.toMap()
+                }
+                if self.userLimit != nil {
+                    map["UserLimit"] = self.userLimit?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AncestorQuotaLimit"] as? [String: Any?] {
+                    var model = ResourceDiagnosisDetail()
+                    model.fromMap(value)
+                    self.ancestorQuotaLimit = model
+                }
+                if let value = dict["QueueStrategyLimit"] as? [String: Any?] {
+                    var model = ResourceDiagnosisDetail()
+                    model.fromMap(value)
+                    self.queueStrategyLimit = model
+                }
+                if let value = dict["SelfQuotaLimit"] as? [String: Any?] {
+                    var model = ResourceDiagnosisDetail()
+                    model.fromMap(value)
+                    self.selfQuotaLimit = model
+                }
+                if let value = dict["UserLimit"] as? [String: Any?] {
+                    var model = ResourceDiagnosisDetail()
+                    model.fromMap(value)
+                    self.userLimit = model
+                }
+            }
+        }
+        public var resourceDiagnosis: GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.ResourceDiagnosis?
+
+        public var workloadId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.resourceDiagnosis?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.resourceDiagnosis != nil {
+                map["ResourceDiagnosis"] = self.resourceDiagnosis?.toMap()
+            }
+            if self.workloadId != nil {
+                map["WorkloadId"] = self.workloadId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ResourceDiagnosis"] as? [String: Any?] {
+                var model = GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.ResourceDiagnosis()
+                model.fromMap(value)
+                self.resourceDiagnosis = model
+            }
+            if let value = dict["WorkloadId"] as? String {
+                self.workloadId = value
+            }
+        }
+    }
+    public class SchedulingDiagnosis : Tea.TeaModel {
+        public var availableNodeNames: [String]?
+
+        public var schedulableNum: Int32?
+
+        public var taskNum: Int32?
+
+        public var totalNodes: [NodeSnapshot]?
+
+        public var unschedulableNodes: [UnschedulableNodeDetail]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.availableNodeNames != nil {
+                map["AvailableNodeNames"] = self.availableNodeNames!
+            }
+            if self.schedulableNum != nil {
+                map["SchedulableNum"] = self.schedulableNum!
+            }
+            if self.taskNum != nil {
+                map["TaskNum"] = self.taskNum!
+            }
+            if self.totalNodes != nil {
+                var tmp : [Any] = []
+                for k in self.totalNodes! {
+                    tmp.append(k.toMap())
+                }
+                map["TotalNodes"] = tmp
+            }
+            if self.unschedulableNodes != nil {
+                var tmp : [Any] = []
+                for k in self.unschedulableNodes! {
+                    tmp.append(k.toMap())
+                }
+                map["UnschedulableNodes"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AvailableNodeNames"] as? [String] {
+                self.availableNodeNames = value
+            }
+            if let value = dict["SchedulableNum"] as? Int32 {
+                self.schedulableNum = value
+            }
+            if let value = dict["TaskNum"] as? Int32 {
+                self.taskNum = value
+            }
+            if let value = dict["TotalNodes"] as? [Any?] {
+                var tmp : [NodeSnapshot] = []
+                for v in value {
+                    if v != nil {
+                        var model = NodeSnapshot()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.totalNodes = tmp
+            }
+            if let value = dict["UnschedulableNodes"] as? [Any?] {
+                var tmp : [UnschedulableNodeDetail] = []
+                for v in value {
+                    if v != nil {
+                        var model = UnschedulableNodeDetail()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.unschedulableNodes = tmp
+            }
+        }
+    }
+    public var diagnosis: GetQuotaWorkloadDiagnosisResponseBody.Diagnosis?
+
+    public var requestId: String?
+
+    public var schedulingDiagnosis: GetQuotaWorkloadDiagnosisResponseBody.SchedulingDiagnosis?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.diagnosis?.validate()
+        try self.schedulingDiagnosis?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.diagnosis != nil {
+            map["Diagnosis"] = self.diagnosis?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.schedulingDiagnosis != nil {
+            map["SchedulingDiagnosis"] = self.schedulingDiagnosis?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Diagnosis"] as? [String: Any?] {
+            var model = GetQuotaWorkloadDiagnosisResponseBody.Diagnosis()
+            model.fromMap(value)
+            self.diagnosis = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["SchedulingDiagnosis"] as? [String: Any?] {
+            var model = GetQuotaWorkloadDiagnosisResponseBody.SchedulingDiagnosis()
+            model.fromMap(value)
+            self.schedulingDiagnosis = model
+        }
+    }
+}
+
+public class GetQuotaWorkloadDiagnosisResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetQuotaWorkloadDiagnosisResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetQuotaWorkloadDiagnosisResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetResourceGroupRequest : Tea.TeaModel {
     public class Tag : Tea.TeaModel {
         public var key: String?

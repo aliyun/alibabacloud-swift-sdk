@@ -791,6 +791,34 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getQuotaWorkloadDiagnosisWithOptions(_ QuotaId: String, _ WorkloadId: String, _ request: GetQuotaWorkloadDiagnosisRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetQuotaWorkloadDiagnosisResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetQuotaWorkloadDiagnosis",
+            "version": "2022-01-12",
+            "protocol": "HTTPS",
+            "pathname": "/api/v1/quotas/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(QuotaId)) + "/workloads/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(WorkloadId)) + "/diagnosis",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetQuotaWorkloadDiagnosisResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getQuotaWorkloadDiagnosis(_ QuotaId: String, _ WorkloadId: String, _ request: GetQuotaWorkloadDiagnosisRequest) async throws -> GetQuotaWorkloadDiagnosisResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getQuotaWorkloadDiagnosisWithOptions(QuotaId as! String, WorkloadId as! String, request as! GetQuotaWorkloadDiagnosisRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getResourceGroupWithOptions(_ ResourceGroupID: String, _ tmpReq: GetResourceGroupRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetResourceGroupResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: GetResourceGroupShrinkRequest = GetResourceGroupShrinkRequest([:])
