@@ -26264,6 +26264,158 @@ public class GetDeviceOnlineHeatmapRequest : Tea.TeaModel {
 }
 
 public class GetDeviceOnlineHeatmapResponseBody : Tea.TeaModel {
+    public class DeviceOnlineDetails : Tea.TeaModel {
+        public var appStatus: String?
+
+        public var appVersion: String?
+
+        public var autoLoginStatus: String?
+
+        public var devTag: String?
+
+        public var devType: String?
+
+        public var dlpStatus: String?
+
+        public var edrStatus: String?
+
+        public var hostname: String?
+
+        public var iaStatus: String?
+
+        public var minuteTs: Int64?
+
+        public var nacStatus: String?
+
+        public var paStatus: String?
+
+        public var saseUserId: String?
+
+        public var usedCpu: Double?
+
+        public var usedMemory: Double?
+
+        public var username: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appStatus != nil {
+                map["AppStatus"] = self.appStatus!
+            }
+            if self.appVersion != nil {
+                map["AppVersion"] = self.appVersion!
+            }
+            if self.autoLoginStatus != nil {
+                map["AutoLoginStatus"] = self.autoLoginStatus!
+            }
+            if self.devTag != nil {
+                map["DevTag"] = self.devTag!
+            }
+            if self.devType != nil {
+                map["DevType"] = self.devType!
+            }
+            if self.dlpStatus != nil {
+                map["DlpStatus"] = self.dlpStatus!
+            }
+            if self.edrStatus != nil {
+                map["EdrStatus"] = self.edrStatus!
+            }
+            if self.hostname != nil {
+                map["Hostname"] = self.hostname!
+            }
+            if self.iaStatus != nil {
+                map["IaStatus"] = self.iaStatus!
+            }
+            if self.minuteTs != nil {
+                map["MinuteTs"] = self.minuteTs!
+            }
+            if self.nacStatus != nil {
+                map["NacStatus"] = self.nacStatus!
+            }
+            if self.paStatus != nil {
+                map["PaStatus"] = self.paStatus!
+            }
+            if self.saseUserId != nil {
+                map["SaseUserId"] = self.saseUserId!
+            }
+            if self.usedCpu != nil {
+                map["UsedCpu"] = self.usedCpu!
+            }
+            if self.usedMemory != nil {
+                map["UsedMemory"] = self.usedMemory!
+            }
+            if self.username != nil {
+                map["Username"] = self.username!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AppStatus"] as? String {
+                self.appStatus = value
+            }
+            if let value = dict["AppVersion"] as? String {
+                self.appVersion = value
+            }
+            if let value = dict["AutoLoginStatus"] as? String {
+                self.autoLoginStatus = value
+            }
+            if let value = dict["DevTag"] as? String {
+                self.devTag = value
+            }
+            if let value = dict["DevType"] as? String {
+                self.devType = value
+            }
+            if let value = dict["DlpStatus"] as? String {
+                self.dlpStatus = value
+            }
+            if let value = dict["EdrStatus"] as? String {
+                self.edrStatus = value
+            }
+            if let value = dict["Hostname"] as? String {
+                self.hostname = value
+            }
+            if let value = dict["IaStatus"] as? String {
+                self.iaStatus = value
+            }
+            if let value = dict["MinuteTs"] as? Int64 {
+                self.minuteTs = value
+            }
+            if let value = dict["NacStatus"] as? String {
+                self.nacStatus = value
+            }
+            if let value = dict["PaStatus"] as? String {
+                self.paStatus = value
+            }
+            if let value = dict["SaseUserId"] as? String {
+                self.saseUserId = value
+            }
+            if let value = dict["UsedCpu"] as? Double {
+                self.usedCpu = value
+            }
+            if let value = dict["UsedMemory"] as? Double {
+                self.usedMemory = value
+            }
+            if let value = dict["Username"] as? String {
+                self.username = value
+            }
+        }
+    }
+    public var deviceOnlineDetails: [GetDeviceOnlineHeatmapResponseBody.DeviceOnlineDetails]?
+
     public var deviceOnlineHeatmap: [[Int64]]?
 
     public var requestId: String?
@@ -26282,6 +26434,13 @@ public class GetDeviceOnlineHeatmapResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.deviceOnlineDetails != nil {
+            var tmp : [Any] = []
+            for k in self.deviceOnlineDetails! {
+                tmp.append(k.toMap())
+            }
+            map["DeviceOnlineDetails"] = tmp
+        }
         if self.deviceOnlineHeatmap != nil {
             map["DeviceOnlineHeatmap"] = self.deviceOnlineHeatmap!
         }
@@ -26293,6 +26452,19 @@ public class GetDeviceOnlineHeatmapResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DeviceOnlineDetails"] as? [Any?] {
+            var tmp : [GetDeviceOnlineHeatmapResponseBody.DeviceOnlineDetails] = []
+            for v in value {
+                if v != nil {
+                    var model = GetDeviceOnlineHeatmapResponseBody.DeviceOnlineDetails()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.deviceOnlineDetails = tmp
+        }
         if let value = dict["DeviceOnlineHeatmap"] as? [[Int64]] {
             self.deviceOnlineHeatmap = value
         }
