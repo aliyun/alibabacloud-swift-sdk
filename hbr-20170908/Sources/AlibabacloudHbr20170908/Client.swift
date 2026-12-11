@@ -3471,6 +3471,46 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSnapshotErrorFileDownloadLinkWithOptions(_ request: GetSnapshotErrorFileDownloadLinkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetSnapshotErrorFileDownloadLinkResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clientId)) {
+            query["ClientId"] = request.clientId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.errorFile)) {
+            query["ErrorFile"] = request.errorFile ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.token)) {
+            query["Token"] = request.token ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.vaultId)) {
+            query["VaultId"] = request.vaultId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetSnapshotErrorFileDownloadLink",
+            "version": "2017-09-08",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetSnapshotErrorFileDownloadLinkResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSnapshotErrorFileDownloadLink(_ request: GetSnapshotErrorFileDownloadLinkRequest) async throws -> GetSnapshotErrorFileDownloadLinkResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getSnapshotErrorFileDownloadLinkWithOptions(request as! GetSnapshotErrorFileDownloadLinkRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getTempFileDownloadLinkWithOptions(_ request: GetTempFileDownloadLinkRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetTempFileDownloadLinkResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
