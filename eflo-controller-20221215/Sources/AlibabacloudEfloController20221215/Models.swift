@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1541,6 +1542,12 @@ public class CreateClusterRequest : Tea.TeaModel {
 
                 public var deleteWithNode: Bool?
 
+                public var device: String?
+
+                public var encrypted: Bool?
+
+                public var KMSKeyId: String?
+
                 public var performanceLevel: String?
 
                 public var provisionedIops: Int64?
@@ -1570,6 +1577,15 @@ public class CreateClusterRequest : Tea.TeaModel {
                     if self.deleteWithNode != nil {
                         map["DeleteWithNode"] = self.deleteWithNode!
                     }
+                    if self.device != nil {
+                        map["Device"] = self.device!
+                    }
+                    if self.encrypted != nil {
+                        map["Encrypted"] = self.encrypted!
+                    }
+                    if self.KMSKeyId != nil {
+                        map["KMSKeyId"] = self.KMSKeyId!
+                    }
                     if self.performanceLevel != nil {
                         map["PerformanceLevel"] = self.performanceLevel!
                     }
@@ -1592,6 +1608,15 @@ public class CreateClusterRequest : Tea.TeaModel {
                     }
                     if let value = dict["DeleteWithNode"] as? Bool {
                         self.deleteWithNode = value
+                    }
+                    if let value = dict["Device"] as? String {
+                        self.device = value
+                    }
+                    if let value = dict["Encrypted"] as? Bool {
+                        self.encrypted = value
+                    }
+                    if let value = dict["KMSKeyId"] as? String {
+                        self.KMSKeyId = value
                     }
                     if let value = dict["PerformanceLevel"] as? String {
                         self.performanceLevel = value
@@ -1695,6 +1720,12 @@ public class CreateClusterRequest : Tea.TeaModel {
 
                 public var deleteWithNode: Bool?
 
+                public var device: String?
+
+                public var encrypted: Bool?
+
+                public var KMSKeyId: String?
+
                 public var performanceLevel: String?
 
                 public var provisionedIops: Int64?
@@ -1724,6 +1755,15 @@ public class CreateClusterRequest : Tea.TeaModel {
                     if self.deleteWithNode != nil {
                         map["DeleteWithNode"] = self.deleteWithNode!
                     }
+                    if self.device != nil {
+                        map["Device"] = self.device!
+                    }
+                    if self.encrypted != nil {
+                        map["Encrypted"] = self.encrypted!
+                    }
+                    if self.KMSKeyId != nil {
+                        map["KMSKeyId"] = self.KMSKeyId!
+                    }
                     if self.performanceLevel != nil {
                         map["PerformanceLevel"] = self.performanceLevel!
                     }
@@ -1746,6 +1786,15 @@ public class CreateClusterRequest : Tea.TeaModel {
                     }
                     if let value = dict["DeleteWithNode"] as? Bool {
                         self.deleteWithNode = value
+                    }
+                    if let value = dict["Device"] as? String {
+                        self.device = value
+                    }
+                    if let value = dict["Encrypted"] as? Bool {
+                        self.encrypted = value
+                    }
+                    if let value = dict["KMSKeyId"] as? String {
+                        self.KMSKeyId = value
                     }
                     if let value = dict["PerformanceLevel"] as? String {
                         self.performanceLevel = value
@@ -1844,6 +1893,10 @@ public class CreateClusterRequest : Tea.TeaModel {
         public class SystemDisk : Tea.TeaModel {
             public var category: String?
 
+            public var encrypted: Bool?
+
+            public var KMSKeyId: String?
+
             public var performanceLevel: String?
 
             public var size: Int32?
@@ -1865,6 +1918,12 @@ public class CreateClusterRequest : Tea.TeaModel {
                 if self.category != nil {
                     map["Category"] = self.category!
                 }
+                if self.encrypted != nil {
+                    map["Encrypted"] = self.encrypted!
+                }
+                if self.KMSKeyId != nil {
+                    map["KMSKeyId"] = self.KMSKeyId!
+                }
                 if self.performanceLevel != nil {
                     map["PerformanceLevel"] = self.performanceLevel!
                 }
@@ -1878,6 +1937,12 @@ public class CreateClusterRequest : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["Category"] as? String {
                     self.category = value
+                }
+                if let value = dict["Encrypted"] as? Bool {
+                    self.encrypted = value
+                }
+                if let value = dict["KMSKeyId"] as? String {
+                    self.KMSKeyId = value
                 }
                 if let value = dict["PerformanceLevel"] as? String {
                     self.performanceLevel = value
@@ -3615,6 +3680,10 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
         public class SystemDisk : Tea.TeaModel {
             public var category: String?
 
+            public var encrypted: Bool?
+
+            public var KMSKeyId: String?
+
             public var performanceLevel: String?
 
             public var size: Int32?
@@ -3636,6 +3705,12 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
                 if self.category != nil {
                     map["Category"] = self.category!
                 }
+                if self.encrypted != nil {
+                    map["Encrypted"] = self.encrypted!
+                }
+                if self.KMSKeyId != nil {
+                    map["KMSKeyId"] = self.KMSKeyId!
+                }
                 if self.performanceLevel != nil {
                     map["PerformanceLevel"] = self.performanceLevel!
                 }
@@ -3649,6 +3724,12 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["Category"] as? String {
                     self.category = value
+                }
+                if let value = dict["Encrypted"] as? Bool {
+                    self.encrypted = value
+                }
+                if let value = dict["KMSKeyId"] as? String {
+                    self.KMSKeyId = value
                 }
                 if let value = dict["PerformanceLevel"] as? String {
                     self.performanceLevel = value
@@ -5482,6 +5563,8 @@ public class DescribeFaultReportResponseBody : Tea.TeaModel {
 
     public var description_: String?
 
+    public var diagnosisResult: String?
+
     public var diagnosisType: String?
 
     public var errorMessage: String?
@@ -5517,6 +5600,9 @@ public class DescribeFaultReportResponseBody : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.diagnosisResult != nil {
+            map["DiagnosisResult"] = self.diagnosisResult!
+        }
         if self.diagnosisType != nil {
             map["DiagnosisType"] = self.diagnosisType!
         }
@@ -5548,6 +5634,9 @@ public class DescribeFaultReportResponseBody : Tea.TeaModel {
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["DiagnosisResult"] as? String {
+            self.diagnosisResult = value
         }
         if let value = dict["DiagnosisType"] as? String {
             self.diagnosisType = value
@@ -5658,6 +5747,10 @@ public class DescribeHyperNodeResponseBody : Tea.TeaModel {
 
             public var diskId: String?
 
+            public var encrypted: Bool?
+
+            public var KMSKeyId: String?
+
             public var performanceLevel: String?
 
             public var size: Int32?
@@ -5684,6 +5777,12 @@ public class DescribeHyperNodeResponseBody : Tea.TeaModel {
                 if self.diskId != nil {
                     map["DiskId"] = self.diskId!
                 }
+                if self.encrypted != nil {
+                    map["Encrypted"] = self.encrypted!
+                }
+                if self.KMSKeyId != nil {
+                    map["KMSKeyId"] = self.KMSKeyId!
+                }
                 if self.performanceLevel != nil {
                     map["PerformanceLevel"] = self.performanceLevel!
                 }
@@ -5703,6 +5802,12 @@ public class DescribeHyperNodeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DiskId"] as? String {
                     self.diskId = value
+                }
+                if let value = dict["Encrypted"] as? Bool {
+                    self.encrypted = value
+                }
+                if let value = dict["KMSKeyId"] as? String {
+                    self.KMSKeyId = value
                 }
                 if let value = dict["PerformanceLevel"] as? String {
                     self.performanceLevel = value
@@ -7279,6 +7384,10 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
 
         public var diskId: String?
 
+        public var encrypted: Bool?
+
+        public var KMSKeyId: String?
+
         public var performanceLevel: String?
 
         public var size: Int32?
@@ -7305,6 +7414,12 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
             if self.diskId != nil {
                 map["DiskId"] = self.diskId!
             }
+            if self.encrypted != nil {
+                map["Encrypted"] = self.encrypted!
+            }
+            if self.KMSKeyId != nil {
+                map["KMSKeyId"] = self.KMSKeyId!
+            }
             if self.performanceLevel != nil {
                 map["PerformanceLevel"] = self.performanceLevel!
             }
@@ -7324,6 +7439,12 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
             }
             if let value = dict["DiskId"] as? String {
                 self.diskId = value
+            }
+            if let value = dict["Encrypted"] as? Bool {
+                self.encrypted = value
+            }
+            if let value = dict["KMSKeyId"] as? String {
+                self.KMSKeyId = value
             }
             if let value = dict["PerformanceLevel"] as? String {
                 self.performanceLevel = value
@@ -7733,6 +7854,10 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
     public class SystemDisk : Tea.TeaModel {
         public var category: String?
 
+        public var encrypted: Bool?
+
+        public var KMSKeyId: String?
+
         public var performanceLevel: String?
 
         public var size: Int32?
@@ -7754,6 +7879,12 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
             if self.category != nil {
                 map["Category"] = self.category!
             }
+            if self.encrypted != nil {
+                map["Encrypted"] = self.encrypted!
+            }
+            if self.KMSKeyId != nil {
+                map["KMSKeyId"] = self.KMSKeyId!
+            }
             if self.performanceLevel != nil {
                 map["PerformanceLevel"] = self.performanceLevel!
             }
@@ -7767,6 +7898,12 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["Category"] as? String {
                 self.category = value
+            }
+            if let value = dict["Encrypted"] as? Bool {
+                self.encrypted = value
+            }
+            if let value = dict["KMSKeyId"] as? String {
+                self.KMSKeyId = value
             }
             if let value = dict["PerformanceLevel"] as? String {
                 self.performanceLevel = value
@@ -10389,6 +10526,12 @@ public class ExtendClusterRequest : Tea.TeaModel {
 
                 public var deleteWithNode: Bool?
 
+                public var device: String?
+
+                public var encrypted: Bool?
+
+                public var KMSKeyId: String?
+
                 public var performanceLevel: String?
 
                 public var provisionedIops: Int64?
@@ -10418,6 +10561,15 @@ public class ExtendClusterRequest : Tea.TeaModel {
                     if self.deleteWithNode != nil {
                         map["DeleteWithNode"] = self.deleteWithNode!
                     }
+                    if self.device != nil {
+                        map["Device"] = self.device!
+                    }
+                    if self.encrypted != nil {
+                        map["Encrypted"] = self.encrypted!
+                    }
+                    if self.KMSKeyId != nil {
+                        map["KMSKeyId"] = self.KMSKeyId!
+                    }
                     if self.performanceLevel != nil {
                         map["PerformanceLevel"] = self.performanceLevel!
                     }
@@ -10440,6 +10592,15 @@ public class ExtendClusterRequest : Tea.TeaModel {
                     }
                     if let value = dict["DeleteWithNode"] as? Bool {
                         self.deleteWithNode = value
+                    }
+                    if let value = dict["Device"] as? String {
+                        self.device = value
+                    }
+                    if let value = dict["Encrypted"] as? Bool {
+                        self.encrypted = value
+                    }
+                    if let value = dict["KMSKeyId"] as? String {
+                        self.KMSKeyId = value
                     }
                     if let value = dict["PerformanceLevel"] as? String {
                         self.performanceLevel = value
@@ -10589,6 +10750,12 @@ public class ExtendClusterRequest : Tea.TeaModel {
 
                 public var deleteWithNode: Bool?
 
+                public var device: String?
+
+                public var encrypted: Bool?
+
+                public var KMSKeyId: String?
+
                 public var performanceLevel: String?
 
                 public var provisionedIops: Int64?
@@ -10618,6 +10785,15 @@ public class ExtendClusterRequest : Tea.TeaModel {
                     if self.deleteWithNode != nil {
                         map["DeleteWithNode"] = self.deleteWithNode!
                     }
+                    if self.device != nil {
+                        map["Device"] = self.device!
+                    }
+                    if self.encrypted != nil {
+                        map["Encrypted"] = self.encrypted!
+                    }
+                    if self.KMSKeyId != nil {
+                        map["KMSKeyId"] = self.KMSKeyId!
+                    }
                     if self.performanceLevel != nil {
                         map["PerformanceLevel"] = self.performanceLevel!
                     }
@@ -10640,6 +10816,15 @@ public class ExtendClusterRequest : Tea.TeaModel {
                     }
                     if let value = dict["DeleteWithNode"] as? Bool {
                         self.deleteWithNode = value
+                    }
+                    if let value = dict["Device"] as? String {
+                        self.device = value
+                    }
+                    if let value = dict["Encrypted"] as? Bool {
+                        self.encrypted = value
+                    }
+                    if let value = dict["KMSKeyId"] as? String {
+                        self.KMSKeyId = value
                     }
                     if let value = dict["PerformanceLevel"] as? String {
                         self.performanceLevel = value
@@ -13000,6 +13185,8 @@ public class ListFaultReportsResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var diagnosisResult: String?
+
         public var diagnosisType: String?
 
         public var finishTime: String?
@@ -13030,6 +13217,9 @@ public class ListFaultReportsResponseBody : Tea.TeaModel {
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
+            if self.diagnosisResult != nil {
+                map["DiagnosisResult"] = self.diagnosisResult!
+            }
             if self.diagnosisType != nil {
                 map["DiagnosisType"] = self.diagnosisType!
             }
@@ -13055,6 +13245,9 @@ public class ListFaultReportsResponseBody : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["DiagnosisResult"] as? String {
+                self.diagnosisResult = value
             }
             if let value = dict["DiagnosisType"] as? String {
                 self.diagnosisType = value
@@ -19233,6 +19426,68 @@ public class RefreshNodeGroupNodesResponse : Tea.TeaModel {
 
 public class ReimageNodesRequest : Tea.TeaModel {
     public class Nodes : Tea.TeaModel {
+        public class SystemDisk : Tea.TeaModel {
+            public var category: String?
+
+            public var encrypted: Bool?
+
+            public var KMSKeyId: String?
+
+            public var performanceLevel: String?
+
+            public var size: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.category != nil {
+                    map["Category"] = self.category!
+                }
+                if self.encrypted != nil {
+                    map["Encrypted"] = self.encrypted!
+                }
+                if self.KMSKeyId != nil {
+                    map["KMSKeyId"] = self.KMSKeyId!
+                }
+                if self.performanceLevel != nil {
+                    map["PerformanceLevel"] = self.performanceLevel!
+                }
+                if self.size != nil {
+                    map["Size"] = self.size!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Category"] as? String {
+                    self.category = value
+                }
+                if let value = dict["Encrypted"] as? Bool {
+                    self.encrypted = value
+                }
+                if let value = dict["KMSKeyId"] as? String {
+                    self.KMSKeyId = value
+                }
+                if let value = dict["PerformanceLevel"] as? String {
+                    self.performanceLevel = value
+                }
+                if let value = dict["Size"] as? Int64 {
+                    self.size = value
+                }
+            }
+        }
         public var hostname: String?
 
         public var imageId: String?
@@ -19240,6 +19495,8 @@ public class ReimageNodesRequest : Tea.TeaModel {
         public var loginPassword: String?
 
         public var nodeId: String?
+
+        public var systemDisk: ReimageNodesRequest.Nodes.SystemDisk?
 
         public override init() {
             super.init()
@@ -19251,6 +19508,7 @@ public class ReimageNodesRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.systemDisk?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -19266,6 +19524,9 @@ public class ReimageNodesRequest : Tea.TeaModel {
             }
             if self.nodeId != nil {
                 map["NodeId"] = self.nodeId!
+            }
+            if self.systemDisk != nil {
+                map["SystemDisk"] = self.systemDisk?.toMap()
             }
             return map
         }
@@ -19283,6 +19544,11 @@ public class ReimageNodesRequest : Tea.TeaModel {
             }
             if let value = dict["NodeId"] as? String {
                 self.nodeId = value
+            }
+            if let value = dict["SystemDisk"] as? [String: Any?] {
+                var model = ReimageNodesRequest.Nodes.SystemDisk()
+                model.fromMap(value)
+                self.systemDisk = model
             }
         }
     }
@@ -21710,7 +21976,15 @@ public class UntagResourcesResponse : Tea.TeaModel {
 
 public class UpdateNodeGroupRequest : Tea.TeaModel {
     public class SystemDisk : Tea.TeaModel {
+        public var category: String?
+
+        public var encrypted: Bool?
+
+        public var KMSKeyId: String?
+
         public var performanceLevel: String?
+
+        public var size: Int64?
 
         public override init() {
             super.init()
@@ -21726,16 +22000,40 @@ public class UpdateNodeGroupRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.category != nil {
+                map["Category"] = self.category!
+            }
+            if self.encrypted != nil {
+                map["Encrypted"] = self.encrypted!
+            }
+            if self.KMSKeyId != nil {
+                map["KMSKeyId"] = self.KMSKeyId!
+            }
             if self.performanceLevel != nil {
                 map["PerformanceLevel"] = self.performanceLevel!
+            }
+            if self.size != nil {
+                map["Size"] = self.size!
             }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["Category"] as? String {
+                self.category = value
+            }
+            if let value = dict["Encrypted"] as? Bool {
+                self.encrypted = value
+            }
+            if let value = dict["KMSKeyId"] as? String {
+                self.KMSKeyId = value
+            }
             if let value = dict["PerformanceLevel"] as? String {
                 self.performanceLevel = value
+            }
+            if let value = dict["Size"] as? Int64 {
+                self.size = value
             }
         }
     }
