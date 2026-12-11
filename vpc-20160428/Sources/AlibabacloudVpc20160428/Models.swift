@@ -24181,7 +24181,11 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
 
             public var localBgpIp: String?
 
+            public var localBgpIpv6: String?
+
             public var tunnelCidr: String?
+
+            public var tunnelIpv6Cidr: String?
 
             public override init() {
                 super.init()
@@ -24203,8 +24207,14 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
                 if self.localBgpIp != nil {
                     map["LocalBgpIp"] = self.localBgpIp!
                 }
+                if self.localBgpIpv6 != nil {
+                    map["LocalBgpIpv6"] = self.localBgpIpv6!
+                }
                 if self.tunnelCidr != nil {
                     map["TunnelCidr"] = self.tunnelCidr!
+                }
+                if self.tunnelIpv6Cidr != nil {
+                    map["TunnelIpv6Cidr"] = self.tunnelIpv6Cidr!
                 }
                 return map
             }
@@ -24217,8 +24227,14 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
                 if let value = dict["LocalBgpIp"] as? String {
                     self.localBgpIp = value
                 }
+                if let value = dict["LocalBgpIpv6"] as? String {
+                    self.localBgpIpv6 = value
+                }
                 if let value = dict["TunnelCidr"] as? String {
                     self.tunnelCidr = value
+                }
+                if let value = dict["TunnelIpv6Cidr"] as? String {
+                    self.tunnelIpv6Cidr = value
                 }
             }
         }
@@ -24480,6 +24496,8 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
 
     public var ipsecConfig: String?
 
+    public var localIpv6Subnet: String?
+
     public var localSubnet: String?
 
     public var name: String?
@@ -24492,6 +24510,8 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
 
     public var remoteCaCert: String?
 
+    public var remoteIpv6Subnet: String?
+
     public var remoteSubnet: String?
 
     public var resourceGroupId: String?
@@ -24503,6 +24523,8 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
     public var tags: [CreateVpnAttachmentRequest.Tags]?
 
     public var tunnelBandwidth: String?
+
+    public var tunnelInsideIpVersion: String?
 
     public var tunnelOptionsSpecification: [CreateVpnAttachmentRequest.TunnelOptionsSpecification]?
 
@@ -24556,6 +24578,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         if self.ipsecConfig != nil {
             map["IpsecConfig"] = self.ipsecConfig!
         }
+        if self.localIpv6Subnet != nil {
+            map["LocalIpv6Subnet"] = self.localIpv6Subnet!
+        }
         if self.localSubnet != nil {
             map["LocalSubnet"] = self.localSubnet!
         }
@@ -24573,6 +24598,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         }
         if self.remoteCaCert != nil {
             map["RemoteCaCert"] = self.remoteCaCert!
+        }
+        if self.remoteIpv6Subnet != nil {
+            map["RemoteIpv6Subnet"] = self.remoteIpv6Subnet!
         }
         if self.remoteSubnet != nil {
             map["RemoteSubnet"] = self.remoteSubnet!
@@ -24595,6 +24623,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         }
         if self.tunnelBandwidth != nil {
             map["TunnelBandwidth"] = self.tunnelBandwidth!
+        }
+        if self.tunnelInsideIpVersion != nil {
+            map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
         }
         if self.tunnelOptionsSpecification != nil {
             var tmp : [Any] = []
@@ -24644,6 +24675,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         if let value = dict["IpsecConfig"] as? String {
             self.ipsecConfig = value
         }
+        if let value = dict["LocalIpv6Subnet"] as? String {
+            self.localIpv6Subnet = value
+        }
         if let value = dict["LocalSubnet"] as? String {
             self.localSubnet = value
         }
@@ -24661,6 +24695,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         }
         if let value = dict["RemoteCaCert"] as? String {
             self.remoteCaCert = value
+        }
+        if let value = dict["RemoteIpv6Subnet"] as? String {
+            self.remoteIpv6Subnet = value
         }
         if let value = dict["RemoteSubnet"] as? String {
             self.remoteSubnet = value
@@ -24689,6 +24726,9 @@ public class CreateVpnAttachmentRequest : Tea.TeaModel {
         }
         if let value = dict["TunnelBandwidth"] as? String {
             self.tunnelBandwidth = value
+        }
+        if let value = dict["TunnelInsideIpVersion"] as? String {
+            self.tunnelInsideIpVersion = value
         }
         if let value = dict["TunnelOptionsSpecification"] as? [Any?] {
             var tmp : [CreateVpnAttachmentRequest.TunnelOptionsSpecification] = []
@@ -64373,6 +64413,8 @@ public class DescribeVSwitchesResponseBody : Tea.TeaModel {
 
             public var ipv6CidrBlock: String?
 
+            public var ipv6Only: Bool?
+
             public var isDefault: Bool?
 
             public var networkAclId: String?
@@ -64433,6 +64475,9 @@ public class DescribeVSwitchesResponseBody : Tea.TeaModel {
                 }
                 if self.ipv6CidrBlock != nil {
                     map["Ipv6CidrBlock"] = self.ipv6CidrBlock!
+                }
+                if self.ipv6Only != nil {
+                    map["Ipv6Only"] = self.ipv6Only!
                 }
                 if self.isDefault != nil {
                     map["IsDefault"] = self.isDefault!
@@ -64495,6 +64540,9 @@ public class DescribeVSwitchesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Ipv6CidrBlock"] as? String {
                     self.ipv6CidrBlock = value
+                }
+                if let value = dict["Ipv6Only"] as? Bool {
+                    self.ipv6Only = value
                 }
                 if let value = dict["IsDefault"] as? Bool {
                     self.isDefault = value
@@ -69194,6 +69242,8 @@ public class DescribeVpnAttachmentsRequest : Tea.TeaModel {
 
     public var resourceOwnerId: Int64?
 
+    public var tunnelInsideIpVersion: String?
+
     public var vpnConnectionId: String?
 
     public override init() {
@@ -69234,6 +69284,9 @@ public class DescribeVpnAttachmentsRequest : Tea.TeaModel {
         if self.resourceOwnerId != nil {
             map["ResourceOwnerId"] = self.resourceOwnerId!
         }
+        if self.tunnelInsideIpVersion != nil {
+            map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
+        }
         if self.vpnConnectionId != nil {
             map["VpnConnectionId"] = self.vpnConnectionId!
         }
@@ -69265,6 +69318,9 @@ public class DescribeVpnAttachmentsRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceOwnerId"] as? Int64 {
             self.resourceOwnerId = value
+        }
+        if let value = dict["TunnelInsideIpVersion"] as? String {
+            self.tunnelInsideIpVersion = value
         }
         if let value = dict["VpnConnectionId"] as? String {
             self.vpnConnectionId = value
@@ -69332,6 +69388,8 @@ public class DescribeVpnAttachmentsResponseBody : Tea.TeaModel {
 
         public var tunnelBandwidth: String?
 
+        public var tunnelInsideIpVersion: String?
+
         public override init() {
             super.init()
         }
@@ -69380,6 +69438,9 @@ public class DescribeVpnAttachmentsResponseBody : Tea.TeaModel {
             if self.tunnelBandwidth != nil {
                 map["TunnelBandwidth"] = self.tunnelBandwidth!
             }
+            if self.tunnelInsideIpVersion != nil {
+                map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
+            }
             return map
         }
 
@@ -69424,6 +69485,9 @@ public class DescribeVpnAttachmentsResponseBody : Tea.TeaModel {
             }
             if let value = dict["TunnelBandwidth"] as? String {
                 self.tunnelBandwidth = value
+            }
+            if let value = dict["TunnelInsideIpVersion"] as? String {
+                self.tunnelInsideIpVersion = value
             }
         }
     }
@@ -69864,11 +69928,17 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
                 public var localBgpIp: String?
 
+                public var localBgpIpv6: String?
+
                 public var peerAsn: String?
 
                 public var peerBgpIp: String?
 
+                public var peerBgpIpv6: String?
+
                 public var tunnelCidr: String?
+
+                public var tunnelIpv6Cidr: String?
 
                 public override init() {
                     super.init()
@@ -69893,14 +69963,23 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
                     if self.localBgpIp != nil {
                         map["LocalBgpIp"] = self.localBgpIp!
                     }
+                    if self.localBgpIpv6 != nil {
+                        map["LocalBgpIpv6"] = self.localBgpIpv6!
+                    }
                     if self.peerAsn != nil {
                         map["PeerAsn"] = self.peerAsn!
                     }
                     if self.peerBgpIp != nil {
                         map["PeerBgpIp"] = self.peerBgpIp!
                     }
+                    if self.peerBgpIpv6 != nil {
+                        map["PeerBgpIpv6"] = self.peerBgpIpv6!
+                    }
                     if self.tunnelCidr != nil {
                         map["TunnelCidr"] = self.tunnelCidr!
+                    }
+                    if self.tunnelIpv6Cidr != nil {
+                        map["TunnelIpv6Cidr"] = self.tunnelIpv6Cidr!
                     }
                     return map
                 }
@@ -69916,14 +69995,23 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
                     if let value = dict["LocalBgpIp"] as? String {
                         self.localBgpIp = value
                     }
+                    if let value = dict["LocalBgpIpv6"] as? String {
+                        self.localBgpIpv6 = value
+                    }
                     if let value = dict["PeerAsn"] as? String {
                         self.peerAsn = value
                     }
                     if let value = dict["PeerBgpIp"] as? String {
                         self.peerBgpIp = value
                     }
+                    if let value = dict["PeerBgpIpv6"] as? String {
+                        self.peerBgpIpv6 = value
+                    }
                     if let value = dict["TunnelCidr"] as? String {
                         self.tunnelCidr = value
+                    }
+                    if let value = dict["TunnelIpv6Cidr"] as? String {
+                        self.tunnelIpv6Cidr = value
                     }
                 }
             }
@@ -70075,6 +70163,10 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var adminStatus: String?
+
+            public var autoRecoverAfter: Int64?
+
             public var customerGatewayId: String?
 
             public var enableDpd: String?
@@ -70120,6 +70212,12 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.adminStatus != nil {
+                    map["AdminStatus"] = self.adminStatus!
+                }
+                if self.autoRecoverAfter != nil {
+                    map["AutoRecoverAfter"] = self.autoRecoverAfter!
+                }
                 if self.customerGatewayId != nil {
                     map["CustomerGatewayId"] = self.customerGatewayId!
                 }
@@ -70167,6 +70265,12 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["AdminStatus"] as? String {
+                    self.adminStatus = value
+                }
+                if let value = dict["AutoRecoverAfter"] as? Int64 {
+                    self.autoRecoverAfter = value
+                }
                 if let value = dict["CustomerGatewayId"] as? String {
                     self.customerGatewayId = value
                 }
@@ -70424,9 +70528,13 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
             }
         }
     }
+    public var adminStatus: String?
+
     public var attachInstanceId: String?
 
     public var attachType: String?
+
+    public var autoRecoverAfter: Int64?
 
     public var createTime: Int64?
 
@@ -70442,11 +70550,15 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
     public var enableTunnelsBgp: Bool?
 
+    public var featureTag: String?
+
     public var ikeConfig: DescribeVpnConnectionResponseBody.IkeConfig?
 
     public var internetIp: String?
 
     public var ipsecConfig: DescribeVpnConnectionResponseBody.IpsecConfig?
+
+    public var localIpv6Subnet: String?
 
     public var localSubnet: String?
 
@@ -70455,6 +70567,8 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
     public var networkType: String?
 
     public var remoteCaCertificate: String?
+
+    public var remoteIpv6Subnet: String?
 
     public var remoteSubnet: String?
 
@@ -70475,6 +70589,8 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
     public var transitRouterName: String?
 
     public var tunnelBandwidth: String?
+
+    public var tunnelInsideIpVersion: String?
 
     public var tunnelOptionsSpecification: DescribeVpnConnectionResponseBody.TunnelOptionsSpecification?
 
@@ -70508,11 +70624,17 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.adminStatus != nil {
+            map["AdminStatus"] = self.adminStatus!
+        }
         if self.attachInstanceId != nil {
             map["AttachInstanceId"] = self.attachInstanceId!
         }
         if self.attachType != nil {
             map["AttachType"] = self.attachType!
+        }
+        if self.autoRecoverAfter != nil {
+            map["AutoRecoverAfter"] = self.autoRecoverAfter!
         }
         if self.createTime != nil {
             map["CreateTime"] = self.createTime!
@@ -70535,6 +70657,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         if self.enableTunnelsBgp != nil {
             map["EnableTunnelsBgp"] = self.enableTunnelsBgp!
         }
+        if self.featureTag != nil {
+            map["FeatureTag"] = self.featureTag!
+        }
         if self.ikeConfig != nil {
             map["IkeConfig"] = self.ikeConfig?.toMap()
         }
@@ -70543,6 +70668,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         }
         if self.ipsecConfig != nil {
             map["IpsecConfig"] = self.ipsecConfig?.toMap()
+        }
+        if self.localIpv6Subnet != nil {
+            map["LocalIpv6Subnet"] = self.localIpv6Subnet!
         }
         if self.localSubnet != nil {
             map["LocalSubnet"] = self.localSubnet!
@@ -70555,6 +70683,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         }
         if self.remoteCaCertificate != nil {
             map["RemoteCaCertificate"] = self.remoteCaCertificate!
+        }
+        if self.remoteIpv6Subnet != nil {
+            map["RemoteIpv6Subnet"] = self.remoteIpv6Subnet!
         }
         if self.remoteSubnet != nil {
             map["RemoteSubnet"] = self.remoteSubnet!
@@ -70586,6 +70717,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         if self.tunnelBandwidth != nil {
             map["TunnelBandwidth"] = self.tunnelBandwidth!
         }
+        if self.tunnelInsideIpVersion != nil {
+            map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
+        }
         if self.tunnelOptionsSpecification != nil {
             map["TunnelOptionsSpecification"] = self.tunnelOptionsSpecification?.toMap()
         }
@@ -70609,11 +70743,17 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AdminStatus"] as? String {
+            self.adminStatus = value
+        }
         if let value = dict["AttachInstanceId"] as? String {
             self.attachInstanceId = value
         }
         if let value = dict["AttachType"] as? String {
             self.attachType = value
+        }
+        if let value = dict["AutoRecoverAfter"] as? Int64 {
+            self.autoRecoverAfter = value
         }
         if let value = dict["CreateTime"] as? Int64 {
             self.createTime = value
@@ -70636,6 +70776,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         if let value = dict["EnableTunnelsBgp"] as? Bool {
             self.enableTunnelsBgp = value
         }
+        if let value = dict["FeatureTag"] as? String {
+            self.featureTag = value
+        }
         if let value = dict["IkeConfig"] as? [String: Any?] {
             var model = DescribeVpnConnectionResponseBody.IkeConfig()
             model.fromMap(value)
@@ -70649,6 +70792,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
             model.fromMap(value)
             self.ipsecConfig = model
         }
+        if let value = dict["LocalIpv6Subnet"] as? String {
+            self.localIpv6Subnet = value
+        }
         if let value = dict["LocalSubnet"] as? String {
             self.localSubnet = value
         }
@@ -70660,6 +70806,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         }
         if let value = dict["RemoteCaCertificate"] as? String {
             self.remoteCaCertificate = value
+        }
+        if let value = dict["RemoteIpv6Subnet"] as? String {
+            self.remoteIpv6Subnet = value
         }
         if let value = dict["RemoteSubnet"] as? String {
             self.remoteSubnet = value
@@ -70692,6 +70841,9 @@ public class DescribeVpnConnectionResponseBody : Tea.TeaModel {
         }
         if let value = dict["TunnelBandwidth"] as? String {
             self.tunnelBandwidth = value
+        }
+        if let value = dict["TunnelInsideIpVersion"] as? String {
+            self.tunnelInsideIpVersion = value
         }
         if let value = dict["TunnelOptionsSpecification"] as? [String: Any?] {
             var model = DescribeVpnConnectionResponseBody.TunnelOptionsSpecification()
@@ -71456,11 +71608,17 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
                         public var localBgpIp: String?
 
+                        public var localBgpIpv6: String?
+
                         public var peerAsn: String?
 
                         public var peerBgpIp: String?
 
+                        public var peerBgpIpv6: String?
+
                         public var tunnelCidr: String?
+
+                        public var tunnelIpv6Cidr: String?
 
                         public override init() {
                             super.init()
@@ -71485,14 +71643,23 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                             if self.localBgpIp != nil {
                                 map["LocalBgpIp"] = self.localBgpIp!
                             }
+                            if self.localBgpIpv6 != nil {
+                                map["LocalBgpIpv6"] = self.localBgpIpv6!
+                            }
                             if self.peerAsn != nil {
                                 map["PeerAsn"] = self.peerAsn!
                             }
                             if self.peerBgpIp != nil {
                                 map["PeerBgpIp"] = self.peerBgpIp!
                             }
+                            if self.peerBgpIpv6 != nil {
+                                map["PeerBgpIpv6"] = self.peerBgpIpv6!
+                            }
                             if self.tunnelCidr != nil {
                                 map["TunnelCidr"] = self.tunnelCidr!
+                            }
+                            if self.tunnelIpv6Cidr != nil {
+                                map["TunnelIpv6Cidr"] = self.tunnelIpv6Cidr!
                             }
                             return map
                         }
@@ -71508,14 +71675,23 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                             if let value = dict["LocalBgpIp"] as? String {
                                 self.localBgpIp = value
                             }
+                            if let value = dict["LocalBgpIpv6"] as? String {
+                                self.localBgpIpv6 = value
+                            }
                             if let value = dict["PeerAsn"] as? String {
                                 self.peerAsn = value
                             }
                             if let value = dict["PeerBgpIp"] as? String {
                                 self.peerBgpIp = value
                             }
+                            if let value = dict["PeerBgpIpv6"] as? String {
+                                self.peerBgpIpv6 = value
+                            }
                             if let value = dict["TunnelCidr"] as? String {
                                 self.tunnelCidr = value
+                            }
+                            if let value = dict["TunnelIpv6Cidr"] as? String {
+                                self.tunnelIpv6Cidr = value
                             }
                         }
                     }
@@ -71667,6 +71843,10 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                             }
                         }
                     }
+                    public var adminStatus: String?
+
+                    public var autoRecoverAfter: Int64?
+
                     public var customerGatewayId: String?
 
                     public var enableDpd: String?
@@ -71712,6 +71892,12 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.adminStatus != nil {
+                            map["AdminStatus"] = self.adminStatus!
+                        }
+                        if self.autoRecoverAfter != nil {
+                            map["AutoRecoverAfter"] = self.autoRecoverAfter!
+                        }
                         if self.customerGatewayId != nil {
                             map["CustomerGatewayId"] = self.customerGatewayId!
                         }
@@ -71759,6 +71945,12 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["AdminStatus"] as? String {
+                            self.adminStatus = value
+                        }
+                        if let value = dict["AutoRecoverAfter"] as? Int64 {
+                            self.autoRecoverAfter = value
+                        }
                         if let value = dict["CustomerGatewayId"] as? String {
                             self.customerGatewayId = value
                         }
@@ -72008,9 +72200,13 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var adminStatus: String?
+
             public var attachInstanceId: String?
 
             public var attachType: String?
+
+            public var autoRecoverAfter: Int64?
 
             public var createTime: Int64?
 
@@ -72026,11 +72222,15 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
             public var enableTunnelsBgp: Bool?
 
+            public var featureTag: String?
+
             public var ikeConfig: DescribeVpnConnectionsResponseBody.VpnConnections.VpnConnection.IkeConfig?
 
             public var internetIp: String?
 
             public var ipsecConfig: DescribeVpnConnectionsResponseBody.VpnConnections.VpnConnection.IpsecConfig?
+
+            public var localIpv6Subnet: String?
 
             public var localSubnet: String?
 
@@ -72039,6 +72239,8 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
             public var networkType: String?
 
             public var remoteCaCertificate: String?
+
+            public var remoteIpv6Subnet: String?
 
             public var remoteSubnet: String?
 
@@ -72057,6 +72259,8 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
             public var transitRouterName: String?
 
             public var tunnelBandwidth: String?
+
+            public var tunnelInsideIpVersion: String?
 
             public var tunnelOptionsSpecification: DescribeVpnConnectionsResponseBody.VpnConnections.VpnConnection.TunnelOptionsSpecification?
 
@@ -72088,11 +72292,17 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.adminStatus != nil {
+                    map["AdminStatus"] = self.adminStatus!
+                }
                 if self.attachInstanceId != nil {
                     map["AttachInstanceId"] = self.attachInstanceId!
                 }
                 if self.attachType != nil {
                     map["AttachType"] = self.attachType!
+                }
+                if self.autoRecoverAfter != nil {
+                    map["AutoRecoverAfter"] = self.autoRecoverAfter!
                 }
                 if self.createTime != nil {
                     map["CreateTime"] = self.createTime!
@@ -72115,6 +72325,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 if self.enableTunnelsBgp != nil {
                     map["EnableTunnelsBgp"] = self.enableTunnelsBgp!
                 }
+                if self.featureTag != nil {
+                    map["FeatureTag"] = self.featureTag!
+                }
                 if self.ikeConfig != nil {
                     map["IkeConfig"] = self.ikeConfig?.toMap()
                 }
@@ -72123,6 +72336,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 }
                 if self.ipsecConfig != nil {
                     map["IpsecConfig"] = self.ipsecConfig?.toMap()
+                }
+                if self.localIpv6Subnet != nil {
+                    map["LocalIpv6Subnet"] = self.localIpv6Subnet!
                 }
                 if self.localSubnet != nil {
                     map["LocalSubnet"] = self.localSubnet!
@@ -72135,6 +72351,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 }
                 if self.remoteCaCertificate != nil {
                     map["RemoteCaCertificate"] = self.remoteCaCertificate!
+                }
+                if self.remoteIpv6Subnet != nil {
+                    map["RemoteIpv6Subnet"] = self.remoteIpv6Subnet!
                 }
                 if self.remoteSubnet != nil {
                     map["RemoteSubnet"] = self.remoteSubnet!
@@ -72163,6 +72382,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 if self.tunnelBandwidth != nil {
                     map["TunnelBandwidth"] = self.tunnelBandwidth!
                 }
+                if self.tunnelInsideIpVersion != nil {
+                    map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
+                }
                 if self.tunnelOptionsSpecification != nil {
                     map["TunnelOptionsSpecification"] = self.tunnelOptionsSpecification?.toMap()
                 }
@@ -72183,11 +72405,17 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["AdminStatus"] as? String {
+                    self.adminStatus = value
+                }
                 if let value = dict["AttachInstanceId"] as? String {
                     self.attachInstanceId = value
                 }
                 if let value = dict["AttachType"] as? String {
                     self.attachType = value
+                }
+                if let value = dict["AutoRecoverAfter"] as? Int64 {
+                    self.autoRecoverAfter = value
                 }
                 if let value = dict["CreateTime"] as? Int64 {
                     self.createTime = value
@@ -72210,6 +72438,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 if let value = dict["EnableTunnelsBgp"] as? Bool {
                     self.enableTunnelsBgp = value
                 }
+                if let value = dict["FeatureTag"] as? String {
+                    self.featureTag = value
+                }
                 if let value = dict["IkeConfig"] as? [String: Any?] {
                     var model = DescribeVpnConnectionsResponseBody.VpnConnections.VpnConnection.IkeConfig()
                     model.fromMap(value)
@@ -72223,6 +72454,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                     model.fromMap(value)
                     self.ipsecConfig = model
                 }
+                if let value = dict["LocalIpv6Subnet"] as? String {
+                    self.localIpv6Subnet = value
+                }
                 if let value = dict["LocalSubnet"] as? String {
                     self.localSubnet = value
                 }
@@ -72234,6 +72468,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["RemoteCaCertificate"] as? String {
                     self.remoteCaCertificate = value
+                }
+                if let value = dict["RemoteIpv6Subnet"] as? String {
+                    self.remoteIpv6Subnet = value
                 }
                 if let value = dict["RemoteSubnet"] as? String {
                     self.remoteSubnet = value
@@ -72263,6 +72500,9 @@ public class DescribeVpnConnectionsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["TunnelBandwidth"] as? String {
                     self.tunnelBandwidth = value
+                }
+                if let value = dict["TunnelInsideIpVersion"] as? String {
+                    self.tunnelInsideIpVersion = value
                 }
                 if let value = dict["TunnelOptionsSpecification"] as? [String: Any?] {
                     var model = DescribeVpnConnectionsResponseBody.VpnConnections.VpnConnection.TunnelOptionsSpecification()
@@ -105445,7 +105685,11 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
 
             public var localBgpIp: String?
 
+            public var localBgpIpv6: String?
+
             public var tunnelCidr: String?
+
+            public var tunnelIpv6Cidr: String?
 
             public override init() {
                 super.init()
@@ -105467,8 +105711,14 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
                 if self.localBgpIp != nil {
                     map["LocalBgpIp"] = self.localBgpIp!
                 }
+                if self.localBgpIpv6 != nil {
+                    map["LocalBgpIpv6"] = self.localBgpIpv6!
+                }
                 if self.tunnelCidr != nil {
                     map["TunnelCidr"] = self.tunnelCidr!
+                }
+                if self.tunnelIpv6Cidr != nil {
+                    map["TunnelIpv6Cidr"] = self.tunnelIpv6Cidr!
                 }
                 return map
             }
@@ -105481,8 +105731,14 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
                 if let value = dict["LocalBgpIp"] as? String {
                     self.localBgpIp = value
                 }
+                if let value = dict["LocalBgpIpv6"] as? String {
+                    self.localBgpIpv6 = value
+                }
                 if let value = dict["TunnelCidr"] as? String {
                     self.tunnelCidr = value
+                }
+                if let value = dict["TunnelIpv6Cidr"] as? String {
+                    self.tunnelIpv6Cidr = value
                 }
             }
         }
@@ -105750,6 +106006,8 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
 
     public var ipsecConfig: String?
 
+    public var localIpv6Subnet: String?
+
     public var localSubnet: String?
 
     public var name: String?
@@ -105761,6 +106019,8 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
     public var regionId: String?
 
     public var remoteCaCert: String?
+
+    public var remoteIpv6Subnet: String?
 
     public var remoteSubnet: String?
 
@@ -105819,6 +106079,9 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
         if self.ipsecConfig != nil {
             map["IpsecConfig"] = self.ipsecConfig!
         }
+        if self.localIpv6Subnet != nil {
+            map["LocalIpv6Subnet"] = self.localIpv6Subnet!
+        }
         if self.localSubnet != nil {
             map["LocalSubnet"] = self.localSubnet!
         }
@@ -105836,6 +106099,9 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
         }
         if self.remoteCaCert != nil {
             map["RemoteCaCert"] = self.remoteCaCert!
+        }
+        if self.remoteIpv6Subnet != nil {
+            map["RemoteIpv6Subnet"] = self.remoteIpv6Subnet!
         }
         if self.remoteSubnet != nil {
             map["RemoteSubnet"] = self.remoteSubnet!
@@ -105894,6 +106160,9 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
         if let value = dict["IpsecConfig"] as? String {
             self.ipsecConfig = value
         }
+        if let value = dict["LocalIpv6Subnet"] as? String {
+            self.localIpv6Subnet = value
+        }
         if let value = dict["LocalSubnet"] as? String {
             self.localSubnet = value
         }
@@ -105911,6 +106180,9 @@ public class ModifyVpnAttachmentAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["RemoteCaCert"] as? String {
             self.remoteCaCert = value
+        }
+        if let value = dict["RemoteIpv6Subnet"] as? String {
+            self.remoteIpv6Subnet = value
         }
         if let value = dict["RemoteSubnet"] as? String {
             self.remoteSubnet = value
@@ -106095,11 +106367,17 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
 
             public var localBgpIp: String?
 
+            public var localBgpIpv6: String?
+
             public var peerAsn: Int64?
 
             public var peerBgpIp: String?
 
+            public var peerBgpIpv6: String?
+
             public var tunnelCidr: String?
+
+            public var tunnelIpv6Cidr: String?
 
             public override init() {
                 super.init()
@@ -106121,14 +106399,23 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
                 if self.localBgpIp != nil {
                     map["LocalBgpIp"] = self.localBgpIp!
                 }
+                if self.localBgpIpv6 != nil {
+                    map["LocalBgpIpv6"] = self.localBgpIpv6!
+                }
                 if self.peerAsn != nil {
                     map["PeerAsn"] = self.peerAsn!
                 }
                 if self.peerBgpIp != nil {
                     map["PeerBgpIp"] = self.peerBgpIp!
                 }
+                if self.peerBgpIpv6 != nil {
+                    map["PeerBgpIpv6"] = self.peerBgpIpv6!
+                }
                 if self.tunnelCidr != nil {
                     map["TunnelCidr"] = self.tunnelCidr!
+                }
+                if self.tunnelIpv6Cidr != nil {
+                    map["TunnelIpv6Cidr"] = self.tunnelIpv6Cidr!
                 }
                 return map
             }
@@ -106141,14 +106428,23 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
                 if let value = dict["LocalBgpIp"] as? String {
                     self.localBgpIp = value
                 }
+                if let value = dict["LocalBgpIpv6"] as? String {
+                    self.localBgpIpv6 = value
+                }
                 if let value = dict["PeerAsn"] as? Int64 {
                     self.peerAsn = value
                 }
                 if let value = dict["PeerBgpIp"] as? String {
                     self.peerBgpIp = value
                 }
+                if let value = dict["PeerBgpIpv6"] as? String {
+                    self.peerBgpIpv6 = value
+                }
                 if let value = dict["TunnelCidr"] as? String {
                     self.tunnelCidr = value
+                }
+                if let value = dict["TunnelIpv6Cidr"] as? String {
+                    self.tunnelIpv6Cidr = value
                 }
             }
         }
@@ -106588,11 +106884,15 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
 
     public var ipsecConfig: ModifyVpnAttachmentAttributeResponseBody.IpsecConfig?
 
+    public var localIpv6Subnet: String?
+
     public var localSubnet: String?
 
     public var name: String?
 
     public var networkType: String?
+
+    public var remoteIpv6Subnet: String?
 
     public var remoteSubnet: String?
 
@@ -106603,6 +106903,8 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
     public var spec: String?
 
     public var status: String?
+
+    public var tunnelInsideIpVersion: String?
 
     public var tunnelOptionsSpecification: [ModifyVpnAttachmentAttributeResponseBody.TunnelOptionsSpecification]?
 
@@ -106665,6 +106967,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
         if self.ipsecConfig != nil {
             map["IpsecConfig"] = self.ipsecConfig?.toMap()
         }
+        if self.localIpv6Subnet != nil {
+            map["LocalIpv6Subnet"] = self.localIpv6Subnet!
+        }
         if self.localSubnet != nil {
             map["LocalSubnet"] = self.localSubnet!
         }
@@ -106673,6 +106978,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
         }
         if self.networkType != nil {
             map["NetworkType"] = self.networkType!
+        }
+        if self.remoteIpv6Subnet != nil {
+            map["RemoteIpv6Subnet"] = self.remoteIpv6Subnet!
         }
         if self.remoteSubnet != nil {
             map["RemoteSubnet"] = self.remoteSubnet!
@@ -106688,6 +106996,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
         }
         if self.status != nil {
             map["Status"] = self.status!
+        }
+        if self.tunnelInsideIpVersion != nil {
+            map["TunnelInsideIpVersion"] = self.tunnelInsideIpVersion!
         }
         if self.tunnelOptionsSpecification != nil {
             var tmp : [Any] = []
@@ -106750,6 +107061,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
             model.fromMap(value)
             self.ipsecConfig = model
         }
+        if let value = dict["LocalIpv6Subnet"] as? String {
+            self.localIpv6Subnet = value
+        }
         if let value = dict["LocalSubnet"] as? String {
             self.localSubnet = value
         }
@@ -106758,6 +107072,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["NetworkType"] as? String {
             self.networkType = value
+        }
+        if let value = dict["RemoteIpv6Subnet"] as? String {
+            self.remoteIpv6Subnet = value
         }
         if let value = dict["RemoteSubnet"] as? String {
             self.remoteSubnet = value
@@ -106773,6 +107090,9 @@ public class ModifyVpnAttachmentAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["Status"] as? String {
             self.status = value
+        }
+        if let value = dict["TunnelInsideIpVersion"] as? String {
+            self.tunnelInsideIpVersion = value
         }
         if let value = dict["TunnelOptionsSpecification"] as? [Any?] {
             var tmp : [ModifyVpnAttachmentAttributeResponseBody.TunnelOptionsSpecification] = []

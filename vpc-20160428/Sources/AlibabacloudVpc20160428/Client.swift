@@ -6275,6 +6275,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.ipsecConfig)) {
             query["IpsecConfig"] = request.ipsecConfig ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.localIpv6Subnet)) {
+            query["LocalIpv6Subnet"] = request.localIpv6Subnet ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.localSubnet)) {
             query["LocalSubnet"] = request.localSubnet ?? "";
         }
@@ -6293,6 +6296,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.remoteCaCert)) {
             query["RemoteCaCert"] = request.remoteCaCert ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.remoteIpv6Subnet)) {
+            query["RemoteIpv6Subnet"] = request.remoteIpv6Subnet ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.remoteSubnet)) {
             query["RemoteSubnet"] = request.remoteSubnet ?? "";
         }
@@ -6310,6 +6316,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.tunnelBandwidth)) {
             query["TunnelBandwidth"] = request.tunnelBandwidth ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tunnelInsideIpVersion)) {
+            query["TunnelInsideIpVersion"] = request.tunnelInsideIpVersion ?? "";
         }
         var body: [String: Any] = [:]
         var bodyFlat: [String: Any] = [:]
@@ -13782,6 +13791,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
         }
+        if (!TeaUtils.Client.isUnset(request.tunnelInsideIpVersion)) {
+            query["TunnelInsideIpVersion"] = request.tunnelInsideIpVersion ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.vpnConnectionId)) {
             query["VpnConnectionId"] = request.vpnConnectionId ?? "";
         }
@@ -20666,6 +20678,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.ipsecConfig)) {
             query["IpsecConfig"] = request.ipsecConfig ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.localIpv6Subnet)) {
+            query["LocalIpv6Subnet"] = request.localIpv6Subnet ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.localSubnet)) {
             query["LocalSubnet"] = request.localSubnet ?? "";
         }
@@ -20683,6 +20698,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.remoteCaCert)) {
             query["RemoteCaCert"] = request.remoteCaCert ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.remoteIpv6Subnet)) {
+            query["RemoteIpv6Subnet"] = request.remoteIpv6Subnet ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.remoteSubnet)) {
             query["RemoteSubnet"] = request.remoteSubnet ?? "";
