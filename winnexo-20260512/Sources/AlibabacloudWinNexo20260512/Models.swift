@@ -9,6 +9,524 @@ import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
 
+public class AddCollaborationGroupAgentsRequest : Tea.TeaModel {
+    public var agentNames: [String]?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class AddCollaborationGroupAgentsShrinkRequest : Tea.TeaModel {
+    public var agentNamesShrink: String?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNamesShrink != nil {
+            map["agentNames"] = self.agentNamesShrink!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? String {
+            self.agentNamesShrink = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class AddCollaborationGroupAgentsResponseBody : Tea.TeaModel {
+    public var affectedCount: Int64?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.affectedCount != nil {
+            map["affectedCount"] = self.affectedCount!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["affectedCount"] as? Int64 {
+            self.affectedCount = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class AddCollaborationGroupAgentsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AddCollaborationGroupAgentsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AddCollaborationGroupAgentsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class AddCollaborationGroupMembersRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var memberUserIds: [String]?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.memberUserIds != nil {
+            map["memberUserIds"] = self.memberUserIds!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["memberUserIds"] as? [String] {
+            self.memberUserIds = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class AddCollaborationGroupMembersShrinkRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var memberUserIdsShrink: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.memberUserIdsShrink != nil {
+            map["memberUserIds"] = self.memberUserIdsShrink!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["memberUserIds"] as? String {
+            self.memberUserIdsShrink = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class AddCollaborationGroupMembersResponseBody : Tea.TeaModel {
+    public var affectedCount: Int64?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.affectedCount != nil {
+            map["affectedCount"] = self.affectedCount!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["affectedCount"] as? Int64 {
+            self.affectedCount = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class AddCollaborationGroupMembersResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AddCollaborationGroupMembersResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AddCollaborationGroupMembersResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class AddUserGroupMembersRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -3284,6 +3802,469 @@ public class CountTodosResponse : Tea.TeaModel {
     }
 }
 
+public class CreateAgentRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var avatarUrl: String?
+
+    public var businessAnalysis: [String]?
+
+    public var businessLogics: [String]?
+
+    public var connectionCodes: [String]?
+
+    public var departmentId: String?
+
+    public var description_: String?
+
+    public var displayName: String?
+
+    public var graphName: String?
+
+    public var jobDescription: String?
+
+    public var linkedDirectories: [String]?
+
+    public var operatingObjectName: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var primaryObjectType: String?
+
+    public var recommendedSkills: [String]?
+
+    public var relationObjectTypes: [String]?
+
+    public var skills: [String]?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.avatarUrl != nil {
+            map["avatarUrl"] = self.avatarUrl!
+        }
+        if self.businessAnalysis != nil {
+            map["businessAnalysis"] = self.businessAnalysis!
+        }
+        if self.businessLogics != nil {
+            map["businessLogics"] = self.businessLogics!
+        }
+        if self.connectionCodes != nil {
+            map["connectionCodes"] = self.connectionCodes!
+        }
+        if self.departmentId != nil {
+            map["departmentId"] = self.departmentId!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["displayName"] = self.displayName!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.jobDescription != nil {
+            map["jobDescription"] = self.jobDescription!
+        }
+        if self.linkedDirectories != nil {
+            map["linkedDirectories"] = self.linkedDirectories!
+        }
+        if self.operatingObjectName != nil {
+            map["operatingObjectName"] = self.operatingObjectName!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.primaryObjectType != nil {
+            map["primaryObjectType"] = self.primaryObjectType!
+        }
+        if self.recommendedSkills != nil {
+            map["recommendedSkills"] = self.recommendedSkills!
+        }
+        if self.relationObjectTypes != nil {
+            map["relationObjectTypes"] = self.relationObjectTypes!
+        }
+        if self.skills != nil {
+            map["skills"] = self.skills!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["avatarUrl"] as? String {
+            self.avatarUrl = value
+        }
+        if let value = dict["businessAnalysis"] as? [String] {
+            self.businessAnalysis = value
+        }
+        if let value = dict["businessLogics"] as? [String] {
+            self.businessLogics = value
+        }
+        if let value = dict["connectionCodes"] as? [String] {
+            self.connectionCodes = value
+        }
+        if let value = dict["departmentId"] as? String {
+            self.departmentId = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["displayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["jobDescription"] as? String {
+            self.jobDescription = value
+        }
+        if let value = dict["linkedDirectories"] as? [String] {
+            self.linkedDirectories = value
+        }
+        if let value = dict["operatingObjectName"] as? String {
+            self.operatingObjectName = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["primaryObjectType"] as? String {
+            self.primaryObjectType = value
+        }
+        if let value = dict["recommendedSkills"] as? [String] {
+            self.recommendedSkills = value
+        }
+        if let value = dict["relationObjectTypes"] as? [String] {
+            self.relationObjectTypes = value
+        }
+        if let value = dict["skills"] as? [String] {
+            self.skills = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class CreateAgentShrinkRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var avatarUrl: String?
+
+    public var businessAnalysisShrink: String?
+
+    public var businessLogicsShrink: String?
+
+    public var connectionCodesShrink: String?
+
+    public var departmentId: String?
+
+    public var description_: String?
+
+    public var displayName: String?
+
+    public var graphName: String?
+
+    public var jobDescription: String?
+
+    public var linkedDirectoriesShrink: String?
+
+    public var operatingObjectName: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var primaryObjectType: String?
+
+    public var recommendedSkillsShrink: String?
+
+    public var relationObjectTypesShrink: String?
+
+    public var skillsShrink: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.avatarUrl != nil {
+            map["avatarUrl"] = self.avatarUrl!
+        }
+        if self.businessAnalysisShrink != nil {
+            map["businessAnalysis"] = self.businessAnalysisShrink!
+        }
+        if self.businessLogicsShrink != nil {
+            map["businessLogics"] = self.businessLogicsShrink!
+        }
+        if self.connectionCodesShrink != nil {
+            map["connectionCodes"] = self.connectionCodesShrink!
+        }
+        if self.departmentId != nil {
+            map["departmentId"] = self.departmentId!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["displayName"] = self.displayName!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.jobDescription != nil {
+            map["jobDescription"] = self.jobDescription!
+        }
+        if self.linkedDirectoriesShrink != nil {
+            map["linkedDirectories"] = self.linkedDirectoriesShrink!
+        }
+        if self.operatingObjectName != nil {
+            map["operatingObjectName"] = self.operatingObjectName!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.primaryObjectType != nil {
+            map["primaryObjectType"] = self.primaryObjectType!
+        }
+        if self.recommendedSkillsShrink != nil {
+            map["recommendedSkills"] = self.recommendedSkillsShrink!
+        }
+        if self.relationObjectTypesShrink != nil {
+            map["relationObjectTypes"] = self.relationObjectTypesShrink!
+        }
+        if self.skillsShrink != nil {
+            map["skills"] = self.skillsShrink!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["avatarUrl"] as? String {
+            self.avatarUrl = value
+        }
+        if let value = dict["businessAnalysis"] as? String {
+            self.businessAnalysisShrink = value
+        }
+        if let value = dict["businessLogics"] as? String {
+            self.businessLogicsShrink = value
+        }
+        if let value = dict["connectionCodes"] as? String {
+            self.connectionCodesShrink = value
+        }
+        if let value = dict["departmentId"] as? String {
+            self.departmentId = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["displayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["jobDescription"] as? String {
+            self.jobDescription = value
+        }
+        if let value = dict["linkedDirectories"] as? String {
+            self.linkedDirectoriesShrink = value
+        }
+        if let value = dict["operatingObjectName"] as? String {
+            self.operatingObjectName = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["primaryObjectType"] as? String {
+            self.primaryObjectType = value
+        }
+        if let value = dict["recommendedSkills"] as? String {
+            self.recommendedSkillsShrink = value
+        }
+        if let value = dict["relationObjectTypes"] as? String {
+            self.relationObjectTypesShrink = value
+        }
+        if let value = dict["skills"] as? String {
+            self.skillsShrink = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class CreateAgentResponseBody : Tea.TeaModel {
+    public var agentId: String?
+
+    public var code: String?
+
+    public var message: String?
+
+    public var operatingObjectName: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.operatingObjectName != nil {
+            map["operatingObjectName"] = self.operatingObjectName!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["operatingObjectName"] as? String {
+            self.operatingObjectName = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateAgentResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateAgentResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateAgentResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateAnnouncementRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -3717,6 +4698,301 @@ public class CreateAnnouncementResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = CreateAnnouncementResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class CreateCollaborationGroupRequest : Tea.TeaModel {
+    public var agentNames: [String]?
+
+    public var appToken: String?
+
+    public var goal: String?
+
+    public var memberUserIds: [String]?
+
+    public var name: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.goal != nil {
+            map["goal"] = self.goal!
+        }
+        if self.memberUserIds != nil {
+            map["memberUserIds"] = self.memberUserIds!
+        }
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["goal"] as? String {
+            self.goal = value
+        }
+        if let value = dict["memberUserIds"] as? [String] {
+            self.memberUserIds = value
+        }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class CreateCollaborationGroupShrinkRequest : Tea.TeaModel {
+    public var agentNamesShrink: String?
+
+    public var appToken: String?
+
+    public var goal: String?
+
+    public var memberUserIdsShrink: String?
+
+    public var name: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNamesShrink != nil {
+            map["agentNames"] = self.agentNamesShrink!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.goal != nil {
+            map["goal"] = self.goal!
+        }
+        if self.memberUserIdsShrink != nil {
+            map["memberUserIds"] = self.memberUserIdsShrink!
+        }
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? String {
+            self.agentNamesShrink = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["goal"] as? String {
+            self.goal = value
+        }
+        if let value = dict["memberUserIds"] as? String {
+            self.memberUserIdsShrink = value
+        }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class CreateCollaborationGroupResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var scopeVersion: Int64?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.scopeVersion != nil {
+            map["scopeVersion"] = self.scopeVersion!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["scopeVersion"] as? Int64 {
+            self.scopeVersion = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class CreateCollaborationGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateCollaborationGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateCollaborationGroupResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -24971,6 +26247,342 @@ public class GenerateWorkflowTemplateDraftResponse : Tea.TeaModel {
     }
 }
 
+public class GetAgentRequest : Tea.TeaModel {
+    public var agentId: String?
+
+    public var appToken: String?
+
+    public var graphName: String?
+
+    public var operatingObjectName: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.operatingObjectName != nil {
+            map["operatingObjectName"] = self.operatingObjectName!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["operatingObjectName"] as? String {
+            self.operatingObjectName = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class GetAgentResponseBody : Tea.TeaModel {
+    public var agentId: String?
+
+    public var authMode: String?
+
+    public var avatarUrl: String?
+
+    public var businessAnalysis: [String]?
+
+    public var businessLogics: [String]?
+
+    public var code: String?
+
+    public var connectionCodes: [String]?
+
+    public var departmentId: String?
+
+    public var description_: String?
+
+    public var displayName: String?
+
+    public var gmtCreate: String?
+
+    public var gmtModified: String?
+
+    public var graphName: String?
+
+    public var isActive: Bool?
+
+    public var jobDescription: String?
+
+    public var linkedDirectories: [String]?
+
+    public var message: String?
+
+    public var operatingObjectName: String?
+
+    public var primaryObjectType: String?
+
+    public var recommendedSkills: [String]?
+
+    public var relationObjectTypes: [String]?
+
+    public var requestId: String?
+
+    public var skills: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.authMode != nil {
+            map["authMode"] = self.authMode!
+        }
+        if self.avatarUrl != nil {
+            map["avatarUrl"] = self.avatarUrl!
+        }
+        if self.businessAnalysis != nil {
+            map["businessAnalysis"] = self.businessAnalysis!
+        }
+        if self.businessLogics != nil {
+            map["businessLogics"] = self.businessLogics!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.connectionCodes != nil {
+            map["connectionCodes"] = self.connectionCodes!
+        }
+        if self.departmentId != nil {
+            map["departmentId"] = self.departmentId!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["displayName"] = self.displayName!
+        }
+        if self.gmtCreate != nil {
+            map["gmtCreate"] = self.gmtCreate!
+        }
+        if self.gmtModified != nil {
+            map["gmtModified"] = self.gmtModified!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.isActive != nil {
+            map["isActive"] = self.isActive!
+        }
+        if self.jobDescription != nil {
+            map["jobDescription"] = self.jobDescription!
+        }
+        if self.linkedDirectories != nil {
+            map["linkedDirectories"] = self.linkedDirectories!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.operatingObjectName != nil {
+            map["operatingObjectName"] = self.operatingObjectName!
+        }
+        if self.primaryObjectType != nil {
+            map["primaryObjectType"] = self.primaryObjectType!
+        }
+        if self.recommendedSkills != nil {
+            map["recommendedSkills"] = self.recommendedSkills!
+        }
+        if self.relationObjectTypes != nil {
+            map["relationObjectTypes"] = self.relationObjectTypes!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.skills != nil {
+            map["skills"] = self.skills!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["authMode"] as? String {
+            self.authMode = value
+        }
+        if let value = dict["avatarUrl"] as? String {
+            self.avatarUrl = value
+        }
+        if let value = dict["businessAnalysis"] as? [String] {
+            self.businessAnalysis = value
+        }
+        if let value = dict["businessLogics"] as? [String] {
+            self.businessLogics = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["connectionCodes"] as? [String] {
+            self.connectionCodes = value
+        }
+        if let value = dict["departmentId"] as? String {
+            self.departmentId = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["displayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["gmtCreate"] as? String {
+            self.gmtCreate = value
+        }
+        if let value = dict["gmtModified"] as? String {
+            self.gmtModified = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["isActive"] as? Bool {
+            self.isActive = value
+        }
+        if let value = dict["jobDescription"] as? String {
+            self.jobDescription = value
+        }
+        if let value = dict["linkedDirectories"] as? [String] {
+            self.linkedDirectories = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["operatingObjectName"] as? String {
+            self.operatingObjectName = value
+        }
+        if let value = dict["primaryObjectType"] as? String {
+            self.primaryObjectType = value
+        }
+        if let value = dict["recommendedSkills"] as? [String] {
+            self.recommendedSkills = value
+        }
+        if let value = dict["relationObjectTypes"] as? [String] {
+            self.relationObjectTypes = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["skills"] as? [String] {
+            self.skills = value
+        }
+    }
+}
+
+public class GetAgentResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetAgentResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetAgentResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetAgentWorkLogRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -25970,6 +27582,1378 @@ public class GetChatSessionResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetChatSessionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetCollaborationGroupRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class GetCollaborationGroupResponseBody : Tea.TeaModel {
+    public class BusinessScope : Tea.TeaModel {
+        public class DirectAnalysisViews : Tea.TeaModel {
+            public var analysisName: String?
+
+            public var attributeNames: [String]?
+
+            public var relationPath: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.analysisName != nil {
+                    map["analysisName"] = self.analysisName!
+                }
+                if self.attributeNames != nil {
+                    map["attributeNames"] = self.attributeNames!
+                }
+                if self.relationPath != nil {
+                    map["relationPath"] = self.relationPath!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["analysisName"] as? String {
+                    self.analysisName = value
+                }
+                if let value = dict["attributeNames"] as? [String] {
+                    self.attributeNames = value
+                }
+                if let value = dict["relationPath"] as? [String] {
+                    self.relationPath = value
+                }
+            }
+        }
+        public class DirectRelations : Tea.TeaModel {
+            public var attributeNames: [String]?
+
+            public var relationPath: [String]?
+
+            public var targetObjectType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeNames != nil {
+                    map["attributeNames"] = self.attributeNames!
+                }
+                if self.relationPath != nil {
+                    map["relationPath"] = self.relationPath!
+                }
+                if self.targetObjectType != nil {
+                    map["targetObjectType"] = self.targetObjectType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["attributeNames"] as? [String] {
+                    self.attributeNames = value
+                }
+                if let value = dict["relationPath"] as? [String] {
+                    self.relationPath = value
+                }
+                if let value = dict["targetObjectType"] as? String {
+                    self.targetObjectType = value
+                }
+            }
+        }
+        public class IndirectRelations : Tea.TeaModel {
+            public var attributeNames: [String]?
+
+            public var relationPath: [String]?
+
+            public var targetObjectType: String?
+
+            public var viaObjectType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeNames != nil {
+                    map["attributeNames"] = self.attributeNames!
+                }
+                if self.relationPath != nil {
+                    map["relationPath"] = self.relationPath!
+                }
+                if self.targetObjectType != nil {
+                    map["targetObjectType"] = self.targetObjectType!
+                }
+                if self.viaObjectType != nil {
+                    map["viaObjectType"] = self.viaObjectType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["attributeNames"] as? [String] {
+                    self.attributeNames = value
+                }
+                if let value = dict["relationPath"] as? [String] {
+                    self.relationPath = value
+                }
+                if let value = dict["targetObjectType"] as? String {
+                    self.targetObjectType = value
+                }
+                if let value = dict["viaObjectType"] as? String {
+                    self.viaObjectType = value
+                }
+            }
+        }
+        public var coreAttributeNames: [String]?
+
+        public var coreObjectIds: [String]?
+
+        public var coreObjectType: String?
+
+        public var directAnalysisViews: [GetCollaborationGroupResponseBody.BusinessScope.DirectAnalysisViews]?
+
+        public var directRelations: [GetCollaborationGroupResponseBody.BusinessScope.DirectRelations]?
+
+        public var graphName: String?
+
+        public var indirectRelations: [GetCollaborationGroupResponseBody.BusinessScope.IndirectRelations]?
+
+        public var isComplete: Bool?
+
+        public var mappingStatus: String?
+
+        public var scopeMode: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.coreAttributeNames != nil {
+                map["coreAttributeNames"] = self.coreAttributeNames!
+            }
+            if self.coreObjectIds != nil {
+                map["coreObjectIds"] = self.coreObjectIds!
+            }
+            if self.coreObjectType != nil {
+                map["coreObjectType"] = self.coreObjectType!
+            }
+            if self.directAnalysisViews != nil {
+                var tmp : [Any] = []
+                for k in self.directAnalysisViews! {
+                    tmp.append(k.toMap())
+                }
+                map["directAnalysisViews"] = tmp
+            }
+            if self.directRelations != nil {
+                var tmp : [Any] = []
+                for k in self.directRelations! {
+                    tmp.append(k.toMap())
+                }
+                map["directRelations"] = tmp
+            }
+            if self.graphName != nil {
+                map["graphName"] = self.graphName!
+            }
+            if self.indirectRelations != nil {
+                var tmp : [Any] = []
+                for k in self.indirectRelations! {
+                    tmp.append(k.toMap())
+                }
+                map["indirectRelations"] = tmp
+            }
+            if self.isComplete != nil {
+                map["isComplete"] = self.isComplete!
+            }
+            if self.mappingStatus != nil {
+                map["mappingStatus"] = self.mappingStatus!
+            }
+            if self.scopeMode != nil {
+                map["scopeMode"] = self.scopeMode!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["coreAttributeNames"] as? [String] {
+                self.coreAttributeNames = value
+            }
+            if let value = dict["coreObjectIds"] as? [String] {
+                self.coreObjectIds = value
+            }
+            if let value = dict["coreObjectType"] as? String {
+                self.coreObjectType = value
+            }
+            if let value = dict["directAnalysisViews"] as? [Any?] {
+                var tmp : [GetCollaborationGroupResponseBody.BusinessScope.DirectAnalysisViews] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCollaborationGroupResponseBody.BusinessScope.DirectAnalysisViews()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.directAnalysisViews = tmp
+            }
+            if let value = dict["directRelations"] as? [Any?] {
+                var tmp : [GetCollaborationGroupResponseBody.BusinessScope.DirectRelations] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCollaborationGroupResponseBody.BusinessScope.DirectRelations()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.directRelations = tmp
+            }
+            if let value = dict["graphName"] as? String {
+                self.graphName = value
+            }
+            if let value = dict["indirectRelations"] as? [Any?] {
+                var tmp : [GetCollaborationGroupResponseBody.BusinessScope.IndirectRelations] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCollaborationGroupResponseBody.BusinessScope.IndirectRelations()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.indirectRelations = tmp
+            }
+            if let value = dict["isComplete"] as? Bool {
+                self.isComplete = value
+            }
+            if let value = dict["mappingStatus"] as? String {
+                self.mappingStatus = value
+            }
+            if let value = dict["scopeMode"] as? String {
+                self.scopeMode = value
+            }
+        }
+    }
+    public var agentNames: [String]?
+
+    public var businessScope: GetCollaborationGroupResponseBody.BusinessScope?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var goal: String?
+
+    public var message: String?
+
+    public var name: String?
+
+    public var requestId: String?
+
+    public var scopeVersion: Int64?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.businessScope?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.businessScope != nil {
+            map["businessScope"] = self.businessScope?.toMap()
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.goal != nil {
+            map["goal"] = self.goal!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.scopeVersion != nil {
+            map["scopeVersion"] = self.scopeVersion!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["businessScope"] as? [String: Any?] {
+            var model = GetCollaborationGroupResponseBody.BusinessScope()
+            model.fromMap(value)
+            self.businessScope = model
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["goal"] as? String {
+            self.goal = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["scopeVersion"] as? Int64 {
+            self.scopeVersion = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class GetCollaborationGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCollaborationGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCollaborationGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetCollaborationGroupBusinessScopeOptionsRequest : Tea.TeaModel {
+    public class DirectRelations : Tea.TeaModel {
+        public var relationPath: [String]?
+
+        public var targetObjectType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            if self.targetObjectType != nil {
+                map["targetObjectType"] = self.targetObjectType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+            if let value = dict["targetObjectType"] as? String {
+                self.targetObjectType = value
+            }
+        }
+    }
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var coreObjectType: String?
+
+    public var directRelations: [GetCollaborationGroupBusinessScopeOptionsRequest.DirectRelations]?
+
+    public var graphName: String?
+
+    public var includeAttributeOptions: Bool?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.coreObjectType != nil {
+            map["coreObjectType"] = self.coreObjectType!
+        }
+        if self.directRelations != nil {
+            var tmp : [Any] = []
+            for k in self.directRelations! {
+                tmp.append(k.toMap())
+            }
+            map["directRelations"] = tmp
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.includeAttributeOptions != nil {
+            map["includeAttributeOptions"] = self.includeAttributeOptions!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["coreObjectType"] as? String {
+            self.coreObjectType = value
+        }
+        if let value = dict["directRelations"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsRequest.DirectRelations] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsRequest.DirectRelations()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.directRelations = tmp
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["includeAttributeOptions"] as? Bool {
+            self.includeAttributeOptions = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class GetCollaborationGroupBusinessScopeOptionsShrinkRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var coreObjectType: String?
+
+    public var directRelationsShrink: String?
+
+    public var graphName: String?
+
+    public var includeAttributeOptions: Bool?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.coreObjectType != nil {
+            map["coreObjectType"] = self.coreObjectType!
+        }
+        if self.directRelationsShrink != nil {
+            map["directRelations"] = self.directRelationsShrink!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.includeAttributeOptions != nil {
+            map["includeAttributeOptions"] = self.includeAttributeOptions!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["coreObjectType"] as? String {
+            self.coreObjectType = value
+        }
+        if let value = dict["directRelations"] as? String {
+            self.directRelationsShrink = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["includeAttributeOptions"] as? Bool {
+            self.includeAttributeOptions = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class GetCollaborationGroupBusinessScopeOptionsResponseBody : Tea.TeaModel {
+    public class AttributeOptions : Tea.TeaModel {
+        public class Attributes : Tea.TeaModel {
+            public var disabledReason: String?
+
+            public var displayName: String?
+
+            public var name: String?
+
+            public var readable: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.disabledReason != nil {
+                    map["disabledReason"] = self.disabledReason!
+                }
+                if self.displayName != nil {
+                    map["displayName"] = self.displayName!
+                }
+                if self.name != nil {
+                    map["name"] = self.name!
+                }
+                if self.readable != nil {
+                    map["readable"] = self.readable!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["disabledReason"] as? String {
+                    self.disabledReason = value
+                }
+                if let value = dict["displayName"] as? String {
+                    self.displayName = value
+                }
+                if let value = dict["name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["readable"] as? Bool {
+                    self.readable = value
+                }
+            }
+        }
+        public var attributes: [GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions.Attributes]?
+
+        public var forbiddenCount: Int32?
+
+        public var selectedAttributeNames: [String]?
+
+        public var selectedCount: Int32?
+
+        public var targetDisplayName: String?
+
+        public var targetKind: String?
+
+        public var targetName: String?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.attributes != nil {
+                var tmp : [Any] = []
+                for k in self.attributes! {
+                    tmp.append(k.toMap())
+                }
+                map["attributes"] = tmp
+            }
+            if self.forbiddenCount != nil {
+                map["forbiddenCount"] = self.forbiddenCount!
+            }
+            if self.selectedAttributeNames != nil {
+                map["selectedAttributeNames"] = self.selectedAttributeNames!
+            }
+            if self.selectedCount != nil {
+                map["selectedCount"] = self.selectedCount!
+            }
+            if self.targetDisplayName != nil {
+                map["targetDisplayName"] = self.targetDisplayName!
+            }
+            if self.targetKind != nil {
+                map["targetKind"] = self.targetKind!
+            }
+            if self.targetName != nil {
+                map["targetName"] = self.targetName!
+            }
+            if self.totalCount != nil {
+                map["totalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["attributes"] as? [Any?] {
+                var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions.Attributes] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions.Attributes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.attributes = tmp
+            }
+            if let value = dict["forbiddenCount"] as? Int32 {
+                self.forbiddenCount = value
+            }
+            if let value = dict["selectedAttributeNames"] as? [String] {
+                self.selectedAttributeNames = value
+            }
+            if let value = dict["selectedCount"] as? Int32 {
+                self.selectedCount = value
+            }
+            if let value = dict["targetDisplayName"] as? String {
+                self.targetDisplayName = value
+            }
+            if let value = dict["targetKind"] as? String {
+                self.targetKind = value
+            }
+            if let value = dict["targetName"] as? String {
+                self.targetName = value
+            }
+            if let value = dict["totalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public class DirectAnalysisViews : Tea.TeaModel {
+        public var analysisName: String?
+
+        public var displayName: String?
+
+        public var relationPath: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.analysisName != nil {
+                map["analysisName"] = self.analysisName!
+            }
+            if self.displayName != nil {
+                map["displayName"] = self.displayName!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["analysisName"] as? String {
+                self.analysisName = value
+            }
+            if let value = dict["displayName"] as? String {
+                self.displayName = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+        }
+    }
+    public class DirectRelations : Tea.TeaModel {
+        public var displayName: String?
+
+        public var relationPath: [String]?
+
+        public var targetObjectType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.displayName != nil {
+                map["displayName"] = self.displayName!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            if self.targetObjectType != nil {
+                map["targetObjectType"] = self.targetObjectType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["displayName"] as? String {
+                self.displayName = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+            if let value = dict["targetObjectType"] as? String {
+                self.targetObjectType = value
+            }
+        }
+    }
+    public class Graphs : Tea.TeaModel {
+        public var displayName: String?
+
+        public var graphName: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.displayName != nil {
+                map["displayName"] = self.displayName!
+            }
+            if self.graphName != nil {
+                map["graphName"] = self.graphName!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["displayName"] as? String {
+                self.displayName = value
+            }
+            if let value = dict["graphName"] as? String {
+                self.graphName = value
+            }
+        }
+    }
+    public class IndirectRelations : Tea.TeaModel {
+        public var displayName: String?
+
+        public var relationPath: [String]?
+
+        public var targetObjectType: String?
+
+        public var viaObjectType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.displayName != nil {
+                map["displayName"] = self.displayName!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            if self.targetObjectType != nil {
+                map["targetObjectType"] = self.targetObjectType!
+            }
+            if self.viaObjectType != nil {
+                map["viaObjectType"] = self.viaObjectType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["displayName"] as? String {
+                self.displayName = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+            if let value = dict["targetObjectType"] as? String {
+                self.targetObjectType = value
+            }
+            if let value = dict["viaObjectType"] as? String {
+                self.viaObjectType = value
+            }
+        }
+    }
+    public class ObjectTypes : Tea.TeaModel {
+        public var allDisabledReason: String?
+
+        public var canSelectAll: Bool?
+
+        public var displayName: String?
+
+        public var name: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.allDisabledReason != nil {
+                map["allDisabledReason"] = self.allDisabledReason!
+            }
+            if self.canSelectAll != nil {
+                map["canSelectAll"] = self.canSelectAll!
+            }
+            if self.displayName != nil {
+                map["displayName"] = self.displayName!
+            }
+            if self.name != nil {
+                map["name"] = self.name!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["allDisabledReason"] as? String {
+                self.allDisabledReason = value
+            }
+            if let value = dict["canSelectAll"] as? Bool {
+                self.canSelectAll = value
+            }
+            if let value = dict["displayName"] as? String {
+                self.displayName = value
+            }
+            if let value = dict["name"] as? String {
+                self.name = value
+            }
+        }
+    }
+    public var attributeOptions: [GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions]?
+
+    public var code: String?
+
+    public var directAnalysisViews: [GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectAnalysisViews]?
+
+    public var directRelations: [GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectRelations]?
+
+    public var graphs: [GetCollaborationGroupBusinessScopeOptionsResponseBody.Graphs]?
+
+    public var indirectRelations: [GetCollaborationGroupBusinessScopeOptionsResponseBody.IndirectRelations]?
+
+    public var message: String?
+
+    public var objectTypes: [GetCollaborationGroupBusinessScopeOptionsResponseBody.ObjectTypes]?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.attributeOptions != nil {
+            var tmp : [Any] = []
+            for k in self.attributeOptions! {
+                tmp.append(k.toMap())
+            }
+            map["attributeOptions"] = tmp
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.directAnalysisViews != nil {
+            var tmp : [Any] = []
+            for k in self.directAnalysisViews! {
+                tmp.append(k.toMap())
+            }
+            map["directAnalysisViews"] = tmp
+        }
+        if self.directRelations != nil {
+            var tmp : [Any] = []
+            for k in self.directRelations! {
+                tmp.append(k.toMap())
+            }
+            map["directRelations"] = tmp
+        }
+        if self.graphs != nil {
+            var tmp : [Any] = []
+            for k in self.graphs! {
+                tmp.append(k.toMap())
+            }
+            map["graphs"] = tmp
+        }
+        if self.indirectRelations != nil {
+            var tmp : [Any] = []
+            for k in self.indirectRelations! {
+                tmp.append(k.toMap())
+            }
+            map["indirectRelations"] = tmp
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.objectTypes != nil {
+            var tmp : [Any] = []
+            for k in self.objectTypes! {
+                tmp.append(k.toMap())
+            }
+            map["objectTypes"] = tmp
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["attributeOptions"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.AttributeOptions()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.attributeOptions = tmp
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["directAnalysisViews"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectAnalysisViews] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectAnalysisViews()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.directAnalysisViews = tmp
+        }
+        if let value = dict["directRelations"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectRelations] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.DirectRelations()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.directRelations = tmp
+        }
+        if let value = dict["graphs"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.Graphs] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.Graphs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.graphs = tmp
+        }
+        if let value = dict["indirectRelations"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.IndirectRelations] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.IndirectRelations()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.indirectRelations = tmp
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["objectTypes"] as? [Any?] {
+            var tmp : [GetCollaborationGroupBusinessScopeOptionsResponseBody.ObjectTypes] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCollaborationGroupBusinessScopeOptionsResponseBody.ObjectTypes()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.objectTypes = tmp
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetCollaborationGroupBusinessScopeOptionsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCollaborationGroupBusinessScopeOptionsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCollaborationGroupBusinessScopeOptionsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -65342,6 +68326,524 @@ public class RegisterAppResourcePermissionsResponse : Tea.TeaModel {
     }
 }
 
+public class RemoveCollaborationGroupAgentsRequest : Tea.TeaModel {
+    public var agentNames: [String]?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupAgentsShrinkRequest : Tea.TeaModel {
+    public var agentNamesShrink: String?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNamesShrink != nil {
+            map["agentNames"] = self.agentNamesShrink!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? String {
+            self.agentNamesShrink = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupAgentsResponseBody : Tea.TeaModel {
+    public var affectedCount: Int64?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.affectedCount != nil {
+            map["affectedCount"] = self.affectedCount!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["affectedCount"] as? Int64 {
+            self.affectedCount = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupAgentsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RemoveCollaborationGroupAgentsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RemoveCollaborationGroupAgentsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class RemoveCollaborationGroupMembersRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var memberUserIds: [String]?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.memberUserIds != nil {
+            map["memberUserIds"] = self.memberUserIds!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["memberUserIds"] as? [String] {
+            self.memberUserIds = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupMembersShrinkRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var memberUserIdsShrink: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.memberUserIdsShrink != nil {
+            map["memberUserIds"] = self.memberUserIdsShrink!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["memberUserIds"] as? String {
+            self.memberUserIdsShrink = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupMembersResponseBody : Tea.TeaModel {
+    public var affectedCount: Int64?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.affectedCount != nil {
+            map["affectedCount"] = self.affectedCount!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["affectedCount"] as? Int64 {
+            self.affectedCount = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RemoveCollaborationGroupMembersResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RemoveCollaborationGroupMembersResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RemoveCollaborationGroupMembersResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class RemoveUserRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -77112,6 +80614,585 @@ public class SendWorkItemMessageResponse : Tea.TeaModel {
     }
 }
 
+public class SetCollaborationGroupBusinessScopeRequest : Tea.TeaModel {
+    public class DirectAnalysisViews : Tea.TeaModel {
+        public var analysisName: String?
+
+        public var attributeNames: [String]?
+
+        public var relationPath: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.analysisName != nil {
+                map["analysisName"] = self.analysisName!
+            }
+            if self.attributeNames != nil {
+                map["attributeNames"] = self.attributeNames!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["analysisName"] as? String {
+                self.analysisName = value
+            }
+            if let value = dict["attributeNames"] as? [String] {
+                self.attributeNames = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+        }
+    }
+    public class DirectRelations : Tea.TeaModel {
+        public var attributeNames: [String]?
+
+        public var relationPath: [String]?
+
+        public var targetObjectType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.attributeNames != nil {
+                map["attributeNames"] = self.attributeNames!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            if self.targetObjectType != nil {
+                map["targetObjectType"] = self.targetObjectType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["attributeNames"] as? [String] {
+                self.attributeNames = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+            if let value = dict["targetObjectType"] as? String {
+                self.targetObjectType = value
+            }
+        }
+    }
+    public class IndirectRelations : Tea.TeaModel {
+        public var attributeNames: [String]?
+
+        public var relationPath: [String]?
+
+        public var targetObjectType: String?
+
+        public var viaObjectType: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.attributeNames != nil {
+                map["attributeNames"] = self.attributeNames!
+            }
+            if self.relationPath != nil {
+                map["relationPath"] = self.relationPath!
+            }
+            if self.targetObjectType != nil {
+                map["targetObjectType"] = self.targetObjectType!
+            }
+            if self.viaObjectType != nil {
+                map["viaObjectType"] = self.viaObjectType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["attributeNames"] as? [String] {
+                self.attributeNames = value
+            }
+            if let value = dict["relationPath"] as? [String] {
+                self.relationPath = value
+            }
+            if let value = dict["targetObjectType"] as? String {
+                self.targetObjectType = value
+            }
+            if let value = dict["viaObjectType"] as? String {
+                self.viaObjectType = value
+            }
+        }
+    }
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var coreAttributeNames: [String]?
+
+    public var coreObjectIds: [String]?
+
+    public var coreObjectType: String?
+
+    public var directAnalysisViews: [SetCollaborationGroupBusinessScopeRequest.DirectAnalysisViews]?
+
+    public var directRelations: [SetCollaborationGroupBusinessScopeRequest.DirectRelations]?
+
+    public var expectedScopeVersion: Int64?
+
+    public var graphName: String?
+
+    public var indirectRelations: [SetCollaborationGroupBusinessScopeRequest.IndirectRelations]?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var scopeMode: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.coreAttributeNames != nil {
+            map["coreAttributeNames"] = self.coreAttributeNames!
+        }
+        if self.coreObjectIds != nil {
+            map["coreObjectIds"] = self.coreObjectIds!
+        }
+        if self.coreObjectType != nil {
+            map["coreObjectType"] = self.coreObjectType!
+        }
+        if self.directAnalysisViews != nil {
+            var tmp : [Any] = []
+            for k in self.directAnalysisViews! {
+                tmp.append(k.toMap())
+            }
+            map["directAnalysisViews"] = tmp
+        }
+        if self.directRelations != nil {
+            var tmp : [Any] = []
+            for k in self.directRelations! {
+                tmp.append(k.toMap())
+            }
+            map["directRelations"] = tmp
+        }
+        if self.expectedScopeVersion != nil {
+            map["expectedScopeVersion"] = self.expectedScopeVersion!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.indirectRelations != nil {
+            var tmp : [Any] = []
+            for k in self.indirectRelations! {
+                tmp.append(k.toMap())
+            }
+            map["indirectRelations"] = tmp
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.scopeMode != nil {
+            map["scopeMode"] = self.scopeMode!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["coreAttributeNames"] as? [String] {
+            self.coreAttributeNames = value
+        }
+        if let value = dict["coreObjectIds"] as? [String] {
+            self.coreObjectIds = value
+        }
+        if let value = dict["coreObjectType"] as? String {
+            self.coreObjectType = value
+        }
+        if let value = dict["directAnalysisViews"] as? [Any?] {
+            var tmp : [SetCollaborationGroupBusinessScopeRequest.DirectAnalysisViews] = []
+            for v in value {
+                if v != nil {
+                    var model = SetCollaborationGroupBusinessScopeRequest.DirectAnalysisViews()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.directAnalysisViews = tmp
+        }
+        if let value = dict["directRelations"] as? [Any?] {
+            var tmp : [SetCollaborationGroupBusinessScopeRequest.DirectRelations] = []
+            for v in value {
+                if v != nil {
+                    var model = SetCollaborationGroupBusinessScopeRequest.DirectRelations()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.directRelations = tmp
+        }
+        if let value = dict["expectedScopeVersion"] as? Int64 {
+            self.expectedScopeVersion = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["indirectRelations"] as? [Any?] {
+            var tmp : [SetCollaborationGroupBusinessScopeRequest.IndirectRelations] = []
+            for v in value {
+                if v != nil {
+                    var model = SetCollaborationGroupBusinessScopeRequest.IndirectRelations()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.indirectRelations = tmp
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["scopeMode"] as? String {
+            self.scopeMode = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class SetCollaborationGroupBusinessScopeShrinkRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var coreAttributeNamesShrink: String?
+
+    public var coreObjectIdsShrink: String?
+
+    public var coreObjectType: String?
+
+    public var directAnalysisViewsShrink: String?
+
+    public var directRelationsShrink: String?
+
+    public var expectedScopeVersion: Int64?
+
+    public var graphName: String?
+
+    public var indirectRelationsShrink: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var scopeMode: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.coreAttributeNamesShrink != nil {
+            map["coreAttributeNames"] = self.coreAttributeNamesShrink!
+        }
+        if self.coreObjectIdsShrink != nil {
+            map["coreObjectIds"] = self.coreObjectIdsShrink!
+        }
+        if self.coreObjectType != nil {
+            map["coreObjectType"] = self.coreObjectType!
+        }
+        if self.directAnalysisViewsShrink != nil {
+            map["directAnalysisViews"] = self.directAnalysisViewsShrink!
+        }
+        if self.directRelationsShrink != nil {
+            map["directRelations"] = self.directRelationsShrink!
+        }
+        if self.expectedScopeVersion != nil {
+            map["expectedScopeVersion"] = self.expectedScopeVersion!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.indirectRelationsShrink != nil {
+            map["indirectRelations"] = self.indirectRelationsShrink!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.scopeMode != nil {
+            map["scopeMode"] = self.scopeMode!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["coreAttributeNames"] as? String {
+            self.coreAttributeNamesShrink = value
+        }
+        if let value = dict["coreObjectIds"] as? String {
+            self.coreObjectIdsShrink = value
+        }
+        if let value = dict["coreObjectType"] as? String {
+            self.coreObjectType = value
+        }
+        if let value = dict["directAnalysisViews"] as? String {
+            self.directAnalysisViewsShrink = value
+        }
+        if let value = dict["directRelations"] as? String {
+            self.directRelationsShrink = value
+        }
+        if let value = dict["expectedScopeVersion"] as? Int64 {
+            self.expectedScopeVersion = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["indirectRelations"] as? String {
+            self.indirectRelationsShrink = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["scopeMode"] as? String {
+            self.scopeMode = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class SetCollaborationGroupBusinessScopeResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var mappingStatus: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var scopeVersion: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.mappingStatus != nil {
+            map["mappingStatus"] = self.mappingStatus!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.scopeVersion != nil {
+            map["scopeVersion"] = self.scopeVersion!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["mappingStatus"] as? String {
+            self.mappingStatus = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["scopeVersion"] as? Int64 {
+            self.scopeVersion = value
+        }
+    }
+}
+
+public class SetCollaborationGroupBusinessScopeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SetCollaborationGroupBusinessScopeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SetCollaborationGroupBusinessScopeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class SetKnowledgeBaseVisibilityRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -81038,6 +85119,485 @@ public class TransferTodoResponse : Tea.TeaModel {
     }
 }
 
+public class UpdateAgentRequest : Tea.TeaModel {
+    public var agentId: String?
+
+    public var appToken: String?
+
+    public var avatarUrl: String?
+
+    public var businessAnalysis: [String]?
+
+    public var businessLogics: [String]?
+
+    public var clearDepartment: Bool?
+
+    public var connectionCodes: [String]?
+
+    public var departmentId: String?
+
+    public var description_: String?
+
+    public var displayName: String?
+
+    public var graphName: String?
+
+    public var jobDescription: String?
+
+    public var linkedDirectories: [String]?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var primaryObjectType: String?
+
+    public var recommendedSkills: [String]?
+
+    public var relationObjectTypes: [String]?
+
+    public var skills: [String]?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.avatarUrl != nil {
+            map["avatarUrl"] = self.avatarUrl!
+        }
+        if self.businessAnalysis != nil {
+            map["businessAnalysis"] = self.businessAnalysis!
+        }
+        if self.businessLogics != nil {
+            map["businessLogics"] = self.businessLogics!
+        }
+        if self.clearDepartment != nil {
+            map["clearDepartment"] = self.clearDepartment!
+        }
+        if self.connectionCodes != nil {
+            map["connectionCodes"] = self.connectionCodes!
+        }
+        if self.departmentId != nil {
+            map["departmentId"] = self.departmentId!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["displayName"] = self.displayName!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.jobDescription != nil {
+            map["jobDescription"] = self.jobDescription!
+        }
+        if self.linkedDirectories != nil {
+            map["linkedDirectories"] = self.linkedDirectories!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.primaryObjectType != nil {
+            map["primaryObjectType"] = self.primaryObjectType!
+        }
+        if self.recommendedSkills != nil {
+            map["recommendedSkills"] = self.recommendedSkills!
+        }
+        if self.relationObjectTypes != nil {
+            map["relationObjectTypes"] = self.relationObjectTypes!
+        }
+        if self.skills != nil {
+            map["skills"] = self.skills!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["avatarUrl"] as? String {
+            self.avatarUrl = value
+        }
+        if let value = dict["businessAnalysis"] as? [String] {
+            self.businessAnalysis = value
+        }
+        if let value = dict["businessLogics"] as? [String] {
+            self.businessLogics = value
+        }
+        if let value = dict["clearDepartment"] as? Bool {
+            self.clearDepartment = value
+        }
+        if let value = dict["connectionCodes"] as? [String] {
+            self.connectionCodes = value
+        }
+        if let value = dict["departmentId"] as? String {
+            self.departmentId = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["displayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["jobDescription"] as? String {
+            self.jobDescription = value
+        }
+        if let value = dict["linkedDirectories"] as? [String] {
+            self.linkedDirectories = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["primaryObjectType"] as? String {
+            self.primaryObjectType = value
+        }
+        if let value = dict["recommendedSkills"] as? [String] {
+            self.recommendedSkills = value
+        }
+        if let value = dict["relationObjectTypes"] as? [String] {
+            self.relationObjectTypes = value
+        }
+        if let value = dict["skills"] as? [String] {
+            self.skills = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class UpdateAgentShrinkRequest : Tea.TeaModel {
+    public var agentId: String?
+
+    public var appToken: String?
+
+    public var avatarUrl: String?
+
+    public var businessAnalysisShrink: String?
+
+    public var businessLogicsShrink: String?
+
+    public var clearDepartment: Bool?
+
+    public var connectionCodesShrink: String?
+
+    public var departmentId: String?
+
+    public var description_: String?
+
+    public var displayName: String?
+
+    public var graphName: String?
+
+    public var jobDescription: String?
+
+    public var linkedDirectoriesShrink: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var primaryObjectType: String?
+
+    public var recommendedSkillsShrink: String?
+
+    public var relationObjectTypesShrink: String?
+
+    public var skillsShrink: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.avatarUrl != nil {
+            map["avatarUrl"] = self.avatarUrl!
+        }
+        if self.businessAnalysisShrink != nil {
+            map["businessAnalysis"] = self.businessAnalysisShrink!
+        }
+        if self.businessLogicsShrink != nil {
+            map["businessLogics"] = self.businessLogicsShrink!
+        }
+        if self.clearDepartment != nil {
+            map["clearDepartment"] = self.clearDepartment!
+        }
+        if self.connectionCodesShrink != nil {
+            map["connectionCodes"] = self.connectionCodesShrink!
+        }
+        if self.departmentId != nil {
+            map["departmentId"] = self.departmentId!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["displayName"] = self.displayName!
+        }
+        if self.graphName != nil {
+            map["graphName"] = self.graphName!
+        }
+        if self.jobDescription != nil {
+            map["jobDescription"] = self.jobDescription!
+        }
+        if self.linkedDirectoriesShrink != nil {
+            map["linkedDirectories"] = self.linkedDirectoriesShrink!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.primaryObjectType != nil {
+            map["primaryObjectType"] = self.primaryObjectType!
+        }
+        if self.recommendedSkillsShrink != nil {
+            map["recommendedSkills"] = self.recommendedSkillsShrink!
+        }
+        if self.relationObjectTypesShrink != nil {
+            map["relationObjectTypes"] = self.relationObjectTypesShrink!
+        }
+        if self.skillsShrink != nil {
+            map["skills"] = self.skillsShrink!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["avatarUrl"] as? String {
+            self.avatarUrl = value
+        }
+        if let value = dict["businessAnalysis"] as? String {
+            self.businessAnalysisShrink = value
+        }
+        if let value = dict["businessLogics"] as? String {
+            self.businessLogicsShrink = value
+        }
+        if let value = dict["clearDepartment"] as? Bool {
+            self.clearDepartment = value
+        }
+        if let value = dict["connectionCodes"] as? String {
+            self.connectionCodesShrink = value
+        }
+        if let value = dict["departmentId"] as? String {
+            self.departmentId = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["displayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["graphName"] as? String {
+            self.graphName = value
+        }
+        if let value = dict["jobDescription"] as? String {
+            self.jobDescription = value
+        }
+        if let value = dict["linkedDirectories"] as? String {
+            self.linkedDirectoriesShrink = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["primaryObjectType"] as? String {
+            self.primaryObjectType = value
+        }
+        if let value = dict["recommendedSkills"] as? String {
+            self.recommendedSkillsShrink = value
+        }
+        if let value = dict["relationObjectTypes"] as? String {
+            self.relationObjectTypesShrink = value
+        }
+        if let value = dict["skills"] as? String {
+            self.skillsShrink = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class UpdateAgentResponseBody : Tea.TeaModel {
+    public var agentId: String?
+
+    public var code: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var updated: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentId != nil {
+            map["agentId"] = self.agentId!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.updated != nil {
+            map["updated"] = self.updated!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentId"] as? String {
+            self.agentId = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["updated"] as? Bool {
+            self.updated = value
+        }
+    }
+}
+
+public class UpdateAgentResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateAgentResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateAgentResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class UpdateAgentAuthModeRequest : Tea.TeaModel {
     public var appToken: String?
 
@@ -81513,6 +86073,501 @@ public class UpdateChatSessionResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateChatSessionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateCollaborationGroupRequest : Tea.TeaModel {
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var expectedVersion: Int64?
+
+    public var goal: String?
+
+    public var name: String?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.expectedVersion != nil {
+            map["expectedVersion"] = self.expectedVersion!
+        }
+        if self.goal != nil {
+            map["goal"] = self.goal!
+        }
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["expectedVersion"] as? Int64 {
+            self.expectedVersion = value
+        }
+        if let value = dict["goal"] as? String {
+            self.goal = value
+        }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class UpdateCollaborationGroupResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var goal: String?
+
+    public var message: String?
+
+    public var name: String?
+
+    public var requestId: String?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.goal != nil {
+            map["goal"] = self.goal!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["goal"] as? String {
+            self.goal = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class UpdateCollaborationGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateCollaborationGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateCollaborationGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateCollaborationGroupAgentsRequest : Tea.TeaModel {
+    public var agentNames: [String]?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var expectedVersion: Int64?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.expectedVersion != nil {
+            map["expectedVersion"] = self.expectedVersion!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["expectedVersion"] as? Int64 {
+            self.expectedVersion = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class UpdateCollaborationGroupAgentsShrinkRequest : Tea.TeaModel {
+    public var agentNamesShrink: String?
+
+    public var appToken: String?
+
+    public var collaborationGroupId: String?
+
+    public var expectedVersion: Int64?
+
+    public var opsUserCode: String?
+
+    public var opsUserId: String?
+
+    public var tenantId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNamesShrink != nil {
+            map["agentNames"] = self.agentNamesShrink!
+        }
+        if self.appToken != nil {
+            map["appToken"] = self.appToken!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.expectedVersion != nil {
+            map["expectedVersion"] = self.expectedVersion!
+        }
+        if self.opsUserCode != nil {
+            map["opsUserCode"] = self.opsUserCode!
+        }
+        if self.opsUserId != nil {
+            map["opsUserId"] = self.opsUserId!
+        }
+        if self.tenantId != nil {
+            map["tenantId"] = self.tenantId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? String {
+            self.agentNamesShrink = value
+        }
+        if let value = dict["appToken"] as? String {
+            self.appToken = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["expectedVersion"] as? Int64 {
+            self.expectedVersion = value
+        }
+        if let value = dict["opsUserCode"] as? String {
+            self.opsUserCode = value
+        }
+        if let value = dict["opsUserId"] as? String {
+            self.opsUserId = value
+        }
+        if let value = dict["tenantId"] as? String {
+            self.tenantId = value
+        }
+    }
+}
+
+public class UpdateCollaborationGroupAgentsResponseBody : Tea.TeaModel {
+    public var agentNames: [String]?
+
+    public var code: String?
+
+    public var collaborationGroupId: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var version: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentNames != nil {
+            map["agentNames"] = self.agentNames!
+        }
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.collaborationGroupId != nil {
+            map["collaborationGroupId"] = self.collaborationGroupId!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.version != nil {
+            map["version"] = self.version!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["agentNames"] as? [String] {
+            self.agentNames = value
+        }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["collaborationGroupId"] as? String {
+            self.collaborationGroupId = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["version"] as? Int64 {
+            self.version = value
+        }
+    }
+}
+
+public class UpdateCollaborationGroupAgentsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateCollaborationGroupAgentsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateCollaborationGroupAgentsResponseBody()
             model.fromMap(value)
             self.body = model
         }
