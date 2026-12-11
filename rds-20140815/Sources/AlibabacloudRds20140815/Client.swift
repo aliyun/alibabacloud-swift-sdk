@@ -5852,6 +5852,43 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeAuditStoragePriceWithOptions(_ request: DescribeAuditStoragePriceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeAuditStoragePriceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.assumedStorageGB)) {
+            query["AssumedStorageGB"] = request.assumedStorageGB!;
+        }
+        if (!TeaUtils.Client.isUnset(request.DBInstanceId)) {
+            query["DBInstanceId"] = request.DBInstanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.estimateHours)) {
+            query["EstimateHours"] = request.estimateHours!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeAuditStoragePrice",
+            "version": "2014-08-15",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeAuditStoragePriceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeAuditStoragePrice(_ request: DescribeAuditStoragePriceRequest) async throws -> DescribeAuditStoragePriceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeAuditStoragePriceWithOptions(request as! DescribeAuditStoragePriceRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func describeAuditStorageUsageWithOptions(_ request: DescribeAuditStorageUsageRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeAuditStorageUsageResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]

@@ -25913,6 +25913,286 @@ public class DescribeAuditLogSchemaResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeAuditStoragePriceRequest : Tea.TeaModel {
+    public var assumedStorageGB: Double?
+
+    public var DBInstanceId: String?
+
+    public var estimateHours: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.assumedStorageGB != nil {
+            map["AssumedStorageGB"] = self.assumedStorageGB!
+        }
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.estimateHours != nil {
+            map["EstimateHours"] = self.estimateHours!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AssumedStorageGB"] as? Double {
+            self.assumedStorageGB = value
+        }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["EstimateHours"] as? Int32 {
+            self.estimateHours = value
+        }
+    }
+}
+
+public class DescribeAuditStoragePriceResponseBody : Tea.TeaModel {
+    public var billable: Bool?
+
+    public var billableStorageBytes: Int64?
+
+    public var currency: String?
+
+    public var DBInstanceId: String?
+
+    public var estimateHours: Int32?
+
+    public var estimateSource: String?
+
+    public var estimatedCost: String?
+
+    public var estimatedStorageGB: String?
+
+    public var hourEndUtc: Int64?
+
+    public var hourStartUtc: Int64?
+
+    public var priceStatus: String?
+
+    public var priceUnit: String?
+
+    public var regionId: String?
+
+    public var requestId: String?
+
+    public var sampleFinishedAtUtc: Int64?
+
+    public var sampleStartedAtUtc: Int64?
+
+    public var sealedAtUtc: Int64?
+
+    public var storageBytes: Int64?
+
+    public var unitPrice: String?
+
+    public var usageStatus: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.billable != nil {
+            map["Billable"] = self.billable!
+        }
+        if self.billableStorageBytes != nil {
+            map["BillableStorageBytes"] = self.billableStorageBytes!
+        }
+        if self.currency != nil {
+            map["Currency"] = self.currency!
+        }
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.estimateHours != nil {
+            map["EstimateHours"] = self.estimateHours!
+        }
+        if self.estimateSource != nil {
+            map["EstimateSource"] = self.estimateSource!
+        }
+        if self.estimatedCost != nil {
+            map["EstimatedCost"] = self.estimatedCost!
+        }
+        if self.estimatedStorageGB != nil {
+            map["EstimatedStorageGB"] = self.estimatedStorageGB!
+        }
+        if self.hourEndUtc != nil {
+            map["HourEndUtc"] = self.hourEndUtc!
+        }
+        if self.hourStartUtc != nil {
+            map["HourStartUtc"] = self.hourStartUtc!
+        }
+        if self.priceStatus != nil {
+            map["PriceStatus"] = self.priceStatus!
+        }
+        if self.priceUnit != nil {
+            map["PriceUnit"] = self.priceUnit!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.sampleFinishedAtUtc != nil {
+            map["SampleFinishedAtUtc"] = self.sampleFinishedAtUtc!
+        }
+        if self.sampleStartedAtUtc != nil {
+            map["SampleStartedAtUtc"] = self.sampleStartedAtUtc!
+        }
+        if self.sealedAtUtc != nil {
+            map["SealedAtUtc"] = self.sealedAtUtc!
+        }
+        if self.storageBytes != nil {
+            map["StorageBytes"] = self.storageBytes!
+        }
+        if self.unitPrice != nil {
+            map["UnitPrice"] = self.unitPrice!
+        }
+        if self.usageStatus != nil {
+            map["UsageStatus"] = self.usageStatus!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Billable"] as? Bool {
+            self.billable = value
+        }
+        if let value = dict["BillableStorageBytes"] as? Int64 {
+            self.billableStorageBytes = value
+        }
+        if let value = dict["Currency"] as? String {
+            self.currency = value
+        }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["EstimateHours"] as? Int32 {
+            self.estimateHours = value
+        }
+        if let value = dict["EstimateSource"] as? String {
+            self.estimateSource = value
+        }
+        if let value = dict["EstimatedCost"] as? String {
+            self.estimatedCost = value
+        }
+        if let value = dict["EstimatedStorageGB"] as? String {
+            self.estimatedStorageGB = value
+        }
+        if let value = dict["HourEndUtc"] as? Int64 {
+            self.hourEndUtc = value
+        }
+        if let value = dict["HourStartUtc"] as? Int64 {
+            self.hourStartUtc = value
+        }
+        if let value = dict["PriceStatus"] as? String {
+            self.priceStatus = value
+        }
+        if let value = dict["PriceUnit"] as? String {
+            self.priceUnit = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["SampleFinishedAtUtc"] as? Int64 {
+            self.sampleFinishedAtUtc = value
+        }
+        if let value = dict["SampleStartedAtUtc"] as? Int64 {
+            self.sampleStartedAtUtc = value
+        }
+        if let value = dict["SealedAtUtc"] as? Int64 {
+            self.sealedAtUtc = value
+        }
+        if let value = dict["StorageBytes"] as? Int64 {
+            self.storageBytes = value
+        }
+        if let value = dict["UnitPrice"] as? String {
+            self.unitPrice = value
+        }
+        if let value = dict["UsageStatus"] as? String {
+            self.usageStatus = value
+        }
+    }
+}
+
+public class DescribeAuditStoragePriceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeAuditStoragePriceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeAuditStoragePriceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeAuditStorageUsageRequest : Tea.TeaModel {
     public var DBInstanceId: String?
 
