@@ -73264,6 +73264,8 @@ public class DescribeImageInfoListResponseBody : Tea.TeaModel {
 
         public var instanceId: String?
 
+        public var instanceName: String?
+
         public var regionId: String?
 
         public var registryType: String?
@@ -73332,6 +73334,9 @@ public class DescribeImageInfoListResponseBody : Tea.TeaModel {
             }
             if self.instanceId != nil {
                 map["InstanceId"] = self.instanceId!
+            }
+            if self.instanceName != nil {
+                map["InstanceName"] = self.instanceName!
             }
             if self.regionId != nil {
                 map["RegionId"] = self.regionId!
@@ -73406,6 +73411,9 @@ public class DescribeImageInfoListResponseBody : Tea.TeaModel {
             }
             if let value = dict["InstanceId"] as? String {
                 self.instanceId = value
+            }
+            if let value = dict["InstanceName"] as? String {
+                self.instanceName = value
             }
             if let value = dict["RegionId"] as? String {
                 self.regionId = value
