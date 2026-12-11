@@ -3098,6 +3098,8 @@ public class JobItem : Tea.TeaModel {
 
     public var subStatus: String?
 
+    public var successPolicy: String?
+
     public var systemEnvs: [String: String]?
 
     public var templateId: String?
@@ -3306,6 +3308,9 @@ public class JobItem : Tea.TeaModel {
         }
         if self.subStatus != nil {
             map["SubStatus"] = self.subStatus!
+        }
+        if self.successPolicy != nil {
+            map["SuccessPolicy"] = self.successPolicy!
         }
         if self.systemEnvs != nil {
             map["SystemEnvs"] = self.systemEnvs!
@@ -3555,6 +3560,9 @@ public class JobItem : Tea.TeaModel {
         }
         if let value = dict["SubStatus"] as? String {
             self.subStatus = value
+        }
+        if let value = dict["SuccessPolicy"] as? String {
+            self.successPolicy = value
         }
         if let value = dict["SystemEnvs"] as? [String: String] {
             self.systemEnvs = value
@@ -13845,6 +13853,8 @@ public class GetJobResponseBody : Tea.TeaModel {
 
     public var subStatus: String?
 
+    public var successPolicy: String?
+
     public var tenantId: String?
 
     public var thirdpartyLibDir: String?
@@ -14038,6 +14048,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if self.subStatus != nil {
             map["SubStatus"] = self.subStatus!
+        }
+        if self.successPolicy != nil {
+            map["SuccessPolicy"] = self.successPolicy!
         }
         if self.tenantId != nil {
             map["TenantId"] = self.tenantId!
@@ -14277,6 +14290,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if let value = dict["SubStatus"] as? String {
             self.subStatus = value
+        }
+        if let value = dict["SuccessPolicy"] as? String {
+            self.successPolicy = value
         }
         if let value = dict["TenantId"] as? String {
             self.tenantId = value
