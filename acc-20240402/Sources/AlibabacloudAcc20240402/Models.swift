@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -290,6 +291,8 @@ public class CreateImageCacheRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var enableBaseImageCacheMatch: Bool?
+
     public var imageCacheName: String?
 
     public var imageRegistryCredentials: [CreateImageCacheRequest.ImageRegistryCredentials]?
@@ -305,6 +308,8 @@ public class CreateImageCacheRequest : Tea.TeaModel {
     public var resourceGroupId: String?
 
     public var tags: [CreateImageCacheRequest.Tags]?
+
+    public var type: String?
 
     public override init() {
         super.init()
@@ -330,6 +335,9 @@ public class CreateImageCacheRequest : Tea.TeaModel {
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
+        }
+        if self.enableBaseImageCacheMatch != nil {
+            map["EnableBaseImageCacheMatch"] = self.enableBaseImageCacheMatch!
         }
         if self.imageCacheName != nil {
             map["ImageCacheName"] = self.imageCacheName!
@@ -363,6 +371,9 @@ public class CreateImageCacheRequest : Tea.TeaModel {
             }
             map["Tags"] = tmp
         }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
         return map
     }
 
@@ -383,6 +394,9 @@ public class CreateImageCacheRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["EnableBaseImageCacheMatch"] as? Bool {
+            self.enableBaseImageCacheMatch = value
         }
         if let value = dict["ImageCacheName"] as? String {
             self.imageCacheName = value
@@ -429,6 +443,9 @@ public class CreateImageCacheRequest : Tea.TeaModel {
                 }
             }
             self.tags = tmp
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
         }
     }
 }
@@ -576,6 +593,8 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var enableBaseImageCacheMatch: Bool?
+
     public var imageCacheName: String?
 
     public var imageRegistryCredentials: [CreateImageCacheShrinkRequest.ImageRegistryCredentials]?
@@ -591,6 +610,8 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
     public var resourceGroupId: String?
 
     public var tags: [CreateImageCacheShrinkRequest.Tags]?
+
+    public var type: String?
 
     public override init() {
         super.init()
@@ -615,6 +636,9 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
+        }
+        if self.enableBaseImageCacheMatch != nil {
+            map["EnableBaseImageCacheMatch"] = self.enableBaseImageCacheMatch!
         }
         if self.imageCacheName != nil {
             map["ImageCacheName"] = self.imageCacheName!
@@ -648,6 +672,9 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
             }
             map["Tags"] = tmp
         }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
         return map
     }
 
@@ -668,6 +695,9 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["EnableBaseImageCacheMatch"] as? Bool {
+            self.enableBaseImageCacheMatch = value
         }
         if let value = dict["ImageCacheName"] as? String {
             self.imageCacheName = value
@@ -712,6 +742,9 @@ public class CreateImageCacheShrinkRequest : Tea.TeaModel {
                 }
             }
             self.tags = tmp
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
         }
     }
 }
@@ -1214,6 +1247,8 @@ public class GetImageCacheResponseBody : Tea.TeaModel {
 
     public var tags: [GetImageCacheResponseBody.Tags]?
 
+    public var type: String?
+
     public override init() {
         super.init()
     }
@@ -1281,6 +1316,9 @@ public class GetImageCacheResponseBody : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["Tags"] = tmp
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
         }
         return map
     }
@@ -1353,6 +1391,9 @@ public class GetImageCacheResponseBody : Tea.TeaModel {
                 }
             }
             self.tags = tmp
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
         }
     }
 }
