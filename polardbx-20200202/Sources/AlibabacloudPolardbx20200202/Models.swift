@@ -4248,6 +4248,204 @@ public class CreateDBResponse : Tea.TeaModel {
 }
 
 public class CreateDBInstanceRequest : Tea.TeaModel {
+    public class ServerlessConfiguration : Tea.TeaModel {
+        public class Rules : Tea.TeaModel {
+            public class MetricExpressions : Tea.TeaModel {
+                public var metric: String?
+
+                public var operator_: String?
+
+                public var threshold: Double?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.metric != nil {
+                        map["Metric"] = self.metric!
+                    }
+                    if self.operator_ != nil {
+                        map["Operator"] = self.operator_!
+                    }
+                    if self.threshold != nil {
+                        map["Threshold"] = self.threshold!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Metric"] as? String {
+                        self.metric = value
+                    }
+                    if let value = dict["Operator"] as? String {
+                        self.operator_ = value
+                    }
+                    if let value = dict["Threshold"] as? Double {
+                        self.threshold = value
+                    }
+                }
+            }
+            public var category: String?
+
+            public var metricExpressions: [CreateDBInstanceRequest.ServerlessConfiguration.Rules.MetricExpressions]?
+
+            public var ruleNum: Int32?
+
+            public var silencePeriod: Int32?
+
+            public var window: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.category != nil {
+                    map["Category"] = self.category!
+                }
+                if self.metricExpressions != nil {
+                    var tmp : [Any] = []
+                    for k in self.metricExpressions! {
+                        tmp.append(k.toMap())
+                    }
+                    map["MetricExpressions"] = tmp
+                }
+                if self.ruleNum != nil {
+                    map["RuleNum"] = self.ruleNum!
+                }
+                if self.silencePeriod != nil {
+                    map["SilencePeriod"] = self.silencePeriod!
+                }
+                if self.window != nil {
+                    map["Window"] = self.window!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Category"] as? String {
+                    self.category = value
+                }
+                if let value = dict["MetricExpressions"] as? [Any?] {
+                    var tmp : [CreateDBInstanceRequest.ServerlessConfiguration.Rules.MetricExpressions] = []
+                    for v in value {
+                        if v != nil {
+                            var model = CreateDBInstanceRequest.ServerlessConfiguration.Rules.MetricExpressions()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.metricExpressions = tmp
+                }
+                if let value = dict["RuleNum"] as? Int32 {
+                    self.ruleNum = value
+                }
+                if let value = dict["SilencePeriod"] as? Int32 {
+                    self.silencePeriod = value
+                }
+                if let value = dict["Window"] as? Int32 {
+                    self.window = value
+                }
+            }
+        }
+        public var dnBaselinePcu: Double?
+
+        public var dnMaxPcu: Double?
+
+        public var ruleTemplateVersion: String?
+
+        public var rules: [CreateDBInstanceRequest.ServerlessConfiguration.Rules]?
+
+        public var serverlessMode: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dnBaselinePcu != nil {
+                map["DnBaselinePcu"] = self.dnBaselinePcu!
+            }
+            if self.dnMaxPcu != nil {
+                map["DnMaxPcu"] = self.dnMaxPcu!
+            }
+            if self.ruleTemplateVersion != nil {
+                map["RuleTemplateVersion"] = self.ruleTemplateVersion!
+            }
+            if self.rules != nil {
+                var tmp : [Any] = []
+                for k in self.rules! {
+                    tmp.append(k.toMap())
+                }
+                map["Rules"] = tmp
+            }
+            if self.serverlessMode != nil {
+                map["ServerlessMode"] = self.serverlessMode!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DnBaselinePcu"] as? Double {
+                self.dnBaselinePcu = value
+            }
+            if let value = dict["DnMaxPcu"] as? Double {
+                self.dnMaxPcu = value
+            }
+            if let value = dict["RuleTemplateVersion"] as? String {
+                self.ruleTemplateVersion = value
+            }
+            if let value = dict["Rules"] as? [Any?] {
+                var tmp : [CreateDBInstanceRequest.ServerlessConfiguration.Rules] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateDBInstanceRequest.ServerlessConfiguration.Rules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.rules = tmp
+            }
+            if let value = dict["ServerlessMode"] as? String {
+                self.serverlessMode = value
+            }
+        }
+    }
     public var autoRenew: Bool?
 
     public var CNNodeCount: Int32?
@@ -4255,6 +4453,8 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
     public var clientToken: String?
 
     public var cnClass: String?
+
+    public var cpuType: String?
 
     public var DBNodeClass: String?
 
@@ -4296,6 +4496,12 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
 
     public var series: String?
 
+    public var serverlessConfiguration: CreateDBInstanceRequest.ServerlessConfiguration?
+
+    public var specCategory: String?
+
+    public var specificationComplete: Bool?
+
     public var storageType: String?
 
     public var tertiaryZone: String?
@@ -4320,6 +4526,7 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.serverlessConfiguration?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -4335,6 +4542,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if self.cnClass != nil {
             map["CnClass"] = self.cnClass!
+        }
+        if self.cpuType != nil {
+            map["CpuType"] = self.cpuType!
         }
         if self.DBNodeClass != nil {
             map["DBNodeClass"] = self.DBNodeClass!
@@ -4396,6 +4606,15 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         if self.series != nil {
             map["Series"] = self.series!
         }
+        if self.serverlessConfiguration != nil {
+            map["ServerlessConfiguration"] = self.serverlessConfiguration?.toMap()
+        }
+        if self.specCategory != nil {
+            map["SpecCategory"] = self.specCategory!
+        }
+        if self.specificationComplete != nil {
+            map["SpecificationComplete"] = self.specificationComplete!
+        }
         if self.storageType != nil {
             map["StorageType"] = self.storageType!
         }
@@ -4433,6 +4652,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["CnClass"] as? String {
             self.cnClass = value
+        }
+        if let value = dict["CpuType"] as? String {
+            self.cpuType = value
         }
         if let value = dict["DBNodeClass"] as? String {
             self.DBNodeClass = value
@@ -4494,6 +4716,17 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         if let value = dict["Series"] as? String {
             self.series = value
         }
+        if let value = dict["ServerlessConfiguration"] as? [String: Any?] {
+            var model = CreateDBInstanceRequest.ServerlessConfiguration()
+            model.fromMap(value)
+            self.serverlessConfiguration = model
+        }
+        if let value = dict["SpecCategory"] as? String {
+            self.specCategory = value
+        }
+        if let value = dict["SpecificationComplete"] as? Bool {
+            self.specificationComplete = value
+        }
         if let value = dict["StorageType"] as? String {
             self.storageType = value
         }
@@ -4526,6 +4759,8 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
     public var clientToken: String?
 
     public var cnClass: String?
+
+    public var cpuType: String?
 
     public var DBNodeClass: String?
 
@@ -4567,6 +4802,12 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
 
     public var series: String?
 
+    public var serverlessConfigurationShrink: String?
+
+    public var specCategory: String?
+
+    public var specificationComplete: Bool?
+
     public var storageType: String?
 
     public var tertiaryZone: String?
@@ -4606,6 +4847,9 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         }
         if self.cnClass != nil {
             map["CnClass"] = self.cnClass!
+        }
+        if self.cpuType != nil {
+            map["CpuType"] = self.cpuType!
         }
         if self.DBNodeClass != nil {
             map["DBNodeClass"] = self.DBNodeClass!
@@ -4667,6 +4911,15 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         if self.series != nil {
             map["Series"] = self.series!
         }
+        if self.serverlessConfigurationShrink != nil {
+            map["ServerlessConfiguration"] = self.serverlessConfigurationShrink!
+        }
+        if self.specCategory != nil {
+            map["SpecCategory"] = self.specCategory!
+        }
+        if self.specificationComplete != nil {
+            map["SpecificationComplete"] = self.specificationComplete!
+        }
         if self.storageType != nil {
             map["StorageType"] = self.storageType!
         }
@@ -4704,6 +4957,9 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["CnClass"] as? String {
             self.cnClass = value
+        }
+        if let value = dict["CpuType"] as? String {
+            self.cpuType = value
         }
         if let value = dict["DBNodeClass"] as? String {
             self.DBNodeClass = value
@@ -4765,6 +5021,15 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
         if let value = dict["Series"] as? String {
             self.series = value
         }
+        if let value = dict["ServerlessConfiguration"] as? String {
+            self.serverlessConfigurationShrink = value
+        }
+        if let value = dict["SpecCategory"] as? String {
+            self.specCategory = value
+        }
+        if let value = dict["SpecificationComplete"] as? Bool {
+            self.specificationComplete = value
+        }
         if let value = dict["StorageType"] as? String {
             self.storageType = value
         }
@@ -4790,11 +5055,15 @@ public class CreateDBInstanceShrinkRequest : Tea.TeaModel {
 }
 
 public class CreateDBInstanceResponseBody : Tea.TeaModel {
+    public var configVersion: Int64?
+
     public var DBInstanceName: String?
 
     public var orderId: String?
 
     public var requestId: String?
+
+    public var status: String?
 
     public override init() {
         super.init()
@@ -4810,6 +5079,9 @@ public class CreateDBInstanceResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.configVersion != nil {
+            map["ConfigVersion"] = self.configVersion!
+        }
         if self.DBInstanceName != nil {
             map["DBInstanceName"] = self.DBInstanceName!
         }
@@ -4819,11 +5091,17 @@ public class CreateDBInstanceResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ConfigVersion"] as? Int64 {
+            self.configVersion = value
+        }
         if let value = dict["DBInstanceName"] as? String {
             self.DBInstanceName = value
         }
@@ -4832,6 +5110,9 @@ public class CreateDBInstanceResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
         }
     }
 }
@@ -11888,6 +12169,38 @@ public class DeleteDBInstanceRequest : Tea.TeaModel {
 }
 
 public class DeleteDBInstanceResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var taskId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["TaskId"] as? Int64 {
+                self.taskId = value
+            }
+        }
+    }
+    public var data: DeleteDBInstanceResponseBody.Data?
+
     public var requestId: String?
 
     public override init() {
@@ -11900,10 +12213,14 @@ public class DeleteDBInstanceResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.data?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
@@ -11912,6 +12229,11 @@ public class DeleteDBInstanceResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = DeleteDBInstanceResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
         }
@@ -23353,6 +23675,92 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ServerlessSummary : Tea.TeaModel {
+            public var configVersion: Int64?
+
+            public var currentObservedAt: String?
+
+            public var currentPcu: Double?
+
+            public var dnBaselinePcu: Double?
+
+            public var dnMaxPcu: Double?
+
+            public var serverlessMode: String?
+
+            public var serverlessType: String?
+
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.configVersion != nil {
+                    map["ConfigVersion"] = self.configVersion!
+                }
+                if self.currentObservedAt != nil {
+                    map["CurrentObservedAt"] = self.currentObservedAt!
+                }
+                if self.currentPcu != nil {
+                    map["CurrentPcu"] = self.currentPcu!
+                }
+                if self.dnBaselinePcu != nil {
+                    map["DnBaselinePcu"] = self.dnBaselinePcu!
+                }
+                if self.dnMaxPcu != nil {
+                    map["DnMaxPcu"] = self.dnMaxPcu!
+                }
+                if self.serverlessMode != nil {
+                    map["ServerlessMode"] = self.serverlessMode!
+                }
+                if self.serverlessType != nil {
+                    map["ServerlessType"] = self.serverlessType!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ConfigVersion"] as? Int64 {
+                    self.configVersion = value
+                }
+                if let value = dict["CurrentObservedAt"] as? String {
+                    self.currentObservedAt = value
+                }
+                if let value = dict["CurrentPcu"] as? Double {
+                    self.currentPcu = value
+                }
+                if let value = dict["DnBaselinePcu"] as? Double {
+                    self.dnBaselinePcu = value
+                }
+                if let value = dict["DnMaxPcu"] as? Double {
+                    self.dnMaxPcu = value
+                }
+                if let value = dict["ServerlessMode"] as? String {
+                    self.serverlessMode = value
+                }
+                if let value = dict["ServerlessType"] as? String {
+                    self.serverlessType = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+            }
+        }
         public class TagSet : Tea.TeaModel {
             public var key: String?
 
@@ -23493,6 +23901,8 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
 
         public var series: String?
 
+        public var serverlessSummary: DescribeDBInstanceAttributeResponseBody.DBInstance.ServerlessSummary?
+
         public var specCategory: String?
 
         public var status: String?
@@ -23526,6 +23936,7 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.searchInstance?.validate()
+            try self.serverlessSummary?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -23694,6 +24105,9 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
             }
             if self.series != nil {
                 map["Series"] = self.series!
+            }
+            if self.serverlessSummary != nil {
+                map["ServerlessSummary"] = self.serverlessSummary?.toMap()
             }
             if self.specCategory != nil {
                 map["SpecCategory"] = self.specCategory!
@@ -23921,6 +24335,11 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
             }
             if let value = dict["Series"] as? String {
                 self.series = value
+            }
+            if let value = dict["ServerlessSummary"] as? [String: Any?] {
+                var model = DescribeDBInstanceAttributeResponseBody.DBInstance.ServerlessSummary()
+                model.fromMap(value)
+                self.serverlessSummary = model
             }
             if let value = dict["SpecCategory"] as? String {
                 self.specCategory = value
@@ -26982,6 +27401,92 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ServerlessSummary : Tea.TeaModel {
+            public var configVersion: Int64?
+
+            public var currentObservedAt: String?
+
+            public var currentPcu: Double?
+
+            public var dnBaselinePcu: Double?
+
+            public var dnMaxPcu: Double?
+
+            public var serverlessMode: String?
+
+            public var serverlessType: String?
+
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.configVersion != nil {
+                    map["ConfigVersion"] = self.configVersion!
+                }
+                if self.currentObservedAt != nil {
+                    map["CurrentObservedAt"] = self.currentObservedAt!
+                }
+                if self.currentPcu != nil {
+                    map["CurrentPcu"] = self.currentPcu!
+                }
+                if self.dnBaselinePcu != nil {
+                    map["DnBaselinePcu"] = self.dnBaselinePcu!
+                }
+                if self.dnMaxPcu != nil {
+                    map["DnMaxPcu"] = self.dnMaxPcu!
+                }
+                if self.serverlessMode != nil {
+                    map["ServerlessMode"] = self.serverlessMode!
+                }
+                if self.serverlessType != nil {
+                    map["ServerlessType"] = self.serverlessType!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ConfigVersion"] as? Int64 {
+                    self.configVersion = value
+                }
+                if let value = dict["CurrentObservedAt"] as? String {
+                    self.currentObservedAt = value
+                }
+                if let value = dict["CurrentPcu"] as? Double {
+                    self.currentPcu = value
+                }
+                if let value = dict["DnBaselinePcu"] as? Double {
+                    self.dnBaselinePcu = value
+                }
+                if let value = dict["DnMaxPcu"] as? Double {
+                    self.dnMaxPcu = value
+                }
+                if let value = dict["ServerlessMode"] as? String {
+                    self.serverlessMode = value
+                }
+                if let value = dict["ServerlessType"] as? String {
+                    self.serverlessType = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+            }
+        }
         public class TagSet : Tea.TeaModel {
             public var key: String?
 
@@ -27090,6 +27595,8 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
 
         public var series: String?
 
+        public var serverlessSummary: DescribeDBInstancesResponseBody.DBInstances.ServerlessSummary?
+
         public var status: String?
 
         public var storageType: String?
@@ -27124,6 +27631,7 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.serverlessSummary?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -27236,6 +27744,9 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
             }
             if self.series != nil {
                 map["Series"] = self.series!
+            }
+            if self.serverlessSummary != nil {
+                map["ServerlessSummary"] = self.serverlessSummary?.toMap()
             }
             if self.status != nil {
                 map["Status"] = self.status!
@@ -27396,6 +27907,11 @@ public class DescribeDBInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["Series"] as? String {
                 self.series = value
+            }
+            if let value = dict["ServerlessSummary"] as? [String: Any?] {
+                var model = DescribeDBInstancesResponseBody.DBInstances.ServerlessSummary()
+                model.fromMap(value)
+                self.serverlessSummary = model
             }
             if let value = dict["Status"] as? String {
                 self.status = value
@@ -44307,6 +44823,8 @@ public class DescribeTasksResponseBody : Tea.TeaModel {
 
         public var taskId: String?
 
+        public var workflowId: String?
+
         public override init() {
             super.init()
         }
@@ -44354,6 +44872,9 @@ public class DescribeTasksResponseBody : Tea.TeaModel {
             if self.taskId != nil {
                 map["TaskId"] = self.taskId!
             }
+            if self.workflowId != nil {
+                map["WorkflowId"] = self.workflowId!
+            }
             return map
         }
 
@@ -44391,6 +44912,9 @@ public class DescribeTasksResponseBody : Tea.TeaModel {
             }
             if let value = dict["TaskId"] as? String {
                 self.taskId = value
+            }
+            if let value = dict["WorkflowId"] as? String {
+                self.workflowId = value
             }
         }
     }
@@ -58084,9 +58608,13 @@ public class RestoreDBInstanceRequest : Tea.TeaModel {
 
     public var series: String?
 
+    public var serverlessConfiguration: String?
+
     public var sourceInstanceRegion: String?
 
     public var storageType: String?
+
+    public var targetMode: String?
 
     public var tertiaryZone: String?
 
@@ -58183,11 +58711,17 @@ public class RestoreDBInstanceRequest : Tea.TeaModel {
         if self.series != nil {
             map["Series"] = self.series!
         }
+        if self.serverlessConfiguration != nil {
+            map["ServerlessConfiguration"] = self.serverlessConfiguration!
+        }
         if self.sourceInstanceRegion != nil {
             map["SourceInstanceRegion"] = self.sourceInstanceRegion!
         }
         if self.storageType != nil {
             map["StorageType"] = self.storageType!
+        }
+        if self.targetMode != nil {
+            map["TargetMode"] = self.targetMode!
         }
         if self.tertiaryZone != nil {
             map["TertiaryZone"] = self.tertiaryZone!
@@ -58281,11 +58815,17 @@ public class RestoreDBInstanceRequest : Tea.TeaModel {
         if let value = dict["Series"] as? String {
             self.series = value
         }
+        if let value = dict["ServerlessConfiguration"] as? String {
+            self.serverlessConfiguration = value
+        }
         if let value = dict["SourceInstanceRegion"] as? String {
             self.sourceInstanceRegion = value
         }
         if let value = dict["StorageType"] as? String {
             self.storageType = value
+        }
+        if let value = dict["TargetMode"] as? String {
+            self.targetMode = value
         }
         if let value = dict["TertiaryZone"] as? String {
             self.tertiaryZone = value
@@ -58309,11 +58849,15 @@ public class RestoreDBInstanceRequest : Tea.TeaModel {
 }
 
 public class RestoreDBInstanceResponseBody : Tea.TeaModel {
+    public var configVersion: Int64?
+
     public var DBInstanceName: String?
 
     public var orderId: String?
 
     public var requestId: String?
+
+    public var status: String?
 
     public override init() {
         super.init()
@@ -58329,6 +58873,9 @@ public class RestoreDBInstanceResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.configVersion != nil {
+            map["ConfigVersion"] = self.configVersion!
+        }
         if self.DBInstanceName != nil {
             map["DBInstanceName"] = self.DBInstanceName!
         }
@@ -58338,11 +58885,17 @@ public class RestoreDBInstanceResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ConfigVersion"] as? Int64 {
+            self.configVersion = value
+        }
         if let value = dict["DBInstanceName"] as? String {
             self.DBInstanceName = value
         }
@@ -58351,6 +58904,9 @@ public class RestoreDBInstanceResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
         }
     }
 }

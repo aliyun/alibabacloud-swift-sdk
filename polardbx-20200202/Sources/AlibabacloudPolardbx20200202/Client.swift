@@ -922,6 +922,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.extraParams)) {
             request.extraParamsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extraParams, "ExtraParams", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.serverlessConfiguration)) {
+            request.serverlessConfigurationShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.serverlessConfiguration, "ServerlessConfiguration", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.autoRenew)) {
             query["AutoRenew"] = request.autoRenew!;
@@ -934,6 +937,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.cnClass)) {
             query["CnClass"] = request.cnClass ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cpuType)) {
+            query["CpuType"] = request.cpuType ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.DBNodeClass)) {
             query["DBNodeClass"] = request.DBNodeClass ?? "";
@@ -994,6 +1000,15 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.series)) {
             query["Series"] = request.series ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.serverlessConfigurationShrink)) {
+            query["ServerlessConfiguration"] = request.serverlessConfigurationShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.specCategory)) {
+            query["SpecCategory"] = request.specCategory ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.specificationComplete)) {
+            query["SpecificationComplete"] = request.specificationComplete!;
         }
         if (!TeaUtils.Client.isUnset(request.storageType)) {
             query["StorageType"] = request.storageType ?? "";
@@ -8616,11 +8631,17 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.series)) {
             query["Series"] = request.series ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.serverlessConfiguration)) {
+            query["ServerlessConfiguration"] = request.serverlessConfiguration ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceInstanceRegion)) {
             query["SourceInstanceRegion"] = request.sourceInstanceRegion ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.storageType)) {
             query["StorageType"] = request.storageType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetMode)) {
+            query["TargetMode"] = request.targetMode ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.tertiaryZone)) {
             query["TertiaryZone"] = request.tertiaryZone ?? "";
