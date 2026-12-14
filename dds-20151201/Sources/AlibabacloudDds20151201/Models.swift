@@ -1447,6 +1447,8 @@ public class CreateBackupRequest : Tea.TeaModel {
 
     public var backupRetentionPeriod: Int64?
 
+    public var comment: String?
+
     public var DBInstanceId: String?
 
     public var ownerAccount: String?
@@ -1477,6 +1479,9 @@ public class CreateBackupRequest : Tea.TeaModel {
         if self.backupRetentionPeriod != nil {
             map["BackupRetentionPeriod"] = self.backupRetentionPeriod!
         }
+        if self.comment != nil {
+            map["Comment"] = self.comment!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
         }
@@ -1502,6 +1507,9 @@ public class CreateBackupRequest : Tea.TeaModel {
         }
         if let value = dict["BackupRetentionPeriod"] as? Int64 {
             self.backupRetentionPeriod = value
+        }
+        if let value = dict["Comment"] as? String {
+            self.comment = value
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
@@ -1701,6 +1709,8 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
 
     public var networkType: String?
 
+    public var openSearch: Bool?
+
     public var ownerAccount: String?
 
     public var ownerId: Int64?
@@ -1724,6 +1734,12 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
     public var restoreTime: String?
 
     public var restoreType: String?
+
+    public var searchClass: String?
+
+    public var searchCount: Int32?
+
+    public var searchStorage: Int32?
 
     public var secondaryZoneId: String?
 
@@ -1827,6 +1843,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         if self.networkType != nil {
             map["NetworkType"] = self.networkType!
         }
+        if self.openSearch != nil {
+            map["OpenSearch"] = self.openSearch!
+        }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
         }
@@ -1862,6 +1881,15 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if self.restoreType != nil {
             map["RestoreType"] = self.restoreType!
+        }
+        if self.searchClass != nil {
+            map["SearchClass"] = self.searchClass!
+        }
+        if self.searchCount != nil {
+            map["SearchCount"] = self.searchCount!
+        }
+        if self.searchStorage != nil {
+            map["SearchStorage"] = self.searchStorage!
         }
         if self.secondaryZoneId != nil {
             map["SecondaryZoneId"] = self.secondaryZoneId!
@@ -1971,6 +1999,9 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         if let value = dict["NetworkType"] as? String {
             self.networkType = value
         }
+        if let value = dict["OpenSearch"] as? Bool {
+            self.openSearch = value
+        }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
         }
@@ -2006,6 +2037,15 @@ public class CreateDBInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["RestoreType"] as? String {
             self.restoreType = value
+        }
+        if let value = dict["SearchClass"] as? String {
+            self.searchClass = value
+        }
+        if let value = dict["SearchCount"] as? Int32 {
+            self.searchCount = value
+        }
+        if let value = dict["SearchStorage"] as? Int32 {
+            self.searchStorage = value
         }
         if let value = dict["SecondaryZoneId"] as? String {
             self.secondaryZoneId = value
@@ -2915,7 +2955,11 @@ public class CreateNodeBatchResponse : Tea.TeaModel {
 }
 
 public class CreateNodeRoleTagRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -2941,8 +2985,14 @@ public class CreateNodeRoleTagRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -2964,8 +3014,14 @@ public class CreateNodeRoleTagRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -3257,6 +3313,8 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
 
     public var networkType: String?
 
+    public var openSearch: Bool?
+
     public var ownerAccount: String?
 
     public var ownerId: Int64?
@@ -3280,6 +3338,12 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
     public var restoreTime: String?
 
     public var restoreType: String?
+
+    public var searchClass: String?
+
+    public var searchCount: Int32?
+
+    public var searchStorage: Int32?
 
     public var secondaryZoneId: String?
 
@@ -3382,6 +3446,9 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
         if self.networkType != nil {
             map["NetworkType"] = self.networkType!
         }
+        if self.openSearch != nil {
+            map["OpenSearch"] = self.openSearch!
+        }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
         }
@@ -3421,6 +3488,15 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
         }
         if self.restoreType != nil {
             map["RestoreType"] = self.restoreType!
+        }
+        if self.searchClass != nil {
+            map["SearchClass"] = self.searchClass!
+        }
+        if self.searchCount != nil {
+            map["SearchCount"] = self.searchCount!
+        }
+        if self.searchStorage != nil {
+            map["SearchStorage"] = self.searchStorage!
         }
         if self.secondaryZoneId != nil {
             map["SecondaryZoneId"] = self.secondaryZoneId!
@@ -3541,6 +3617,9 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
         if let value = dict["NetworkType"] as? String {
             self.networkType = value
         }
+        if let value = dict["OpenSearch"] as? Bool {
+            self.openSearch = value
+        }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
         }
@@ -3586,6 +3665,15 @@ public class CreateShardingDBInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["RestoreType"] as? String {
             self.restoreType = value
+        }
+        if let value = dict["SearchClass"] as? String {
+            self.searchClass = value
+        }
+        if let value = dict["SearchCount"] as? Int32 {
+            self.searchCount = value
+        }
+        if let value = dict["SearchStorage"] as? Int32 {
+            self.searchStorage = value
         }
         if let value = dict["SecondaryZoneId"] as? String {
             self.secondaryZoneId = value
@@ -4215,6 +4303,8 @@ public class DeleteNodeRequest : Tea.TeaModel {
 
     public var DBInstanceId: String?
 
+    public var dryRun: Bool?
+
     public var nodeId: String?
 
     public var ownerAccount: String?
@@ -4245,6 +4335,9 @@ public class DeleteNodeRequest : Tea.TeaModel {
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.nodeId != nil {
             map["NodeId"] = self.nodeId!
         }
@@ -4270,6 +4363,9 @@ public class DeleteNodeRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NodeId"] as? String {
             self.nodeId = value
@@ -10460,7 +10556,11 @@ public class DescribeBackupsResponseBody : Tea.TeaModel {
 
             public var backupType: String?
 
+            public var comment: String?
+
             public var engineVersion: String?
+
+            public var hasSearchBackup: Bool?
 
             public var isAvail: Bool?
 
@@ -10523,8 +10623,14 @@ public class DescribeBackupsResponseBody : Tea.TeaModel {
                 if self.backupType != nil {
                     map["BackupType"] = self.backupType!
                 }
+                if self.comment != nil {
+                    map["Comment"] = self.comment!
+                }
                 if self.engineVersion != nil {
                     map["EngineVersion"] = self.engineVersion!
+                }
+                if self.hasSearchBackup != nil {
+                    map["HasSearchBackup"] = self.hasSearchBackup!
                 }
                 if self.isAvail != nil {
                     map["IsAvail"] = self.isAvail!
@@ -10579,8 +10685,14 @@ public class DescribeBackupsResponseBody : Tea.TeaModel {
                 if let value = dict["BackupType"] as? String {
                     self.backupType = value
                 }
+                if let value = dict["Comment"] as? String {
+                    self.comment = value
+                }
                 if let value = dict["EngineVersion"] as? String {
                     self.engineVersion = value
+                }
+                if let value = dict["HasSearchBackup"] as? Bool {
+                    self.hasSearchBackup = value
                 }
                 if let value = dict["IsAvail"] as? Bool {
                     self.isAvail = value
@@ -11392,6 +11504,8 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
 
             public var extraInfo: DescribeClusterBackupsResponseBody.ClusterBackups.Backups.ExtraInfo?
 
+            public var hasSearchBackup: Bool?
+
             public var instanceName: String?
 
             public var isAvail: String?
@@ -11438,6 +11552,9 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
                 if self.extraInfo != nil {
                     map["ExtraInfo"] = self.extraInfo?.toMap()
                 }
+                if self.hasSearchBackup != nil {
+                    map["HasSearchBackup"] = self.hasSearchBackup!
+                }
                 if self.instanceName != nil {
                     map["InstanceName"] = self.instanceName!
                 }
@@ -11477,6 +11594,9 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
                     var model = DescribeClusterBackupsResponseBody.ClusterBackups.Backups.ExtraInfo()
                     model.fromMap(value)
                     self.extraInfo = model
+                }
+                if let value = dict["HasSearchBackup"] as? Bool {
+                    self.hasSearchBackup = value
                 }
                 if let value = dict["InstanceName"] as? String {
                     self.instanceName = value
@@ -11534,6 +11654,8 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
 
         public var clusterBackupStatus: String?
 
+        public var comment: String?
+
         public var engineVersion: String?
 
         public var extraInfo: DescribeClusterBackupsResponseBody.ClusterBackups.ExtraInfo?
@@ -11588,6 +11710,9 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
             if self.clusterBackupStatus != nil {
                 map["ClusterBackupStatus"] = self.clusterBackupStatus!
             }
+            if self.comment != nil {
+                map["Comment"] = self.comment!
+            }
             if self.engineVersion != nil {
                 map["EngineVersion"] = self.engineVersion!
             }
@@ -11641,6 +11766,9 @@ public class DescribeClusterBackupsResponseBody : Tea.TeaModel {
             }
             if let value = dict["ClusterBackupStatus"] as? String {
                 self.clusterBackupStatus = value
+            }
+            if let value = dict["Comment"] as? String {
+                self.comment = value
             }
             if let value = dict["EngineVersion"] as? String {
                 self.engineVersion = value
@@ -12586,6 +12714,8 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
 
                     public var currentKernelVersion: String?
 
+                    public var drainStatus: String?
+
                     public var ebsBandwidth: Int32?
 
                     public var ebsIOPS: Int32?
@@ -12637,6 +12767,9 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
                         }
                         if self.currentKernelVersion != nil {
                             map["CurrentKernelVersion"] = self.currentKernelVersion!
+                        }
+                        if self.drainStatus != nil {
+                            map["DrainStatus"] = self.drainStatus!
                         }
                         if self.ebsBandwidth != nil {
                             map["EbsBandwidth"] = self.ebsBandwidth!
@@ -12696,6 +12829,9 @@ public class DescribeDBInstanceAttributeResponseBody : Tea.TeaModel {
                         }
                         if let value = dict["CurrentKernelVersion"] as? String {
                             self.currentKernelVersion = value
+                        }
+                        if let value = dict["DrainStatus"] as? String {
+                            self.drainStatus = value
                         }
                         if let value = dict["EbsBandwidth"] as? Int32 {
                             self.ebsBandwidth = value
@@ -15300,6 +15436,8 @@ public class DescribeDBInstancesRequest : Tea.TeaModel {
 
     public var expired: String?
 
+    public var keyId: String?
+
     public var networkType: String?
 
     public var ownerAccount: String?
@@ -15377,6 +15515,9 @@ public class DescribeDBInstancesRequest : Tea.TeaModel {
         }
         if self.expired != nil {
             map["Expired"] = self.expired!
+        }
+        if self.keyId != nil {
+            map["KeyId"] = self.keyId!
         }
         if self.networkType != nil {
             map["NetworkType"] = self.networkType!
@@ -15464,6 +15605,9 @@ public class DescribeDBInstancesRequest : Tea.TeaModel {
         }
         if let value = dict["Expired"] as? String {
             self.expired = value
+        }
+        if let value = dict["KeyId"] as? String {
+            self.keyId = value
         }
         if let value = dict["NetworkType"] as? String {
             self.networkType = value
@@ -19189,6 +19333,8 @@ public class DescribeInstanceRecoverTimeResponse : Tea.TeaModel {
 }
 
 public class DescribeKernelReleaseNotesRequest : Tea.TeaModel {
+    public var characterType: String?
+
     public var kernelVersion: String?
 
     public var ownerAccount: String?
@@ -19213,6 +19359,9 @@ public class DescribeKernelReleaseNotesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.characterType != nil {
+            map["CharacterType"] = self.characterType!
+        }
         if self.kernelVersion != nil {
             map["KernelVersion"] = self.kernelVersion!
         }
@@ -19233,6 +19382,9 @@ public class DescribeKernelReleaseNotesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CharacterType"] as? String {
+            self.characterType = value
+        }
         if let value = dict["KernelVersion"] as? String {
             self.kernelVersion = value
         }
@@ -20922,6 +21074,8 @@ public class DescribePriceRequest : Tea.TeaModel {
 
     public var DBInstances: String?
 
+    public var ignoreExistingNodes: Bool?
+
     public var orderParamOut: String?
 
     public var orderType: String?
@@ -20966,6 +21120,9 @@ public class DescribePriceRequest : Tea.TeaModel {
         if self.DBInstances != nil {
             map["DBInstances"] = self.DBInstances!
         }
+        if self.ignoreExistingNodes != nil {
+            map["IgnoreExistingNodes"] = self.ignoreExistingNodes!
+        }
         if self.orderParamOut != nil {
             map["OrderParamOut"] = self.orderParamOut!
         }
@@ -21009,6 +21166,9 @@ public class DescribePriceRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstances"] as? String {
             self.DBInstances = value
+        }
+        if let value = dict["IgnoreExistingNodes"] as? Bool {
+            self.ignoreExistingNodes = value
         }
         if let value = dict["OrderParamOut"] as? String {
             self.orderParamOut = value
@@ -31683,9 +31843,13 @@ public class ModifyBackupPolicyResponse : Tea.TeaModel {
 }
 
 public class ModifyDBInstanceAttributeRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
 
     public var DBInstanceReleaseProtection: Bool?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -31709,11 +31873,17 @@ public class ModifyDBInstanceAttributeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
         }
         if self.DBInstanceReleaseProtection != nil {
             map["DBInstanceReleaseProtection"] = self.DBInstanceReleaseProtection!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -31732,11 +31902,17 @@ public class ModifyDBInstanceAttributeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
         }
         if let value = dict["DBInstanceReleaseProtection"] as? Bool {
             self.DBInstanceReleaseProtection = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -31835,11 +32011,15 @@ public class ModifyDBInstanceAttributeResponse : Tea.TeaModel {
 }
 
 public class ModifyDBInstanceConfigRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var configName: String?
 
     public var configValue: String?
 
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -31863,6 +32043,9 @@ public class ModifyDBInstanceConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.configName != nil {
             map["ConfigName"] = self.configName!
         }
@@ -31871,6 +32054,9 @@ public class ModifyDBInstanceConfigRequest : Tea.TeaModel {
         }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -31889,6 +32075,9 @@ public class ModifyDBInstanceConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["ConfigName"] as? String {
             self.configName = value
         }
@@ -31897,6 +32086,9 @@ public class ModifyDBInstanceConfigRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -32369,11 +32561,15 @@ public class ModifyDBInstanceDiskTypeRequest : Tea.TeaModel {
 
     public var businessInfo: String?
 
+    public var clientToken: String?
+
     public var couponNo: String?
 
     public var DBInstanceId: String?
 
     public var dbInstanceStorageType: String?
+
+    public var dryRun: Bool?
 
     public var extraParam: String?
 
@@ -32406,6 +32602,9 @@ public class ModifyDBInstanceDiskTypeRequest : Tea.TeaModel {
         if self.businessInfo != nil {
             map["BusinessInfo"] = self.businessInfo!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.couponNo != nil {
             map["CouponNo"] = self.couponNo!
         }
@@ -32414,6 +32613,9 @@ public class ModifyDBInstanceDiskTypeRequest : Tea.TeaModel {
         }
         if self.dbInstanceStorageType != nil {
             map["DbInstanceStorageType"] = self.dbInstanceStorageType!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.extraParam != nil {
             map["ExtraParam"] = self.extraParam!
@@ -32441,6 +32643,9 @@ public class ModifyDBInstanceDiskTypeRequest : Tea.TeaModel {
         if let value = dict["BusinessInfo"] as? String {
             self.businessInfo = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["CouponNo"] as? String {
             self.couponNo = value
         }
@@ -32449,6 +32654,9 @@ public class ModifyDBInstanceDiskTypeRequest : Tea.TeaModel {
         }
         if let value = dict["DbInstanceStorageType"] as? String {
             self.dbInstanceStorageType = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["ExtraParam"] as? String {
             self.extraParam = value
@@ -32555,7 +32763,11 @@ public class ModifyDBInstanceDiskTypeResponse : Tea.TeaModel {
 }
 
 public class ModifyDBInstanceMaintainTimeRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var maintainEndTime: String?
 
@@ -32583,8 +32795,14 @@ public class ModifyDBInstanceMaintainTimeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.maintainEndTime != nil {
             map["MaintainEndTime"] = self.maintainEndTime!
@@ -32609,8 +32827,14 @@ public class ModifyDBInstanceMaintainTimeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["MaintainEndTime"] as? String {
             self.maintainEndTime = value
@@ -32715,7 +32939,11 @@ public class ModifyDBInstanceMaintainTimeResponse : Tea.TeaModel {
 }
 
 public class ModifyDBInstanceMonitorRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var granularity: String?
 
@@ -32741,8 +32969,14 @@ public class ModifyDBInstanceMonitorRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.granularity != nil {
             map["Granularity"] = self.granularity!
@@ -32764,8 +32998,14 @@ public class ModifyDBInstanceMonitorRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["Granularity"] as? String {
             self.granularity = value
@@ -33403,6 +33643,8 @@ public class ModifyDBInstanceSpecRequest : Tea.TeaModel {
 
     public var DBInstanceStorage: String?
 
+    public var deleteRoleIds: String?
+
     public var dryRun: Bool?
 
     public var effectiveTime: String?
@@ -33474,6 +33716,9 @@ public class ModifyDBInstanceSpecRequest : Tea.TeaModel {
         }
         if self.DBInstanceStorage != nil {
             map["DBInstanceStorage"] = self.DBInstanceStorage!
+        }
+        if self.deleteRoleIds != nil {
+            map["DeleteRoleIds"] = self.deleteRoleIds!
         }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
@@ -33554,6 +33799,9 @@ public class ModifyDBInstanceSpecRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstanceStorage"] as? String {
             self.DBInstanceStorage = value
+        }
+        if let value = dict["DeleteRoleIds"] as? String {
+            self.deleteRoleIds = value
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
@@ -34449,7 +34697,11 @@ public class ModifyGlobalSecurityIPGroupRelationResponse : Tea.TeaModel {
 public class ModifyInstanceAutoRenewalAttributeRequest : Tea.TeaModel {
     public var autoRenew: String?
 
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var duration: String?
 
@@ -34480,8 +34732,14 @@ public class ModifyInstanceAutoRenewalAttributeRequest : Tea.TeaModel {
         if self.autoRenew != nil {
             map["AutoRenew"] = self.autoRenew!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.duration != nil {
             map["Duration"] = self.duration!
@@ -34509,8 +34767,14 @@ public class ModifyInstanceAutoRenewalAttributeRequest : Tea.TeaModel {
         if let value = dict["AutoRenew"] as? String {
             self.autoRenew = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["Duration"] as? String {
             self.duration = value
@@ -34787,6 +35051,8 @@ public class ModifyNodeSpecRequest : Tea.TeaModel {
 
     public var DBInstanceId: String?
 
+    public var dryRun: Bool?
+
     public var effectiveTime: String?
 
     public var fromApp: String?
@@ -34850,6 +35116,9 @@ public class ModifyNodeSpecRequest : Tea.TeaModel {
         }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.effectiveTime != nil {
             map["EffectiveTime"] = self.effectiveTime!
@@ -34921,6 +35190,9 @@ public class ModifyNodeSpecRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["EffectiveTime"] as? String {
             self.effectiveTime = value
@@ -35075,6 +35347,8 @@ public class ModifyNodeSpecBatchRequest : Tea.TeaModel {
 
     public var DBInstanceId: String?
 
+    public var dryRun: Bool?
+
     public var effectiveTime: String?
 
     public var nodesInfo: String?
@@ -35130,6 +35404,9 @@ public class ModifyNodeSpecBatchRequest : Tea.TeaModel {
         }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.effectiveTime != nil {
             map["EffectiveTime"] = self.effectiveTime!
@@ -35189,6 +35466,9 @@ public class ModifyNodeSpecBatchRequest : Tea.TeaModel {
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["EffectiveTime"] as? String {
             self.effectiveTime = value
@@ -37063,7 +37343,11 @@ public class ResetAccountPasswordResponse : Tea.TeaModel {
 }
 
 public class RestartDBInstanceRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var nodeId: String?
 
@@ -37095,8 +37379,14 @@ public class RestartDBInstanceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.nodeId != nil {
             map["NodeId"] = self.nodeId!
@@ -37127,8 +37417,14 @@ public class RestartDBInstanceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NodeId"] as? String {
             self.nodeId = value
@@ -37239,7 +37535,11 @@ public class RestartDBInstanceResponse : Tea.TeaModel {
 }
 
 public class RestartNodeRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var nodeId: String?
 
@@ -37269,8 +37569,14 @@ public class RestartNodeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.nodeId != nil {
             map["NodeId"] = self.nodeId!
@@ -37298,8 +37604,14 @@ public class RestartNodeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NodeId"] as? String {
             self.nodeId = value
@@ -37407,7 +37719,11 @@ public class RestartNodeResponse : Tea.TeaModel {
 }
 
 public class SwitchDBInstanceHARequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var nodeId: String?
 
@@ -37437,8 +37753,14 @@ public class SwitchDBInstanceHARequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.nodeId != nil {
             map["NodeId"] = self.nodeId!
@@ -37466,8 +37788,14 @@ public class SwitchDBInstanceHARequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["NodeId"] as? String {
             self.nodeId = value
@@ -37954,6 +38282,182 @@ public class TransferClusterBackupResponse : Tea.TeaModel {
     }
 }
 
+public class TransformDBInstanceToEcsRequest : Tea.TeaModel {
+    public var autoPay: Bool?
+
+    public var couponNo: String?
+
+    public var DBInstanceId: String?
+
+    public var DBInstanceStorageType: String?
+
+    public var effectiveTime: String?
+
+    public var orderType: String?
+
+    public var storage: Int32?
+
+    public var targetClass: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.autoPay != nil {
+            map["AutoPay"] = self.autoPay!
+        }
+        if self.couponNo != nil {
+            map["CouponNo"] = self.couponNo!
+        }
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.DBInstanceStorageType != nil {
+            map["DBInstanceStorageType"] = self.DBInstanceStorageType!
+        }
+        if self.effectiveTime != nil {
+            map["EffectiveTime"] = self.effectiveTime!
+        }
+        if self.orderType != nil {
+            map["OrderType"] = self.orderType!
+        }
+        if self.storage != nil {
+            map["Storage"] = self.storage!
+        }
+        if self.targetClass != nil {
+            map["TargetClass"] = self.targetClass!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AutoPay"] as? Bool {
+            self.autoPay = value
+        }
+        if let value = dict["CouponNo"] as? String {
+            self.couponNo = value
+        }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["DBInstanceStorageType"] as? String {
+            self.DBInstanceStorageType = value
+        }
+        if let value = dict["EffectiveTime"] as? String {
+            self.effectiveTime = value
+        }
+        if let value = dict["OrderType"] as? String {
+            self.orderType = value
+        }
+        if let value = dict["Storage"] as? Int32 {
+            self.storage = value
+        }
+        if let value = dict["TargetClass"] as? String {
+            self.targetClass = value
+        }
+    }
+}
+
+public class TransformDBInstanceToEcsResponseBody : Tea.TeaModel {
+    public var orderId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.orderId != nil {
+            map["OrderId"] = self.orderId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["OrderId"] as? String {
+            self.orderId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class TransformDBInstanceToEcsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: TransformDBInstanceToEcsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = TransformDBInstanceToEcsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class TransformInstanceChargeTypeRequest : Tea.TeaModel {
     public var autoPay: Bool?
 
@@ -37963,7 +38467,11 @@ public class TransformInstanceChargeTypeRequest : Tea.TeaModel {
 
     public var chargeType: String?
 
+    public var clientToken: String?
+
     public var couponNo: String?
+
+    public var dryRun: Bool?
 
     public var instanceId: String?
 
@@ -38005,8 +38513,14 @@ public class TransformInstanceChargeTypeRequest : Tea.TeaModel {
         if self.chargeType != nil {
             map["ChargeType"] = self.chargeType!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.couponNo != nil {
             map["CouponNo"] = self.couponNo!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -38046,8 +38560,14 @@ public class TransformInstanceChargeTypeRequest : Tea.TeaModel {
         if let value = dict["ChargeType"] as? String {
             self.chargeType = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["CouponNo"] as? String {
             self.couponNo = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -38555,7 +39075,11 @@ public class UntagResourcesResponse : Tea.TeaModel {
 }
 
 public class UpgradeDBInstanceEngineVersionRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var engineVersion: String?
 
@@ -38583,8 +39107,14 @@ public class UpgradeDBInstanceEngineVersionRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.engineVersion != nil {
             map["EngineVersion"] = self.engineVersion!
@@ -38609,8 +39139,14 @@ public class UpgradeDBInstanceEngineVersionRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["EngineVersion"] as? String {
             self.engineVersion = value
@@ -38715,7 +39251,13 @@ public class UpgradeDBInstanceEngineVersionResponse : Tea.TeaModel {
 }
 
 public class UpgradeDBInstanceKernelVersionRequest : Tea.TeaModel {
+    public var characterType: String?
+
+    public var clientToken: String?
+
     public var DBInstanceId: String?
+
+    public var dryRun: Bool?
 
     public var ownerAccount: String?
 
@@ -38741,8 +39283,17 @@ public class UpgradeDBInstanceKernelVersionRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.characterType != nil {
+            map["CharacterType"] = self.characterType!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -38764,8 +39315,17 @@ public class UpgradeDBInstanceKernelVersionRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CharacterType"] as? String {
+            self.characterType = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
