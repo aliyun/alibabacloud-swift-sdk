@@ -63564,9 +63564,9 @@ public class DescribeVpcFirewallZoneRequest : Tea.TeaModel {
 
 public class DescribeVpcFirewallZoneResponseBody : Tea.TeaModel {
     public class ZoneList : Tea.TeaModel {
-        public var localName: String?
-
         public var zoneId: String?
+
+        public var localName: String?
 
         public override init() {
             super.init()
@@ -63582,22 +63582,22 @@ public class DescribeVpcFirewallZoneResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.localName != nil {
-                map["LocalName"] = self.localName!
-            }
             if self.zoneId != nil {
                 map["ZoneId"] = self.zoneId!
+            }
+            if self.localName != nil {
+                map["LocalName"] = self.localName!
             }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["LocalName"] as? String {
-                self.localName = value
-            }
             if let value = dict["ZoneId"] as? String {
                 self.zoneId = value
+            }
+            if let value = dict["LocalName"] as? String {
+                self.localName = value
             }
         }
     }
