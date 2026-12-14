@@ -15070,6 +15070,419 @@ public class ListSatellitesResponse : Tea.TeaModel {
     }
 }
 
+public class ListTasksRequest : Tea.TeaModel {
+    public var blueprintId: String?
+
+    public var endTime: Int64?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var startTime: Int64?
+
+    public var status: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.blueprintId != nil {
+            map["blueprintId"] = self.blueprintId!
+        }
+        if self.endTime != nil {
+            map["endTime"] = self.endTime!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.startTime != nil {
+            map["startTime"] = self.startTime!
+        }
+        if self.status != nil {
+            map["status"] = self.status!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["blueprintId"] as? String {
+            self.blueprintId = value
+        }
+        if let value = dict["endTime"] as? Int64 {
+            self.endTime = value
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["startTime"] as? Int64 {
+            self.startTime = value
+        }
+        if let value = dict["status"] as? String {
+            self.status = value
+        }
+    }
+}
+
+public class ListTasksResponseBody : Tea.TeaModel {
+    public class StatusCounts : Tea.TeaModel {
+        public var cancelled: Int64?
+
+        public var completed: Int64?
+
+        public var failed: Int64?
+
+        public var ready: Int64?
+
+        public var running: Int64?
+
+        public var suspended: Int64?
+
+        public var timeout: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cancelled != nil {
+                map["cancelled"] = self.cancelled!
+            }
+            if self.completed != nil {
+                map["completed"] = self.completed!
+            }
+            if self.failed != nil {
+                map["failed"] = self.failed!
+            }
+            if self.ready != nil {
+                map["ready"] = self.ready!
+            }
+            if self.running != nil {
+                map["running"] = self.running!
+            }
+            if self.suspended != nil {
+                map["suspended"] = self.suspended!
+            }
+            if self.timeout != nil {
+                map["timeout"] = self.timeout!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cancelled"] as? Int64 {
+                self.cancelled = value
+            }
+            if let value = dict["completed"] as? Int64 {
+                self.completed = value
+            }
+            if let value = dict["failed"] as? Int64 {
+                self.failed = value
+            }
+            if let value = dict["ready"] as? Int64 {
+                self.ready = value
+            }
+            if let value = dict["running"] as? Int64 {
+                self.running = value
+            }
+            if let value = dict["suspended"] as? Int64 {
+                self.suspended = value
+            }
+            if let value = dict["timeout"] as? Int64 {
+                self.timeout = value
+            }
+        }
+    }
+    public class Tasks : Tea.TeaModel {
+        public var artifacts: String?
+
+        public var blueprintId: String?
+
+        public var blueprintType: String?
+
+        public var endTime: String?
+
+        public var errorMessage: String?
+
+        public var missionName: String?
+
+        public var region: String?
+
+        public var startTime: String?
+
+        public var status: String?
+
+        public var taskId: String?
+
+        public var threadId: String?
+
+        public var title: String?
+
+        public var triggerTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.artifacts != nil {
+                map["artifacts"] = self.artifacts!
+            }
+            if self.blueprintId != nil {
+                map["blueprintId"] = self.blueprintId!
+            }
+            if self.blueprintType != nil {
+                map["blueprintType"] = self.blueprintType!
+            }
+            if self.endTime != nil {
+                map["endTime"] = self.endTime!
+            }
+            if self.errorMessage != nil {
+                map["errorMessage"] = self.errorMessage!
+            }
+            if self.missionName != nil {
+                map["missionName"] = self.missionName!
+            }
+            if self.region != nil {
+                map["region"] = self.region!
+            }
+            if self.startTime != nil {
+                map["startTime"] = self.startTime!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            if self.taskId != nil {
+                map["taskId"] = self.taskId!
+            }
+            if self.threadId != nil {
+                map["threadId"] = self.threadId!
+            }
+            if self.title != nil {
+                map["title"] = self.title!
+            }
+            if self.triggerTime != nil {
+                map["triggerTime"] = self.triggerTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["artifacts"] as? String {
+                self.artifacts = value
+            }
+            if let value = dict["blueprintId"] as? String {
+                self.blueprintId = value
+            }
+            if let value = dict["blueprintType"] as? String {
+                self.blueprintType = value
+            }
+            if let value = dict["endTime"] as? String {
+                self.endTime = value
+            }
+            if let value = dict["errorMessage"] as? String {
+                self.errorMessage = value
+            }
+            if let value = dict["missionName"] as? String {
+                self.missionName = value
+            }
+            if let value = dict["region"] as? String {
+                self.region = value
+            }
+            if let value = dict["startTime"] as? String {
+                self.startTime = value
+            }
+            if let value = dict["status"] as? String {
+                self.status = value
+            }
+            if let value = dict["taskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["threadId"] as? String {
+                self.threadId = value
+            }
+            if let value = dict["title"] as? String {
+                self.title = value
+            }
+            if let value = dict["triggerTime"] as? String {
+                self.triggerTime = value
+            }
+        }
+    }
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var requestId: String?
+
+    public var statusCounts: ListTasksResponseBody.StatusCounts?
+
+    public var tasks: [ListTasksResponseBody.Tasks]?
+
+    public var total: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.statusCounts?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.statusCounts != nil {
+            map["statusCounts"] = self.statusCounts?.toMap()
+        }
+        if self.tasks != nil {
+            var tmp : [Any] = []
+            for k in self.tasks! {
+                tmp.append(k.toMap())
+            }
+            map["tasks"] = tmp
+        }
+        if self.total != nil {
+            map["total"] = self.total!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["statusCounts"] as? [String: Any?] {
+            var model = ListTasksResponseBody.StatusCounts()
+            model.fromMap(value)
+            self.statusCounts = model
+        }
+        if let value = dict["tasks"] as? [Any?] {
+            var tmp : [ListTasksResponseBody.Tasks] = []
+            for v in value {
+                if v != nil {
+                    var model = ListTasksResponseBody.Tasks()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tasks = tmp
+        }
+        if let value = dict["total"] as? Int64 {
+            self.total = value
+        }
+    }
+}
+
+public class ListTasksResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListTasksResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListTasksResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListThreadsRequest : Tea.TeaModel {
     public class Filter : Tea.TeaModel {
         public var key: String?
