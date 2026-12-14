@@ -80917,6 +80917,708 @@ public class ListUserNotifyHistoriesResponse : Tea.TeaModel {
     }
 }
 
+public class ListWorkspaceAddonReleasesRequest : Tea.TeaModel {
+    public var addonName: [String]?
+
+    public var envType: String?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.addonName != nil {
+            map["addonName"] = self.addonName!
+        }
+        if self.envType != nil {
+            map["envType"] = self.envType!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["addonName"] as? [String] {
+            self.addonName = value
+        }
+        if let value = dict["envType"] as? String {
+            self.envType = value
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+    }
+}
+
+public class ListWorkspaceAddonReleasesShrinkRequest : Tea.TeaModel {
+    public var addonNameShrink: String?
+
+    public var envType: String?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.addonNameShrink != nil {
+            map["addonName"] = self.addonNameShrink!
+        }
+        if self.envType != nil {
+            map["envType"] = self.envType!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["addonName"] as? String {
+            self.addonNameShrink = value
+        }
+        if let value = dict["envType"] as? String {
+            self.envType = value
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+    }
+}
+
+public class ListWorkspaceAddonReleasesResponseBody : Tea.TeaModel {
+    public class Releases : Tea.TeaModel {
+        public class EntityQueries : Tea.TeaModel {
+            public var entityType: String?
+
+            public var spl: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.entityType != nil {
+                    map["entityType"] = self.entityType!
+                }
+                if self.spl != nil {
+                    map["spl"] = self.spl!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["entityType"] as? String {
+                    self.entityType = value
+                }
+                if let value = dict["spl"] as? String {
+                    self.spl = value
+                }
+            }
+        }
+        public class Storages : Tea.TeaModel {
+            public class Metadata : Tea.TeaModel {
+                public var name: String?
+
+                public var namespace: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.name != nil {
+                        map["name"] = self.name!
+                    }
+                    if self.namespace != nil {
+                        map["namespace"] = self.namespace!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["namespace"] as? String {
+                        self.namespace = value
+                    }
+                }
+            }
+            public class Spec : Tea.TeaModel {
+                public var entityId: String?
+
+                public var instance: String?
+
+                public var instanceName: String?
+
+                public var project: String?
+
+                public var region: String?
+
+                public var shareScope: String?
+
+                public var storageType: String?
+
+                public var userId: String?
+
+                public var workspace: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.entityId != nil {
+                        map["entityId"] = self.entityId!
+                    }
+                    if self.instance != nil {
+                        map["instance"] = self.instance!
+                    }
+                    if self.instanceName != nil {
+                        map["instanceName"] = self.instanceName!
+                    }
+                    if self.project != nil {
+                        map["project"] = self.project!
+                    }
+                    if self.region != nil {
+                        map["region"] = self.region!
+                    }
+                    if self.shareScope != nil {
+                        map["shareScope"] = self.shareScope!
+                    }
+                    if self.storageType != nil {
+                        map["storageType"] = self.storageType!
+                    }
+                    if self.userId != nil {
+                        map["userId"] = self.userId!
+                    }
+                    if self.workspace != nil {
+                        map["workspace"] = self.workspace!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["entityId"] as? String {
+                        self.entityId = value
+                    }
+                    if let value = dict["instance"] as? String {
+                        self.instance = value
+                    }
+                    if let value = dict["instanceName"] as? String {
+                        self.instanceName = value
+                    }
+                    if let value = dict["project"] as? String {
+                        self.project = value
+                    }
+                    if let value = dict["region"] as? String {
+                        self.region = value
+                    }
+                    if let value = dict["shareScope"] as? String {
+                        self.shareScope = value
+                    }
+                    if let value = dict["storageType"] as? String {
+                        self.storageType = value
+                    }
+                    if let value = dict["userId"] as? String {
+                        self.userId = value
+                    }
+                    if let value = dict["workspace"] as? String {
+                        self.workspace = value
+                    }
+                }
+            }
+            public class Status : Tea.TeaModel {
+                public var instanceId: String?
+
+                public var interURL: String?
+
+                public var intraURL: String?
+
+                public var name: String?
+
+                public var project: String?
+
+                public var promMetricStore: String?
+
+                public var region: String?
+
+                public var storageType: String?
+
+                public var workspace: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.instanceId != nil {
+                        map["instanceId"] = self.instanceId!
+                    }
+                    if self.interURL != nil {
+                        map["interURL"] = self.interURL!
+                    }
+                    if self.intraURL != nil {
+                        map["intraURL"] = self.intraURL!
+                    }
+                    if self.name != nil {
+                        map["name"] = self.name!
+                    }
+                    if self.project != nil {
+                        map["project"] = self.project!
+                    }
+                    if self.promMetricStore != nil {
+                        map["promMetricStore"] = self.promMetricStore!
+                    }
+                    if self.region != nil {
+                        map["region"] = self.region!
+                    }
+                    if self.storageType != nil {
+                        map["storageType"] = self.storageType!
+                    }
+                    if self.workspace != nil {
+                        map["workspace"] = self.workspace!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["instanceId"] as? String {
+                        self.instanceId = value
+                    }
+                    if let value = dict["interURL"] as? String {
+                        self.interURL = value
+                    }
+                    if let value = dict["intraURL"] as? String {
+                        self.intraURL = value
+                    }
+                    if let value = dict["name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["project"] as? String {
+                        self.project = value
+                    }
+                    if let value = dict["promMetricStore"] as? String {
+                        self.promMetricStore = value
+                    }
+                    if let value = dict["region"] as? String {
+                        self.region = value
+                    }
+                    if let value = dict["storageType"] as? String {
+                        self.storageType = value
+                    }
+                    if let value = dict["workspace"] as? String {
+                        self.workspace = value
+                    }
+                }
+            }
+            public var apiVersion: String?
+
+            public var kind: String?
+
+            public var metadata: ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Metadata?
+
+            public var spec: ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Spec?
+
+            public var status: ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Status?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.metadata?.validate()
+                try self.spec?.validate()
+                try self.status?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.apiVersion != nil {
+                    map["apiVersion"] = self.apiVersion!
+                }
+                if self.kind != nil {
+                    map["kind"] = self.kind!
+                }
+                if self.metadata != nil {
+                    map["metadata"] = self.metadata?.toMap()
+                }
+                if self.spec != nil {
+                    map["spec"] = self.spec?.toMap()
+                }
+                if self.status != nil {
+                    map["status"] = self.status?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["apiVersion"] as? String {
+                    self.apiVersion = value
+                }
+                if let value = dict["kind"] as? String {
+                    self.kind = value
+                }
+                if let value = dict["metadata"] as? [String: Any?] {
+                    var model = ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Metadata()
+                    model.fromMap(value)
+                    self.metadata = model
+                }
+                if let value = dict["spec"] as? [String: Any?] {
+                    var model = ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Spec()
+                    model.fromMap(value)
+                    self.spec = model
+                }
+                if let value = dict["status"] as? [String: Any?] {
+                    var model = ListWorkspaceAddonReleasesResponseBody.Releases.Storages.Status()
+                    model.fromMap(value)
+                    self.status = model
+                }
+            }
+        }
+        public var addonName: String?
+
+        public var entityGroupId: String?
+
+        public var entityQueries: [ListWorkspaceAddonReleasesResponseBody.Releases.EntityQueries]?
+
+        public var envType: String?
+
+        public var policyId: String?
+
+        public var regionId: String?
+
+        public var releaseId: String?
+
+        public var releaseName: String?
+
+        public var status: String?
+
+        public var storages: [ListWorkspaceAddonReleasesResponseBody.Releases.Storages]?
+
+        public var workspace: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.addonName != nil {
+                map["addonName"] = self.addonName!
+            }
+            if self.entityGroupId != nil {
+                map["entityGroupId"] = self.entityGroupId!
+            }
+            if self.entityQueries != nil {
+                var tmp : [Any] = []
+                for k in self.entityQueries! {
+                    tmp.append(k.toMap())
+                }
+                map["entityQueries"] = tmp
+            }
+            if self.envType != nil {
+                map["envType"] = self.envType!
+            }
+            if self.policyId != nil {
+                map["policyId"] = self.policyId!
+            }
+            if self.regionId != nil {
+                map["regionId"] = self.regionId!
+            }
+            if self.releaseId != nil {
+                map["releaseId"] = self.releaseId!
+            }
+            if self.releaseName != nil {
+                map["releaseName"] = self.releaseName!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            if self.storages != nil {
+                var tmp : [Any] = []
+                for k in self.storages! {
+                    tmp.append(k.toMap())
+                }
+                map["storages"] = tmp
+            }
+            if self.workspace != nil {
+                map["workspace"] = self.workspace!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["addonName"] as? String {
+                self.addonName = value
+            }
+            if let value = dict["entityGroupId"] as? String {
+                self.entityGroupId = value
+            }
+            if let value = dict["entityQueries"] as? [Any?] {
+                var tmp : [ListWorkspaceAddonReleasesResponseBody.Releases.EntityQueries] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListWorkspaceAddonReleasesResponseBody.Releases.EntityQueries()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.entityQueries = tmp
+            }
+            if let value = dict["envType"] as? String {
+                self.envType = value
+            }
+            if let value = dict["policyId"] as? String {
+                self.policyId = value
+            }
+            if let value = dict["regionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["releaseId"] as? String {
+                self.releaseId = value
+            }
+            if let value = dict["releaseName"] as? String {
+                self.releaseName = value
+            }
+            if let value = dict["status"] as? String {
+                self.status = value
+            }
+            if let value = dict["storages"] as? [Any?] {
+                var tmp : [ListWorkspaceAddonReleasesResponseBody.Releases.Storages] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListWorkspaceAddonReleasesResponseBody.Releases.Storages()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.storages = tmp
+            }
+            if let value = dict["workspace"] as? String {
+                self.workspace = value
+            }
+        }
+    }
+    public var nextToken: String?
+
+    public var releases: [ListWorkspaceAddonReleasesResponseBody.Releases]?
+
+    public var requestId: String?
+
+    public var total: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.releases != nil {
+            var tmp : [Any] = []
+            for k in self.releases! {
+                tmp.append(k.toMap())
+            }
+            map["releases"] = tmp
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.total != nil {
+            map["total"] = self.total!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["releases"] as? [Any?] {
+            var tmp : [ListWorkspaceAddonReleasesResponseBody.Releases] = []
+            for v in value {
+                if v != nil {
+                    var model = ListWorkspaceAddonReleasesResponseBody.Releases()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.releases = tmp
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["total"] as? Int64 {
+            self.total = value
+        }
+    }
+}
+
+public class ListWorkspaceAddonReleasesResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListWorkspaceAddonReleasesResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListWorkspaceAddonReleasesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListWorkspacesRequest : Tea.TeaModel {
     public class Tags : Tea.TeaModel {
         public var key: String?

@@ -21,6 +21,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "ap-northeast-2": "metrics.ap-northeast-2.aliyuncs.com",
             "ap-northeast-1": "metrics.ap-northeast-1.aliyuncs.com",
             "ap-southeast-1": "metrics.ap-southeast-1.aliyuncs.com",
+            "ap-southeast-2": "metrics.ap-southeast-2.aliyuncs.com",
             "ap-southeast-3": "metrics.ap-southeast-3.aliyuncs.com",
             "ap-southeast-5": "metrics.ap-southeast-5.aliyuncs.com",
             "ap-southeast-6": "metrics.ap-southeast-6.aliyuncs.com",
@@ -33,6 +34,8 @@ open class Client : AlibabacloudOpenApi.Client {
             "cn-shanghai": "metrics.cn-shanghai.aliyuncs.com",
             "cn-hongkong": "metrics.cn-hongkong.aliyuncs.com",
             "cn-shenzhen": "metrics.cn-shenzhen.aliyuncs.com",
+            "cn-nanjing": "metrics.cn-nanjing.aliyuncs.com",
+            "cn-fuzhou": "metrics.cn-fuzhou.aliyuncs.com",
             "cn-chengdu": "metrics.cn-chengdu.aliyuncs.com",
             "cn-guangzhou": "metrics.cn-guangzhou.aliyuncs.com",
             "cn-huhehaote": "metrics.cn-huhehaote.aliyuncs.com",
@@ -40,8 +43,10 @@ open class Client : AlibabacloudOpenApi.Client {
             "us-southeast-1": "metrics.us-southeast-1.aliyuncs.com",
             "eu-west-1": "metrics.eu-west-1.aliyuncs.com",
             "eu-west-2": "metrics.eu-west-2.aliyuncs.com",
+            "eu-west-3": "metrics.eu-west-3.aliyuncs.com",
             "eu-central-1": "metrics.eu-central-1.aliyuncs.com",
             "us-east-1": "metrics.us-east-1.aliyuncs.com",
+            "sa-east-1": "metrics.sa-east-1.aliyuncs.com",
             "us-west-1": "metrics.us-west-1.aliyuncs.com",
             "na-south-1": "metrics.na-south-1.aliyuncs.com",
             "me-east-1": "metrics.me-east-1.aliyuncs.com",
@@ -7589,6 +7594,53 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await listUserNotifyHistoriesWithOptions(request as! ListUserNotifyHistoriesRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listWorkspaceAddonReleasesWithOptions(_ workspace: String, _ tmpReq: ListWorkspaceAddonReleasesRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListWorkspaceAddonReleasesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListWorkspaceAddonReleasesShrinkRequest = ListWorkspaceAddonReleasesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.addonName)) {
+            request.addonNameShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.addonName, "addonName", "simple")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.addonNameShrink)) {
+            query["addonName"] = request.addonNameShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.envType)) {
+            query["envType"] = request.envType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["maxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["nextToken"] = request.nextToken ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListWorkspaceAddonReleases",
+            "version": "2024-03-30",
+            "protocol": "HTTPS",
+            "pathname": "/workspaces/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(workspace)) + "/addon-releases",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListWorkspaceAddonReleasesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listWorkspaceAddonReleases(_ workspace: String, _ request: ListWorkspaceAddonReleasesRequest) async throws -> ListWorkspaceAddonReleasesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await listWorkspaceAddonReleasesWithOptions(workspace as! String, request as! ListWorkspaceAddonReleasesRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
