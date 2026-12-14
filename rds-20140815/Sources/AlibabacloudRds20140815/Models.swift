@@ -11462,6 +11462,8 @@ public class CreateDdrInstanceRequest : Tea.TeaModel {
 
     public var backupSetRegion: String?
 
+    public var category: String?
+
     public var clientToken: String?
 
     public var connectionMode: String?
@@ -11543,6 +11545,9 @@ public class CreateDdrInstanceRequest : Tea.TeaModel {
         }
         if self.backupSetRegion != nil {
             map["BackupSetRegion"] = self.backupSetRegion!
+        }
+        if self.category != nil {
+            map["Category"] = self.category!
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
@@ -11647,6 +11652,9 @@ public class CreateDdrInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["BackupSetRegion"] as? String {
             self.backupSetRegion = value
+        }
+        if let value = dict["Category"] as? String {
+            self.category = value
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
