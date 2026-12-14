@@ -62,9 +62,9 @@ public class DataResourceValue : Tea.TeaModel {
 }
 
 public class DataI18nValue : Tea.TeaModel {
-    public var description_: String?
-
     public var name: String?
+
+    public var description_: String?
 
     public var readme: String?
 
@@ -82,11 +82,11 @@ public class DataI18nValue : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.description_ != nil {
-            map["description"] = self.description_!
-        }
         if self.name != nil {
             map["name"] = self.name!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
         }
         if self.readme != nil {
             map["readme"] = self.readme!
@@ -96,11 +96,11 @@ public class DataI18nValue : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["description"] as? String {
-            self.description_ = value
-        }
         if let value = dict["name"] as? String {
             self.name = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
         }
         if let value = dict["readme"] as? String {
             self.readme = value
@@ -109,9 +109,9 @@ public class DataI18nValue : Tea.TeaModel {
 }
 
 public class ItemsI18nValue : Tea.TeaModel {
-    public var description_: String?
-
     public var name: String?
+
+    public var description_: String?
 
     public var readme: String?
 
@@ -129,11 +129,11 @@ public class ItemsI18nValue : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
-        if self.description_ != nil {
-            map["description"] = self.description_!
-        }
         if self.name != nil {
             map["name"] = self.name!
+        }
+        if self.description_ != nil {
+            map["description"] = self.description_!
         }
         if self.readme != nil {
             map["readme"] = self.readme!
@@ -143,11 +143,11 @@ public class ItemsI18nValue : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
-        if let value = dict["description"] as? String {
-            self.description_ = value
-        }
         if let value = dict["name"] as? String {
             self.name = value
+        }
+        if let value = dict["description"] as? String {
+            self.description_ = value
         }
         if let value = dict["readme"] as? String {
             self.readme = value
@@ -30630,6 +30630,10 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var regionId: String?
+
+    public var resourceGroupId: String?
+
     public override init() {
         super.init()
     }
@@ -30651,6 +30655,12 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["clientToken"] = self.clientToken!
         }
+        if self.regionId != nil {
+            map["regionId"] = self.regionId!
+        }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         return map
     }
 
@@ -30664,6 +30674,12 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
         if let value = dict["clientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["regionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
+        }
     }
 }
 
@@ -30671,6 +30687,10 @@ public class CreateWorkspaceShrinkRequest : Tea.TeaModel {
     public var bodyShrink: String?
 
     public var clientToken: String?
+
+    public var regionId: String?
+
+    public var resourceGroupId: String?
 
     public override init() {
         super.init()
@@ -30692,6 +30712,12 @@ public class CreateWorkspaceShrinkRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["clientToken"] = self.clientToken!
         }
+        if self.regionId != nil {
+            map["regionId"] = self.regionId!
+        }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         return map
     }
 
@@ -30702,6 +30728,12 @@ public class CreateWorkspaceShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["clientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["regionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
     }
 }
@@ -38130,6 +38162,7 @@ public class DeleteUserResponse : Tea.TeaModel {
 }
 
 public class DeleteWorkspaceRequest : Tea.TeaModel {
+    public var regionId: String?
 
     public override init() {
         super.init()
@@ -38145,11 +38178,17 @@ public class DeleteWorkspaceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
     }
 }
 
@@ -62546,6 +62585,8 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
 
         public var regionId: String?
 
+        public var resourceGroupId: String?
+
         public var status: String?
 
         public var statusReason: String?
@@ -62589,6 +62630,9 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
+            if self.resourceGroupId != nil {
+                map["resourceGroupId"] = self.resourceGroupId!
+            }
             if self.status != nil {
                 map["status"] = self.status!
             }
@@ -62628,6 +62672,9 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["resourceGroupId"] as? String {
+                self.resourceGroupId = value
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -86557,6 +86604,8 @@ public class ListWorkspacesRequest : Tea.TeaModel {
 
     public var nextToken: String?
 
+    public var resourceGroupId: String?
+
     public var skip: Int32?
 
     public override init() {
@@ -86579,6 +86628,9 @@ public class ListWorkspacesRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["nextToken"] = self.nextToken!
         }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         if self.skip != nil {
             map["skip"] = self.skip!
         }
@@ -86592,6 +86644,9 @@ public class ListWorkspacesRequest : Tea.TeaModel {
         }
         if let value = dict["nextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
         if let value = dict["skip"] as? Int32 {
             self.skip = value
@@ -86712,6 +86767,8 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
 
         public var regionId: String?
 
+        public var resourceGroupId: String?
+
         public var status: String?
 
         public var tenantId: String?
@@ -86745,6 +86802,9 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
+            if self.resourceGroupId != nil {
+                map["resourceGroupId"] = self.resourceGroupId!
+            }
             if self.status != nil {
                 map["status"] = self.status!
             }
@@ -86772,6 +86832,9 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["resourceGroupId"] as? String {
+                self.resourceGroupId = value
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -117548,6 +117611,8 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
             }
         }
     }
+    public var regionId: String?
+
     public var body: UpdateWorkspaceRequest.Body?
 
     public var clientToken: String?
@@ -117567,6 +117632,9 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
         if self.body != nil {
             map["body"] = self.body?.toMap()
         }
@@ -117578,6 +117646,9 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateWorkspaceRequest.Body()
             model.fromMap(value)
@@ -117590,6 +117661,8 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
 }
 
 public class UpdateWorkspaceShrinkRequest : Tea.TeaModel {
+    public var regionId: String?
+
     public var bodyShrink: String?
 
     public var clientToken: String?
@@ -117608,6 +117681,9 @@ public class UpdateWorkspaceShrinkRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
         if self.bodyShrink != nil {
             map["body"] = self.bodyShrink!
         }
@@ -117619,6 +117695,9 @@ public class UpdateWorkspaceShrinkRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
         if let value = dict["body"] as? String {
             self.bodyShrink = value
         }
