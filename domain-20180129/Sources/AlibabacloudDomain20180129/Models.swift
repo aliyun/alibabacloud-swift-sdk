@@ -1,9 +1,647 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
+
+public class RealNameContactData : Tea.TeaModel {
+    public class Contactor : Tea.TeaModel {
+        public var address: String?
+
+        public var city: String?
+
+        public var companyPinyin: String?
+
+        public var companySuoxie: String?
+
+        public var companyType: String?
+
+        public var country: String?
+
+        public var email: String?
+
+        public var faxArea: String?
+
+        public var faxExt: String?
+
+        public var faxNumber: String?
+
+        public var faxZone: String?
+
+        public var firstName: String?
+
+        public var lastName: String?
+
+        public var leader: String?
+
+        public var mobile: String?
+
+        public var postalCode: String?
+
+        public var province: String?
+
+        public var purpose: String?
+
+        public var registrantOrganization: String?
+
+        public var registrantType: String?
+
+        public var telArea: String?
+
+        public var telExt: String?
+
+        public var telZone: String?
+
+        public var telephone: String?
+
+        public var url: String?
+
+        public var zhAddress: String?
+
+        public var zhCity: String?
+
+        public var zhProvince: String?
+
+        public var zhRegistrantName: String?
+
+        public var zhRegistrantOrganization: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.address != nil {
+                map["Address"] = self.address!
+            }
+            if self.city != nil {
+                map["City"] = self.city!
+            }
+            if self.companyPinyin != nil {
+                map["CompanyPinyin"] = self.companyPinyin!
+            }
+            if self.companySuoxie != nil {
+                map["CompanySuoxie"] = self.companySuoxie!
+            }
+            if self.companyType != nil {
+                map["CompanyType"] = self.companyType!
+            }
+            if self.country != nil {
+                map["Country"] = self.country!
+            }
+            if self.email != nil {
+                map["Email"] = self.email!
+            }
+            if self.faxArea != nil {
+                map["FaxArea"] = self.faxArea!
+            }
+            if self.faxExt != nil {
+                map["FaxExt"] = self.faxExt!
+            }
+            if self.faxNumber != nil {
+                map["FaxNumber"] = self.faxNumber!
+            }
+            if self.faxZone != nil {
+                map["FaxZone"] = self.faxZone!
+            }
+            if self.firstName != nil {
+                map["FirstName"] = self.firstName!
+            }
+            if self.lastName != nil {
+                map["LastName"] = self.lastName!
+            }
+            if self.leader != nil {
+                map["Leader"] = self.leader!
+            }
+            if self.mobile != nil {
+                map["Mobile"] = self.mobile!
+            }
+            if self.postalCode != nil {
+                map["PostalCode"] = self.postalCode!
+            }
+            if self.province != nil {
+                map["Province"] = self.province!
+            }
+            if self.purpose != nil {
+                map["Purpose"] = self.purpose!
+            }
+            if self.registrantOrganization != nil {
+                map["RegistrantOrganization"] = self.registrantOrganization!
+            }
+            if self.registrantType != nil {
+                map["RegistrantType"] = self.registrantType!
+            }
+            if self.telArea != nil {
+                map["TelArea"] = self.telArea!
+            }
+            if self.telExt != nil {
+                map["TelExt"] = self.telExt!
+            }
+            if self.telZone != nil {
+                map["TelZone"] = self.telZone!
+            }
+            if self.telephone != nil {
+                map["Telephone"] = self.telephone!
+            }
+            if self.url != nil {
+                map["Url"] = self.url!
+            }
+            if self.zhAddress != nil {
+                map["ZhAddress"] = self.zhAddress!
+            }
+            if self.zhCity != nil {
+                map["ZhCity"] = self.zhCity!
+            }
+            if self.zhProvince != nil {
+                map["ZhProvince"] = self.zhProvince!
+            }
+            if self.zhRegistrantName != nil {
+                map["ZhRegistrantName"] = self.zhRegistrantName!
+            }
+            if self.zhRegistrantOrganization != nil {
+                map["ZhRegistrantOrganization"] = self.zhRegistrantOrganization!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Address"] as? String {
+                self.address = value
+            }
+            if let value = dict["City"] as? String {
+                self.city = value
+            }
+            if let value = dict["CompanyPinyin"] as? String {
+                self.companyPinyin = value
+            }
+            if let value = dict["CompanySuoxie"] as? String {
+                self.companySuoxie = value
+            }
+            if let value = dict["CompanyType"] as? String {
+                self.companyType = value
+            }
+            if let value = dict["Country"] as? String {
+                self.country = value
+            }
+            if let value = dict["Email"] as? String {
+                self.email = value
+            }
+            if let value = dict["FaxArea"] as? String {
+                self.faxArea = value
+            }
+            if let value = dict["FaxExt"] as? String {
+                self.faxExt = value
+            }
+            if let value = dict["FaxNumber"] as? String {
+                self.faxNumber = value
+            }
+            if let value = dict["FaxZone"] as? String {
+                self.faxZone = value
+            }
+            if let value = dict["FirstName"] as? String {
+                self.firstName = value
+            }
+            if let value = dict["LastName"] as? String {
+                self.lastName = value
+            }
+            if let value = dict["Leader"] as? String {
+                self.leader = value
+            }
+            if let value = dict["Mobile"] as? String {
+                self.mobile = value
+            }
+            if let value = dict["PostalCode"] as? String {
+                self.postalCode = value
+            }
+            if let value = dict["Province"] as? String {
+                self.province = value
+            }
+            if let value = dict["Purpose"] as? String {
+                self.purpose = value
+            }
+            if let value = dict["RegistrantOrganization"] as? String {
+                self.registrantOrganization = value
+            }
+            if let value = dict["RegistrantType"] as? String {
+                self.registrantType = value
+            }
+            if let value = dict["TelArea"] as? String {
+                self.telArea = value
+            }
+            if let value = dict["TelExt"] as? String {
+                self.telExt = value
+            }
+            if let value = dict["TelZone"] as? String {
+                self.telZone = value
+            }
+            if let value = dict["Telephone"] as? String {
+                self.telephone = value
+            }
+            if let value = dict["Url"] as? String {
+                self.url = value
+            }
+            if let value = dict["ZhAddress"] as? String {
+                self.zhAddress = value
+            }
+            if let value = dict["ZhCity"] as? String {
+                self.zhCity = value
+            }
+            if let value = dict["ZhProvince"] as? String {
+                self.zhProvince = value
+            }
+            if let value = dict["ZhRegistrantName"] as? String {
+                self.zhRegistrantName = value
+            }
+            if let value = dict["ZhRegistrantOrganization"] as? String {
+                self.zhRegistrantOrganization = value
+            }
+        }
+    }
+    public class ProductContacts : Tea.TeaModel {
+        public var extensions: [String: Any]?
+
+        public var productId: String?
+
+        public var suffix: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.extensions != nil {
+                map["Extensions"] = self.extensions!
+            }
+            if self.productId != nil {
+                map["ProductId"] = self.productId!
+            }
+            if self.suffix != nil {
+                map["Suffix"] = self.suffix!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Extensions"] as? [String: Any] {
+                self.extensions = value
+            }
+            if let value = dict["ProductId"] as? String {
+                self.productId = value
+            }
+            if let value = dict["Suffix"] as? String {
+                self.suffix = value
+            }
+        }
+    }
+    public class RealNameCredentials : Tea.TeaModel {
+        public var credentialsFileContent: String?
+
+        public var credentialsFileName: String?
+
+        public var credentialsNo: String?
+
+        public var credentialsType: String?
+
+        public var realNameRole: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.credentialsFileContent != nil {
+                map["CredentialsFileContent"] = self.credentialsFileContent!
+            }
+            if self.credentialsFileName != nil {
+                map["CredentialsFileName"] = self.credentialsFileName!
+            }
+            if self.credentialsNo != nil {
+                map["CredentialsNo"] = self.credentialsNo!
+            }
+            if self.credentialsType != nil {
+                map["CredentialsType"] = self.credentialsType!
+            }
+            if self.realNameRole != nil {
+                map["RealNameRole"] = self.realNameRole!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CredentialsFileContent"] as? String {
+                self.credentialsFileContent = value
+            }
+            if let value = dict["CredentialsFileName"] as? String {
+                self.credentialsFileName = value
+            }
+            if let value = dict["CredentialsNo"] as? String {
+                self.credentialsNo = value
+            }
+            if let value = dict["CredentialsType"] as? String {
+                self.credentialsType = value
+            }
+            if let value = dict["RealNameRole"] as? String {
+                self.realNameRole = value
+            }
+        }
+    }
+    public class RealNameEvidence : Tea.TeaModel {
+        public class Results : Tea.TeaModel {
+            public var auditInterface: String?
+
+            public var errorCode: String?
+
+            public var errorMessage: String?
+
+            public var ianaId: Int32?
+
+            public var registrantId: String?
+
+            public var registrarAuditStatus: String?
+
+            public var registry: String?
+
+            public var resultId: String?
+
+            public var rnvc: String?
+
+            public var stage: String?
+
+            public var status: String?
+
+            public var vspContactId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.auditInterface != nil {
+                    map["AuditInterface"] = self.auditInterface!
+                }
+                if self.errorCode != nil {
+                    map["ErrorCode"] = self.errorCode!
+                }
+                if self.errorMessage != nil {
+                    map["ErrorMessage"] = self.errorMessage!
+                }
+                if self.ianaId != nil {
+                    map["IanaId"] = self.ianaId!
+                }
+                if self.registrantId != nil {
+                    map["RegistrantId"] = self.registrantId!
+                }
+                if self.registrarAuditStatus != nil {
+                    map["RegistrarAuditStatus"] = self.registrarAuditStatus!
+                }
+                if self.registry != nil {
+                    map["Registry"] = self.registry!
+                }
+                if self.resultId != nil {
+                    map["ResultId"] = self.resultId!
+                }
+                if self.rnvc != nil {
+                    map["Rnvc"] = self.rnvc!
+                }
+                if self.stage != nil {
+                    map["Stage"] = self.stage!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.vspContactId != nil {
+                    map["VspContactId"] = self.vspContactId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AuditInterface"] as? String {
+                    self.auditInterface = value
+                }
+                if let value = dict["ErrorCode"] as? String {
+                    self.errorCode = value
+                }
+                if let value = dict["ErrorMessage"] as? String {
+                    self.errorMessage = value
+                }
+                if let value = dict["IanaId"] as? Int32 {
+                    self.ianaId = value
+                }
+                if let value = dict["RegistrantId"] as? String {
+                    self.registrantId = value
+                }
+                if let value = dict["RegistrarAuditStatus"] as? String {
+                    self.registrarAuditStatus = value
+                }
+                if let value = dict["Registry"] as? String {
+                    self.registry = value
+                }
+                if let value = dict["ResultId"] as? String {
+                    self.resultId = value
+                }
+                if let value = dict["Rnvc"] as? String {
+                    self.rnvc = value
+                }
+                if let value = dict["Stage"] as? String {
+                    self.stage = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["VspContactId"] as? String {
+                    self.vspContactId = value
+                }
+            }
+        }
+        public var results: [RealNameContactData.RealNameEvidence.Results]?
+
+        public var status: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.results != nil {
+                var tmp : [Any] = []
+                for k in self.results! {
+                    tmp.append(k.toMap())
+                }
+                map["Results"] = tmp
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Results"] as? [Any?] {
+                var tmp : [RealNameContactData.RealNameEvidence.Results] = []
+                for v in value {
+                    if v != nil {
+                        var model = RealNameContactData.RealNameEvidence.Results()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.results = tmp
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+        }
+    }
+    public var contactor: RealNameContactData.Contactor?
+
+    public var key: String?
+
+    public var productContacts: [RealNameContactData.ProductContacts]?
+
+    public var realNameCredentials: [RealNameContactData.RealNameCredentials]?
+
+    public var realNameEvidence: RealNameContactData.RealNameEvidence?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.contactor?.validate()
+        try self.realNameEvidence?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.contactor != nil {
+            map["Contactor"] = self.contactor?.toMap()
+        }
+        if self.key != nil {
+            map["Key"] = self.key!
+        }
+        if self.productContacts != nil {
+            var tmp : [Any] = []
+            for k in self.productContacts! {
+                tmp.append(k.toMap())
+            }
+            map["ProductContacts"] = tmp
+        }
+        if self.realNameCredentials != nil {
+            var tmp : [Any] = []
+            for k in self.realNameCredentials! {
+                tmp.append(k.toMap())
+            }
+            map["RealNameCredentials"] = tmp
+        }
+        if self.realNameEvidence != nil {
+            map["RealNameEvidence"] = self.realNameEvidence?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Contactor"] as? [String: Any?] {
+            var model = RealNameContactData.Contactor()
+            model.fromMap(value)
+            self.contactor = model
+        }
+        if let value = dict["Key"] as? String {
+            self.key = value
+        }
+        if let value = dict["ProductContacts"] as? [Any?] {
+            var tmp : [RealNameContactData.ProductContacts] = []
+            for v in value {
+                if v != nil {
+                    var model = RealNameContactData.ProductContacts()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.productContacts = tmp
+        }
+        if let value = dict["RealNameCredentials"] as? [Any?] {
+            var tmp : [RealNameContactData.RealNameCredentials] = []
+            for v in value {
+                if v != nil {
+                    var model = RealNameContactData.RealNameCredentials()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.realNameCredentials = tmp
+        }
+        if let value = dict["RealNameEvidence"] as? [String: Any?] {
+            var model = RealNameContactData.RealNameEvidence()
+            model.fromMap(value)
+            self.realNameEvidence = model
+        }
+    }
+}
 
 public class AcknowledgeTaskResultRequest : Tea.TeaModel {
     public var lang: String?
@@ -9500,6 +10138,8 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
             }
         }
     }
+    public var autoRenewEnabled: String?
+
     public var cnnicPrivacyServiceStatus: String?
 
     public var dnsList: QueryDomainByInstanceIdResponseBody.DnsList?
@@ -9550,6 +10190,8 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
 
     public var registrantUpdatingStatus: String?
 
+    public var registrar: String?
+
     public var registrationDate: String?
 
     public var registrationDateLong: Int64?
@@ -9590,6 +10232,9 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.autoRenewEnabled != nil {
+            map["AutoRenewEnabled"] = self.autoRenewEnabled!
+        }
         if self.cnnicPrivacyServiceStatus != nil {
             map["CnnicPrivacyServiceStatus"] = self.cnnicPrivacyServiceStatus!
         }
@@ -9665,6 +10310,9 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
         if self.registrantUpdatingStatus != nil {
             map["RegistrantUpdatingStatus"] = self.registrantUpdatingStatus!
         }
+        if self.registrar != nil {
+            map["Registrar"] = self.registrar!
+        }
         if self.registrationDate != nil {
             map["RegistrationDate"] = self.registrationDate!
         }
@@ -9706,6 +10354,9 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AutoRenewEnabled"] as? String {
+            self.autoRenewEnabled = value
+        }
         if let value = dict["CnnicPrivacyServiceStatus"] as? String {
             self.cnnicPrivacyServiceStatus = value
         }
@@ -9782,6 +10433,9 @@ public class QueryDomainByInstanceIdResponseBody : Tea.TeaModel {
         }
         if let value = dict["RegistrantUpdatingStatus"] as? String {
             self.registrantUpdatingStatus = value
+        }
+        if let value = dict["Registrar"] as? String {
+            self.registrar = value
         }
         if let value = dict["RegistrationDate"] as? String {
             self.registrationDate = value
