@@ -218,6 +218,39 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getJobWorkspaceFileUrlWithOptions(_ jobScheduleId: String, _ jobExecutionId: String, _ request: GetJobWorkspaceFileUrlRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetJobWorkspaceFileUrlResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.path)) {
+            query["path"] = request.path ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetJobWorkspaceFileUrl",
+            "version": "2026-08-01",
+            "protocol": "HTTPS",
+            "pathname": "/openapi/v1/job-schedules/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(jobScheduleId)) + "/executions/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(jobExecutionId)) + "/workspace/files/download-url",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetJobWorkspaceFileUrlResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getJobWorkspaceFileUrl(_ jobScheduleId: String, _ jobExecutionId: String, _ request: GetJobWorkspaceFileUrlRequest) async throws -> GetJobWorkspaceFileUrlResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getJobWorkspaceFileUrlWithOptions(jobScheduleId as! String, jobExecutionId as! String, request as! GetJobWorkspaceFileUrlRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getReadonlyModeWithOptions(_ request: GetReadonlyModeRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetReadonlyModeResponse {
         try TeaUtils.Client.validateModel(request)
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
