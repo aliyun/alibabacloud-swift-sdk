@@ -14786,6 +14786,8 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
 
         public var amountAfterSavingPlanDeduction: String?
 
+        public var amountAfterSubscriptionDeduction: String?
+
         public var billingDate: String?
 
         public var billingFormula: String?
@@ -14862,6 +14864,8 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
 
         public var serviceEntity: String?
 
+        public var subscriptionDeductGrossAmount: String?
+
         public override init() {
             super.init()
         }
@@ -14884,6 +14888,9 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
             }
             if self.amountAfterSavingPlanDeduction != nil {
                 map["AmountAfterSavingPlanDeduction"] = self.amountAfterSavingPlanDeduction!
+            }
+            if self.amountAfterSubscriptionDeduction != nil {
+                map["AmountAfterSubscriptionDeduction"] = self.amountAfterSubscriptionDeduction!
             }
             if self.billingDate != nil {
                 map["BillingDate"] = self.billingDate!
@@ -14999,6 +15006,9 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
             if self.serviceEntity != nil {
                 map["ServiceEntity"] = self.serviceEntity!
             }
+            if self.subscriptionDeductGrossAmount != nil {
+                map["SubscriptionDeductGrossAmount"] = self.subscriptionDeductGrossAmount!
+            }
             return map
         }
 
@@ -15012,6 +15022,9 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
             }
             if let value = dict["AmountAfterSavingPlanDeduction"] as? String {
                 self.amountAfterSavingPlanDeduction = value
+            }
+            if let value = dict["AmountAfterSubscriptionDeduction"] as? String {
+                self.amountAfterSubscriptionDeduction = value
             }
             if let value = dict["BillingDate"] as? String {
                 self.billingDate = value
@@ -15126,6 +15139,9 @@ public class ListConsumeSummaryResponseBody : Tea.TeaModel {
             }
             if let value = dict["ServiceEntity"] as? String {
                 self.serviceEntity = value
+            }
+            if let value = dict["SubscriptionDeductGrossAmount"] as? String {
+                self.subscriptionDeductGrossAmount = value
             }
         }
     }
@@ -18561,6 +18577,8 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
 
         public var amountAfterSavingPlanDeduction: String?
 
+        public var amountAfterSubscriptionDeduction: String?
+
         public var billingDate: String?
 
         public var billingItemCode: String?
@@ -18651,6 +18669,8 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
 
         public var splitItemName: String?
 
+        public var subscriptionDeductGrossAmount: String?
+
         public var zone: String?
 
         public override init() {
@@ -18675,6 +18695,9 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
             }
             if self.amountAfterSavingPlanDeduction != nil {
                 map["AmountAfterSavingPlanDeduction"] = self.amountAfterSavingPlanDeduction!
+            }
+            if self.amountAfterSubscriptionDeduction != nil {
+                map["AmountAfterSubscriptionDeduction"] = self.amountAfterSubscriptionDeduction!
             }
             if self.billingDate != nil {
                 map["BillingDate"] = self.billingDate!
@@ -18811,6 +18834,9 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
             if self.splitItemName != nil {
                 map["SplitItemName"] = self.splitItemName!
             }
+            if self.subscriptionDeductGrossAmount != nil {
+                map["SubscriptionDeductGrossAmount"] = self.subscriptionDeductGrossAmount!
+            }
             if self.zone != nil {
                 map["Zone"] = self.zone!
             }
@@ -18827,6 +18853,9 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
             }
             if let value = dict["AmountAfterSavingPlanDeduction"] as? String {
                 self.amountAfterSavingPlanDeduction = value
+            }
+            if let value = dict["AmountAfterSubscriptionDeduction"] as? String {
+                self.amountAfterSubscriptionDeduction = value
             }
             if let value = dict["BillingDate"] as? String {
                 self.billingDate = value
@@ -18962,6 +18991,9 @@ public class ListSplitSummaryResponseBody : Tea.TeaModel {
             }
             if let value = dict["SplitItemName"] as? String {
                 self.splitItemName = value
+            }
+            if let value = dict["SubscriptionDeductGrossAmount"] as? String {
+                self.subscriptionDeductGrossAmount = value
             }
             if let value = dict["Zone"] as? String {
                 self.zone = value
