@@ -71,6 +71,91 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createAuditRuleWithOptions(_ request: CreateAuditRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAuditRuleResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.category)) {
+            query["Category"] = request.category!;
+        }
+        if (!TeaUtils.Client.isUnset(request.content)) {
+            query["Content"] = request.content ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.contentCategory)) {
+            query["ContentCategory"] = request.contentCategory!;
+        }
+        if (!TeaUtils.Client.isUnset(request.description_)) {
+            query["Description"] = request.description_ ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lang)) {
+            query["Lang"] = request.lang ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.matchType)) {
+            query["MatchType"] = request.matchType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.modelRuleIds)) {
+            query["ModelRuleIds"] = request.modelRuleIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.name)) {
+            query["Name"] = request.name ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productCode)) {
+            query["ProductCode"] = request.productCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productId)) {
+            query["ProductId"] = request.productId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.riskLevelId)) {
+            query["RiskLevelId"] = request.riskLevelId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.ruleType)) {
+            query["RuleType"] = request.ruleType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceIp)) {
+            query["SourceIp"] = request.sourceIp ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.statExpress)) {
+            query["StatExpress"] = request.statExpress ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["Status"] = request.status!;
+        }
+        if (!TeaUtils.Client.isUnset(request.supportForm)) {
+            query["SupportForm"] = request.supportForm!;
+        }
+        if (!TeaUtils.Client.isUnset(request.target)) {
+            query["Target"] = request.target ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.templateRuleIds)) {
+            query["TemplateRuleIds"] = request.templateRuleIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.warnLevel)) {
+            query["WarnLevel"] = request.warnLevel!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateAuditRule",
+            "version": "2026-01-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateAuditRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createAuditRule(_ request: CreateAuditRuleRequest) async throws -> CreateAuditRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createAuditRuleWithOptions(request as! CreateAuditRuleRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func createDataMaskingRuleWithOptions(_ tmpReq: CreateDataMaskingRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateDataMaskingRuleResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: CreateDataMaskingRuleShrinkRequest = CreateDataMaskingRuleShrinkRequest([:])
@@ -143,6 +228,43 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createDataMaskingRule(_ request: CreateDataMaskingRuleRequest) async throws -> CreateDataMaskingRuleResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await createDataMaskingRuleWithOptions(request as! CreateDataMaskingRuleRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createRevisionsWithOptions(_ request: CreateRevisionsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateRevisionsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.isSyncReadOnlyResult)) {
+            query["IsSyncReadOnlyResult"] = request.isSyncReadOnlyResult!;
+        }
+        if (!TeaUtils.Client.isUnset(request.revisionList)) {
+            query["RevisionList"] = request.revisionList ?? [];
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateRevisions",
+            "version": "2026-01-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateRevisionsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createRevisions(_ request: CreateRevisionsRequest) async throws -> CreateRevisionsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createRevisionsWithOptions(request as! CreateRevisionsRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
