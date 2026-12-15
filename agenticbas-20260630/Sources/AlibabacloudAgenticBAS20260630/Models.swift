@@ -437,6 +437,8 @@ public class CreatePentestTaskRequest : Tea.TeaModel {
 
         public var description_: String?
 
+        public var enableActionReview: Bool?
+
         public var execMode: String?
 
         public var ipDomains: String?
@@ -481,6 +483,9 @@ public class CreatePentestTaskRequest : Tea.TeaModel {
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
+            if self.enableActionReview != nil {
+                map["EnableActionReview"] = self.enableActionReview!
+            }
             if self.execMode != nil {
                 map["ExecMode"] = self.execMode!
             }
@@ -524,6 +529,9 @@ public class CreatePentestTaskRequest : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["EnableActionReview"] as? Bool {
+                self.enableActionReview = value
             }
             if let value = dict["ExecMode"] as? String {
                 self.execMode = value
