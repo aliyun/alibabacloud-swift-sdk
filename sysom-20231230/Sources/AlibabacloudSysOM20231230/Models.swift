@@ -8597,7 +8597,13 @@ public class GetHotSpotUniqListRequest : Tea.TeaModel {
 
 public class GetHotSpotUniqListResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var cgroup: String?
+
         public var columns: [String]?
+
+        public var podScope: String?
+
+        public var table: String?
 
         public var values: [String]?
 
@@ -8615,8 +8621,17 @@ public class GetHotSpotUniqListResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.cgroup != nil {
+                map["cgroup"] = self.cgroup!
+            }
             if self.columns != nil {
                 map["columns"] = self.columns!
+            }
+            if self.podScope != nil {
+                map["podScope"] = self.podScope!
+            }
+            if self.table != nil {
+                map["table"] = self.table!
             }
             if self.values != nil {
                 map["values"] = self.values!
@@ -8626,8 +8641,17 @@ public class GetHotSpotUniqListResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["cgroup"] as? String {
+                self.cgroup = value
+            }
             if let value = dict["columns"] as? [String] {
                 self.columns = value
+            }
+            if let value = dict["podScope"] as? String {
+                self.podScope = value
+            }
+            if let value = dict["table"] as? String {
+                self.table = value
             }
             if let value = dict["values"] as? [String] {
                 self.values = value
@@ -9872,7 +9896,13 @@ public class GetHotspotPidListRequest : Tea.TeaModel {
 
 public class GetHotspotPidListResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var cgroup: String?
+
         public var columns: [String]?
+
+        public var podScope: String?
+
+        public var table: String?
 
         public var values: [[String]]?
 
@@ -9890,8 +9920,17 @@ public class GetHotspotPidListResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.cgroup != nil {
+                map["cgroup"] = self.cgroup!
+            }
             if self.columns != nil {
                 map["columns"] = self.columns!
+            }
+            if self.podScope != nil {
+                map["podScope"] = self.podScope!
+            }
+            if self.table != nil {
+                map["table"] = self.table!
             }
             if self.values != nil {
                 map["values"] = self.values!
@@ -9901,8 +9940,17 @@ public class GetHotspotPidListResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["cgroup"] as? String {
+                self.cgroup = value
+            }
             if let value = dict["columns"] as? [String] {
                 self.columns = value
+            }
+            if let value = dict["podScope"] as? String {
+                self.podScope = value
+            }
+            if let value = dict["table"] as? String {
+                self.table = value
             }
             if let value = dict["values"] as? [[String]] {
                 self.values = value
@@ -10165,9 +10213,15 @@ public class GetHotspotTrackingResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var cgroup: String?
+
         public var flame: GetHotspotTrackingResponseBody.Data.Flame?
 
+        public var podScope: String?
+
         public var series: GetHotspotTrackingResponseBody.Data.Series?
+
+        public var table: String?
 
         public override init() {
             super.init()
@@ -10185,26 +10239,44 @@ public class GetHotspotTrackingResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.cgroup != nil {
+                map["cgroup"] = self.cgroup!
+            }
             if self.flame != nil {
                 map["flame"] = self.flame?.toMap()
             }
+            if self.podScope != nil {
+                map["podScope"] = self.podScope!
+            }
             if self.series != nil {
                 map["series"] = self.series?.toMap()
+            }
+            if self.table != nil {
+                map["table"] = self.table!
             }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["cgroup"] as? String {
+                self.cgroup = value
+            }
             if let value = dict["flame"] as? [String: Any?] {
                 var model = GetHotspotTrackingResponseBody.Data.Flame()
                 model.fromMap(value)
                 self.flame = model
             }
+            if let value = dict["podScope"] as? String {
+                self.podScope = value
+            }
             if let value = dict["series"] as? [String: Any?] {
                 var model = GetHotspotTrackingResponseBody.Data.Series()
                 model.fromMap(value)
                 self.series = model
+            }
+            if let value = dict["table"] as? String {
+                self.table = value
             }
         }
     }
