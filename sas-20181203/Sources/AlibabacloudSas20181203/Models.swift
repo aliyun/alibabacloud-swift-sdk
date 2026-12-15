@@ -71289,6 +71289,8 @@ public class DescribeImageBuildRiskListResponse : Tea.TeaModel {
 }
 
 public class DescribeImageCriteriaRequest : Tea.TeaModel {
+    public var criteriaScene: String?
+
     public var value: String?
 
     public override init() {
@@ -71305,6 +71307,9 @@ public class DescribeImageCriteriaRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.criteriaScene != nil {
+            map["CriteriaScene"] = self.criteriaScene!
+        }
         if self.value != nil {
             map["Value"] = self.value!
         }
@@ -71313,6 +71318,9 @@ public class DescribeImageCriteriaRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CriteriaScene"] as? String {
+            self.criteriaScene = value
+        }
         if let value = dict["Value"] as? String {
             self.value = value
         }
@@ -73572,6 +73580,10 @@ public class DescribeImageInstancesRequest : Tea.TeaModel {
 
     public var scanned: Bool?
 
+    public var sortField: String?
+
+    public var sortOrder: String?
+
     public override init() {
         super.init()
     }
@@ -73601,6 +73613,12 @@ public class DescribeImageInstancesRequest : Tea.TeaModel {
         if self.scanned != nil {
             map["Scanned"] = self.scanned!
         }
+        if self.sortField != nil {
+            map["SortField"] = self.sortField!
+        }
+        if self.sortOrder != nil {
+            map["SortOrder"] = self.sortOrder!
+        }
         return map
     }
 
@@ -73620,6 +73638,12 @@ public class DescribeImageInstancesRequest : Tea.TeaModel {
         }
         if let value = dict["Scanned"] as? Bool {
             self.scanned = value
+        }
+        if let value = dict["SortField"] as? String {
+            self.sortField = value
+        }
+        if let value = dict["SortOrder"] as? String {
+            self.sortOrder = value
         }
     }
 }
@@ -73651,6 +73675,8 @@ public class DescribeImageInstancesResponseBody : Tea.TeaModel {
         public var instanceId: String?
 
         public var lastScanTime: Int64?
+
+        public var lastSuccessfulScanTime: Int64?
 
         public var regionId: String?
 
@@ -73736,6 +73762,9 @@ public class DescribeImageInstancesResponseBody : Tea.TeaModel {
             }
             if self.lastScanTime != nil {
                 map["LastScanTime"] = self.lastScanTime!
+            }
+            if self.lastSuccessfulScanTime != nil {
+                map["LastSuccessfulScanTime"] = self.lastSuccessfulScanTime!
             }
             if self.regionId != nil {
                 map["RegionId"] = self.regionId!
@@ -73828,6 +73857,9 @@ public class DescribeImageInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["LastScanTime"] as? Int64 {
                 self.lastScanTime = value
+            }
+            if let value = dict["LastSuccessfulScanTime"] as? Int64 {
+                self.lastSuccessfulScanTime = value
             }
             if let value = dict["RegionId"] as? String {
                 self.regionId = value
@@ -76070,6 +76102,10 @@ public class DescribeImageRepoDetailListRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var sortField: String?
+
+    public var sortOrder: String?
+
     public override init() {
         super.init()
     }
@@ -76096,6 +76132,12 @@ public class DescribeImageRepoDetailListRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.sortField != nil {
+            map["SortField"] = self.sortField!
+        }
+        if self.sortOrder != nil {
+            map["SortOrder"] = self.sortOrder!
+        }
         return map
     }
 
@@ -76112,6 +76154,12 @@ public class DescribeImageRepoDetailListRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["SortField"] as? String {
+            self.sortField = value
+        }
+        if let value = dict["SortOrder"] as? String {
+            self.sortOrder = value
         }
     }
 }
@@ -139541,6 +139589,8 @@ public class GetConsoleFuncGrayStatusRequest : Tea.TeaModel {
 
     public var lang: String?
 
+    public var resourceDirectoryAccountId: Int64?
+
     public override init() {
         super.init()
     }
@@ -139561,6 +139611,9 @@ public class GetConsoleFuncGrayStatusRequest : Tea.TeaModel {
         if self.lang != nil {
             map["Lang"] = self.lang!
         }
+        if self.resourceDirectoryAccountId != nil {
+            map["ResourceDirectoryAccountId"] = self.resourceDirectoryAccountId!
+        }
         return map
     }
 
@@ -139571,6 +139624,9 @@ public class GetConsoleFuncGrayStatusRequest : Tea.TeaModel {
         }
         if let value = dict["Lang"] as? String {
             self.lang = value
+        }
+        if let value = dict["ResourceDirectoryAccountId"] as? Int64 {
+            self.resourceDirectoryAccountId = value
         }
     }
 }
@@ -162627,6 +162683,8 @@ public class ListAccountsInResourceDirectoryResponseBody : Tea.TeaModel {
 
         public var postBasicService: Int32?
 
+        public var postPaidInstanceId: String?
+
         public var postPayModuleSwitch: String?
 
         public var saleInstance: String?
@@ -162686,6 +162744,9 @@ public class ListAccountsInResourceDirectoryResponseBody : Tea.TeaModel {
             if self.postBasicService != nil {
                 map["PostBasicService"] = self.postBasicService!
             }
+            if self.postPaidInstanceId != nil {
+                map["PostPaidInstanceId"] = self.postPaidInstanceId!
+            }
             if self.postPayModuleSwitch != nil {
                 map["PostPayModuleSwitch"] = self.postPayModuleSwitch!
             }
@@ -162738,6 +162799,9 @@ public class ListAccountsInResourceDirectoryResponseBody : Tea.TeaModel {
             }
             if let value = dict["PostBasicService"] as? Int32 {
                 self.postBasicService = value
+            }
+            if let value = dict["PostPaidInstanceId"] as? String {
+                self.postPaidInstanceId = value
             }
             if let value = dict["PostPayModuleSwitch"] as? String {
                 self.postPayModuleSwitch = value
@@ -197614,6 +197678,8 @@ public class ListPluginForUuidResponseBody : Tea.TeaModel {
         }
         public var aegisSuspiciousConfigList: [ListPluginForUuidResponseBody.AegisUuidTargetPluginConfigList.AegisSuspiciousConfigList]?
 
+        public var isEbpf: Int32?
+
         public var pluginInstallCode: String?
 
         public var pluginName: String?
@@ -197644,6 +197710,9 @@ public class ListPluginForUuidResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["AegisSuspiciousConfigList"] = tmp
+            }
+            if self.isEbpf != nil {
+                map["IsEbpf"] = self.isEbpf!
             }
             if self.pluginInstallCode != nil {
                 map["PluginInstallCode"] = self.pluginInstallCode!
@@ -197677,6 +197746,9 @@ public class ListPluginForUuidResponseBody : Tea.TeaModel {
                     }
                 }
                 self.aegisSuspiciousConfigList = tmp
+            }
+            if let value = dict["IsEbpf"] as? Int32 {
+                self.isEbpf = value
             }
             if let value = dict["PluginInstallCode"] as? String {
                 self.pluginInstallCode = value
