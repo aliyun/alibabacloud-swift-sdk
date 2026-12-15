@@ -20853,6 +20853,8 @@ public class ListRayClusterResponseBody : Tea.TeaModel {
 
     public var requestId: String?
 
+    public var totalCount: Int32?
+
     public override init() {
         super.init()
     }
@@ -20877,6 +20879,9 @@ public class ListRayClusterResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["requestId"] = self.requestId!
         }
+        if self.totalCount != nil {
+            map["totalCount"] = self.totalCount!
+        }
         return map
     }
 
@@ -20897,6 +20902,9 @@ public class ListRayClusterResponseBody : Tea.TeaModel {
         }
         if let value = dict["requestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["totalCount"] as? Int32 {
+            self.totalCount = value
         }
     }
 }
