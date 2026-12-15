@@ -5107,6 +5107,198 @@ public class CreateSlsLogDispatchResponse : Tea.TeaModel {
     }
 }
 
+public class CreateTlsInspectRuleRequest : Tea.TeaModel {
+    public var caCertId: String?
+
+    public var certVerifyMode: String?
+
+    public var domainMatchMode: String?
+
+    public var domains: [String]?
+
+    public var excludeBuiltInDomains: Bool?
+
+    public var handshakeFailBypassTtl: String?
+
+    public var handshakeFailPolicy: String?
+
+    public var sniVerifyMode: String?
+
+    public var tlsInspectRuleDescription: String?
+
+    public var tlsInspectRuleName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.caCertId != nil {
+            map["CaCertId"] = self.caCertId!
+        }
+        if self.certVerifyMode != nil {
+            map["CertVerifyMode"] = self.certVerifyMode!
+        }
+        if self.domainMatchMode != nil {
+            map["DomainMatchMode"] = self.domainMatchMode!
+        }
+        if self.domains != nil {
+            map["Domains"] = self.domains!
+        }
+        if self.excludeBuiltInDomains != nil {
+            map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
+        }
+        if self.handshakeFailBypassTtl != nil {
+            map["HandshakeFailBypassTtl"] = self.handshakeFailBypassTtl!
+        }
+        if self.handshakeFailPolicy != nil {
+            map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+        }
+        if self.sniVerifyMode != nil {
+            map["SniVerifyMode"] = self.sniVerifyMode!
+        }
+        if self.tlsInspectRuleDescription != nil {
+            map["TlsInspectRuleDescription"] = self.tlsInspectRuleDescription!
+        }
+        if self.tlsInspectRuleName != nil {
+            map["TlsInspectRuleName"] = self.tlsInspectRuleName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CaCertId"] as? String {
+            self.caCertId = value
+        }
+        if let value = dict["CertVerifyMode"] as? String {
+            self.certVerifyMode = value
+        }
+        if let value = dict["DomainMatchMode"] as? String {
+            self.domainMatchMode = value
+        }
+        if let value = dict["Domains"] as? [String] {
+            self.domains = value
+        }
+        if let value = dict["ExcludeBuiltInDomains"] as? Bool {
+            self.excludeBuiltInDomains = value
+        }
+        if let value = dict["HandshakeFailBypassTtl"] as? String {
+            self.handshakeFailBypassTtl = value
+        }
+        if let value = dict["HandshakeFailPolicy"] as? String {
+            self.handshakeFailPolicy = value
+        }
+        if let value = dict["SniVerifyMode"] as? String {
+            self.sniVerifyMode = value
+        }
+        if let value = dict["TlsInspectRuleDescription"] as? String {
+            self.tlsInspectRuleDescription = value
+        }
+        if let value = dict["TlsInspectRuleName"] as? String {
+            self.tlsInspectRuleName = value
+        }
+    }
+}
+
+public class CreateTlsInspectRuleResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var tlsInspectRuleId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.tlsInspectRuleId != nil {
+            map["TlsInspectRuleId"] = self.tlsInspectRuleId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TlsInspectRuleId"] as? String {
+            self.tlsInspectRuleId = value
+        }
+    }
+}
+
+public class CreateTlsInspectRuleResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateTlsInspectRuleResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateTlsInspectRuleResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateTrFirewallV2Request : Tea.TeaModel {
     public var cenId: String?
 
@@ -9586,6 +9778,118 @@ public class DeleteSecurityProxyResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DeleteSecurityProxyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteTlsInspectRuleRequest : Tea.TeaModel {
+    public var tlsInspectRuleId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.tlsInspectRuleId != nil {
+            map["TlsInspectRuleId"] = self.tlsInspectRuleId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["TlsInspectRuleId"] as? String {
+            self.tlsInspectRuleId = value
+        }
+    }
+}
+
+public class DeleteTlsInspectRuleResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteTlsInspectRuleResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteTlsInspectRuleResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteTlsInspectRuleResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -67176,6 +67480,430 @@ public class ListTlsInspectCACertificatesResponse : Tea.TeaModel {
     }
 }
 
+public class ListTlsInspectRulesRequest : Tea.TeaModel {
+    public var associationStatus: String?
+
+    public var currentPage: Int32?
+
+    public var pageSize: Int32?
+
+    public var source: String?
+
+    public var tlsInspectRuleDescription: String?
+
+    public var tlsInspectRuleId: String?
+
+    public var tlsInspectRuleName: String?
+
+    public var tlsInspectRuleStatus: String?
+
+    public var tlsInspectScopeId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.associationStatus != nil {
+            map["AssociationStatus"] = self.associationStatus!
+        }
+        if self.currentPage != nil {
+            map["CurrentPage"] = self.currentPage!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
+        if self.tlsInspectRuleDescription != nil {
+            map["TlsInspectRuleDescription"] = self.tlsInspectRuleDescription!
+        }
+        if self.tlsInspectRuleId != nil {
+            map["TlsInspectRuleId"] = self.tlsInspectRuleId!
+        }
+        if self.tlsInspectRuleName != nil {
+            map["TlsInspectRuleName"] = self.tlsInspectRuleName!
+        }
+        if self.tlsInspectRuleStatus != nil {
+            map["TlsInspectRuleStatus"] = self.tlsInspectRuleStatus!
+        }
+        if self.tlsInspectScopeId != nil {
+            map["TlsInspectScopeId"] = self.tlsInspectScopeId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AssociationStatus"] as? String {
+            self.associationStatus = value
+        }
+        if let value = dict["CurrentPage"] as? Int32 {
+            self.currentPage = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
+        }
+        if let value = dict["TlsInspectRuleDescription"] as? String {
+            self.tlsInspectRuleDescription = value
+        }
+        if let value = dict["TlsInspectRuleId"] as? String {
+            self.tlsInspectRuleId = value
+        }
+        if let value = dict["TlsInspectRuleName"] as? String {
+            self.tlsInspectRuleName = value
+        }
+        if let value = dict["TlsInspectRuleStatus"] as? String {
+            self.tlsInspectRuleStatus = value
+        }
+        if let value = dict["TlsInspectScopeId"] as? String {
+            self.tlsInspectScopeId = value
+        }
+    }
+}
+
+public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
+    public class TlsInspectRules : Tea.TeaModel {
+        public class AssociationFirewalls : Tea.TeaModel {
+            public var assetId: String?
+
+            public var firewallType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetId != nil {
+                    map["AssetId"] = self.assetId!
+                }
+                if self.firewallType != nil {
+                    map["FirewallType"] = self.firewallType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AssetId"] as? String {
+                    self.assetId = value
+                }
+                if let value = dict["FirewallType"] as? String {
+                    self.firewallType = value
+                }
+            }
+        }
+        public var aliUid: Int64?
+
+        public var associationFirewalls: [ListTlsInspectRulesResponseBody.TlsInspectRules.AssociationFirewalls]?
+
+        public var caCertId: String?
+
+        public var certVerifyMode: String?
+
+        public var domainMatchMode: String?
+
+        public var domains: [String]?
+
+        public var excludeBuiltInDomains: Bool?
+
+        public var handshakeFailBypassTtl: Int64?
+
+        public var handshakeFailPolicy: String?
+
+        public var modifyTime: Int64?
+
+        public var product: String?
+
+        public var sniVerifyMode: String?
+
+        public var source: [String]?
+
+        public var spreadCnt: Int64?
+
+        public var tlsInspectRuleDescription: String?
+
+        public var tlsInspectRuleId: String?
+
+        public var tlsInspectRuleName: String?
+
+        public var tlsInspectRuleStatus: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.aliUid != nil {
+                map["AliUid"] = self.aliUid!
+            }
+            if self.associationFirewalls != nil {
+                var tmp : [Any] = []
+                for k in self.associationFirewalls! {
+                    tmp.append(k.toMap())
+                }
+                map["AssociationFirewalls"] = tmp
+            }
+            if self.caCertId != nil {
+                map["CaCertId"] = self.caCertId!
+            }
+            if self.certVerifyMode != nil {
+                map["CertVerifyMode"] = self.certVerifyMode!
+            }
+            if self.domainMatchMode != nil {
+                map["DomainMatchMode"] = self.domainMatchMode!
+            }
+            if self.domains != nil {
+                map["Domains"] = self.domains!
+            }
+            if self.excludeBuiltInDomains != nil {
+                map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
+            }
+            if self.handshakeFailBypassTtl != nil {
+                map["HandshakeFailBypassTtl"] = self.handshakeFailBypassTtl!
+            }
+            if self.handshakeFailPolicy != nil {
+                map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+            }
+            if self.modifyTime != nil {
+                map["ModifyTime"] = self.modifyTime!
+            }
+            if self.product != nil {
+                map["Product"] = self.product!
+            }
+            if self.sniVerifyMode != nil {
+                map["SniVerifyMode"] = self.sniVerifyMode!
+            }
+            if self.source != nil {
+                map["Source"] = self.source!
+            }
+            if self.spreadCnt != nil {
+                map["SpreadCnt"] = self.spreadCnt!
+            }
+            if self.tlsInspectRuleDescription != nil {
+                map["TlsInspectRuleDescription"] = self.tlsInspectRuleDescription!
+            }
+            if self.tlsInspectRuleId != nil {
+                map["TlsInspectRuleId"] = self.tlsInspectRuleId!
+            }
+            if self.tlsInspectRuleName != nil {
+                map["TlsInspectRuleName"] = self.tlsInspectRuleName!
+            }
+            if self.tlsInspectRuleStatus != nil {
+                map["TlsInspectRuleStatus"] = self.tlsInspectRuleStatus!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AliUid"] as? Int64 {
+                self.aliUid = value
+            }
+            if let value = dict["AssociationFirewalls"] as? [Any?] {
+                var tmp : [ListTlsInspectRulesResponseBody.TlsInspectRules.AssociationFirewalls] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListTlsInspectRulesResponseBody.TlsInspectRules.AssociationFirewalls()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.associationFirewalls = tmp
+            }
+            if let value = dict["CaCertId"] as? String {
+                self.caCertId = value
+            }
+            if let value = dict["CertVerifyMode"] as? String {
+                self.certVerifyMode = value
+            }
+            if let value = dict["DomainMatchMode"] as? String {
+                self.domainMatchMode = value
+            }
+            if let value = dict["Domains"] as? [String] {
+                self.domains = value
+            }
+            if let value = dict["ExcludeBuiltInDomains"] as? Bool {
+                self.excludeBuiltInDomains = value
+            }
+            if let value = dict["HandshakeFailBypassTtl"] as? Int64 {
+                self.handshakeFailBypassTtl = value
+            }
+            if let value = dict["HandshakeFailPolicy"] as? String {
+                self.handshakeFailPolicy = value
+            }
+            if let value = dict["ModifyTime"] as? Int64 {
+                self.modifyTime = value
+            }
+            if let value = dict["Product"] as? String {
+                self.product = value
+            }
+            if let value = dict["SniVerifyMode"] as? String {
+                self.sniVerifyMode = value
+            }
+            if let value = dict["Source"] as? [String] {
+                self.source = value
+            }
+            if let value = dict["SpreadCnt"] as? Int64 {
+                self.spreadCnt = value
+            }
+            if let value = dict["TlsInspectRuleDescription"] as? String {
+                self.tlsInspectRuleDescription = value
+            }
+            if let value = dict["TlsInspectRuleId"] as? String {
+                self.tlsInspectRuleId = value
+            }
+            if let value = dict["TlsInspectRuleName"] as? String {
+                self.tlsInspectRuleName = value
+            }
+            if let value = dict["TlsInspectRuleStatus"] as? String {
+                self.tlsInspectRuleStatus = value
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var tlsInspectRules: [ListTlsInspectRulesResponseBody.TlsInspectRules]?
+
+    public var totalCount: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.tlsInspectRules != nil {
+            var tmp : [Any] = []
+            for k in self.tlsInspectRules! {
+                tmp.append(k.toMap())
+            }
+            map["TlsInspectRules"] = tmp
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TlsInspectRules"] as? [Any?] {
+            var tmp : [ListTlsInspectRulesResponseBody.TlsInspectRules] = []
+            for v in value {
+                if v != nil {
+                    var model = ListTlsInspectRulesResponseBody.TlsInspectRules()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tlsInspectRules = tmp
+        }
+        if let value = dict["TotalCount"] as? Int64 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListTlsInspectRulesResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListTlsInspectRulesResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListTlsInspectRulesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListWebFilterRulesRequest : Tea.TeaModel {
     public var pageNo: Int64?
 
@@ -78792,6 +79520,214 @@ public class UpdateSecurityProxyResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateSecurityProxyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
+    public var caCertId: String?
+
+    public var certVerifyMode: String?
+
+    public var clearDomains: Bool?
+
+    public var domainMatchMode: String?
+
+    public var domains: [String]?
+
+    public var excludeBuiltInDomains: Bool?
+
+    public var handshakeFailBypassTtl: String?
+
+    public var handshakeFailPolicy: String?
+
+    public var sniVerifyMode: String?
+
+    public var tlsInspectRuleDescription: String?
+
+    public var tlsInspectRuleId: String?
+
+    public var tlsInspectRuleName: String?
+
+    public var tlsInspectRuleStatus: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.caCertId != nil {
+            map["CaCertId"] = self.caCertId!
+        }
+        if self.certVerifyMode != nil {
+            map["CertVerifyMode"] = self.certVerifyMode!
+        }
+        if self.clearDomains != nil {
+            map["ClearDomains"] = self.clearDomains!
+        }
+        if self.domainMatchMode != nil {
+            map["DomainMatchMode"] = self.domainMatchMode!
+        }
+        if self.domains != nil {
+            map["Domains"] = self.domains!
+        }
+        if self.excludeBuiltInDomains != nil {
+            map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
+        }
+        if self.handshakeFailBypassTtl != nil {
+            map["HandshakeFailBypassTtl"] = self.handshakeFailBypassTtl!
+        }
+        if self.handshakeFailPolicy != nil {
+            map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+        }
+        if self.sniVerifyMode != nil {
+            map["SniVerifyMode"] = self.sniVerifyMode!
+        }
+        if self.tlsInspectRuleDescription != nil {
+            map["TlsInspectRuleDescription"] = self.tlsInspectRuleDescription!
+        }
+        if self.tlsInspectRuleId != nil {
+            map["TlsInspectRuleId"] = self.tlsInspectRuleId!
+        }
+        if self.tlsInspectRuleName != nil {
+            map["TlsInspectRuleName"] = self.tlsInspectRuleName!
+        }
+        if self.tlsInspectRuleStatus != nil {
+            map["TlsInspectRuleStatus"] = self.tlsInspectRuleStatus!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CaCertId"] as? String {
+            self.caCertId = value
+        }
+        if let value = dict["CertVerifyMode"] as? String {
+            self.certVerifyMode = value
+        }
+        if let value = dict["ClearDomains"] as? Bool {
+            self.clearDomains = value
+        }
+        if let value = dict["DomainMatchMode"] as? String {
+            self.domainMatchMode = value
+        }
+        if let value = dict["Domains"] as? [String] {
+            self.domains = value
+        }
+        if let value = dict["ExcludeBuiltInDomains"] as? Bool {
+            self.excludeBuiltInDomains = value
+        }
+        if let value = dict["HandshakeFailBypassTtl"] as? String {
+            self.handshakeFailBypassTtl = value
+        }
+        if let value = dict["HandshakeFailPolicy"] as? String {
+            self.handshakeFailPolicy = value
+        }
+        if let value = dict["SniVerifyMode"] as? String {
+            self.sniVerifyMode = value
+        }
+        if let value = dict["TlsInspectRuleDescription"] as? String {
+            self.tlsInspectRuleDescription = value
+        }
+        if let value = dict["TlsInspectRuleId"] as? String {
+            self.tlsInspectRuleId = value
+        }
+        if let value = dict["TlsInspectRuleName"] as? String {
+            self.tlsInspectRuleName = value
+        }
+        if let value = dict["TlsInspectRuleStatus"] as? String {
+            self.tlsInspectRuleStatus = value
+        }
+    }
+}
+
+public class UpdateTlsInspectRuleResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateTlsInspectRuleResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateTlsInspectRuleResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateTlsInspectRuleResponseBody()
             model.fromMap(value)
             self.body = model
         }

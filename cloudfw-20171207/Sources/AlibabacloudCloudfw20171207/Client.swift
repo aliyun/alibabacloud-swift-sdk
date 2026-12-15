@@ -1201,6 +1201,64 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createTlsInspectRuleWithOptions(_ request: CreateTlsInspectRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateTlsInspectRuleResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.caCertId)) {
+            query["CaCertId"] = request.caCertId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.certVerifyMode)) {
+            query["CertVerifyMode"] = request.certVerifyMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domainMatchMode)) {
+            query["DomainMatchMode"] = request.domainMatchMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domains)) {
+            query["Domains"] = request.domains ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.excludeBuiltInDomains)) {
+            query["ExcludeBuiltInDomains"] = request.excludeBuiltInDomains!;
+        }
+        if (!TeaUtils.Client.isUnset(request.handshakeFailBypassTtl)) {
+            query["HandshakeFailBypassTtl"] = request.handshakeFailBypassTtl ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.handshakeFailPolicy)) {
+            query["HandshakeFailPolicy"] = request.handshakeFailPolicy ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sniVerifyMode)) {
+            query["SniVerifyMode"] = request.sniVerifyMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleDescription)) {
+            query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleName)) {
+            query["TlsInspectRuleName"] = request.tlsInspectRuleName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateTlsInspectRule",
+            "version": "2017-12-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateTlsInspectRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createTlsInspectRule(_ request: CreateTlsInspectRuleRequest) async throws -> CreateTlsInspectRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createTlsInspectRuleWithOptions(request as! CreateTlsInspectRuleRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func createTrFirewallV2WithOptions(_ request: CreateTrFirewallV2Request, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateTrFirewallV2Response {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -2426,6 +2484,37 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteSecurityProxy(_ request: DeleteSecurityProxyRequest) async throws -> DeleteSecurityProxyResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteSecurityProxyWithOptions(request as! DeleteSecurityProxyRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteTlsInspectRuleWithOptions(_ request: DeleteTlsInspectRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteTlsInspectRuleResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleId)) {
+            query["TlsInspectRuleId"] = request.tlsInspectRuleId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteTlsInspectRule",
+            "version": "2017-12-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteTlsInspectRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteTlsInspectRule(_ request: DeleteTlsInspectRuleRequest) async throws -> DeleteTlsInspectRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteTlsInspectRuleWithOptions(request as! DeleteTlsInspectRuleRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -11150,6 +11239,61 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTlsInspectRulesWithOptions(_ request: ListTlsInspectRulesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListTlsInspectRulesResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.associationStatus)) {
+            query["AssociationStatus"] = request.associationStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currentPage)) {
+            query["CurrentPage"] = request.currentPage!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.source)) {
+            query["Source"] = request.source ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleDescription)) {
+            query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleId)) {
+            query["TlsInspectRuleId"] = request.tlsInspectRuleId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleName)) {
+            query["TlsInspectRuleName"] = request.tlsInspectRuleName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleStatus)) {
+            query["TlsInspectRuleStatus"] = request.tlsInspectRuleStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectScopeId)) {
+            query["TlsInspectScopeId"] = request.tlsInspectScopeId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListTlsInspectRules",
+            "version": "2017-12-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListTlsInspectRulesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listTlsInspectRules(_ request: ListTlsInspectRulesRequest) async throws -> ListTlsInspectRulesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listTlsInspectRulesWithOptions(request as! ListTlsInspectRulesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listWebFilterRulesWithOptions(_ request: ListWebFilterRulesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListWebFilterRulesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -13777,6 +13921,73 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateSecurityProxy(_ request: UpdateSecurityProxyRequest) async throws -> UpdateSecurityProxyResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await updateSecurityProxyWithOptions(request as! UpdateSecurityProxyRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateTlsInspectRuleWithOptions(_ request: UpdateTlsInspectRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateTlsInspectRuleResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.caCertId)) {
+            query["CaCertId"] = request.caCertId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.certVerifyMode)) {
+            query["CertVerifyMode"] = request.certVerifyMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.clearDomains)) {
+            query["ClearDomains"] = request.clearDomains!;
+        }
+        if (!TeaUtils.Client.isUnset(request.domainMatchMode)) {
+            query["DomainMatchMode"] = request.domainMatchMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domains)) {
+            query["Domains"] = request.domains ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.excludeBuiltInDomains)) {
+            query["ExcludeBuiltInDomains"] = request.excludeBuiltInDomains!;
+        }
+        if (!TeaUtils.Client.isUnset(request.handshakeFailBypassTtl)) {
+            query["HandshakeFailBypassTtl"] = request.handshakeFailBypassTtl ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.handshakeFailPolicy)) {
+            query["HandshakeFailPolicy"] = request.handshakeFailPolicy ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sniVerifyMode)) {
+            query["SniVerifyMode"] = request.sniVerifyMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleDescription)) {
+            query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleId)) {
+            query["TlsInspectRuleId"] = request.tlsInspectRuleId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleName)) {
+            query["TlsInspectRuleName"] = request.tlsInspectRuleName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tlsInspectRuleStatus)) {
+            query["TlsInspectRuleStatus"] = request.tlsInspectRuleStatus ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateTlsInspectRule",
+            "version": "2017-12-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateTlsInspectRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateTlsInspectRule(_ request: UpdateTlsInspectRuleRequest) async throws -> UpdateTlsInspectRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateTlsInspectRuleWithOptions(request as! UpdateTlsInspectRuleRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
