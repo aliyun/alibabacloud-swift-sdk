@@ -14795,6 +14795,8 @@ public class CreateImageComponentResponse : Tea.TeaModel {
 
 public class CreateImagePipelineRequest : Tea.TeaModel {
     public class AdvancedOptions : Tea.TeaModel {
+        public var completeOnImageInstantAccess: Bool?
+
         public var imageNameSuffix: String?
 
         public var retainCloudAssistant: Bool?
@@ -14813,6 +14815,9 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.completeOnImageInstantAccess != nil {
+                map["CompleteOnImageInstantAccess"] = self.completeOnImageInstantAccess!
+            }
             if self.imageNameSuffix != nil {
                 map["ImageNameSuffix"] = self.imageNameSuffix!
             }
@@ -14824,6 +14829,9 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["CompleteOnImageInstantAccess"] as? Bool {
+                self.completeOnImageInstantAccess = value
+            }
             if let value = dict["ImageNameSuffix"] as? String {
                 self.imageNameSuffix = value
             }
@@ -15296,6 +15304,82 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
             }
         }
     }
+    public class InstanceTypeFamilyOptions : Tea.TeaModel {
+        public var cpuCores: [Int32]?
+
+        public var instanceTypeFamilies: [String]?
+
+        public var memorySizes: [Double]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cpuCores != nil {
+                map["CpuCores"] = self.cpuCores!
+            }
+            if self.instanceTypeFamilies != nil {
+                map["InstanceTypeFamilies"] = self.instanceTypeFamilies!
+            }
+            if self.memorySizes != nil {
+                map["MemorySizes"] = self.memorySizes!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CpuCores"] as? [Int32] {
+                self.cpuCores = value
+            }
+            if let value = dict["InstanceTypeFamilies"] as? [String] {
+                self.instanceTypeFamilies = value
+            }
+            if let value = dict["MemorySizes"] as? [Double] {
+                self.memorySizes = value
+            }
+        }
+    }
+    public class ResourceRetentionOptions : Tea.TeaModel {
+        public var importImageRetentionStrategy: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.importImageRetentionStrategy != nil {
+                map["ImportImageRetentionStrategy"] = self.importImageRetentionStrategy!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ImportImageRetentionStrategy"] as? String {
+                self.importImageRetentionStrategy = value
+            }
+        }
+    }
     public class Tag : Tea.TeaModel {
         public var key: String?
 
@@ -15362,6 +15446,8 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
 
     public var instanceType: String?
 
+    public var instanceTypeFamilyOptions: CreateImagePipelineRequest.InstanceTypeFamilyOptions?
+
     public var internetMaxBandwidthOut: Int32?
 
     public var name: String?
@@ -15383,6 +15469,10 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
     public var resourceOwnerAccount: String?
 
     public var resourceOwnerId: Int64?
+
+    public var resourceRetentionOptions: CreateImagePipelineRequest.ResourceRetentionOptions?
+
+    public var securityGroupId: String?
 
     public var systemDiskSize: Int32?
 
@@ -15408,6 +15498,8 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
         try self.imageOptions?.validate()
         try self.imageSecurityOptions?.validate()
         try self.importImageOptions?.validate()
+        try self.instanceTypeFamilyOptions?.validate()
+        try self.resourceRetentionOptions?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -15454,6 +15546,9 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
         if self.instanceType != nil {
             map["InstanceType"] = self.instanceType!
         }
+        if self.instanceTypeFamilyOptions != nil {
+            map["InstanceTypeFamilyOptions"] = self.instanceTypeFamilyOptions?.toMap()
+        }
         if self.internetMaxBandwidthOut != nil {
             map["InternetMaxBandwidthOut"] = self.internetMaxBandwidthOut!
         }
@@ -15486,6 +15581,12 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
         }
         if self.resourceOwnerId != nil {
             map["ResourceOwnerId"] = self.resourceOwnerId!
+        }
+        if self.resourceRetentionOptions != nil {
+            map["ResourceRetentionOptions"] = self.resourceRetentionOptions?.toMap()
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
         }
         if self.systemDiskSize != nil {
             map["SystemDiskSize"] = self.systemDiskSize!
@@ -15561,6 +15662,11 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
         if let value = dict["InstanceType"] as? String {
             self.instanceType = value
         }
+        if let value = dict["InstanceTypeFamilyOptions"] as? [String: Any?] {
+            var model = CreateImagePipelineRequest.InstanceTypeFamilyOptions()
+            model.fromMap(value)
+            self.instanceTypeFamilyOptions = model
+        }
         if let value = dict["InternetMaxBandwidthOut"] as? Int32 {
             self.internetMaxBandwidthOut = value
         }
@@ -15593,6 +15699,14 @@ public class CreateImagePipelineRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceOwnerId"] as? Int64 {
             self.resourceOwnerId = value
+        }
+        if let value = dict["ResourceRetentionOptions"] as? [String: Any?] {
+            var model = CreateImagePipelineRequest.ResourceRetentionOptions()
+            model.fromMap(value)
+            self.resourceRetentionOptions = model
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
         }
         if let value = dict["SystemDiskSize"] as? Int32 {
             self.systemDiskSize = value
@@ -55143,6 +55257,8 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 }
             }
             public class AdvancedOptions : Tea.TeaModel {
+                public var completeOnImageInstantAccess: Bool?
+
                 public var imageNameSuffix: String?
 
                 public var retainCloudAssistant: Bool?
@@ -55161,6 +55277,9 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.completeOnImageInstantAccess != nil {
+                        map["CompleteOnImageInstantAccess"] = self.completeOnImageInstantAccess!
+                    }
                     if self.imageNameSuffix != nil {
                         map["ImageNameSuffix"] = self.imageNameSuffix!
                     }
@@ -55172,6 +55291,9 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["CompleteOnImageInstantAccess"] as? Bool {
+                        self.completeOnImageInstantAccess = value
+                    }
                     if let value = dict["ImageNameSuffix"] as? String {
                         self.imageNameSuffix = value
                     }
@@ -55743,6 +55865,151 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class InstanceTypeFamilyOptions : Tea.TeaModel {
+                public class CpuCores : Tea.TeaModel {
+                    public var cpuCore: [Int32]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.cpuCore != nil {
+                            map["CpuCore"] = self.cpuCore!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["CpuCore"] as? [Int32] {
+                            self.cpuCore = value
+                        }
+                    }
+                }
+                public class InstanceTypeFamilies : Tea.TeaModel {
+                    public var instanceTypeFamily: [String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.instanceTypeFamily != nil {
+                            map["InstanceTypeFamily"] = self.instanceTypeFamily!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["InstanceTypeFamily"] as? [String] {
+                            self.instanceTypeFamily = value
+                        }
+                    }
+                }
+                public class MemorySizes : Tea.TeaModel {
+                    public var memorySize: [Double]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.memorySize != nil {
+                            map["MemorySize"] = self.memorySize!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["MemorySize"] as? [Double] {
+                            self.memorySize = value
+                        }
+                    }
+                }
+                public var cpuCores: DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.CpuCores?
+
+                public var instanceTypeFamilies: DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.InstanceTypeFamilies?
+
+                public var memorySizes: DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.MemorySizes?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.cpuCores?.validate()
+                    try self.instanceTypeFamilies?.validate()
+                    try self.memorySizes?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.cpuCores != nil {
+                        map["CpuCores"] = self.cpuCores?.toMap()
+                    }
+                    if self.instanceTypeFamilies != nil {
+                        map["InstanceTypeFamilies"] = self.instanceTypeFamilies?.toMap()
+                    }
+                    if self.memorySizes != nil {
+                        map["MemorySizes"] = self.memorySizes?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CpuCores"] as? [String: Any?] {
+                        var model = DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.CpuCores()
+                        model.fromMap(value)
+                        self.cpuCores = model
+                    }
+                    if let value = dict["InstanceTypeFamilies"] as? [String: Any?] {
+                        var model = DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.InstanceTypeFamilies()
+                        model.fromMap(value)
+                        self.instanceTypeFamilies = model
+                    }
+                    if let value = dict["MemorySizes"] as? [String: Any?] {
+                        var model = DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions.MemorySizes()
+                        model.fromMap(value)
+                        self.memorySizes = model
+                    }
+                }
+            }
             public class RepairItems : Tea.TeaModel {
                 public var repairItem: [String]?
 
@@ -55770,6 +56037,36 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                     guard let dict else { return }
                     if let value = dict["RepairItem"] as? [String] {
                         self.repairItem = value
+                    }
+                }
+            }
+            public class ResourceRetentionOptions : Tea.TeaModel {
+                public var importImageRetentionStrategy: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.importImageRetentionStrategy != nil {
+                        map["ImportImageRetentionStrategy"] = self.importImageRetentionStrategy!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ImportImageRetentionStrategy"] as? String {
+                        self.importImageRetentionStrategy = value
                     }
                 }
             }
@@ -55915,6 +56212,8 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
 
             public var instanceType: String?
 
+            public var instanceTypeFamilyOptions: DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions?
+
             public var internetMaxBandwidthOut: Int32?
 
             public var name: String?
@@ -55926,6 +56225,10 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
             public var repairMode: String?
 
             public var resourceGroupId: String?
+
+            public var resourceRetentionOptions: DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.ResourceRetentionOptions?
+
+            public var securityGroupId: String?
 
             public var systemDiskSize: Int32?
 
@@ -55952,7 +56255,9 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 try self.imageOptions?.validate()
                 try self.imageSecurityOptions?.validate()
                 try self.importImageOptions?.validate()
+                try self.instanceTypeFamilyOptions?.validate()
                 try self.repairItems?.validate()
+                try self.resourceRetentionOptions?.validate()
                 try self.tags?.validate()
                 try self.toRegionIds?.validate()
             }
@@ -56004,6 +56309,9 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 if self.instanceType != nil {
                     map["InstanceType"] = self.instanceType!
                 }
+                if self.instanceTypeFamilyOptions != nil {
+                    map["InstanceTypeFamilyOptions"] = self.instanceTypeFamilyOptions?.toMap()
+                }
                 if self.internetMaxBandwidthOut != nil {
                     map["InternetMaxBandwidthOut"] = self.internetMaxBandwidthOut!
                 }
@@ -56021,6 +56329,12 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 }
                 if self.resourceGroupId != nil {
                     map["ResourceGroupId"] = self.resourceGroupId!
+                }
+                if self.resourceRetentionOptions != nil {
+                    map["ResourceRetentionOptions"] = self.resourceRetentionOptions?.toMap()
+                }
+                if self.securityGroupId != nil {
+                    map["SecurityGroupId"] = self.securityGroupId!
                 }
                 if self.systemDiskSize != nil {
                     map["SystemDiskSize"] = self.systemDiskSize!
@@ -56097,6 +56411,11 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 if let value = dict["InstanceType"] as? String {
                     self.instanceType = value
                 }
+                if let value = dict["InstanceTypeFamilyOptions"] as? [String: Any?] {
+                    var model = DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.InstanceTypeFamilyOptions()
+                    model.fromMap(value)
+                    self.instanceTypeFamilyOptions = model
+                }
                 if let value = dict["InternetMaxBandwidthOut"] as? Int32 {
                     self.internetMaxBandwidthOut = value
                 }
@@ -56116,6 +56435,14 @@ public class DescribeImagePipelinesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ResourceGroupId"] as? String {
                     self.resourceGroupId = value
+                }
+                if let value = dict["ResourceRetentionOptions"] as? [String: Any?] {
+                    var model = DescribeImagePipelinesResponseBody.ImagePipeline.ImagePipelineSet.ResourceRetentionOptions()
+                    model.fromMap(value)
+                    self.resourceRetentionOptions = model
+                }
+                if let value = dict["SecurityGroupId"] as? String {
+                    self.securityGroupId = value
                 }
                 if let value = dict["SystemDiskSize"] as? Int32 {
                     self.systemDiskSize = value

@@ -3121,6 +3121,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.instanceType)) {
             query["InstanceType"] = request.instanceType ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.instanceTypeFamilyOptions)) {
+            query["InstanceTypeFamilyOptions"] = request.instanceTypeFamilyOptions!;
+        }
         if (!TeaUtils.Client.isUnset(request.internetMaxBandwidthOut)) {
             query["InternetMaxBandwidthOut"] = request.internetMaxBandwidthOut!;
         }
@@ -3159,6 +3162,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.resourceOwnerId)) {
             query["ResourceOwnerId"] = request.resourceOwnerId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceRetentionOptions)) {
+            query["ResourceRetentionOptions"] = request.resourceRetentionOptions!;
+        }
+        if (!TeaUtils.Client.isUnset(request.securityGroupId)) {
+            query["SecurityGroupId"] = request.securityGroupId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.systemDiskSize)) {
             query["SystemDiskSize"] = request.systemDiskSize!;
