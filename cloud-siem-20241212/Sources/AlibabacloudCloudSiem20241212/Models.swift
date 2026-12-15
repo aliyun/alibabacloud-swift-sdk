@@ -1371,6 +1371,230 @@ public class CreateCopilotConversationResponse : Tea.TeaModel {
     }
 }
 
+public class CreateDataConnectorRequest : Tea.TeaModel {
+    public var authConfigId: String?
+
+    public var authConfigProduct: String?
+
+    public var authConfigVendor: String?
+
+    public var dataConnectorConfig: String?
+
+    public var dataConnectorStatus: String?
+
+    public var dataConnectorType: String?
+
+    public var destDataSourceId: String?
+
+    public var lang: String?
+
+    public var logProjectName: String?
+
+    public var logRegionId: String?
+
+    public var logStoreName: String?
+
+    public var regionId: String?
+
+    public var roleFor: Int64?
+
+    public var srcDataType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authConfigId != nil {
+            map["AuthConfigId"] = self.authConfigId!
+        }
+        if self.authConfigProduct != nil {
+            map["AuthConfigProduct"] = self.authConfigProduct!
+        }
+        if self.authConfigVendor != nil {
+            map["AuthConfigVendor"] = self.authConfigVendor!
+        }
+        if self.dataConnectorConfig != nil {
+            map["DataConnectorConfig"] = self.dataConnectorConfig!
+        }
+        if self.dataConnectorStatus != nil {
+            map["DataConnectorStatus"] = self.dataConnectorStatus!
+        }
+        if self.dataConnectorType != nil {
+            map["DataConnectorType"] = self.dataConnectorType!
+        }
+        if self.destDataSourceId != nil {
+            map["DestDataSourceId"] = self.destDataSourceId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.logProjectName != nil {
+            map["LogProjectName"] = self.logProjectName!
+        }
+        if self.logRegionId != nil {
+            map["LogRegionId"] = self.logRegionId!
+        }
+        if self.logStoreName != nil {
+            map["LogStoreName"] = self.logStoreName!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
+        }
+        if self.srcDataType != nil {
+            map["SrcDataType"] = self.srcDataType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AuthConfigId"] as? String {
+            self.authConfigId = value
+        }
+        if let value = dict["AuthConfigProduct"] as? String {
+            self.authConfigProduct = value
+        }
+        if let value = dict["AuthConfigVendor"] as? String {
+            self.authConfigVendor = value
+        }
+        if let value = dict["DataConnectorConfig"] as? String {
+            self.dataConnectorConfig = value
+        }
+        if let value = dict["DataConnectorStatus"] as? String {
+            self.dataConnectorStatus = value
+        }
+        if let value = dict["DataConnectorType"] as? String {
+            self.dataConnectorType = value
+        }
+        if let value = dict["DestDataSourceId"] as? String {
+            self.destDataSourceId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["LogProjectName"] as? String {
+            self.logProjectName = value
+        }
+        if let value = dict["LogRegionId"] as? String {
+            self.logRegionId = value
+        }
+        if let value = dict["LogStoreName"] as? String {
+            self.logStoreName = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RoleFor"] as? Int64 {
+            self.roleFor = value
+        }
+        if let value = dict["SrcDataType"] as? String {
+            self.srcDataType = value
+        }
+    }
+}
+
+public class CreateDataConnectorResponseBody : Tea.TeaModel {
+    public var dataConnectorId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataConnectorId != nil {
+            map["DataConnectorId"] = self.dataConnectorId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataConnectorId"] as? String {
+            self.dataConnectorId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateDataConnectorResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateDataConnectorResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateDataConnectorResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateDataIngestionRequest : Tea.TeaModel {
     public var capacityCount: Int32?
 
@@ -4736,6 +4960,142 @@ public class CreateVendorResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = CreateVendorResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteDataConnectorRequest : Tea.TeaModel {
+    public var dataConnectorId: String?
+
+    public var lang: String?
+
+    public var regionId: String?
+
+    public var roleFor: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataConnectorId != nil {
+            map["DataConnectorId"] = self.dataConnectorId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataConnectorId"] as? String {
+            self.dataConnectorId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RoleFor"] as? Int64 {
+            self.roleFor = value
+        }
+    }
+}
+
+public class DeleteDataConnectorResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteDataConnectorResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteDataConnectorResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteDataConnectorResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -8810,6 +9170,648 @@ public class GetDataBatchIngestionResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetDataBatchIngestionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetDataConnectorRequest : Tea.TeaModel {
+    public var dataConnectorId: String?
+
+    public var dataConnectorName: String?
+
+    public var lang: String?
+
+    public var regionId: String?
+
+    public var roleFor: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataConnectorId != nil {
+            map["DataConnectorId"] = self.dataConnectorId!
+        }
+        if self.dataConnectorName != nil {
+            map["DataConnectorName"] = self.dataConnectorName!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataConnectorId"] as? String {
+            self.dataConnectorId = value
+        }
+        if let value = dict["DataConnectorName"] as? String {
+            self.dataConnectorName = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RoleFor"] as? Int64 {
+            self.roleFor = value
+        }
+    }
+}
+
+public class GetDataConnectorResponseBody : Tea.TeaModel {
+    public class DataConnector : Tea.TeaModel {
+        public var authConfigId: String?
+
+        public var authConfigProduct: String?
+
+        public var authConfigVendor: String?
+
+        public var creationTime: Int64?
+
+        public var dataConnectorConfig: String?
+
+        public var dataConnectorId: String?
+
+        public var dataConnectorName: String?
+
+        public var dataConnectorStatus: String?
+
+        public var dataConnectorType: String?
+
+        public var destDataSourceId: String?
+
+        public var logProjectName: String?
+
+        public var logRegionId: String?
+
+        public var logStoreName: String?
+
+        public var slsIngestionJobName: String?
+
+        public var slsIngestionJobState: String?
+
+        public var srcDataType: String?
+
+        public var updateTime: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.authConfigId != nil {
+                map["AuthConfigId"] = self.authConfigId!
+            }
+            if self.authConfigProduct != nil {
+                map["AuthConfigProduct"] = self.authConfigProduct!
+            }
+            if self.authConfigVendor != nil {
+                map["AuthConfigVendor"] = self.authConfigVendor!
+            }
+            if self.creationTime != nil {
+                map["CreationTime"] = self.creationTime!
+            }
+            if self.dataConnectorConfig != nil {
+                map["DataConnectorConfig"] = self.dataConnectorConfig!
+            }
+            if self.dataConnectorId != nil {
+                map["DataConnectorId"] = self.dataConnectorId!
+            }
+            if self.dataConnectorName != nil {
+                map["DataConnectorName"] = self.dataConnectorName!
+            }
+            if self.dataConnectorStatus != nil {
+                map["DataConnectorStatus"] = self.dataConnectorStatus!
+            }
+            if self.dataConnectorType != nil {
+                map["DataConnectorType"] = self.dataConnectorType!
+            }
+            if self.destDataSourceId != nil {
+                map["DestDataSourceId"] = self.destDataSourceId!
+            }
+            if self.logProjectName != nil {
+                map["LogProjectName"] = self.logProjectName!
+            }
+            if self.logRegionId != nil {
+                map["LogRegionId"] = self.logRegionId!
+            }
+            if self.logStoreName != nil {
+                map["LogStoreName"] = self.logStoreName!
+            }
+            if self.slsIngestionJobName != nil {
+                map["SlsIngestionJobName"] = self.slsIngestionJobName!
+            }
+            if self.slsIngestionJobState != nil {
+                map["SlsIngestionJobState"] = self.slsIngestionJobState!
+            }
+            if self.srcDataType != nil {
+                map["SrcDataType"] = self.srcDataType!
+            }
+            if self.updateTime != nil {
+                map["UpdateTime"] = self.updateTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AuthConfigId"] as? String {
+                self.authConfigId = value
+            }
+            if let value = dict["AuthConfigProduct"] as? String {
+                self.authConfigProduct = value
+            }
+            if let value = dict["AuthConfigVendor"] as? String {
+                self.authConfigVendor = value
+            }
+            if let value = dict["CreationTime"] as? Int64 {
+                self.creationTime = value
+            }
+            if let value = dict["DataConnectorConfig"] as? String {
+                self.dataConnectorConfig = value
+            }
+            if let value = dict["DataConnectorId"] as? String {
+                self.dataConnectorId = value
+            }
+            if let value = dict["DataConnectorName"] as? String {
+                self.dataConnectorName = value
+            }
+            if let value = dict["DataConnectorStatus"] as? String {
+                self.dataConnectorStatus = value
+            }
+            if let value = dict["DataConnectorType"] as? String {
+                self.dataConnectorType = value
+            }
+            if let value = dict["DestDataSourceId"] as? String {
+                self.destDataSourceId = value
+            }
+            if let value = dict["LogProjectName"] as? String {
+                self.logProjectName = value
+            }
+            if let value = dict["LogRegionId"] as? String {
+                self.logRegionId = value
+            }
+            if let value = dict["LogStoreName"] as? String {
+                self.logStoreName = value
+            }
+            if let value = dict["SlsIngestionJobName"] as? String {
+                self.slsIngestionJobName = value
+            }
+            if let value = dict["SlsIngestionJobState"] as? String {
+                self.slsIngestionJobState = value
+            }
+            if let value = dict["SrcDataType"] as? String {
+                self.srcDataType = value
+            }
+            if let value = dict["UpdateTime"] as? Int64 {
+                self.updateTime = value
+            }
+        }
+    }
+    public var dataConnector: GetDataConnectorResponseBody.DataConnector?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.dataConnector?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataConnector != nil {
+            map["DataConnector"] = self.dataConnector?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataConnector"] as? [String: Any?] {
+            var model = GetDataConnectorResponseBody.DataConnector()
+            model.fromMap(value)
+            self.dataConnector = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetDataConnectorResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDataConnectorResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDataConnectorResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetDataIngestionRequest : Tea.TeaModel {
+    public var dataIngestionId: String?
+
+    public var lang: String?
+
+    public var regionId: String?
+
+    public var roleFor: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataIngestionId != nil {
+            map["DataIngestionId"] = self.dataIngestionId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataIngestionId"] as? String {
+            self.dataIngestionId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RoleFor"] as? Int64 {
+            self.roleFor = value
+        }
+    }
+}
+
+public class GetDataIngestionResponseBody : Tea.TeaModel {
+    public class DataIngestion : Tea.TeaModel {
+        public var activeTime: Int64?
+
+        public var capacityCount: Int32?
+
+        public var createTime: Int64?
+
+        public var dataIngestionId: String?
+
+        public var dataIngestionMode: String?
+
+        public var dataIngestionModeEditable: Bool?
+
+        public var dataIngestionState: String?
+
+        public var dataIngestionStateCode: String?
+
+        public var dataIngestionStatus: String?
+
+        public var dataIngestionTemplateId: String?
+
+        public var dataIngestionType: String?
+
+        public var dataSourceEditable: Bool?
+
+        public var dataSourceId: String?
+
+        public var normalizationRuleEditable: Bool?
+
+        public var normalizationRuleId: String?
+
+        public var productId: String?
+
+        public var realtimeDataSourceId: String?
+
+        public var scanDataSourceId: String?
+
+        public var streamJobId: String?
+
+        public var updateTime: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.activeTime != nil {
+                map["ActiveTime"] = self.activeTime!
+            }
+            if self.capacityCount != nil {
+                map["CapacityCount"] = self.capacityCount!
+            }
+            if self.createTime != nil {
+                map["CreateTime"] = self.createTime!
+            }
+            if self.dataIngestionId != nil {
+                map["DataIngestionId"] = self.dataIngestionId!
+            }
+            if self.dataIngestionMode != nil {
+                map["DataIngestionMode"] = self.dataIngestionMode!
+            }
+            if self.dataIngestionModeEditable != nil {
+                map["DataIngestionModeEditable"] = self.dataIngestionModeEditable!
+            }
+            if self.dataIngestionState != nil {
+                map["DataIngestionState"] = self.dataIngestionState!
+            }
+            if self.dataIngestionStateCode != nil {
+                map["DataIngestionStateCode"] = self.dataIngestionStateCode!
+            }
+            if self.dataIngestionStatus != nil {
+                map["DataIngestionStatus"] = self.dataIngestionStatus!
+            }
+            if self.dataIngestionTemplateId != nil {
+                map["DataIngestionTemplateId"] = self.dataIngestionTemplateId!
+            }
+            if self.dataIngestionType != nil {
+                map["DataIngestionType"] = self.dataIngestionType!
+            }
+            if self.dataSourceEditable != nil {
+                map["DataSourceEditable"] = self.dataSourceEditable!
+            }
+            if self.dataSourceId != nil {
+                map["DataSourceId"] = self.dataSourceId!
+            }
+            if self.normalizationRuleEditable != nil {
+                map["NormalizationRuleEditable"] = self.normalizationRuleEditable!
+            }
+            if self.normalizationRuleId != nil {
+                map["NormalizationRuleId"] = self.normalizationRuleId!
+            }
+            if self.productId != nil {
+                map["ProductId"] = self.productId!
+            }
+            if self.realtimeDataSourceId != nil {
+                map["RealtimeDataSourceId"] = self.realtimeDataSourceId!
+            }
+            if self.scanDataSourceId != nil {
+                map["ScanDataSourceId"] = self.scanDataSourceId!
+            }
+            if self.streamJobId != nil {
+                map["StreamJobId"] = self.streamJobId!
+            }
+            if self.updateTime != nil {
+                map["UpdateTime"] = self.updateTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ActiveTime"] as? Int64 {
+                self.activeTime = value
+            }
+            if let value = dict["CapacityCount"] as? Int32 {
+                self.capacityCount = value
+            }
+            if let value = dict["CreateTime"] as? Int64 {
+                self.createTime = value
+            }
+            if let value = dict["DataIngestionId"] as? String {
+                self.dataIngestionId = value
+            }
+            if let value = dict["DataIngestionMode"] as? String {
+                self.dataIngestionMode = value
+            }
+            if let value = dict["DataIngestionModeEditable"] as? Bool {
+                self.dataIngestionModeEditable = value
+            }
+            if let value = dict["DataIngestionState"] as? String {
+                self.dataIngestionState = value
+            }
+            if let value = dict["DataIngestionStateCode"] as? String {
+                self.dataIngestionStateCode = value
+            }
+            if let value = dict["DataIngestionStatus"] as? String {
+                self.dataIngestionStatus = value
+            }
+            if let value = dict["DataIngestionTemplateId"] as? String {
+                self.dataIngestionTemplateId = value
+            }
+            if let value = dict["DataIngestionType"] as? String {
+                self.dataIngestionType = value
+            }
+            if let value = dict["DataSourceEditable"] as? Bool {
+                self.dataSourceEditable = value
+            }
+            if let value = dict["DataSourceId"] as? String {
+                self.dataSourceId = value
+            }
+            if let value = dict["NormalizationRuleEditable"] as? Bool {
+                self.normalizationRuleEditable = value
+            }
+            if let value = dict["NormalizationRuleId"] as? String {
+                self.normalizationRuleId = value
+            }
+            if let value = dict["ProductId"] as? String {
+                self.productId = value
+            }
+            if let value = dict["RealtimeDataSourceId"] as? String {
+                self.realtimeDataSourceId = value
+            }
+            if let value = dict["ScanDataSourceId"] as? String {
+                self.scanDataSourceId = value
+            }
+            if let value = dict["StreamJobId"] as? String {
+                self.streamJobId = value
+            }
+            if let value = dict["UpdateTime"] as? Int64 {
+                self.updateTime = value
+            }
+        }
+    }
+    public var dataIngestion: GetDataIngestionResponseBody.DataIngestion?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.dataIngestion?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataIngestion != nil {
+            map["DataIngestion"] = self.dataIngestion?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataIngestion"] as? [String: Any?] {
+            var model = GetDataIngestionResponseBody.DataIngestion()
+            model.fromMap(value)
+            self.dataIngestion = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetDataIngestionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDataIngestionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDataIngestionResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -15414,6 +16416,8 @@ public class ListDataIngestionsResponseBody : Tea.TeaModel {
 
         public var normalizationRuleId: String?
 
+        public var productId: String?
+
         public var realtimeDataSourceId: String?
 
         public var scanDataSourceId: String?
@@ -15481,6 +16485,9 @@ public class ListDataIngestionsResponseBody : Tea.TeaModel {
             if self.normalizationRuleId != nil {
                 map["NormalizationRuleId"] = self.normalizationRuleId!
             }
+            if self.productId != nil {
+                map["ProductId"] = self.productId!
+            }
             if self.realtimeDataSourceId != nil {
                 map["RealtimeDataSourceId"] = self.realtimeDataSourceId!
             }
@@ -15542,6 +16549,9 @@ public class ListDataIngestionsResponseBody : Tea.TeaModel {
             }
             if let value = dict["NormalizationRuleId"] as? String {
                 self.normalizationRuleId = value
+            }
+            if let value = dict["ProductId"] as? String {
+                self.productId = value
             }
             if let value = dict["RealtimeDataSourceId"] as? String {
                 self.realtimeDataSourceId = value
