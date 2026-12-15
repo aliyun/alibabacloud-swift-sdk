@@ -4289,11 +4289,17 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
 
     public var captureScope: String?
 
+    public var deadlineAt: String?
+
     public var description_: String?
+
+    public var errorCode: String?
 
     public var errorMessage: String?
 
     public var evidence: [BrandKnowledgeProfileEvidence]?
+
+    public var identifierList: [String]?
 
     public var importStatus: String?
 
@@ -4314,6 +4320,10 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
     public var refreshMaterialId: String?
 
     public var researchJson: String?
+
+    public var researchReason: String?
+
+    public var researchStatus: String?
 
     public var sourceDomainType: String?
 
@@ -4350,8 +4360,14 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
         if self.captureScope != nil {
             map["CaptureScope"] = self.captureScope!
         }
+        if self.deadlineAt != nil {
+            map["DeadlineAt"] = self.deadlineAt!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
         }
         if self.errorMessage != nil {
             map["ErrorMessage"] = self.errorMessage!
@@ -4362,6 +4378,9 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["Evidence"] = tmp
+        }
+        if self.identifierList != nil {
+            map["IdentifierList"] = self.identifierList!
         }
         if self.importStatus != nil {
             map["ImportStatus"] = self.importStatus!
@@ -4397,6 +4416,12 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
         if self.researchJson != nil {
             map["ResearchJson"] = self.researchJson!
         }
+        if self.researchReason != nil {
+            map["ResearchReason"] = self.researchReason!
+        }
+        if self.researchStatus != nil {
+            map["ResearchStatus"] = self.researchStatus!
+        }
         if self.sourceDomainType != nil {
             map["SourceDomainType"] = self.sourceDomainType!
         }
@@ -4428,8 +4453,14 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
         if let value = dict["CaptureScope"] as? String {
             self.captureScope = value
         }
+        if let value = dict["DeadlineAt"] as? String {
+            self.deadlineAt = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
         }
         if let value = dict["ErrorMessage"] as? String {
             self.errorMessage = value
@@ -4446,6 +4477,9 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
                 }
             }
             self.evidence = tmp
+        }
+        if let value = dict["IdentifierList"] as? [String] {
+            self.identifierList = value
         }
         if let value = dict["ImportStatus"] as? String {
             self.importStatus = value
@@ -4486,6 +4520,12 @@ public class BrandKnowledgeWebsiteTask : Tea.TeaModel {
         }
         if let value = dict["ResearchJson"] as? String {
             self.researchJson = value
+        }
+        if let value = dict["ResearchReason"] as? String {
+            self.researchReason = value
+        }
+        if let value = dict["ResearchStatus"] as? String {
+            self.researchStatus = value
         }
         if let value = dict["SourceDomainType"] as? String {
             self.sourceDomainType = value
@@ -30696,6 +30736,363 @@ public class GetIcpFilingInfoForPartnerResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetIcpFilingInfoForPartnerResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetImageGenerationTaskForPartnerRequest : Tea.TeaModel {
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class GetImageGenerationTaskForPartnerResponseBody : Tea.TeaModel {
+    public class Module : Tea.TeaModel {
+        public class Results : Tea.TeaModel {
+            public var imageUrl: String?
+
+            public var index: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.imageUrl != nil {
+                    map["ImageUrl"] = self.imageUrl!
+                }
+                if self.index != nil {
+                    map["Index"] = self.index!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ImageUrl"] as? String {
+                    self.imageUrl = value
+                }
+                if let value = dict["Index"] as? Int32 {
+                    self.index = value
+                }
+            }
+        }
+        public var failedCount: Int32?
+
+        public var generatedCount: Int32?
+
+        public var pendingCount: Int32?
+
+        public var results: [GetImageGenerationTaskForPartnerResponseBody.Module.Results]?
+
+        public var status: String?
+
+        public var successCount: Int32?
+
+        public var taskId: String?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.failedCount != nil {
+                map["FailedCount"] = self.failedCount!
+            }
+            if self.generatedCount != nil {
+                map["GeneratedCount"] = self.generatedCount!
+            }
+            if self.pendingCount != nil {
+                map["PendingCount"] = self.pendingCount!
+            }
+            if self.results != nil {
+                var tmp : [Any] = []
+                for k in self.results! {
+                    tmp.append(k.toMap())
+                }
+                map["Results"] = tmp
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.successCount != nil {
+                map["SuccessCount"] = self.successCount!
+            }
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["FailedCount"] as? Int32 {
+                self.failedCount = value
+            }
+            if let value = dict["GeneratedCount"] as? Int32 {
+                self.generatedCount = value
+            }
+            if let value = dict["PendingCount"] as? Int32 {
+                self.pendingCount = value
+            }
+            if let value = dict["Results"] as? [Any?] {
+                var tmp : [GetImageGenerationTaskForPartnerResponseBody.Module.Results] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetImageGenerationTaskForPartnerResponseBody.Module.Results()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.results = tmp
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["SuccessCount"] as? Int32 {
+                self.successCount = value
+            }
+            if let value = dict["TaskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var allowRetry: Bool?
+
+    public var appName: String?
+
+    public var dynamicCode: String?
+
+    public var dynamicMessage: String?
+
+    public var errorArgs: [Any]?
+
+    public var errorCode: String?
+
+    public var errorMsg: String?
+
+    public var module: GetImageGenerationTaskForPartnerResponseBody.Module?
+
+    public var requestId: String?
+
+    public var rootErrorCode: String?
+
+    public var rootErrorMsg: String?
+
+    public var success: Bool?
+
+    public var synchro: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.module?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.allowRetry != nil {
+            map["AllowRetry"] = self.allowRetry!
+        }
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.dynamicCode != nil {
+            map["DynamicCode"] = self.dynamicCode!
+        }
+        if self.dynamicMessage != nil {
+            map["DynamicMessage"] = self.dynamicMessage!
+        }
+        if self.errorArgs != nil {
+            map["ErrorArgs"] = self.errorArgs!
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
+        }
+        if self.errorMsg != nil {
+            map["ErrorMsg"] = self.errorMsg!
+        }
+        if self.module != nil {
+            map["Module"] = self.module?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.rootErrorCode != nil {
+            map["RootErrorCode"] = self.rootErrorCode!
+        }
+        if self.rootErrorMsg != nil {
+            map["RootErrorMsg"] = self.rootErrorMsg!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.synchro != nil {
+            map["Synchro"] = self.synchro!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["AllowRetry"] as? Bool {
+            self.allowRetry = value
+        }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["DynamicCode"] as? String {
+            self.dynamicCode = value
+        }
+        if let value = dict["DynamicMessage"] as? String {
+            self.dynamicMessage = value
+        }
+        if let value = dict["ErrorArgs"] as? [Any] {
+            self.errorArgs = value
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
+        }
+        if let value = dict["ErrorMsg"] as? String {
+            self.errorMsg = value
+        }
+        if let value = dict["Module"] as? [String: Any?] {
+            var model = GetImageGenerationTaskForPartnerResponseBody.Module()
+            model.fromMap(value)
+            self.module = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["RootErrorCode"] as? String {
+            self.rootErrorCode = value
+        }
+        if let value = dict["RootErrorMsg"] as? String {
+            self.rootErrorMsg = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["Synchro"] as? Bool {
+            self.synchro = value
+        }
+    }
+}
+
+public class GetImageGenerationTaskForPartnerResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetImageGenerationTaskForPartnerResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetImageGenerationTaskForPartnerResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -63582,6 +63979,295 @@ public class SubmitAppSeoIndexResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SubmitAppSeoIndexResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SubmitImageGenerationTaskForPartnerRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var items: String?
+
+    public var measure: Bool?
+
+    public var siteId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.items != nil {
+            map["Items"] = self.items!
+        }
+        if self.measure != nil {
+            map["Measure"] = self.measure!
+        }
+        if self.siteId != nil {
+            map["SiteId"] = self.siteId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Items"] as? String {
+            self.items = value
+        }
+        if let value = dict["Measure"] as? Bool {
+            self.measure = value
+        }
+        if let value = dict["SiteId"] as? String {
+            self.siteId = value
+        }
+    }
+}
+
+public class SubmitImageGenerationTaskForPartnerResponseBody : Tea.TeaModel {
+    public class Module : Tea.TeaModel {
+        public var status: String?
+
+        public var taskId: String?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["TaskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var allowRetry: Bool?
+
+    public var appName: String?
+
+    public var dynamicCode: String?
+
+    public var dynamicMessage: String?
+
+    public var errorArgs: [Any]?
+
+    public var errorCode: String?
+
+    public var errorMsg: String?
+
+    public var module: SubmitImageGenerationTaskForPartnerResponseBody.Module?
+
+    public var requestId: String?
+
+    public var rootErrorCode: String?
+
+    public var rootErrorMsg: String?
+
+    public var success: Bool?
+
+    public var synchro: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.module?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.allowRetry != nil {
+            map["AllowRetry"] = self.allowRetry!
+        }
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.dynamicCode != nil {
+            map["DynamicCode"] = self.dynamicCode!
+        }
+        if self.dynamicMessage != nil {
+            map["DynamicMessage"] = self.dynamicMessage!
+        }
+        if self.errorArgs != nil {
+            map["ErrorArgs"] = self.errorArgs!
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
+        }
+        if self.errorMsg != nil {
+            map["ErrorMsg"] = self.errorMsg!
+        }
+        if self.module != nil {
+            map["Module"] = self.module?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.rootErrorCode != nil {
+            map["RootErrorCode"] = self.rootErrorCode!
+        }
+        if self.rootErrorMsg != nil {
+            map["RootErrorMsg"] = self.rootErrorMsg!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.synchro != nil {
+            map["Synchro"] = self.synchro!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["AllowRetry"] as? Bool {
+            self.allowRetry = value
+        }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["DynamicCode"] as? String {
+            self.dynamicCode = value
+        }
+        if let value = dict["DynamicMessage"] as? String {
+            self.dynamicMessage = value
+        }
+        if let value = dict["ErrorArgs"] as? [Any] {
+            self.errorArgs = value
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
+        }
+        if let value = dict["ErrorMsg"] as? String {
+            self.errorMsg = value
+        }
+        if let value = dict["Module"] as? [String: Any?] {
+            var model = SubmitImageGenerationTaskForPartnerResponseBody.Module()
+            model.fromMap(value)
+            self.module = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["RootErrorCode"] as? String {
+            self.rootErrorCode = value
+        }
+        if let value = dict["RootErrorMsg"] as? String {
+            self.rootErrorMsg = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["Synchro"] as? Bool {
+            self.synchro = value
+        }
+    }
+}
+
+public class SubmitImageGenerationTaskForPartnerResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SubmitImageGenerationTaskForPartnerResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SubmitImageGenerationTaskForPartnerResponseBody()
             model.fromMap(value)
             self.body = model
         }
