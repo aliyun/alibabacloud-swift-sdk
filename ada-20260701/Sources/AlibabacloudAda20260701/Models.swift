@@ -591,6 +591,8 @@ public class CreateAgentSessionResponse : Tea.TeaModel {
 public class CreateSkillRequest : Tea.TeaModel {
     public var description_: String?
 
+    public var displayName: String?
+
     public var metadata: Any?
 
     public var name: String?
@@ -614,6 +616,9 @@ public class CreateSkillRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.displayName != nil {
+            map["DisplayName"] = self.displayName!
+        }
         if self.metadata != nil {
             map["Metadata"] = self.metadata!
         }
@@ -630,6 +635,9 @@ public class CreateSkillRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["DisplayName"] as? String {
+            self.displayName = value
         }
         if let value = dict["Metadata"] as? Any {
             self.metadata = value
@@ -2106,6 +2114,8 @@ public class GetSkillResponseBody : Tea.TeaModel {
 
     public var description_: String?
 
+    public var displayName: String?
+
     public var downloadUrl: String?
 
     public var downloadUrlNetwork: String?
@@ -2153,6 +2163,9 @@ public class GetSkillResponseBody : Tea.TeaModel {
         }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.displayName != nil {
+            map["DisplayName"] = self.displayName!
         }
         if self.downloadUrl != nil {
             map["DownloadUrl"] = self.downloadUrl!
@@ -2203,6 +2216,9 @@ public class GetSkillResponseBody : Tea.TeaModel {
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["DisplayName"] as? String {
+            self.displayName = value
         }
         if let value = dict["DownloadUrl"] as? String {
             self.downloadUrl = value
@@ -4905,6 +4921,8 @@ public class UpdateAgentResponse : Tea.TeaModel {
 public class UpdateSkillRequest : Tea.TeaModel {
     public var description_: String?
 
+    public var displayName: String?
+
     public var expectedVersion: Int64?
 
     public var metadata: Any?
@@ -4930,6 +4948,9 @@ public class UpdateSkillRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.displayName != nil {
+            map["DisplayName"] = self.displayName!
+        }
         if self.expectedVersion != nil {
             map["ExpectedVersion"] = self.expectedVersion!
         }
@@ -4949,6 +4970,9 @@ public class UpdateSkillRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["DisplayName"] as? String {
+            self.displayName = value
         }
         if let value = dict["ExpectedVersion"] as? Int64 {
             self.expectedVersion = value
