@@ -1,0 +1,86 @@
+import Foundation
+import Tea
+import TeaUtils
+import AlibabacloudGatewayPOP
+import AlibabacloudOpenApi
+import AlibabaCloudOpenApiUtil
+import AlibabacloudEndpointUtil
+
+open class Client : AlibabacloudOpenApi.Client {
+    public override init(_ config: AlibabacloudOpenApi.Config) throws {
+        try super.init(config)
+        self._productId = "Workorder"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
+        self._endpointRule = "central"
+        self._endpointMap = [
+            "ap-northeast-1": "workorder.ap-northeast-1.aliyuncs.com",
+            "ap-southeast-1": "workorder.ap-southeast-1.aliyuncs.com",
+            "ap-northeast-2": "pai-dlc.ap-northeast-2.aliyuncs.com",
+            "ap-southeast-6": "r-kvstore.ap-southeast-6.aliyuncs.com",
+            "ap-southeast-7": "clickhouse.aliyuncs.com",
+            "ap-southeast-8": "mongodb.ap-southeast-8.aliyuncs.com",
+            "cn-fuzhou": "cs.cn-fuzhou.aliyuncs.com",
+            "cn-guangzhou": "imm.cn-guangzhou.aliyuncs.com",
+            "cn-heyuan": "vpc.cn-heyuan.aliyuncs.com",
+            "cn-nanjing": "nlb.cn-nanjing.aliyuncs.com",
+            "cn-wuhan-lr": "dts.cn-wuhan-lr.aliyuncs.com",
+            "cn-wulanchabu": "paillmtrace.cn-wulanchabu.aliyuncs.com",
+            "cn-zhengzhou-jva": "mse.cn-zhengzhou-jva.aliyuncs.com",
+            "cn-zhongwei": "eflo-controller.cn-zhongwei.aliyuncs.com",
+            "mq-internet-access": "ons-share.aliyuncs.com",
+            "us-southeast-1": "oos.us-southeast-1.aliyuncs.com",
+            "sa-east-1": "acc.sa-east-1.aliyuncs.com",
+            "na-south-1": "mongodb.na-south-1.aliyuncs.com",
+            "eu-west-3": "kms.eu-west-3.aliyuncs.com",
+            "eu-west-2": "nas.eu-west-2.aliyuncs.com",
+            "public": "acm.public.aliyuncs.com",
+            "me-central-1": "mse.me-central-1.aliyuncs.com",
+            "cn-wulanchabu-gic-1": "cs.cn-wulanchabu-gic-1.aliyuncs.com",
+            "cn-heyuan-acdr-1": "ros.aliyuncs.com"
+        ]
+        try checkConfig(config as! AlibabacloudOpenApi.Config)
+        self._endpoint = try getEndpoint("workorder", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+    }
+
+    public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
+        if (!TeaUtils.Client.empty(endpoint)) {
+            return endpoint as! String
+        }
+        if (!TeaUtils.Client.isUnset(endpointMap) && !TeaUtils.Client.empty(endpointMap[regionId as! String])) {
+            return endpointMap[regionId as! String] ?? ""
+        }
+        return try AlibabacloudEndpointUtil.Client.getEndpointRules(productId, regionId, endpointRule, network, suffix)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAttachTempURLWithOptions(_ request: GetAttachTempURLRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetAttachTempURLResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.attachId)) {
+            query["AttachId"] = request.attachId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetAttachTempURL",
+            "version": "2018-10-12",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetAttachTempURLResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAttachTempURL(_ request: GetAttachTempURLRequest) async throws -> GetAttachTempURLResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getAttachTempURLWithOptions(request as! GetAttachTempURLRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+}
