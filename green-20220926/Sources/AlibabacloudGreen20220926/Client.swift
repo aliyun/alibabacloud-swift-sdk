@@ -1659,6 +1659,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.endDate)) {
             body["EndDate"] = request.endDate ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.exportMode)) {
+            body["ExportMode"] = request.exportMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.exportName)) {
+            body["ExportName"] = request.exportName ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.pageSize)) {
             body["PageSize"] = request.pageSize!;
         }
@@ -1667,6 +1673,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.resourceType)) {
             body["ResourceType"] = request.resourceType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.scene)) {
+            body["Scene"] = request.scene ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sortShrink)) {
             body["Sort"] = request.sortShrink ?? "";

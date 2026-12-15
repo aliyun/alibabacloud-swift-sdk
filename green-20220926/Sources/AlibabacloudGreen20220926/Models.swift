@@ -7479,6 +7479,10 @@ public class ExportScanResultRequest : Tea.TeaModel {
 
     public var endDate: String?
 
+    public var exportMode: String?
+
+    public var exportName: String?
+
     public var pageSize: Int32?
 
     public var query: [String: String]?
@@ -7486,6 +7490,8 @@ public class ExportScanResultRequest : Tea.TeaModel {
     public var regionId: String?
 
     public var resourceType: String?
+
+    public var scene: String?
 
     public var sort: [String: String]?
 
@@ -7511,6 +7517,12 @@ public class ExportScanResultRequest : Tea.TeaModel {
         if self.endDate != nil {
             map["EndDate"] = self.endDate!
         }
+        if self.exportMode != nil {
+            map["ExportMode"] = self.exportMode!
+        }
+        if self.exportName != nil {
+            map["ExportName"] = self.exportName!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
@@ -7522,6 +7534,9 @@ public class ExportScanResultRequest : Tea.TeaModel {
         }
         if self.resourceType != nil {
             map["ResourceType"] = self.resourceType!
+        }
+        if self.scene != nil {
+            map["Scene"] = self.scene!
         }
         if self.sort != nil {
             map["Sort"] = self.sort!
@@ -7540,6 +7555,12 @@ public class ExportScanResultRequest : Tea.TeaModel {
         if let value = dict["EndDate"] as? String {
             self.endDate = value
         }
+        if let value = dict["ExportMode"] as? String {
+            self.exportMode = value
+        }
+        if let value = dict["ExportName"] as? String {
+            self.exportName = value
+        }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
         }
@@ -7551,6 +7572,9 @@ public class ExportScanResultRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceType"] as? String {
             self.resourceType = value
+        }
+        if let value = dict["Scene"] as? String {
+            self.scene = value
         }
         if let value = dict["Sort"] as? [String: String] {
             self.sort = value
@@ -7566,6 +7590,10 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
 
     public var endDate: String?
 
+    public var exportMode: String?
+
+    public var exportName: String?
+
     public var pageSize: Int32?
 
     public var queryShrink: String?
@@ -7573,6 +7601,8 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
     public var regionId: String?
 
     public var resourceType: String?
+
+    public var scene: String?
 
     public var sortShrink: String?
 
@@ -7598,6 +7628,12 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
         if self.endDate != nil {
             map["EndDate"] = self.endDate!
         }
+        if self.exportMode != nil {
+            map["ExportMode"] = self.exportMode!
+        }
+        if self.exportName != nil {
+            map["ExportName"] = self.exportName!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
@@ -7609,6 +7645,9 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
         }
         if self.resourceType != nil {
             map["ResourceType"] = self.resourceType!
+        }
+        if self.scene != nil {
+            map["Scene"] = self.scene!
         }
         if self.sortShrink != nil {
             map["Sort"] = self.sortShrink!
@@ -7627,6 +7666,12 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
         if let value = dict["EndDate"] as? String {
             self.endDate = value
         }
+        if let value = dict["ExportMode"] as? String {
+            self.exportMode = value
+        }
+        if let value = dict["ExportName"] as? String {
+            self.exportName = value
+        }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
         }
@@ -7638,6 +7683,9 @@ public class ExportScanResultShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceType"] as? String {
             self.resourceType = value
+        }
+        if let value = dict["Scene"] as? String {
+            self.scene = value
         }
         if let value = dict["Sort"] as? String {
             self.sortShrink = value
