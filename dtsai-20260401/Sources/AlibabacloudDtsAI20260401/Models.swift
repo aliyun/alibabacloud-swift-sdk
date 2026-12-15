@@ -1526,6 +1526,8 @@ public class DescribeDocParserJobStatusResponse : Tea.TeaModel {
 public class WebFetchRequest : Tea.TeaModel {
     public var agentName: String?
 
+    public var includeScreenshot: Bool?
+
     public var outputFormat: String?
 
     public var regionId: String?
@@ -1551,6 +1553,9 @@ public class WebFetchRequest : Tea.TeaModel {
         if self.agentName != nil {
             map["AgentName"] = self.agentName!
         }
+        if self.includeScreenshot != nil {
+            map["IncludeScreenshot"] = self.includeScreenshot!
+        }
         if self.outputFormat != nil {
             map["OutputFormat"] = self.outputFormat!
         }
@@ -1571,6 +1576,9 @@ public class WebFetchRequest : Tea.TeaModel {
         if let value = dict["AgentName"] as? String {
             self.agentName = value
         }
+        if let value = dict["IncludeScreenshot"] as? Bool {
+            self.includeScreenshot = value
+        }
         if let value = dict["OutputFormat"] as? String {
             self.outputFormat = value
         }
@@ -1588,6 +1596,8 @@ public class WebFetchRequest : Tea.TeaModel {
 
 public class WebFetchShrinkRequest : Tea.TeaModel {
     public var agentName: String?
+
+    public var includeScreenshot: Bool?
 
     public var outputFormat: String?
 
@@ -1614,6 +1624,9 @@ public class WebFetchShrinkRequest : Tea.TeaModel {
         if self.agentName != nil {
             map["AgentName"] = self.agentName!
         }
+        if self.includeScreenshot != nil {
+            map["IncludeScreenshot"] = self.includeScreenshot!
+        }
         if self.outputFormat != nil {
             map["OutputFormat"] = self.outputFormat!
         }
@@ -1633,6 +1646,9 @@ public class WebFetchShrinkRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AgentName"] as? String {
             self.agentName = value
+        }
+        if let value = dict["IncludeScreenshot"] as? Bool {
+            self.includeScreenshot = value
         }
         if let value = dict["OutputFormat"] as? String {
             self.outputFormat = value
@@ -1660,7 +1676,15 @@ public class WebFetchResponseBody : Tea.TeaModel {
 
     public var httpStatusCode: Int32?
 
+    public var imageBase64: String?
+
+    public var imageContentType: String?
+
     public var requestId: String?
+
+    public var screenshotBase64: String?
+
+    public var screenshotContentType: String?
 
     public var success: Bool?
 
@@ -1699,8 +1723,20 @@ public class WebFetchResponseBody : Tea.TeaModel {
         if self.httpStatusCode != nil {
             map["HttpStatusCode"] = self.httpStatusCode!
         }
+        if self.imageBase64 != nil {
+            map["ImageBase64"] = self.imageBase64!
+        }
+        if self.imageContentType != nil {
+            map["ImageContentType"] = self.imageContentType!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
+        }
+        if self.screenshotBase64 != nil {
+            map["ScreenshotBase64"] = self.screenshotBase64!
+        }
+        if self.screenshotContentType != nil {
+            map["ScreenshotContentType"] = self.screenshotContentType!
         }
         if self.success != nil {
             map["Success"] = self.success!
@@ -1734,8 +1770,20 @@ public class WebFetchResponseBody : Tea.TeaModel {
         if let value = dict["HttpStatusCode"] as? Int32 {
             self.httpStatusCode = value
         }
+        if let value = dict["ImageBase64"] as? String {
+            self.imageBase64 = value
+        }
+        if let value = dict["ImageContentType"] as? String {
+            self.imageContentType = value
+        }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["ScreenshotBase64"] as? String {
+            self.screenshotBase64 = value
+        }
+        if let value = dict["ScreenshotContentType"] as? String {
+            self.screenshotContentType = value
         }
         if let value = dict["Success"] as? Bool {
             self.success = value
@@ -1805,6 +1853,10 @@ public class WebFetchResponse : Tea.TeaModel {
 public class WebSearchRequest : Tea.TeaModel {
     public var agentName: String?
 
+    public var includeOriginalUrl: Bool?
+
+    public var includeScreenshot: Bool?
+
     public var maxResults: Int32?
 
     public var query: String?
@@ -1836,6 +1888,12 @@ public class WebSearchRequest : Tea.TeaModel {
         if self.agentName != nil {
             map["AgentName"] = self.agentName!
         }
+        if self.includeOriginalUrl != nil {
+            map["IncludeOriginalUrl"] = self.includeOriginalUrl!
+        }
+        if self.includeScreenshot != nil {
+            map["IncludeScreenshot"] = self.includeScreenshot!
+        }
         if self.maxResults != nil {
             map["MaxResults"] = self.maxResults!
         }
@@ -1865,6 +1923,12 @@ public class WebSearchRequest : Tea.TeaModel {
         if let value = dict["AgentName"] as? String {
             self.agentName = value
         }
+        if let value = dict["IncludeOriginalUrl"] as? Bool {
+            self.includeOriginalUrl = value
+        }
+        if let value = dict["IncludeScreenshot"] as? Bool {
+            self.includeScreenshot = value
+        }
         if let value = dict["MaxResults"] as? Int32 {
             self.maxResults = value
         }
@@ -1891,6 +1955,10 @@ public class WebSearchRequest : Tea.TeaModel {
 
 public class WebSearchShrinkRequest : Tea.TeaModel {
     public var agentName: String?
+
+    public var includeOriginalUrl: Bool?
+
+    public var includeScreenshot: Bool?
 
     public var maxResults: Int32?
 
@@ -1923,6 +1991,12 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
         if self.agentName != nil {
             map["AgentName"] = self.agentName!
         }
+        if self.includeOriginalUrl != nil {
+            map["IncludeOriginalUrl"] = self.includeOriginalUrl!
+        }
+        if self.includeScreenshot != nil {
+            map["IncludeScreenshot"] = self.includeScreenshot!
+        }
         if self.maxResults != nil {
             map["MaxResults"] = self.maxResults!
         }
@@ -1952,6 +2026,12 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
         if let value = dict["AgentName"] as? String {
             self.agentName = value
         }
+        if let value = dict["IncludeOriginalUrl"] as? Bool {
+            self.includeOriginalUrl = value
+        }
+        if let value = dict["IncludeScreenshot"] as? Bool {
+            self.includeScreenshot = value
+        }
         if let value = dict["MaxResults"] as? Int32 {
             self.maxResults = value
         }
@@ -1977,7 +2057,91 @@ public class WebSearchShrinkRequest : Tea.TeaModel {
 }
 
 public class WebSearchResponseBody : Tea.TeaModel {
+    public class SearchPageScreenshots : Tea.TeaModel {
+        public var dataBase64: String?
+
+        public var error: String?
+
+        public var mimeType: String?
+
+        public var pageOffset: Int32?
+
+        public var pageUrl: String?
+
+        public var resultUrls: [String]?
+
+        public var searchEngine: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dataBase64 != nil {
+                map["DataBase64"] = self.dataBase64!
+            }
+            if self.error != nil {
+                map["Error"] = self.error!
+            }
+            if self.mimeType != nil {
+                map["MimeType"] = self.mimeType!
+            }
+            if self.pageOffset != nil {
+                map["PageOffset"] = self.pageOffset!
+            }
+            if self.pageUrl != nil {
+                map["PageUrl"] = self.pageUrl!
+            }
+            if self.resultUrls != nil {
+                map["ResultUrls"] = self.resultUrls!
+            }
+            if self.searchEngine != nil {
+                map["SearchEngine"] = self.searchEngine!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DataBase64"] as? String {
+                self.dataBase64 = value
+            }
+            if let value = dict["Error"] as? String {
+                self.error = value
+            }
+            if let value = dict["MimeType"] as? String {
+                self.mimeType = value
+            }
+            if let value = dict["PageOffset"] as? Int32 {
+                self.pageOffset = value
+            }
+            if let value = dict["PageUrl"] as? String {
+                self.pageUrl = value
+            }
+            if let value = dict["ResultUrls"] as? [String] {
+                self.resultUrls = value
+            }
+            if let value = dict["SearchEngine"] as? String {
+                self.searchEngine = value
+            }
+        }
+    }
     public class SearchResult : Tea.TeaModel {
+        public var originalUrl: String?
+
+        public var searchEngine: String?
+
+        public var searchEngineUrl: String?
+
         public var snippet: String?
 
         public var title: String?
@@ -1998,6 +2162,15 @@ public class WebSearchResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.originalUrl != nil {
+                map["OriginalUrl"] = self.originalUrl!
+            }
+            if self.searchEngine != nil {
+                map["SearchEngine"] = self.searchEngine!
+            }
+            if self.searchEngineUrl != nil {
+                map["SearchEngineUrl"] = self.searchEngineUrl!
+            }
             if self.snippet != nil {
                 map["Snippet"] = self.snippet!
             }
@@ -2012,6 +2185,15 @@ public class WebSearchResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["OriginalUrl"] as? String {
+                self.originalUrl = value
+            }
+            if let value = dict["SearchEngine"] as? String {
+                self.searchEngine = value
+            }
+            if let value = dict["SearchEngineUrl"] as? String {
+                self.searchEngineUrl = value
+            }
             if let value = dict["Snippet"] as? String {
                 self.snippet = value
             }
@@ -2032,6 +2214,8 @@ public class WebSearchResponseBody : Tea.TeaModel {
     public var query: String?
 
     public var requestId: String?
+
+    public var searchPageScreenshots: [WebSearchResponseBody.SearchPageScreenshots]?
 
     public var searchResult: [WebSearchResponseBody.SearchResult]?
 
@@ -2068,6 +2252,13 @@ public class WebSearchResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.searchPageScreenshots != nil {
+            var tmp : [Any] = []
+            for k in self.searchPageScreenshots! {
+                tmp.append(k.toMap())
+            }
+            map["SearchPageScreenshots"] = tmp
+        }
         if self.searchResult != nil {
             var tmp : [Any] = []
             for k in self.searchResult! {
@@ -2100,6 +2291,19 @@ public class WebSearchResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["SearchPageScreenshots"] as? [Any?] {
+            var tmp : [WebSearchResponseBody.SearchPageScreenshots] = []
+            for v in value {
+                if v != nil {
+                    var model = WebSearchResponseBody.SearchPageScreenshots()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.searchPageScreenshots = tmp
         }
         if let value = dict["SearchResult"] as? [Any?] {
             var tmp : [WebSearchResponseBody.SearchResult] = []
