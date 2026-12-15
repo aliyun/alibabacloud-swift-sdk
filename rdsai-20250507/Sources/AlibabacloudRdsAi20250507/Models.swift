@@ -8293,6 +8293,8 @@ public class DescribeAppInstanceAttributeResponseBody : Tea.TeaModel {
 
     public var appType: String?
 
+    public var archived: Bool?
+
     public var branchName: String?
 
     public var branchingEnabled: String?
@@ -8366,6 +8368,9 @@ public class DescribeAppInstanceAttributeResponseBody : Tea.TeaModel {
         }
         if self.appType != nil {
             map["AppType"] = self.appType!
+        }
+        if self.archived != nil {
+            map["Archived"] = self.archived!
         }
         if self.branchName != nil {
             map["BranchName"] = self.branchName!
@@ -8466,6 +8471,9 @@ public class DescribeAppInstanceAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["AppType"] as? String {
             self.appType = value
+        }
+        if let value = dict["Archived"] as? Bool {
+            self.archived = value
         }
         if let value = dict["BranchName"] as? String {
             self.branchName = value
@@ -21521,6 +21529,8 @@ public class ListAgentUsageConversationsResponseBody : Tea.TeaModel {
 
         public var nextCursor: String?
 
+        public var totalCount: Int64?
+
         public override init() {
             super.init()
         }
@@ -21545,6 +21555,9 @@ public class ListAgentUsageConversationsResponseBody : Tea.TeaModel {
             if self.nextCursor != nil {
                 map["NextCursor"] = self.nextCursor!
             }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
             return map
         }
 
@@ -21565,6 +21578,9 @@ public class ListAgentUsageConversationsResponseBody : Tea.TeaModel {
             }
             if let value = dict["NextCursor"] as? String {
                 self.nextCursor = value
+            }
+            if let value = dict["TotalCount"] as? Int64 {
+                self.totalCount = value
             }
         }
     }
@@ -24940,6 +24956,10 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
 
             public var decisionCategory: String?
 
+            public var linkHop: Int32?
+
+            public var linkParentProviderDocumentId: String?
+
             public var providerDocumentId: String?
 
             public var reason: String?
@@ -24980,6 +25000,12 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 if self.decisionCategory != nil {
                     map["DecisionCategory"] = self.decisionCategory!
                 }
+                if self.linkHop != nil {
+                    map["LinkHop"] = self.linkHop!
+                }
+                if self.linkParentProviderDocumentId != nil {
+                    map["LinkParentProviderDocumentId"] = self.linkParentProviderDocumentId!
+                }
                 if self.providerDocumentId != nil {
                     map["ProviderDocumentId"] = self.providerDocumentId!
                 }
@@ -25017,6 +25043,12 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DecisionCategory"] as? String {
                     self.decisionCategory = value
+                }
+                if let value = dict["LinkHop"] as? Int32 {
+                    self.linkHop = value
+                }
+                if let value = dict["LinkParentProviderDocumentId"] as? String {
+                    self.linkParentProviderDocumentId = value
                 }
                 if let value = dict["ProviderDocumentId"] as? String {
                     self.providerDocumentId = value
