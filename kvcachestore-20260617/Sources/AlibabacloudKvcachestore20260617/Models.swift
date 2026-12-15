@@ -737,6 +737,8 @@ public class DeleteKVCacheStoreResponse : Tea.TeaModel {
 public class DescribeRegionsRequest : Tea.TeaModel {
     public var regionId: String?
 
+    public var resourceType: String?
+
     public override init() {
         super.init()
     }
@@ -754,6 +756,9 @@ public class DescribeRegionsRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceType != nil {
+            map["ResourceType"] = self.resourceType!
+        }
         return map
     }
 
@@ -761,6 +766,9 @@ public class DescribeRegionsRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResourceType"] as? String {
+            self.resourceType = value
         }
     }
 }
@@ -772,6 +780,8 @@ public class DescribeRegionsResponseBody : Tea.TeaModel {
         public var regionEndpoint: String?
 
         public var regionId: String?
+
+        public var resourceTypes: [String]?
 
         public override init() {
             super.init()
@@ -796,6 +806,9 @@ public class DescribeRegionsResponseBody : Tea.TeaModel {
             if self.regionId != nil {
                 map["RegionId"] = self.regionId!
             }
+            if self.resourceTypes != nil {
+                map["ResourceTypes"] = self.resourceTypes!
+            }
             return map
         }
 
@@ -809,6 +822,9 @@ public class DescribeRegionsResponseBody : Tea.TeaModel {
             }
             if let value = dict["RegionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["ResourceTypes"] as? [String] {
+                self.resourceTypes = value
             }
         }
     }
@@ -917,6 +933,8 @@ public class DescribeRegionsResponse : Tea.TeaModel {
 public class DescribeZonesRequest : Tea.TeaModel {
     public var regionId: String?
 
+    public var resourceType: String?
+
     public override init() {
         super.init()
     }
@@ -934,6 +952,9 @@ public class DescribeZonesRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.resourceType != nil {
+            map["ResourceType"] = self.resourceType!
+        }
         return map
     }
 
@@ -942,12 +963,17 @@ public class DescribeZonesRequest : Tea.TeaModel {
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
+        if let value = dict["ResourceType"] as? String {
+            self.resourceType = value
+        }
     }
 }
 
 public class DescribeZonesResponseBody : Tea.TeaModel {
     public class Zones : Tea.TeaModel {
         public var localName: String?
+
+        public var resourceTypes: [String]?
 
         public var zoneId: String?
 
@@ -968,6 +994,9 @@ public class DescribeZonesResponseBody : Tea.TeaModel {
             if self.localName != nil {
                 map["LocalName"] = self.localName!
             }
+            if self.resourceTypes != nil {
+                map["ResourceTypes"] = self.resourceTypes!
+            }
             if self.zoneId != nil {
                 map["ZoneId"] = self.zoneId!
             }
@@ -978,6 +1007,9 @@ public class DescribeZonesResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["LocalName"] as? String {
                 self.localName = value
+            }
+            if let value = dict["ResourceTypes"] as? [String] {
+                self.resourceTypes = value
             }
             if let value = dict["ZoneId"] as? String {
                 self.zoneId = value
