@@ -1322,6 +1322,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.channelsShrink)) {
             query["Channels"] = request.channelsShrink ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -2255,6 +2258,40 @@ open class Client : AlibabacloudOpenApi.Client {
     public func exportRbacConfig(_ request: ExportRbacConfigRequest) async throws -> ExportRbacConfigResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await exportRbacConfigWithOptions(request as! ExportRbacConfigRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func generateAppInstanceShareUrlForPartnerWithOptions(_ request: GenerateAppInstanceShareUrlForPartnerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GenerateAppInstanceShareUrlForPartnerResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bizId)) {
+            query["BizId"] = request.bizId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.publishOrderId)) {
+            query["PublishOrderId"] = request.publishOrderId!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GenerateAppInstanceShareUrlForPartner",
+            "version": "2025-04-29",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GenerateAppInstanceShareUrlForPartnerResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func generateAppInstanceShareUrlForPartner(_ request: GenerateAppInstanceShareUrlForPartnerRequest) async throws -> GenerateAppInstanceShareUrlForPartnerResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await generateAppInstanceShareUrlForPartnerWithOptions(request as! GenerateAppInstanceShareUrlForPartnerRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)

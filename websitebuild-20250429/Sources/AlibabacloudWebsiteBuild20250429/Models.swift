@@ -15588,6 +15588,8 @@ public class CreateDistributionRequest : Tea.TeaModel {
 
     public var channels: [String]?
 
+    public var websiteId: String?
+
     public override init() {
         super.init()
     }
@@ -15608,6 +15610,9 @@ public class CreateDistributionRequest : Tea.TeaModel {
         if self.channels != nil {
             map["Channels"] = self.channels!
         }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
+        }
         return map
     }
 
@@ -15619,6 +15624,9 @@ public class CreateDistributionRequest : Tea.TeaModel {
         if let value = dict["Channels"] as? [String] {
             self.channels = value
         }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
+        }
     }
 }
 
@@ -15626,6 +15634,8 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
     public var articleId: String?
 
     public var channelsShrink: String?
+
+    public var websiteId: String?
 
     public override init() {
         super.init()
@@ -15647,6 +15657,9 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
         if self.channelsShrink != nil {
             map["Channels"] = self.channelsShrink!
         }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
+        }
         return map
     }
 
@@ -15657,6 +15670,9 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Channels"] as? String {
             self.channelsShrink = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
         }
     }
 }
@@ -21568,6 +21584,207 @@ public class ExportRbacConfigResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ExportRbacConfigResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GenerateAppInstanceShareUrlForPartnerRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var publishOrderId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.publishOrderId != nil {
+            map["PublishOrderId"] = self.publishOrderId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["PublishOrderId"] as? Int64 {
+            self.publishOrderId = value
+        }
+    }
+}
+
+public class GenerateAppInstanceShareUrlForPartnerResponseBody : Tea.TeaModel {
+    public class Module : Tea.TeaModel {
+        public var expireTime: Int64?
+
+        public var failureReason: String?
+
+        public var publishOrderId: Int64?
+
+        public var shareUrl: String?
+
+        public var status: String?
+
+        public var tempShortUrl: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.expireTime != nil {
+                map["ExpireTime"] = self.expireTime!
+            }
+            if self.failureReason != nil {
+                map["FailureReason"] = self.failureReason!
+            }
+            if self.publishOrderId != nil {
+                map["PublishOrderId"] = self.publishOrderId!
+            }
+            if self.shareUrl != nil {
+                map["ShareUrl"] = self.shareUrl!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tempShortUrl != nil {
+                map["TempShortUrl"] = self.tempShortUrl!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ExpireTime"] as? Int64 {
+                self.expireTime = value
+            }
+            if let value = dict["FailureReason"] as? String {
+                self.failureReason = value
+            }
+            if let value = dict["PublishOrderId"] as? Int64 {
+                self.publishOrderId = value
+            }
+            if let value = dict["ShareUrl"] as? String {
+                self.shareUrl = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["TempShortUrl"] as? String {
+                self.tempShortUrl = value
+            }
+        }
+    }
+    public var module: GenerateAppInstanceShareUrlForPartnerResponseBody.Module?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.module?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.module != nil {
+            map["Module"] = self.module?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Module"] as? [String: Any?] {
+            var model = GenerateAppInstanceShareUrlForPartnerResponseBody.Module()
+            model.fromMap(value)
+            self.module = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GenerateAppInstanceShareUrlForPartnerResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GenerateAppInstanceShareUrlForPartnerResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GenerateAppInstanceShareUrlForPartnerResponseBody()
             model.fromMap(value)
             self.body = model
         }
