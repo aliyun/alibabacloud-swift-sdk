@@ -9571,6 +9571,293 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public class DefaultEndpointElasticityPolicy : Tea.TeaModel {
+            public class DynamicPolicy : Tea.TeaModel {
+                public class Policies : Tea.TeaModel {
+                    public class TimePoints : Tea.TeaModel {
+                        public var maxInstances: Int32?
+
+                        public var minInstances: Int32?
+
+                        public var monthDays: [Int32]?
+
+                        public var time: String?
+
+                        public var weekdays: [Int32]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.maxInstances != nil {
+                                map["maxInstances"] = self.maxInstances!
+                            }
+                            if self.minInstances != nil {
+                                map["minInstances"] = self.minInstances!
+                            }
+                            if self.monthDays != nil {
+                                map["monthDays"] = self.monthDays!
+                            }
+                            if self.time != nil {
+                                map["time"] = self.time!
+                            }
+                            if self.weekdays != nil {
+                                map["weekdays"] = self.weekdays!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["maxInstances"] as? Int32 {
+                                self.maxInstances = value
+                            }
+                            if let value = dict["minInstances"] as? Int32 {
+                                self.minInstances = value
+                            }
+                            if let value = dict["monthDays"] as? [Int32] {
+                                self.monthDays = value
+                            }
+                            if let value = dict["time"] as? String {
+                                self.time = value
+                            }
+                            if let value = dict["weekdays"] as? [Int32] {
+                                self.weekdays = value
+                            }
+                        }
+                    }
+                    public var endTime: String?
+
+                    public var id: String?
+
+                    public var priority: Int32?
+
+                    public var repeat_: String?
+
+                    public var startTime: String?
+
+                    public var timePoints: [CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints]?
+
+                    public var timeZone: String?
+
+                    public var validity: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.endTime != nil {
+                            map["endTime"] = self.endTime!
+                        }
+                        if self.id != nil {
+                            map["id"] = self.id!
+                        }
+                        if self.priority != nil {
+                            map["priority"] = self.priority!
+                        }
+                        if self.repeat_ != nil {
+                            map["repeat"] = self.repeat_!
+                        }
+                        if self.startTime != nil {
+                            map["startTime"] = self.startTime!
+                        }
+                        if self.timePoints != nil {
+                            var tmp : [Any] = []
+                            for k in self.timePoints! {
+                                tmp.append(k.toMap())
+                            }
+                            map["timePoints"] = tmp
+                        }
+                        if self.timeZone != nil {
+                            map["timeZone"] = self.timeZone!
+                        }
+                        if self.validity != nil {
+                            map["validity"] = self.validity!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["endTime"] as? String {
+                            self.endTime = value
+                        }
+                        if let value = dict["id"] as? String {
+                            self.id = value
+                        }
+                        if let value = dict["priority"] as? Int32 {
+                            self.priority = value
+                        }
+                        if let value = dict["repeat"] as? String {
+                            self.repeat_ = value
+                        }
+                        if let value = dict["startTime"] as? String {
+                            self.startTime = value
+                        }
+                        if let value = dict["timePoints"] as? [Any?] {
+                            var tmp : [CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints] = []
+                            for v in value {
+                                if v != nil {
+                                    var model = CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints()
+                                    if v != nil {
+                                        model.fromMap(v as? [String: Any?])
+                                    }
+                                    tmp.append(model)
+                                }
+                            }
+                            self.timePoints = tmp
+                        }
+                        if let value = dict["timeZone"] as? String {
+                            self.timeZone = value
+                        }
+                        if let value = dict["validity"] as? String {
+                            self.validity = value
+                        }
+                    }
+                }
+                public var enabled: Bool?
+
+                public var policies: [CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    if self.policies != nil {
+                        var tmp : [Any] = []
+                        for k in self.policies! {
+                            tmp.append(k.toMap())
+                        }
+                        map["policies"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                    if let value = dict["policies"] as? [Any?] {
+                        var tmp : [CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies] = []
+                        for v in value {
+                            if v != nil {
+                                var model = CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.policies = tmp
+                    }
+                }
+            }
+            public var dynamicPolicy: CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy?
+
+            public var enabled: Bool?
+
+            public var maxSandboxCount: Int32?
+
+            public var minIdleSessions: Int32?
+
+            public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.dynamicPolicy?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.dynamicPolicy != nil {
+                    map["dynamicPolicy"] = self.dynamicPolicy?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.maxSandboxCount != nil {
+                    map["maxSandboxCount"] = self.maxSandboxCount!
+                }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
+                if self.minSandboxCount != nil {
+                    map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["dynamicPolicy"] as? [String: Any?] {
+                    var model = CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy()
+                    model.fromMap(value)
+                    self.dynamicPolicy = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["maxSandboxCount"] as? Int32 {
+                    self.maxSandboxCount = value
+                }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
+                if let value = dict["minSandboxCount"] as? Int32 {
+                    self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
+                }
+            }
+        }
         public class Environment : Tea.TeaModel {
             public class Variables : Tea.TeaModel {
                 public var name: String?
@@ -10275,6 +10562,8 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
 
         public var customImage: CreateCustomAgentRequest.Body.CustomImage?
 
+        public var defaultEndpointElasticityPolicy: CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy?
+
         public var description_: String?
 
         public var environment: CreateCustomAgentRequest.Body.Environment?
@@ -10313,6 +10602,7 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.artifact?.validate()
             try self.customImage?.validate()
+            try self.defaultEndpointElasticityPolicy?.validate()
             try self.environment?.validate()
             try self.healthCheck?.validate()
             try self.logging?.validate()
@@ -10341,6 +10631,9 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
             }
             if self.customImage != nil {
                 map["customImage"] = self.customImage?.toMap()
+            }
+            if self.defaultEndpointElasticityPolicy != nil {
+                map["defaultEndpointElasticityPolicy"] = self.defaultEndpointElasticityPolicy?.toMap()
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
@@ -10422,6 +10715,11 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
                 var model = CreateCustomAgentRequest.Body.CustomImage()
                 model.fromMap(value)
                 self.customImage = model
+            }
+            if let value = dict["defaultEndpointElasticityPolicy"] as? [String: Any?] {
+                var model = CreateCustomAgentRequest.Body.DefaultEndpointElasticityPolicy()
+                model.fromMap(value)
+                self.defaultEndpointElasticityPolicy = model
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
@@ -18376,6 +18674,293 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
                 }
             }
         }
+        public class DefaultEndpointElasticityPolicy : Tea.TeaModel {
+            public class DynamicPolicy : Tea.TeaModel {
+                public class Policies : Tea.TeaModel {
+                    public class TimePoints : Tea.TeaModel {
+                        public var maxInstances: Int32?
+
+                        public var minInstances: Int32?
+
+                        public var monthDays: [Int32]?
+
+                        public var time: String?
+
+                        public var weekdays: [Int32]?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.maxInstances != nil {
+                                map["maxInstances"] = self.maxInstances!
+                            }
+                            if self.minInstances != nil {
+                                map["minInstances"] = self.minInstances!
+                            }
+                            if self.monthDays != nil {
+                                map["monthDays"] = self.monthDays!
+                            }
+                            if self.time != nil {
+                                map["time"] = self.time!
+                            }
+                            if self.weekdays != nil {
+                                map["weekdays"] = self.weekdays!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["maxInstances"] as? Int32 {
+                                self.maxInstances = value
+                            }
+                            if let value = dict["minInstances"] as? Int32 {
+                                self.minInstances = value
+                            }
+                            if let value = dict["monthDays"] as? [Int32] {
+                                self.monthDays = value
+                            }
+                            if let value = dict["time"] as? String {
+                                self.time = value
+                            }
+                            if let value = dict["weekdays"] as? [Int32] {
+                                self.weekdays = value
+                            }
+                        }
+                    }
+                    public var endTime: String?
+
+                    public var id: String?
+
+                    public var priority: Int32?
+
+                    public var repeat_: String?
+
+                    public var startTime: String?
+
+                    public var timePoints: [CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints]?
+
+                    public var timeZone: String?
+
+                    public var validity: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.endTime != nil {
+                            map["endTime"] = self.endTime!
+                        }
+                        if self.id != nil {
+                            map["id"] = self.id!
+                        }
+                        if self.priority != nil {
+                            map["priority"] = self.priority!
+                        }
+                        if self.repeat_ != nil {
+                            map["repeat"] = self.repeat_!
+                        }
+                        if self.startTime != nil {
+                            map["startTime"] = self.startTime!
+                        }
+                        if self.timePoints != nil {
+                            var tmp : [Any] = []
+                            for k in self.timePoints! {
+                                tmp.append(k.toMap())
+                            }
+                            map["timePoints"] = tmp
+                        }
+                        if self.timeZone != nil {
+                            map["timeZone"] = self.timeZone!
+                        }
+                        if self.validity != nil {
+                            map["validity"] = self.validity!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["endTime"] as? String {
+                            self.endTime = value
+                        }
+                        if let value = dict["id"] as? String {
+                            self.id = value
+                        }
+                        if let value = dict["priority"] as? Int32 {
+                            self.priority = value
+                        }
+                        if let value = dict["repeat"] as? String {
+                            self.repeat_ = value
+                        }
+                        if let value = dict["startTime"] as? String {
+                            self.startTime = value
+                        }
+                        if let value = dict["timePoints"] as? [Any?] {
+                            var tmp : [CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints] = []
+                            for v in value {
+                                if v != nil {
+                                    var model = CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies.TimePoints()
+                                    if v != nil {
+                                        model.fromMap(v as? [String: Any?])
+                                    }
+                                    tmp.append(model)
+                                }
+                            }
+                            self.timePoints = tmp
+                        }
+                        if let value = dict["timeZone"] as? String {
+                            self.timeZone = value
+                        }
+                        if let value = dict["validity"] as? String {
+                            self.validity = value
+                        }
+                    }
+                }
+                public var enabled: Bool?
+
+                public var policies: [CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.enabled != nil {
+                        map["enabled"] = self.enabled!
+                    }
+                    if self.policies != nil {
+                        var tmp : [Any] = []
+                        for k in self.policies! {
+                            tmp.append(k.toMap())
+                        }
+                        map["policies"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["enabled"] as? Bool {
+                        self.enabled = value
+                    }
+                    if let value = dict["policies"] as? [Any?] {
+                        var tmp : [CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies] = []
+                        for v in value {
+                            if v != nil {
+                                var model = CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy.Policies()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.policies = tmp
+                    }
+                }
+            }
+            public var dynamicPolicy: CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy?
+
+            public var enabled: Bool?
+
+            public var maxSandboxCount: Int32?
+
+            public var minIdleSessions: Int32?
+
+            public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.dynamicPolicy?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.dynamicPolicy != nil {
+                    map["dynamicPolicy"] = self.dynamicPolicy?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.maxSandboxCount != nil {
+                    map["maxSandboxCount"] = self.maxSandboxCount!
+                }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
+                if self.minSandboxCount != nil {
+                    map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["dynamicPolicy"] as? [String: Any?] {
+                    var model = CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy.DynamicPolicy()
+                    model.fromMap(value)
+                    self.dynamicPolicy = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["maxSandboxCount"] as? Int32 {
+                    self.maxSandboxCount = value
+                }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
+                if let value = dict["minSandboxCount"] as? Int32 {
+                    self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
+                }
+            }
+        }
         public class Environment : Tea.TeaModel {
             public class CredentialReferences : Tea.TeaModel {
                 public var credentialId: String?
@@ -19462,6 +20047,8 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
 
         public var contextConfiguration: CreateManagedAgentRequest.Body.ContextConfiguration?
 
+        public var defaultEndpointElasticityPolicy: CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy?
+
         public var description_: String?
 
         public var environment: CreateManagedAgentRequest.Body.Environment?
@@ -19503,6 +20090,7 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.contextConfiguration?.validate()
+            try self.defaultEndpointElasticityPolicy?.validate()
             try self.environment?.validate()
             try self.harness?.validate()
             try self.hitl?.validate()
@@ -19529,6 +20117,9 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
             }
             if self.contextConfiguration != nil {
                 map["contextConfiguration"] = self.contextConfiguration?.toMap()
+            }
+            if self.defaultEndpointElasticityPolicy != nil {
+                map["defaultEndpointElasticityPolicy"] = self.defaultEndpointElasticityPolicy?.toMap()
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
@@ -19623,6 +20214,11 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
                 var model = CreateManagedAgentRequest.Body.ContextConfiguration()
                 model.fromMap(value)
                 self.contextConfiguration = model
+            }
+            if let value = dict["defaultEndpointElasticityPolicy"] as? [String: Any?] {
+                var model = CreateManagedAgentRequest.Body.DefaultEndpointElasticityPolicy()
+                model.fromMap(value)
+                self.defaultEndpointElasticityPolicy = model
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
@@ -29203,7 +29799,11 @@ public class CreateServiceEndpointRequest : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -29229,8 +29829,14 @@ public class CreateServiceEndpointRequest : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -29248,8 +29854,14 @@ public class CreateServiceEndpointRequest : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
                 }
             }
         }
@@ -29772,7 +30384,11 @@ public class CreateServiceEndpointResponseBody : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -29798,8 +30414,14 @@ public class CreateServiceEndpointResponseBody : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -29817,8 +30439,14 @@ public class CreateServiceEndpointResponseBody : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
                 }
             }
         }
@@ -31345,7 +31973,11 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -31365,8 +31997,14 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -31379,8 +32017,14 @@ public class CreateWorkspaceRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
@@ -31634,7 +32278,11 @@ public class CreateWorkspaceResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -31654,8 +32302,14 @@ public class CreateWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -31668,8 +32322,14 @@ public class CreateWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
@@ -61388,7 +62048,11 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -61414,8 +62078,14 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -61433,8 +62103,68 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
+                }
+            }
+        }
+        public class SessionCapacity : Tea.TeaModel {
+            public var currentInstances: Int32?
+
+            public var idleSessionSlots: Int64?
+
+            public var provisioningInstances: Int32?
+
+            public var readyInstances: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.currentInstances != nil {
+                    map["currentInstances"] = self.currentInstances!
+                }
+                if self.idleSessionSlots != nil {
+                    map["idleSessionSlots"] = self.idleSessionSlots!
+                }
+                if self.provisioningInstances != nil {
+                    map["provisioningInstances"] = self.provisioningInstances!
+                }
+                if self.readyInstances != nil {
+                    map["readyInstances"] = self.readyInstances!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["currentInstances"] as? Int32 {
+                    self.currentInstances = value
+                }
+                if let value = dict["idleSessionSlots"] as? Int64 {
+                    self.idleSessionSlots = value
+                }
+                if let value = dict["provisioningInstances"] as? Int32 {
+                    self.provisioningInstances = value
+                }
+                if let value = dict["readyInstances"] as? Int32 {
+                    self.readyInstances = value
                 }
             }
         }
@@ -61524,6 +62254,8 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
 
         public var serviceEndpointId: String?
 
+        public var sessionCapacity: GetServiceEndpointResponseBody.Data.SessionCapacity?
+
         public var status: String?
 
         public var statusReason: String?
@@ -61549,6 +62281,7 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
             try self.authentication?.validate()
             try self.effectiveCapacity?.validate()
             try self.elasticityPolicy?.validate()
+            try self.sessionCapacity?.validate()
             try self.target?.validate()
         }
 
@@ -61593,6 +62326,9 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
             }
             if self.serviceEndpointId != nil {
                 map["serviceEndpointId"] = self.serviceEndpointId!
+            }
+            if self.sessionCapacity != nil {
+                map["sessionCapacity"] = self.sessionCapacity?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -61668,6 +62404,11 @@ public class GetServiceEndpointResponseBody : Tea.TeaModel {
             }
             if let value = dict["serviceEndpointId"] as? String {
                 self.serviceEndpointId = value
+            }
+            if let value = dict["sessionCapacity"] as? [String: Any?] {
+                var model = GetServiceEndpointResponseBody.Data.SessionCapacity()
+                model.fromMap(value)
+                self.sessionCapacity = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -64116,7 +64857,11 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -64136,8 +64881,14 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -64150,8 +64901,14 @@ public class GetWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
@@ -86532,7 +87289,11 @@ public class ListServiceEndpointsResponseBody : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -86558,8 +87319,14 @@ public class ListServiceEndpointsResponseBody : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -86577,8 +87344,14 @@ public class ListServiceEndpointsResponseBody : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
                 }
             }
         }
@@ -89059,7 +89832,11 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
     public class Items : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -89079,8 +89856,14 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -89093,8 +89876,14 @@ public class ListWorkspacesResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
@@ -118205,7 +118994,11 @@ public class UpdateServiceEndpointRequest : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -118231,8 +119024,14 @@ public class UpdateServiceEndpointRequest : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -118250,8 +119049,14 @@ public class UpdateServiceEndpointRequest : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
                 }
             }
         }
@@ -118717,7 +119522,11 @@ public class UpdateServiceEndpointResponseBody : Tea.TeaModel {
 
             public var maxSandboxCount: Int32?
 
+            public var minIdleSessions: Int32?
+
             public var minSandboxCount: Int32?
+
+            public var scalingMode: String?
 
             public override init() {
                 super.init()
@@ -118743,8 +119552,14 @@ public class UpdateServiceEndpointResponseBody : Tea.TeaModel {
                 if self.maxSandboxCount != nil {
                     map["maxSandboxCount"] = self.maxSandboxCount!
                 }
+                if self.minIdleSessions != nil {
+                    map["minIdleSessions"] = self.minIdleSessions!
+                }
                 if self.minSandboxCount != nil {
                     map["minSandboxCount"] = self.minSandboxCount!
+                }
+                if self.scalingMode != nil {
+                    map["scalingMode"] = self.scalingMode!
                 }
                 return map
             }
@@ -118762,8 +119577,14 @@ public class UpdateServiceEndpointResponseBody : Tea.TeaModel {
                 if let value = dict["maxSandboxCount"] as? Int32 {
                     self.maxSandboxCount = value
                 }
+                if let value = dict["minIdleSessions"] as? Int32 {
+                    self.minIdleSessions = value
+                }
                 if let value = dict["minSandboxCount"] as? Int32 {
                     self.minSandboxCount = value
+                }
+                if let value = dict["scalingMode"] as? String {
+                    self.scalingMode = value
                 }
             }
         }
@@ -120578,7 +121399,11 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -120598,8 +121423,14 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -120612,8 +121443,14 @@ public class UpdateWorkspaceRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
@@ -120819,7 +121656,11 @@ public class UpdateWorkspaceResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class NetworkConfiguration : Tea.TeaModel {
             public class Vpc : Tea.TeaModel {
+                public var egressSecurityGroupId: String?
+
                 public var enabled: Bool?
+
+                public var ingressSecurityGroupId: String?
 
                 public var vSwitchIds: [String]?
 
@@ -120839,8 +121680,14 @@ public class UpdateWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.egressSecurityGroupId != nil {
+                        map["egressSecurityGroupId"] = self.egressSecurityGroupId!
+                    }
                     if self.enabled != nil {
                         map["enabled"] = self.enabled!
+                    }
+                    if self.ingressSecurityGroupId != nil {
+                        map["ingressSecurityGroupId"] = self.ingressSecurityGroupId!
                     }
                     if self.vSwitchIds != nil {
                         map["vSwitchIds"] = self.vSwitchIds!
@@ -120853,8 +121700,14 @@ public class UpdateWorkspaceResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["egressSecurityGroupId"] as? String {
+                        self.egressSecurityGroupId = value
+                    }
                     if let value = dict["enabled"] as? Bool {
                         self.enabled = value
+                    }
+                    if let value = dict["ingressSecurityGroupId"] as? String {
+                        self.ingressSecurityGroupId = value
                     }
                     if let value = dict["vSwitchIds"] as? [String] {
                         self.vSwitchIds = value
