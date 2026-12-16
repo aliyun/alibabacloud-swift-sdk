@@ -1712,6 +1712,52 @@ public class CreateClusterRequest : Tea.TeaModel {
                 }
             }
         }
+        public class NetworkInterface : Tea.TeaModel {
+            public var networkInterfaceTrafficMode: String?
+
+            public var networkInterfaceType: String?
+
+            public var queuePairNumber: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.networkInterfaceTrafficMode != nil {
+                    map["NetworkInterfaceTrafficMode"] = self.networkInterfaceTrafficMode!
+                }
+                if self.networkInterfaceType != nil {
+                    map["NetworkInterfaceType"] = self.networkInterfaceType!
+                }
+                if self.queuePairNumber != nil {
+                    map["QueuePairNumber"] = self.queuePairNumber!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["NetworkInterfaceTrafficMode"] as? String {
+                    self.networkInterfaceTrafficMode = value
+                }
+                if let value = dict["NetworkInterfaceType"] as? String {
+                    self.networkInterfaceType = value
+                }
+                if let value = dict["QueuePairNumber"] as? Int32 {
+                    self.queuePairNumber = value
+                }
+            }
+        }
         public class Nodes : Tea.TeaModel {
             public class DataDisk : Tea.TeaModel {
                 public var burstingEnabled: Bool?
@@ -1964,6 +2010,8 @@ public class CreateClusterRequest : Tea.TeaModel {
 
         public var machineType: String?
 
+        public var networkInterface: [CreateClusterRequest.NodeGroups.NetworkInterface]?
+
         public var nodeGroupDescription: String?
 
         public var nodeGroupName: String?
@@ -2016,6 +2064,13 @@ public class CreateClusterRequest : Tea.TeaModel {
             }
             if self.machineType != nil {
                 map["MachineType"] = self.machineType!
+            }
+            if self.networkInterface != nil {
+                var tmp : [Any] = []
+                for k in self.networkInterface! {
+                    tmp.append(k.toMap())
+                }
+                map["NetworkInterface"] = tmp
             }
             if self.nodeGroupDescription != nil {
                 map["NodeGroupDescription"] = self.nodeGroupDescription!
@@ -2077,6 +2132,19 @@ public class CreateClusterRequest : Tea.TeaModel {
             }
             if let value = dict["MachineType"] as? String {
                 self.machineType = value
+            }
+            if let value = dict["NetworkInterface"] as? [Any?] {
+                var tmp : [CreateClusterRequest.NodeGroups.NetworkInterface] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateClusterRequest.NodeGroups.NetworkInterface()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.networkInterface = tmp
             }
             if let value = dict["NodeGroupDescription"] as? String {
                 self.nodeGroupDescription = value
@@ -3677,6 +3745,52 @@ public class CreateNetTestTaskResponse : Tea.TeaModel {
 
 public class CreateNodeGroupRequest : Tea.TeaModel {
     public class NodeGroup : Tea.TeaModel {
+        public class NetworkInterface : Tea.TeaModel {
+            public var networkInterfaceTrafficMode: String?
+
+            public var networkInterfaceType: String?
+
+            public var queuePairNumber: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.networkInterfaceTrafficMode != nil {
+                    map["NetworkInterfaceTrafficMode"] = self.networkInterfaceTrafficMode!
+                }
+                if self.networkInterfaceType != nil {
+                    map["NetworkInterfaceType"] = self.networkInterfaceType!
+                }
+                if self.queuePairNumber != nil {
+                    map["QueuePairNumber"] = self.queuePairNumber!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["NetworkInterfaceTrafficMode"] as? String {
+                    self.networkInterfaceTrafficMode = value
+                }
+                if let value = dict["NetworkInterfaceType"] as? String {
+                    self.networkInterfaceType = value
+                }
+                if let value = dict["QueuePairNumber"] as? Int32 {
+                    self.queuePairNumber = value
+                }
+            }
+        }
         public class SystemDisk : Tea.TeaModel {
             public var category: String?
 
@@ -3751,6 +3865,8 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
 
         public var machineType: String?
 
+        public var networkInterface: [CreateNodeGroupRequest.NodeGroup.NetworkInterface]?
+
         public var nodeGroupDescription: String?
 
         public var nodeGroupName: String?
@@ -3796,6 +3912,13 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
             if self.machineType != nil {
                 map["MachineType"] = self.machineType!
             }
+            if self.networkInterface != nil {
+                var tmp : [Any] = []
+                for k in self.networkInterface! {
+                    tmp.append(k.toMap())
+                }
+                map["NetworkInterface"] = tmp
+            }
             if self.nodeGroupDescription != nil {
                 map["NodeGroupDescription"] = self.nodeGroupDescription!
             }
@@ -3836,6 +3959,19 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
             }
             if let value = dict["MachineType"] as? String {
                 self.machineType = value
+            }
+            if let value = dict["NetworkInterface"] as? [Any?] {
+                var tmp : [CreateNodeGroupRequest.NodeGroup.NetworkInterface] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateNodeGroupRequest.NodeGroup.NetworkInterface()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.networkInterface = tmp
             }
             if let value = dict["NodeGroupDescription"] as? String {
                 self.nodeGroupDescription = value
@@ -7851,6 +7987,52 @@ public class DescribeNodeGroupRequest : Tea.TeaModel {
 }
 
 public class DescribeNodeGroupResponseBody : Tea.TeaModel {
+    public class NetworkInterface : Tea.TeaModel {
+        public var networkInterfaceTrafficMode: String?
+
+        public var networkInterfaceType: String?
+
+        public var queuePairNumber: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.networkInterfaceTrafficMode != nil {
+                map["NetworkInterfaceTrafficMode"] = self.networkInterfaceTrafficMode!
+            }
+            if self.networkInterfaceType != nil {
+                map["NetworkInterfaceType"] = self.networkInterfaceType!
+            }
+            if self.queuePairNumber != nil {
+                map["QueuePairNumber"] = self.queuePairNumber!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["NetworkInterfaceTrafficMode"] as? String {
+                self.networkInterfaceTrafficMode = value
+            }
+            if let value = dict["NetworkInterfaceType"] as? String {
+                self.networkInterfaceType = value
+            }
+            if let value = dict["QueuePairNumber"] as? Int32 {
+                self.queuePairNumber = value
+            }
+        }
+    }
     public class SystemDisk : Tea.TeaModel {
         public var category: String?
 
@@ -7933,6 +8115,8 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
 
     public var machineType: String?
 
+    public var networkInterface: [DescribeNodeGroupResponseBody.NetworkInterface]?
+
     public var nodeCount: String?
 
     public var nodeGroupDescription: String?
@@ -7998,6 +8182,13 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
         if self.machineType != nil {
             map["MachineType"] = self.machineType!
         }
+        if self.networkInterface != nil {
+            var tmp : [Any] = []
+            for k in self.networkInterface! {
+                tmp.append(k.toMap())
+            }
+            map["NetworkInterface"] = tmp
+        }
         if self.nodeCount != nil {
             map["NodeCount"] = self.nodeCount!
         }
@@ -8062,6 +8253,19 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
         }
         if let value = dict["MachineType"] as? String {
             self.machineType = value
+        }
+        if let value = dict["NetworkInterface"] as? [Any?] {
+            var tmp : [DescribeNodeGroupResponseBody.NetworkInterface] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeNodeGroupResponseBody.NetworkInterface()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.networkInterface = tmp
         }
         if let value = dict["NodeCount"] as? String {
             self.nodeCount = value
