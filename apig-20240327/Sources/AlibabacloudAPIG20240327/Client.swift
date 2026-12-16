@@ -535,6 +535,39 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func changeGatewaySpecWithOptions(_ gatewayId: String, _ request: ChangeGatewaySpecRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ChangeGatewaySpecResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.spec)) {
+            body["spec"] = request.spec ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ChangeGatewaySpec",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/spec-orders",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ChangeGatewaySpecResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func changeGatewaySpec(_ gatewayId: String, _ request: ChangeGatewaySpecRequest) async throws -> ChangeGatewaySpecResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await changeGatewaySpecWithOptions(gatewayId as! String, request as! ChangeGatewaySpecRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func changeResourceGroupWithOptions(_ request: ChangeResourceGroupRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ChangeResourceGroupResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -926,6 +959,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.expireAt)) {
             body["expireAt"] = request.expireAt!;
+        }
+        if (!TeaUtils.Client.isUnset(request.extInfo)) {
+            body["extInfo"] = request.extInfo ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.gatewayType)) {
             body["gatewayType"] = request.gatewayType ?? "";
@@ -3626,6 +3662,42 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func forceDeleteSourceWithOptions(_ sourceId: String, _ request: ForceDeleteSourceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ForceDeleteSourceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.confirmationToken)) {
+            body["confirmationToken"] = request.confirmationToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            body["dryRun"] = request.dryRun!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ForceDeleteSource",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/sources/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(sourceId)) + "/force-delete",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ForceDeleteSourceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func forceDeleteSource(_ sourceId: String, _ request: ForceDeleteSourceRequest) async throws -> ForceDeleteSourceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await forceDeleteSourceWithOptions(sourceId as! String, request as! ForceDeleteSourceRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getAiModelCardWithOptions(_ modelCardId: String, _ request: GetAiModelCardRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetAiModelCardResponse {
         try TeaUtils.Client.validateModel(request)
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
@@ -3923,6 +3995,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.gatewayId)) {
             query["gatewayId"] = request.gatewayId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.includeModelRpm)) {
+            query["includeModelRpm"] = request.includeModelRpm!;
         }
         if (!TeaUtils.Client.isUnset(request.includeModelTpm)) {
             query["includeModelTpm"] = request.includeModelTpm!;
@@ -4793,6 +4868,34 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getModelRequestRateLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: GetModelRequestRateLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetModelRequestRateLimitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetModelRequestRateLimit",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/model-rpm/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(modelId)),
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetModelRequestRateLimitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getModelRequestRateLimit(_ gatewayId: String, _ modelId: String, _ request: GetModelRequestRateLimitRequest) async throws -> GetModelRequestRateLimitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getModelRequestRateLimitWithOptions(gatewayId as! String, modelId as! String, request as! GetModelRequestRateLimitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getModelTokenRateLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: GetModelTokenRateLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetModelTokenRateLimitResponse {
         try TeaUtils.Client.validateModel(request)
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
@@ -5546,6 +5649,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.gatewayId)) {
             query["gatewayId"] = request.gatewayId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.includeTaskScenarioModels)) {
+            query["includeTaskScenarioModels"] = request.includeTaskScenarioModels!;
         }
         if (!TeaUtils.Client.isUnset(request.pageNumber)) {
             query["pageNumber"] = request.pageNumber!;
@@ -8775,6 +8881,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.environmentId)) {
             query["environmentId"] = request.environmentId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.gatewayId)) {
+            query["gatewayId"] = request.gatewayId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.groupByApi)) {
             query["groupByApi"] = request.groupByApi!;
         }
@@ -9709,6 +9818,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.expireAt)) {
             body["expireAt"] = request.expireAt!;
+        }
+        if (!TeaUtils.Client.isUnset(request.extInfo)) {
+            body["extInfo"] = request.extInfo ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.jwtIdentityConfig)) {
             body["jwtIdentityConfig"] = request.jwtIdentityConfig!;
@@ -10665,9 +10777,54 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateModelRequestRateLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: UpdateModelRequestRateLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateModelRequestRateLimitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.consumerGroups)) {
+            body["consumerGroups"] = request.consumerGroups ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.consumers)) {
+            body["consumers"] = request.consumers ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedRevision)) {
+            body["expectedRevision"] = request.expectedRevision!;
+        }
+        if (!TeaUtils.Client.isUnset(request.globalRpm)) {
+            body["globalRpm"] = request.globalRpm!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateModelRequestRateLimit",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/model-rpm/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(modelId)),
+            "method": "PUT",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateModelRequestRateLimitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateModelRequestRateLimit(_ gatewayId: String, _ modelId: String, _ request: UpdateModelRequestRateLimitRequest) async throws -> UpdateModelRequestRateLimitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await updateModelRequestRateLimitWithOptions(gatewayId as! String, modelId as! String, request as! UpdateModelRequestRateLimitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func updateModelTokenRateLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: UpdateModelTokenRateLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateModelTokenRateLimitResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.consumerGroups)) {
+            body["consumerGroups"] = request.consumerGroups ?? [];
+        }
         if (!TeaUtils.Client.isUnset(request.consumers)) {
             body["consumers"] = request.consumers ?? [];
         }
@@ -11070,6 +11227,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.protocol_)) {
             body["protocol"] = request.protocol_ ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.useSocks5Proxy)) {
+            body["useSocks5Proxy"] = request.useSocks5Proxy!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
