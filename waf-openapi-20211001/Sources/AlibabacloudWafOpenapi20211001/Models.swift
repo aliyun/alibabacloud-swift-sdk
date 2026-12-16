@@ -61541,6 +61541,8 @@ public class ModifyUserWafLogStatusRequest : Tea.TeaModel {
 public class ModifyUserWafLogStatusResponseBody : Tea.TeaModel {
     public var logStoreName: String?
 
+    public var project: String?
+
     public var projectName: Bool?
 
     public var requestId: String?
@@ -61562,6 +61564,9 @@ public class ModifyUserWafLogStatusResponseBody : Tea.TeaModel {
         if self.logStoreName != nil {
             map["LogStoreName"] = self.logStoreName!
         }
+        if self.project != nil {
+            map["Project"] = self.project!
+        }
         if self.projectName != nil {
             map["ProjectName"] = self.projectName!
         }
@@ -61575,6 +61580,9 @@ public class ModifyUserWafLogStatusResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["LogStoreName"] as? String {
             self.logStoreName = value
+        }
+        if let value = dict["Project"] as? String {
+            self.project = value
         }
         if let value = dict["ProjectName"] as? Bool {
             self.projectName = value
