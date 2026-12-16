@@ -1292,6 +1292,43 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyP2pDesktopEgressModeWithOptions(_ request: ModifyP2pDesktopEgressModeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyP2pDesktopEgressModeResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.desktopId)) {
+            body["DesktopId"] = request.desktopId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.egressMode)) {
+            body["EgressMode"] = request.egressMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            body["RegionId"] = request.regionId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ModifyP2pDesktopEgressMode",
+            "version": "2021-04-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ModifyP2pDesktopEgressModeResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyP2pDesktopEgressMode(_ request: ModifyP2pDesktopEgressModeRequest) async throws -> ModifyP2pDesktopEgressModeResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await modifyP2pDesktopEgressModeWithOptions(request as! ModifyP2pDesktopEgressModeRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func modifySdnNameWithOptions(_ request: ModifySdnNameRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifySdnNameResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
