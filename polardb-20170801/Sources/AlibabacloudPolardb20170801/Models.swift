@@ -11583,7 +11583,11 @@ public class CreateBatchConsumerRequest : Tea.TeaModel {
 
     public var description_: String?
 
+    public var expireTime: String?
+
     public var gwClusterId: String?
+
+    public var points: Int64?
 
     public var regionId: String?
 
@@ -11616,8 +11620,14 @@ public class CreateBatchConsumerRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.expireTime != nil {
+            map["ExpireTime"] = self.expireTime!
+        }
         if self.gwClusterId != nil {
             map["GwClusterId"] = self.gwClusterId!
+        }
+        if self.points != nil {
+            map["Points"] = self.points!
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
@@ -11642,8 +11652,14 @@ public class CreateBatchConsumerRequest : Tea.TeaModel {
         if let value = dict["Description"] as? String {
             self.description_ = value
         }
+        if let value = dict["ExpireTime"] as? String {
+            self.expireTime = value
+        }
         if let value = dict["GwClusterId"] as? String {
             self.gwClusterId = value
+        }
+        if let value = dict["Points"] as? Int64 {
+            self.points = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
