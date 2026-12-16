@@ -913,6 +913,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getStoryboardWithOptions(_ request: GetStoryboardRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetStoryboardResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetStoryboard",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetStoryboardResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getStoryboard(_ request: GetStoryboardRequest) async throws -> GetStoryboardResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getStoryboardWithOptions(request as! GetStoryboardRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getStoryboardTaskStatusWithOptions(_ request: GetStoryboardTaskStatusRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetStoryboardTaskStatusResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1762,6 +1793,77 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardComposeWithOptions(_ request: SubmitStoryboardComposeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitStoryboardComposeResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.composeParams)) {
+            query["ComposeParams"] = request.composeParams ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SubmitStoryboardCompose",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SubmitStoryboardComposeResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardCompose(_ request: SubmitStoryboardComposeRequest) async throws -> SubmitStoryboardComposeResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await submitStoryboardComposeWithOptions(request as! SubmitStoryboardComposeRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardMaterialGenerateWithOptions(_ request: SubmitStoryboardMaterialGenerateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitStoryboardMaterialGenerateResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.generateType)) {
+            query["GenerateType"] = request.generateType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.materialIds)) {
+            query["MaterialIds"] = request.materialIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SubmitStoryboardMaterialGenerate",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SubmitStoryboardMaterialGenerateResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardMaterialGenerate(_ request: SubmitStoryboardMaterialGenerateRequest) async throws -> SubmitStoryboardMaterialGenerateResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await submitStoryboardMaterialGenerateWithOptions(request as! SubmitStoryboardMaterialGenerateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func submitStoryboardScriptGenerateWithOptions(_ request: SubmitStoryboardScriptGenerateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitStoryboardScriptGenerateResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1817,6 +1919,46 @@ open class Client : AlibabacloudOpenApi.Client {
     public func submitStoryboardScriptGenerate(_ request: SubmitStoryboardScriptGenerateRequest) async throws -> SubmitStoryboardScriptGenerateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await submitStoryboardScriptGenerateWithOptions(request as! SubmitStoryboardScriptGenerateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardShotGenerateWithOptions(_ request: SubmitStoryboardShotGenerateRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitStoryboardShotGenerateResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.mode)) {
+            query["Mode"] = request.mode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.params)) {
+            query["Params"] = request.params ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.shotIds)) {
+            query["ShotIds"] = request.shotIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SubmitStoryboardShotGenerate",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SubmitStoryboardShotGenerateResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitStoryboardShotGenerate(_ request: SubmitStoryboardShotGenerateRequest) async throws -> SubmitStoryboardShotGenerateResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await submitStoryboardShotGenerateWithOptions(request as! SubmitStoryboardShotGenerateRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -2338,5 +2480,79 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateProject(_ request: UpdateProjectRequest) async throws -> UpdateProjectResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await updateProjectWithOptions(request as! UpdateProjectRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateStoryboardMaterialWithOptions(_ request: UpdateStoryboardMaterialRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateStoryboardMaterialResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.materials)) {
+            query["Materials"] = request.materials ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateStoryboardMaterial",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateStoryboardMaterialResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateStoryboardMaterial(_ request: UpdateStoryboardMaterialRequest) async throws -> UpdateStoryboardMaterialResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateStoryboardMaterialWithOptions(request as! UpdateStoryboardMaterialRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateStoryboardShotWithOptions(_ request: UpdateStoryboardShotRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateStoryboardShotResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.durationSeconds)) {
+            query["DurationSeconds"] = request.durationSeconds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.shotDesc)) {
+            query["ShotDesc"] = request.shotDesc ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.shotId)) {
+            query["ShotId"] = request.shotId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storyboardId)) {
+            query["StoryboardId"] = request.storyboardId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateStoryboardShot",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateStoryboardShotResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateStoryboardShot(_ request: UpdateStoryboardShotRequest) async throws -> UpdateStoryboardShotResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateStoryboardShotWithOptions(request as! UpdateStoryboardShotRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 }
