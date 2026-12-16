@@ -21877,6 +21877,49 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeCommonBandwidthPackageIpsWithOptions(_ request: RemoveCommonBandwidthPackageIpsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveCommonBandwidthPackageIpsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bandwidthPackageId)) {
+            query["BandwidthPackageId"] = request.bandwidthPackageId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ipInstanceIds)) {
+            query["IpInstanceIds"] = request.ipInstanceIds ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.ipType)) {
+            query["IpType"] = request.ipType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RemoveCommonBandwidthPackageIps",
+            "version": "2016-04-28",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RemoveCommonBandwidthPackageIpsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeCommonBandwidthPackageIps(_ request: RemoveCommonBandwidthPackageIpsRequest) async throws -> RemoveCommonBandwidthPackageIpsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await removeCommonBandwidthPackageIpsWithOptions(request as! RemoveCommonBandwidthPackageIpsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func removeGlobalAccelerationInstanceIpWithOptions(_ request: RemoveGlobalAccelerationInstanceIpRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveGlobalAccelerationInstanceIpResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
