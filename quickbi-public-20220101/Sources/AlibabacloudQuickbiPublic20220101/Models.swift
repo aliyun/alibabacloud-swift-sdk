@@ -24418,6 +24418,315 @@ public class QueryUserByMobileAccountResponse : Tea.TeaModel {
     }
 }
 
+public class QueryUserCreditUsageRequest : Tea.TeaModel {
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var userGroupIds: String?
+
+    public var userIds: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.userGroupIds != nil {
+            map["UserGroupIds"] = self.userGroupIds!
+        }
+        if self.userIds != nil {
+            map["UserIds"] = self.userIds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["UserGroupIds"] as? String {
+            self.userGroupIds = value
+        }
+        if let value = dict["UserIds"] as? String {
+            self.userIds = value
+        }
+    }
+}
+
+public class QueryUserCreditUsageResponseBody : Tea.TeaModel {
+    public class Result : Tea.TeaModel {
+        public class Records : Tea.TeaModel {
+            public var consumeProgress: Double?
+
+            public var creditLimit: Double?
+
+            public var nick: String?
+
+            public var remainingCredit: Double?
+
+            public var usedCredit: Double?
+
+            public var userId: String?
+
+            public var yunAccount: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.consumeProgress != nil {
+                    map["ConsumeProgress"] = self.consumeProgress!
+                }
+                if self.creditLimit != nil {
+                    map["CreditLimit"] = self.creditLimit!
+                }
+                if self.nick != nil {
+                    map["Nick"] = self.nick!
+                }
+                if self.remainingCredit != nil {
+                    map["RemainingCredit"] = self.remainingCredit!
+                }
+                if self.usedCredit != nil {
+                    map["UsedCredit"] = self.usedCredit!
+                }
+                if self.userId != nil {
+                    map["UserId"] = self.userId!
+                }
+                if self.yunAccount != nil {
+                    map["YunAccount"] = self.yunAccount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ConsumeProgress"] as? Double {
+                    self.consumeProgress = value
+                }
+                if let value = dict["CreditLimit"] as? Double {
+                    self.creditLimit = value
+                }
+                if let value = dict["Nick"] as? String {
+                    self.nick = value
+                }
+                if let value = dict["RemainingCredit"] as? Double {
+                    self.remainingCredit = value
+                }
+                if let value = dict["UsedCredit"] as? Double {
+                    self.usedCredit = value
+                }
+                if let value = dict["UserId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["YunAccount"] as? String {
+                    self.yunAccount = value
+                }
+            }
+        }
+        public var hasMore: Bool?
+
+        public var pageNum: Int32?
+
+        public var pageSize: Int32?
+
+        public var records: [QueryUserCreditUsageResponseBody.Result.Records]?
+
+        public var total: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.hasMore != nil {
+                map["HasMore"] = self.hasMore!
+            }
+            if self.pageNum != nil {
+                map["PageNum"] = self.pageNum!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.records != nil {
+                var tmp : [Any] = []
+                for k in self.records! {
+                    tmp.append(k.toMap())
+                }
+                map["Records"] = tmp
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["HasMore"] as? Bool {
+                self.hasMore = value
+            }
+            if let value = dict["PageNum"] as? Int32 {
+                self.pageNum = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["Records"] as? [Any?] {
+                var tmp : [QueryUserCreditUsageResponseBody.Result.Records] = []
+                for v in value {
+                    if v != nil {
+                        var model = QueryUserCreditUsageResponseBody.Result.Records()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.records = tmp
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var result: QueryUserCreditUsageResponseBody.Result?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.result?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result?.toMap()
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? [String: Any?] {
+            var model = QueryUserCreditUsageResponseBody.Result()
+            model.fromMap(value)
+            self.result = model
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class QueryUserCreditUsageResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: QueryUserCreditUsageResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = QueryUserCreditUsageResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class QueryUserGroupListByParentIdRequest : Tea.TeaModel {
     public var parentUserGroupId: String?
 
@@ -29154,6 +29463,251 @@ public class SetDataLevelPermissionWhiteListResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SetDataLevelPermissionWhiteListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SetUserCreditLimitRequest : Tea.TeaModel {
+    public var creditLimit: Double?
+
+    public var userGroupIds: String?
+
+    public var userIds: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.creditLimit != nil {
+            map["CreditLimit"] = self.creditLimit!
+        }
+        if self.userGroupIds != nil {
+            map["UserGroupIds"] = self.userGroupIds!
+        }
+        if self.userIds != nil {
+            map["UserIds"] = self.userIds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CreditLimit"] as? Double {
+            self.creditLimit = value
+        }
+        if let value = dict["UserGroupIds"] as? String {
+            self.userGroupIds = value
+        }
+        if let value = dict["UserIds"] as? String {
+            self.userIds = value
+        }
+    }
+}
+
+public class SetUserCreditLimitResponseBody : Tea.TeaModel {
+    public class Result : Tea.TeaModel {
+        public class FailedList : Tea.TeaModel {
+            public var failReason: String?
+
+            public var nick: String?
+
+            public var userId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.failReason != nil {
+                    map["FailReason"] = self.failReason!
+                }
+                if self.nick != nil {
+                    map["Nick"] = self.nick!
+                }
+                if self.userId != nil {
+                    map["UserId"] = self.userId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["FailReason"] as? String {
+                    self.failReason = value
+                }
+                if let value = dict["Nick"] as? String {
+                    self.nick = value
+                }
+                if let value = dict["UserId"] as? String {
+                    self.userId = value
+                }
+            }
+        }
+        public var failedList: [SetUserCreditLimitResponseBody.Result.FailedList]?
+
+        public var successCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.failedList != nil {
+                var tmp : [Any] = []
+                for k in self.failedList! {
+                    tmp.append(k.toMap())
+                }
+                map["FailedList"] = tmp
+            }
+            if self.successCount != nil {
+                map["SuccessCount"] = self.successCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["FailedList"] as? [Any?] {
+                var tmp : [SetUserCreditLimitResponseBody.Result.FailedList] = []
+                for v in value {
+                    if v != nil {
+                        var model = SetUserCreditLimitResponseBody.Result.FailedList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.failedList = tmp
+            }
+            if let value = dict["SuccessCount"] as? Int32 {
+                self.successCount = value
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var result: SetUserCreditLimitResponseBody.Result?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.result?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result?.toMap()
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? [String: Any?] {
+            var model = SetUserCreditLimitResponseBody.Result()
+            model.fromMap(value)
+            self.result = model
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class SetUserCreditLimitResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SetUserCreditLimitResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SetUserCreditLimitResponseBody()
             model.fromMap(value)
             self.body = model
         }
