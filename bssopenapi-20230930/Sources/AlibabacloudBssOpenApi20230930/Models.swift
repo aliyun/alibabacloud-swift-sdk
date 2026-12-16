@@ -11088,6 +11088,8 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
 
                 public var currency: String?
 
+                public var exchangeRate: String?
+
                 public var extendInfos: [String: String]?
 
                 public var instanceIds: String?
@@ -11125,6 +11127,12 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
                 public var region: String?
 
                 public var relatedOrderId: String?
+
+                public var settleCurrency: String?
+
+                public var settleTaxFee: String?
+
+                public var settleTotalPayFee: String?
 
                 public var subOrderId: String?
 
@@ -11169,6 +11177,9 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
                     }
                     if self.currency != nil {
                         map["Currency"] = self.currency!
+                    }
+                    if self.exchangeRate != nil {
+                        map["ExchangeRate"] = self.exchangeRate!
                     }
                     if self.extendInfos != nil {
                         map["ExtendInfos"] = self.extendInfos!
@@ -11227,6 +11238,15 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
                     if self.relatedOrderId != nil {
                         map["RelatedOrderId"] = self.relatedOrderId!
                     }
+                    if self.settleCurrency != nil {
+                        map["SettleCurrency"] = self.settleCurrency!
+                    }
+                    if self.settleTaxFee != nil {
+                        map["SettleTaxFee"] = self.settleTaxFee!
+                    }
+                    if self.settleTotalPayFee != nil {
+                        map["SettleTotalPayFee"] = self.settleTotalPayFee!
+                    }
                     if self.subOrderId != nil {
                         map["SubOrderId"] = self.subOrderId!
                     }
@@ -11266,6 +11286,9 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["Currency"] as? String {
                         self.currency = value
+                    }
+                    if let value = dict["ExchangeRate"] as? String {
+                        self.exchangeRate = value
                     }
                     if let value = dict["ExtendInfos"] as? [String: String] {
                         self.extendInfos = value
@@ -11325,6 +11348,15 @@ public class GetOrderDetailResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["RelatedOrderId"] as? String {
                         self.relatedOrderId = value
+                    }
+                    if let value = dict["SettleCurrency"] as? String {
+                        self.settleCurrency = value
+                    }
+                    if let value = dict["SettleTaxFee"] as? String {
+                        self.settleTaxFee = value
+                    }
+                    if let value = dict["SettleTotalPayFee"] as? String {
+                        self.settleTotalPayFee = value
                     }
                     if let value = dict["SubOrderId"] as? String {
                         self.subOrderId = value
