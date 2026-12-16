@@ -7733,6 +7733,358 @@ public class AddAppLoginMethodResponse : Tea.TeaModel {
     }
 }
 
+public class AggregateAppDatabaseRecordsRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var distinctField: String?
+
+    public var filters: [[String: Any]]?
+
+    public var groupBy: [String]?
+
+    public var includeDeleted: Bool?
+
+    public var limit: Int32?
+
+    public var metrics: [[String: Any]]?
+
+    public var mode: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.distinctField != nil {
+            map["DistinctField"] = self.distinctField!
+        }
+        if self.filters != nil {
+            map["Filters"] = self.filters!
+        }
+        if self.groupBy != nil {
+            map["GroupBy"] = self.groupBy!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.metrics != nil {
+            map["Metrics"] = self.metrics!
+        }
+        if self.mode != nil {
+            map["Mode"] = self.mode!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["DistinctField"] as? String {
+            self.distinctField = value
+        }
+        if let value = dict["Filters"] as? [[String: Any]] {
+            self.filters = value
+        }
+        if let value = dict["GroupBy"] as? [String] {
+            self.groupBy = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["Metrics"] as? [[String: Any]] {
+            self.metrics = value
+        }
+        if let value = dict["Mode"] as? String {
+            self.mode = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class AggregateAppDatabaseRecordsShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var distinctField: String?
+
+    public var filtersShrink: String?
+
+    public var groupByShrink: String?
+
+    public var includeDeleted: Bool?
+
+    public var limit: Int32?
+
+    public var metricsShrink: String?
+
+    public var mode: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.distinctField != nil {
+            map["DistinctField"] = self.distinctField!
+        }
+        if self.filtersShrink != nil {
+            map["Filters"] = self.filtersShrink!
+        }
+        if self.groupByShrink != nil {
+            map["GroupBy"] = self.groupByShrink!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.metricsShrink != nil {
+            map["Metrics"] = self.metricsShrink!
+        }
+        if self.mode != nil {
+            map["Mode"] = self.mode!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["DistinctField"] as? String {
+            self.distinctField = value
+        }
+        if let value = dict["Filters"] as? String {
+            self.filtersShrink = value
+        }
+        if let value = dict["GroupBy"] as? String {
+            self.groupByShrink = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["Metrics"] as? String {
+            self.metricsShrink = value
+        }
+        if let value = dict["Mode"] as? String {
+            self.mode = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class AggregateAppDatabaseRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var rows: [[String: Any]]?
+
+        public var specs: [[String: Any]]?
+
+        public var values: [Any]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.rows != nil {
+                map["Rows"] = self.rows!
+            }
+            if self.specs != nil {
+                map["Specs"] = self.specs!
+            }
+            if self.values != nil {
+                map["Values"] = self.values!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Rows"] as? [[String: Any]] {
+                self.rows = value
+            }
+            if let value = dict["Specs"] as? [[String: Any]] {
+                self.specs = value
+            }
+            if let value = dict["Values"] as? [Any] {
+                self.values = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: AggregateAppDatabaseRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = AggregateAppDatabaseRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class AggregateAppDatabaseRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AggregateAppDatabaseRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AggregateAppDatabaseRecordsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class AllocateSupabaseForAdminRequest : Tea.TeaModel {
     public var bizId: String?
 
@@ -8918,6 +9270,646 @@ public class BatchCheckResourceMeasureResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = BatchCheckResourceMeasureResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class BatchUpdateAppDatabaseRecordsRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var expectedRevisions: [String: Int64]?
+
+    public var filters: [[String: Any]]?
+
+    public var ids: [String]?
+
+    public var limit: Int32?
+
+    public var patch: [String: Any]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.expectedRevisions != nil {
+            map["ExpectedRevisions"] = self.expectedRevisions!
+        }
+        if self.filters != nil {
+            map["Filters"] = self.filters!
+        }
+        if self.ids != nil {
+            map["Ids"] = self.ids!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.patch != nil {
+            map["Patch"] = self.patch!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ExpectedRevisions"] as? [String: Int64] {
+            self.expectedRevisions = value
+        }
+        if let value = dict["Filters"] as? [[String: Any]] {
+            self.filters = value
+        }
+        if let value = dict["Ids"] as? [String] {
+            self.ids = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["Patch"] as? [String: Any] {
+            self.patch = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class BatchUpdateAppDatabaseRecordsShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var expectedRevisionsShrink: String?
+
+    public var filtersShrink: String?
+
+    public var idsShrink: String?
+
+    public var limit: Int32?
+
+    public var patchShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.expectedRevisionsShrink != nil {
+            map["ExpectedRevisions"] = self.expectedRevisionsShrink!
+        }
+        if self.filtersShrink != nil {
+            map["Filters"] = self.filtersShrink!
+        }
+        if self.idsShrink != nil {
+            map["Ids"] = self.idsShrink!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.patchShrink != nil {
+            map["Patch"] = self.patchShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ExpectedRevisions"] as? String {
+            self.expectedRevisionsShrink = value
+        }
+        if let value = dict["Filters"] as? String {
+            self.filtersShrink = value
+        }
+        if let value = dict["Ids"] as? String {
+            self.idsShrink = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["Patch"] as? String {
+            self.patchShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class BatchUpdateAppDatabaseRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var affectedCount: Int32?
+
+        public var failedItems: [[String: Any]]?
+
+        public var updatedIds: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.affectedCount != nil {
+                map["AffectedCount"] = self.affectedCount!
+            }
+            if self.failedItems != nil {
+                map["FailedItems"] = self.failedItems!
+            }
+            if self.updatedIds != nil {
+                map["UpdatedIds"] = self.updatedIds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AffectedCount"] as? Int32 {
+                self.affectedCount = value
+            }
+            if let value = dict["FailedItems"] as? [[String: Any]] {
+                self.failedItems = value
+            }
+            if let value = dict["UpdatedIds"] as? [String] {
+                self.updatedIds = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: BatchUpdateAppDatabaseRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = BatchUpdateAppDatabaseRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class BatchUpdateAppDatabaseRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: BatchUpdateAppDatabaseRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = BatchUpdateAppDatabaseRecordsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class BatchUpsertAppDatabaseRecordsRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var conflictKey: String?
+
+    public var limit: Int32?
+
+    public var onExisting: String?
+
+    public var records: [[String: Any]]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.conflictKey != nil {
+            map["ConflictKey"] = self.conflictKey!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.onExisting != nil {
+            map["OnExisting"] = self.onExisting!
+        }
+        if self.records != nil {
+            map["Records"] = self.records!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ConflictKey"] as? String {
+            self.conflictKey = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["OnExisting"] as? String {
+            self.onExisting = value
+        }
+        if let value = dict["Records"] as? [[String: Any]] {
+            self.records = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class BatchUpsertAppDatabaseRecordsShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var conflictKey: String?
+
+    public var limit: Int32?
+
+    public var onExisting: String?
+
+    public var recordsShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.conflictKey != nil {
+            map["ConflictKey"] = self.conflictKey!
+        }
+        if self.limit != nil {
+            map["Limit"] = self.limit!
+        }
+        if self.onExisting != nil {
+            map["OnExisting"] = self.onExisting!
+        }
+        if self.recordsShrink != nil {
+            map["Records"] = self.recordsShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ConflictKey"] as? String {
+            self.conflictKey = value
+        }
+        if let value = dict["Limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["OnExisting"] as? String {
+            self.onExisting = value
+        }
+        if let value = dict["Records"] as? String {
+            self.recordsShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class BatchUpsertAppDatabaseRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var failedCount: Int32?
+
+        public var results: [[String: Any]]?
+
+        public var skippedCount: Int32?
+
+        public var successCount: Int32?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.failedCount != nil {
+                map["FailedCount"] = self.failedCount!
+            }
+            if self.results != nil {
+                map["Results"] = self.results!
+            }
+            if self.skippedCount != nil {
+                map["SkippedCount"] = self.skippedCount!
+            }
+            if self.successCount != nil {
+                map["SuccessCount"] = self.successCount!
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["FailedCount"] as? Int32 {
+                self.failedCount = value
+            }
+            if let value = dict["Results"] as? [[String: Any]] {
+                self.results = value
+            }
+            if let value = dict["SkippedCount"] as? Int32 {
+                self.skippedCount = value
+            }
+            if let value = dict["SuccessCount"] as? Int32 {
+                self.successCount = value
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: BatchUpsertAppDatabaseRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = BatchUpsertAppDatabaseRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class BatchUpsertAppDatabaseRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: BatchUpsertAppDatabaseRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = BatchUpsertAppDatabaseRecordsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -12129,6 +13121,270 @@ public class CreateAppChatResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? String {
             self.body = value
+        }
+    }
+}
+
+public class CreateAppDatabaseRecordRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var clientToken: String?
+
+    public var record: [String: Any]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.record != nil {
+            map["Record"] = self.record!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Record"] as? [String: Any] {
+            self.record = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class CreateAppDatabaseRecordShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var clientToken: String?
+
+    public var recordShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.recordShrink != nil {
+            map["Record"] = self.recordShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Record"] as? String {
+            self.recordShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class CreateAppDatabaseRecordResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var created: Bool?
+
+        public var record: [String: Any]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.created != nil {
+                map["Created"] = self.created!
+            }
+            if self.record != nil {
+                map["Record"] = self.record!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Created"] as? Bool {
+                self.created = value
+            }
+            if let value = dict["Record"] as? [String: Any] {
+                self.record = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: CreateAppDatabaseRecordResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = CreateAppDatabaseRecordResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class CreateAppDatabaseRecordResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateAppDatabaseRecordResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateAppDatabaseRecordResponseBody()
+            model.fromMap(value)
+            self.body = model
         }
     }
 }
@@ -16139,6 +17395,247 @@ public class CreateRbacRoleResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = CreateRbacRoleResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteAppDatabaseRecordRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var checkReferences: Bool?
+
+    public var expectedRevision: Int64?
+
+    public var id: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.checkReferences != nil {
+            map["CheckReferences"] = self.checkReferences!
+        }
+        if self.expectedRevision != nil {
+            map["ExpectedRevision"] = self.expectedRevision!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["CheckReferences"] as? Bool {
+            self.checkReferences = value
+        }
+        if let value = dict["ExpectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class DeleteAppDatabaseRecordResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var alreadyDeleted: Bool?
+
+        public var deleted: Bool?
+
+        public var deletedAt: String?
+
+        public var id: String?
+
+        public var revision: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.alreadyDeleted != nil {
+                map["AlreadyDeleted"] = self.alreadyDeleted!
+            }
+            if self.deleted != nil {
+                map["Deleted"] = self.deleted!
+            }
+            if self.deletedAt != nil {
+                map["DeletedAt"] = self.deletedAt!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.revision != nil {
+                map["Revision"] = self.revision!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AlreadyDeleted"] as? Bool {
+                self.alreadyDeleted = value
+            }
+            if let value = dict["Deleted"] as? Bool {
+                self.deleted = value
+            }
+            if let value = dict["DeletedAt"] as? String {
+                self.deletedAt = value
+            }
+            if let value = dict["Id"] as? String {
+                self.id = value
+            }
+            if let value = dict["Revision"] as? Int64 {
+                self.revision = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: DeleteAppDatabaseRecordResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = DeleteAppDatabaseRecordResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class DeleteAppDatabaseRecordResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteAppDatabaseRecordResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteAppDatabaseRecordResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -21368,6 +22865,310 @@ public class GetAppConversationLockStatusResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetAppConversationLockStatusResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetAppDatabaseRecordRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var id: String?
+
+    public var include: [String]?
+
+    public var includeDeleted: Bool?
+
+    public var includeDeletedChildren: Bool?
+
+    public var lookupKey: [String: Any]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.include != nil {
+            map["Include"] = self.include!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.includeDeletedChildren != nil {
+            map["IncludeDeletedChildren"] = self.includeDeletedChildren!
+        }
+        if self.lookupKey != nil {
+            map["LookupKey"] = self.lookupKey!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["Include"] as? [String] {
+            self.include = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["IncludeDeletedChildren"] as? Bool {
+            self.includeDeletedChildren = value
+        }
+        if let value = dict["LookupKey"] as? [String: Any] {
+            self.lookupKey = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class GetAppDatabaseRecordShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var id: String?
+
+    public var includeShrink: String?
+
+    public var includeDeleted: Bool?
+
+    public var includeDeletedChildren: Bool?
+
+    public var lookupKeyShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.includeShrink != nil {
+            map["Include"] = self.includeShrink!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.includeDeletedChildren != nil {
+            map["IncludeDeletedChildren"] = self.includeDeletedChildren!
+        }
+        if self.lookupKeyShrink != nil {
+            map["LookupKey"] = self.lookupKeyShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["Include"] as? String {
+            self.includeShrink = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["IncludeDeletedChildren"] as? Bool {
+            self.includeDeletedChildren = value
+        }
+        if let value = dict["LookupKey"] as? String {
+            self.lookupKeyShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class GetAppDatabaseRecordResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var record: [String: Any]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.record != nil {
+                map["Record"] = self.record!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Record"] as? [String: Any] {
+                self.record = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetAppDatabaseRecordResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetAppDatabaseRecordResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetAppDatabaseRecordResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetAppDatabaseRecordResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetAppDatabaseRecordResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -52492,6 +54293,446 @@ public class PushResourceMeasureResponse : Tea.TeaModel {
     }
 }
 
+public class QueryAppDatabaseRecordsRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var cursor: [String: Any]?
+
+    public var filters: [[String: Any]]?
+
+    public var include: [String]?
+
+    public var includeDeleted: Bool?
+
+    public var includeDeletedChildren: Bool?
+
+    public var needTotal: Bool?
+
+    public var orderBy: [[String: Any]]?
+
+    public var page: Int32?
+
+    public var pageSize: Int32?
+
+    public var paginationMode: String?
+
+    public var select: [String]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.cursor != nil {
+            map["Cursor"] = self.cursor!
+        }
+        if self.filters != nil {
+            map["Filters"] = self.filters!
+        }
+        if self.include != nil {
+            map["Include"] = self.include!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.includeDeletedChildren != nil {
+            map["IncludeDeletedChildren"] = self.includeDeletedChildren!
+        }
+        if self.needTotal != nil {
+            map["NeedTotal"] = self.needTotal!
+        }
+        if self.orderBy != nil {
+            map["OrderBy"] = self.orderBy!
+        }
+        if self.page != nil {
+            map["Page"] = self.page!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.paginationMode != nil {
+            map["PaginationMode"] = self.paginationMode!
+        }
+        if self.select != nil {
+            map["Select"] = self.select!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["Cursor"] as? [String: Any] {
+            self.cursor = value
+        }
+        if let value = dict["Filters"] as? [[String: Any]] {
+            self.filters = value
+        }
+        if let value = dict["Include"] as? [String] {
+            self.include = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["IncludeDeletedChildren"] as? Bool {
+            self.includeDeletedChildren = value
+        }
+        if let value = dict["NeedTotal"] as? Bool {
+            self.needTotal = value
+        }
+        if let value = dict["OrderBy"] as? [[String: Any]] {
+            self.orderBy = value
+        }
+        if let value = dict["Page"] as? Int32 {
+            self.page = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["PaginationMode"] as? String {
+            self.paginationMode = value
+        }
+        if let value = dict["Select"] as? [String] {
+            self.select = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class QueryAppDatabaseRecordsShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var cursorShrink: String?
+
+    public var filtersShrink: String?
+
+    public var includeShrink: String?
+
+    public var includeDeleted: Bool?
+
+    public var includeDeletedChildren: Bool?
+
+    public var needTotal: Bool?
+
+    public var orderByShrink: String?
+
+    public var page: Int32?
+
+    public var pageSize: Int32?
+
+    public var paginationMode: String?
+
+    public var selectShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.cursorShrink != nil {
+            map["Cursor"] = self.cursorShrink!
+        }
+        if self.filtersShrink != nil {
+            map["Filters"] = self.filtersShrink!
+        }
+        if self.includeShrink != nil {
+            map["Include"] = self.includeShrink!
+        }
+        if self.includeDeleted != nil {
+            map["IncludeDeleted"] = self.includeDeleted!
+        }
+        if self.includeDeletedChildren != nil {
+            map["IncludeDeletedChildren"] = self.includeDeletedChildren!
+        }
+        if self.needTotal != nil {
+            map["NeedTotal"] = self.needTotal!
+        }
+        if self.orderByShrink != nil {
+            map["OrderBy"] = self.orderByShrink!
+        }
+        if self.page != nil {
+            map["Page"] = self.page!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.paginationMode != nil {
+            map["PaginationMode"] = self.paginationMode!
+        }
+        if self.selectShrink != nil {
+            map["Select"] = self.selectShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["Cursor"] as? String {
+            self.cursorShrink = value
+        }
+        if let value = dict["Filters"] as? String {
+            self.filtersShrink = value
+        }
+        if let value = dict["Include"] as? String {
+            self.includeShrink = value
+        }
+        if let value = dict["IncludeDeleted"] as? Bool {
+            self.includeDeleted = value
+        }
+        if let value = dict["IncludeDeletedChildren"] as? Bool {
+            self.includeDeletedChildren = value
+        }
+        if let value = dict["NeedTotal"] as? Bool {
+            self.needTotal = value
+        }
+        if let value = dict["OrderBy"] as? String {
+            self.orderByShrink = value
+        }
+        if let value = dict["Page"] as? Int32 {
+            self.page = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["PaginationMode"] as? String {
+            self.paginationMode = value
+        }
+        if let value = dict["Select"] as? String {
+            self.selectShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class QueryAppDatabaseRecordsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var hasMore: Bool?
+
+        public var items: [[String: Any]]?
+
+        public var nextCursor: [String: String]?
+
+        public var page: Int32?
+
+        public var pageSize: Int32?
+
+        public var total: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.hasMore != nil {
+                map["HasMore"] = self.hasMore!
+            }
+            if self.items != nil {
+                map["Items"] = self.items!
+            }
+            if self.nextCursor != nil {
+                map["NextCursor"] = self.nextCursor!
+            }
+            if self.page != nil {
+                map["Page"] = self.page!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["HasMore"] as? Bool {
+                self.hasMore = value
+            }
+            if let value = dict["Items"] as? [[String: Any]] {
+                self.items = value
+            }
+            if let value = dict["NextCursor"] as? [String: String] {
+                self.nextCursor = value
+            }
+            if let value = dict["Page"] as? Int32 {
+                self.page = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: QueryAppDatabaseRecordsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = QueryAppDatabaseRecordsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class QueryAppDatabaseRecordsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: QueryAppDatabaseRecordsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = QueryAppDatabaseRecordsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class QueryInspirationAccountDetailsRequest : Tea.TeaModel {
     public var endTime: String?
 
@@ -62161,6 +64402,374 @@ public class RollbackAppPluginVersionResponse : Tea.TeaModel {
     }
 }
 
+public class SaveAppProductAtomicRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var categoryIds: [String]?
+
+    public var clientToken: String?
+
+    public var expectedRevision: Int64?
+
+    public var externalSyncKey: String?
+
+    public var product: [String: Any]?
+
+    public var productId: String?
+
+    public var skus: [[String: Any]]?
+
+    public var syncMode: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.categoryIds != nil {
+            map["CategoryIds"] = self.categoryIds!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.expectedRevision != nil {
+            map["ExpectedRevision"] = self.expectedRevision!
+        }
+        if self.externalSyncKey != nil {
+            map["ExternalSyncKey"] = self.externalSyncKey!
+        }
+        if self.product != nil {
+            map["Product"] = self.product!
+        }
+        if self.productId != nil {
+            map["ProductId"] = self.productId!
+        }
+        if self.skus != nil {
+            map["Skus"] = self.skus!
+        }
+        if self.syncMode != nil {
+            map["SyncMode"] = self.syncMode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["CategoryIds"] as? [String] {
+            self.categoryIds = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["ExpectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["ExternalSyncKey"] as? String {
+            self.externalSyncKey = value
+        }
+        if let value = dict["Product"] as? [String: Any] {
+            self.product = value
+        }
+        if let value = dict["ProductId"] as? String {
+            self.productId = value
+        }
+        if let value = dict["Skus"] as? [[String: Any]] {
+            self.skus = value
+        }
+        if let value = dict["SyncMode"] as? String {
+            self.syncMode = value
+        }
+    }
+}
+
+public class SaveAppProductAtomicShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var categoryIdsShrink: String?
+
+    public var clientToken: String?
+
+    public var expectedRevision: Int64?
+
+    public var externalSyncKey: String?
+
+    public var productShrink: String?
+
+    public var productId: String?
+
+    public var skusShrink: String?
+
+    public var syncMode: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.categoryIdsShrink != nil {
+            map["CategoryIds"] = self.categoryIdsShrink!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.expectedRevision != nil {
+            map["ExpectedRevision"] = self.expectedRevision!
+        }
+        if self.externalSyncKey != nil {
+            map["ExternalSyncKey"] = self.externalSyncKey!
+        }
+        if self.productShrink != nil {
+            map["Product"] = self.productShrink!
+        }
+        if self.productId != nil {
+            map["ProductId"] = self.productId!
+        }
+        if self.skusShrink != nil {
+            map["Skus"] = self.skusShrink!
+        }
+        if self.syncMode != nil {
+            map["SyncMode"] = self.syncMode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["CategoryIds"] as? String {
+            self.categoryIdsShrink = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["ExpectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["ExternalSyncKey"] as? String {
+            self.externalSyncKey = value
+        }
+        if let value = dict["Product"] as? String {
+            self.productShrink = value
+        }
+        if let value = dict["ProductId"] as? String {
+            self.productId = value
+        }
+        if let value = dict["Skus"] as? String {
+            self.skusShrink = value
+        }
+        if let value = dict["SyncMode"] as? String {
+            self.syncMode = value
+        }
+    }
+}
+
+public class SaveAppProductAtomicResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var created: Bool?
+
+        public var product: [String: Any]?
+
+        public var productCategoryLinks: [[String: Any]]?
+
+        public var productSkus: [[String: Any]]?
+
+        public var revision: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.created != nil {
+                map["Created"] = self.created!
+            }
+            if self.product != nil {
+                map["Product"] = self.product!
+            }
+            if self.productCategoryLinks != nil {
+                map["ProductCategoryLinks"] = self.productCategoryLinks!
+            }
+            if self.productSkus != nil {
+                map["ProductSkus"] = self.productSkus!
+            }
+            if self.revision != nil {
+                map["Revision"] = self.revision!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Created"] as? Bool {
+                self.created = value
+            }
+            if let value = dict["Product"] as? [String: Any] {
+                self.product = value
+            }
+            if let value = dict["ProductCategoryLinks"] as? [[String: Any]] {
+                self.productCategoryLinks = value
+            }
+            if let value = dict["ProductSkus"] as? [[String: Any]] {
+                self.productSkus = value
+            }
+            if let value = dict["Revision"] as? Int64 {
+                self.revision = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: SaveAppProductAtomicResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = SaveAppProductAtomicResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class SaveAppProductAtomicResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SaveAppProductAtomicResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SaveAppProductAtomicResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class SaveAppRequirementRequest : Tea.TeaModel {
     public var conversationId: String?
 
@@ -67437,6 +70046,286 @@ public class UpdateAppCodeResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateAppCodeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateAppDatabaseRecordRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var expectedRevision: Int64?
+
+    public var id: String?
+
+    public var patch: [String: Any]?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.expectedRevision != nil {
+            map["ExpectedRevision"] = self.expectedRevision!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.patch != nil {
+            map["Patch"] = self.patch!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ExpectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["Patch"] as? [String: Any] {
+            self.patch = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class UpdateAppDatabaseRecordShrinkRequest : Tea.TeaModel {
+    public var bizId: String?
+
+    public var expectedRevision: Int64?
+
+    public var id: String?
+
+    public var patchShrink: String?
+
+    public var table: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizId != nil {
+            map["BizId"] = self.bizId!
+        }
+        if self.expectedRevision != nil {
+            map["ExpectedRevision"] = self.expectedRevision!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.patchShrink != nil {
+            map["Patch"] = self.patchShrink!
+        }
+        if self.table != nil {
+            map["Table"] = self.table!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizId"] as? String {
+            self.bizId = value
+        }
+        if let value = dict["ExpectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["Patch"] as? String {
+            self.patchShrink = value
+        }
+        if let value = dict["Table"] as? String {
+            self.table = value
+        }
+    }
+}
+
+public class UpdateAppDatabaseRecordResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var record: [String: Any]?
+
+        public var updated: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.record != nil {
+                map["Record"] = self.record!
+            }
+            if self.updated != nil {
+                map["Updated"] = self.updated!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Record"] as? [String: Any] {
+                self.record = value
+            }
+            if let value = dict["Updated"] as? Bool {
+                self.updated = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: UpdateAppDatabaseRecordResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = UpdateAppDatabaseRecordResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class UpdateAppDatabaseRecordResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateAppDatabaseRecordResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateAppDatabaseRecordResponseBody()
             model.fromMap(value)
             self.body = model
         }
