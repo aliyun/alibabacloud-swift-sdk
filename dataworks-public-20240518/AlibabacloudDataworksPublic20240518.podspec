@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudDataworksPublic20240518"
-  spec.version      = "10.2.1"
+  spec.version      = "10.3.0"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud dataworks-public (20240518) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/dataworks-public-20240518" 
@@ -18,8 +18,8 @@ Pod::Spec.new do |spec|
   spec.tvos.deployment_target    = '13.0'
 
   spec.dependency 'Tea',  '~> 1.0.3'
-  spec.dependency 'TeaUtils',  '~> 1.0.8'
-  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.3'
+  spec.dependency 'TeaUtils',  '~> 1.1.1'
+  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
   spec.dependency 'DarabonbaXML',  '~> 1.0.1'
   spec.dependency 'AlibabaCloudCredentials',  '~> 1.0.1'
   spec.dependency 'TeaFileForm',  '~> 1.0.3'
