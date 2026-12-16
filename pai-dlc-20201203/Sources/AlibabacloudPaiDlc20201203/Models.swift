@@ -77,6 +77,85 @@ public class AIMasterMessage : Tea.TeaModel {
     }
 }
 
+public class AccessDeniedDetail : Tea.TeaModel {
+    public var authAction: String?
+
+    public var authPrincipalDisplayName: String?
+
+    public var authPrincipalOwnerId: String?
+
+    public var authPrincipalType: String?
+
+    public var encodedDiagnosticMessage: String?
+
+    public var noPermissionType: String?
+
+    public var policyType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authAction != nil {
+            map["AuthAction"] = self.authAction!
+        }
+        if self.authPrincipalDisplayName != nil {
+            map["AuthPrincipalDisplayName"] = self.authPrincipalDisplayName!
+        }
+        if self.authPrincipalOwnerId != nil {
+            map["AuthPrincipalOwnerId"] = self.authPrincipalOwnerId!
+        }
+        if self.authPrincipalType != nil {
+            map["AuthPrincipalType"] = self.authPrincipalType!
+        }
+        if self.encodedDiagnosticMessage != nil {
+            map["EncodedDiagnosticMessage"] = self.encodedDiagnosticMessage!
+        }
+        if self.noPermissionType != nil {
+            map["NoPermissionType"] = self.noPermissionType!
+        }
+        if self.policyType != nil {
+            map["PolicyType"] = self.policyType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AuthAction"] as? String {
+            self.authAction = value
+        }
+        if let value = dict["AuthPrincipalDisplayName"] as? String {
+            self.authPrincipalDisplayName = value
+        }
+        if let value = dict["AuthPrincipalOwnerId"] as? String {
+            self.authPrincipalOwnerId = value
+        }
+        if let value = dict["AuthPrincipalType"] as? String {
+            self.authPrincipalType = value
+        }
+        if let value = dict["EncodedDiagnosticMessage"] as? String {
+            self.encodedDiagnosticMessage = value
+        }
+        if let value = dict["NoPermissionType"] as? String {
+            self.noPermissionType = value
+        }
+        if let value = dict["PolicyType"] as? String {
+            self.policyType = value
+        }
+    }
+}
+
 public class AgentPlatformJob : Tea.TeaModel {
     public var agentJobId: String?
 
@@ -4014,6 +4093,8 @@ public class JobSpec : Tea.TeaModel {
 
     public var restartPolicy: String?
 
+    public var restartScope: String?
+
     public var serviceSpec: ServiceSpec?
 
     public var spotSpec: SpotSpec?
@@ -4112,6 +4193,9 @@ public class JobSpec : Tea.TeaModel {
         }
         if self.restartPolicy != nil {
             map["RestartPolicy"] = self.restartPolicy!
+        }
+        if self.restartScope != nil {
+            map["RestartScope"] = self.restartScope!
         }
         if self.serviceSpec != nil {
             map["ServiceSpec"] = self.serviceSpec?.toMap()
@@ -4228,6 +4312,9 @@ public class JobSpec : Tea.TeaModel {
         }
         if let value = dict["RestartPolicy"] as? String {
             self.restartPolicy = value
+        }
+        if let value = dict["RestartScope"] as? String {
+            self.restartScope = value
         }
         if let value = dict["ServiceSpec"] as? [String: Any?] {
             var model = ServiceSpec()
@@ -4845,6 +4932,557 @@ public class NodeMetric : Tea.TeaModel {
         }
         if let value = dict["NodeName"] as? String {
             self.nodeName = value
+        }
+    }
+}
+
+public class PaiDashboard : Tea.TeaModel {
+    public var dashboardId: String?
+
+    public var displayName: String?
+
+    public var enablePublicIngest: Bool?
+
+    public var failureReason: String?
+
+    public var importAllowlist: [String]?
+
+    public var importFailureReason: String?
+
+    public var importMountSummary: PaiDashboardImportMountSummary?
+
+    public var importMounts: [PaiDashboardImportMount]?
+
+    public var importStatus: String?
+
+    public var nasDataSourceId: String?
+
+    public var nasPath: String?
+
+    public var podResources: PaiDashboardPodResources?
+
+    public var priority: Int32?
+
+    public var privateIp: String?
+
+    public var publicEipId: String?
+
+    public var publicGatewayId: String?
+
+    public var publicGatewayType: String?
+
+    public var publicIngestEndpoint: String?
+
+    public var publicIngestPort: Int32?
+
+    public var publicIngestReason: String?
+
+    public var publicIngestStatus: String?
+
+    public var publicIngestUrl: String?
+
+    public var publicPort: Int32?
+
+    public var quotaId: String?
+
+    public var revision: Int64?
+
+    public var sdkPort: Int32?
+
+    public var sdkServiceName: String?
+
+    public var securityGroupId: String?
+
+    public var status: String?
+
+    public var vSwitchId: String?
+
+    public var vpcDomainIngestUrl: String?
+
+    public var vpcId: String?
+
+    public var vpcIngestUrl: String?
+
+    public var webPort: Int32?
+
+    public var webUrl: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.importMountSummary?.validate()
+        try self.podResources?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dashboardId != nil {
+            map["DashboardId"] = self.dashboardId!
+        }
+        if self.displayName != nil {
+            map["DisplayName"] = self.displayName!
+        }
+        if self.enablePublicIngest != nil {
+            map["EnablePublicIngest"] = self.enablePublicIngest!
+        }
+        if self.failureReason != nil {
+            map["FailureReason"] = self.failureReason!
+        }
+        if self.importAllowlist != nil {
+            map["ImportAllowlist"] = self.importAllowlist!
+        }
+        if self.importFailureReason != nil {
+            map["ImportFailureReason"] = self.importFailureReason!
+        }
+        if self.importMountSummary != nil {
+            map["ImportMountSummary"] = self.importMountSummary?.toMap()
+        }
+        if self.importMounts != nil {
+            var tmp : [Any] = []
+            for k in self.importMounts! {
+                tmp.append(k.toMap())
+            }
+            map["ImportMounts"] = tmp
+        }
+        if self.importStatus != nil {
+            map["ImportStatus"] = self.importStatus!
+        }
+        if self.nasDataSourceId != nil {
+            map["NasDataSourceId"] = self.nasDataSourceId!
+        }
+        if self.nasPath != nil {
+            map["NasPath"] = self.nasPath!
+        }
+        if self.podResources != nil {
+            map["PodResources"] = self.podResources?.toMap()
+        }
+        if self.priority != nil {
+            map["Priority"] = self.priority!
+        }
+        if self.privateIp != nil {
+            map["PrivateIp"] = self.privateIp!
+        }
+        if self.publicEipId != nil {
+            map["PublicEipId"] = self.publicEipId!
+        }
+        if self.publicGatewayId != nil {
+            map["PublicGatewayId"] = self.publicGatewayId!
+        }
+        if self.publicGatewayType != nil {
+            map["PublicGatewayType"] = self.publicGatewayType!
+        }
+        if self.publicIngestEndpoint != nil {
+            map["PublicIngestEndpoint"] = self.publicIngestEndpoint!
+        }
+        if self.publicIngestPort != nil {
+            map["PublicIngestPort"] = self.publicIngestPort!
+        }
+        if self.publicIngestReason != nil {
+            map["PublicIngestReason"] = self.publicIngestReason!
+        }
+        if self.publicIngestStatus != nil {
+            map["PublicIngestStatus"] = self.publicIngestStatus!
+        }
+        if self.publicIngestUrl != nil {
+            map["PublicIngestUrl"] = self.publicIngestUrl!
+        }
+        if self.publicPort != nil {
+            map["PublicPort"] = self.publicPort!
+        }
+        if self.quotaId != nil {
+            map["QuotaId"] = self.quotaId!
+        }
+        if self.revision != nil {
+            map["Revision"] = self.revision!
+        }
+        if self.sdkPort != nil {
+            map["SdkPort"] = self.sdkPort!
+        }
+        if self.sdkServiceName != nil {
+            map["SdkServiceName"] = self.sdkServiceName!
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.vSwitchId != nil {
+            map["VSwitchId"] = self.vSwitchId!
+        }
+        if self.vpcDomainIngestUrl != nil {
+            map["VpcDomainIngestUrl"] = self.vpcDomainIngestUrl!
+        }
+        if self.vpcId != nil {
+            map["VpcId"] = self.vpcId!
+        }
+        if self.vpcIngestUrl != nil {
+            map["VpcIngestUrl"] = self.vpcIngestUrl!
+        }
+        if self.webPort != nil {
+            map["WebPort"] = self.webPort!
+        }
+        if self.webUrl != nil {
+            map["WebUrl"] = self.webUrl!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DashboardId"] as? String {
+            self.dashboardId = value
+        }
+        if let value = dict["DisplayName"] as? String {
+            self.displayName = value
+        }
+        if let value = dict["EnablePublicIngest"] as? Bool {
+            self.enablePublicIngest = value
+        }
+        if let value = dict["FailureReason"] as? String {
+            self.failureReason = value
+        }
+        if let value = dict["ImportAllowlist"] as? [String] {
+            self.importAllowlist = value
+        }
+        if let value = dict["ImportFailureReason"] as? String {
+            self.importFailureReason = value
+        }
+        if let value = dict["ImportMountSummary"] as? [String: Any?] {
+            var model = PaiDashboardImportMountSummary()
+            model.fromMap(value)
+            self.importMountSummary = model
+        }
+        if let value = dict["ImportMounts"] as? [Any?] {
+            var tmp : [PaiDashboardImportMount] = []
+            for v in value {
+                if v != nil {
+                    var model = PaiDashboardImportMount()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.importMounts = tmp
+        }
+        if let value = dict["ImportStatus"] as? String {
+            self.importStatus = value
+        }
+        if let value = dict["NasDataSourceId"] as? String {
+            self.nasDataSourceId = value
+        }
+        if let value = dict["NasPath"] as? String {
+            self.nasPath = value
+        }
+        if let value = dict["PodResources"] as? [String: Any?] {
+            var model = PaiDashboardPodResources()
+            model.fromMap(value)
+            self.podResources = model
+        }
+        if let value = dict["Priority"] as? Int32 {
+            self.priority = value
+        }
+        if let value = dict["PrivateIp"] as? String {
+            self.privateIp = value
+        }
+        if let value = dict["PublicEipId"] as? String {
+            self.publicEipId = value
+        }
+        if let value = dict["PublicGatewayId"] as? String {
+            self.publicGatewayId = value
+        }
+        if let value = dict["PublicGatewayType"] as? String {
+            self.publicGatewayType = value
+        }
+        if let value = dict["PublicIngestEndpoint"] as? String {
+            self.publicIngestEndpoint = value
+        }
+        if let value = dict["PublicIngestPort"] as? Int32 {
+            self.publicIngestPort = value
+        }
+        if let value = dict["PublicIngestReason"] as? String {
+            self.publicIngestReason = value
+        }
+        if let value = dict["PublicIngestStatus"] as? String {
+            self.publicIngestStatus = value
+        }
+        if let value = dict["PublicIngestUrl"] as? String {
+            self.publicIngestUrl = value
+        }
+        if let value = dict["PublicPort"] as? Int32 {
+            self.publicPort = value
+        }
+        if let value = dict["QuotaId"] as? String {
+            self.quotaId = value
+        }
+        if let value = dict["Revision"] as? Int64 {
+            self.revision = value
+        }
+        if let value = dict["SdkPort"] as? Int32 {
+            self.sdkPort = value
+        }
+        if let value = dict["SdkServiceName"] as? String {
+            self.sdkServiceName = value
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["VSwitchId"] as? String {
+            self.vSwitchId = value
+        }
+        if let value = dict["VpcDomainIngestUrl"] as? String {
+            self.vpcDomainIngestUrl = value
+        }
+        if let value = dict["VpcId"] as? String {
+            self.vpcId = value
+        }
+        if let value = dict["VpcIngestUrl"] as? String {
+            self.vpcIngestUrl = value
+        }
+        if let value = dict["WebPort"] as? Int32 {
+            self.webPort = value
+        }
+        if let value = dict["WebUrl"] as? String {
+            self.webUrl = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class PaiDashboardImportMount : Tea.TeaModel {
+    public var dataSourceId: String?
+
+    public var dataSourceType: String?
+
+    public var dataSourceVersion: String?
+
+    public var id: String?
+
+    public var mountPath: String?
+
+    public var sourceSubPath: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataSourceId != nil {
+            map["DataSourceId"] = self.dataSourceId!
+        }
+        if self.dataSourceType != nil {
+            map["DataSourceType"] = self.dataSourceType!
+        }
+        if self.dataSourceVersion != nil {
+            map["DataSourceVersion"] = self.dataSourceVersion!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.mountPath != nil {
+            map["MountPath"] = self.mountPath!
+        }
+        if self.sourceSubPath != nil {
+            map["SourceSubPath"] = self.sourceSubPath!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataSourceId"] as? String {
+            self.dataSourceId = value
+        }
+        if let value = dict["DataSourceType"] as? String {
+            self.dataSourceType = value
+        }
+        if let value = dict["DataSourceVersion"] as? String {
+            self.dataSourceVersion = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["MountPath"] as? String {
+            self.mountPath = value
+        }
+        if let value = dict["SourceSubPath"] as? String {
+            self.sourceSubPath = value
+        }
+    }
+}
+
+public class PaiDashboardImportMountInput : Tea.TeaModel {
+    public var dataSourceId: String?
+
+    public var dataSourceVersion: String?
+
+    public var id: String?
+
+    public var sourceSubPath: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dataSourceId != nil {
+            map["DataSourceId"] = self.dataSourceId!
+        }
+        if self.dataSourceVersion != nil {
+            map["DataSourceVersion"] = self.dataSourceVersion!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.sourceSubPath != nil {
+            map["SourceSubPath"] = self.sourceSubPath!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DataSourceId"] as? String {
+            self.dataSourceId = value
+        }
+        if let value = dict["DataSourceVersion"] as? String {
+            self.dataSourceVersion = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["SourceSubPath"] as? String {
+            self.sourceSubPath = value
+        }
+    }
+}
+
+public class PaiDashboardImportMountSummary : Tea.TeaModel {
+    public var count: Int32?
+
+    public var status: String?
+
+    public var types: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.count != nil {
+            map["Count"] = self.count!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.types != nil {
+            map["Types"] = self.types!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Count"] as? Int32 {
+            self.count = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["Types"] as? [String] {
+            self.types = value
+        }
+    }
+}
+
+public class PaiDashboardPodResources : Tea.TeaModel {
+    public var cpu: Int32?
+
+    public var gpu: Int32?
+
+    public var memoryGiB: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cpu != nil {
+            map["Cpu"] = self.cpu!
+        }
+        if self.gpu != nil {
+            map["Gpu"] = self.gpu!
+        }
+        if self.memoryGiB != nil {
+            map["MemoryGiB"] = self.memoryGiB!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Cpu"] as? Int32 {
+            self.cpu = value
+        }
+        if let value = dict["Gpu"] as? Int32 {
+            self.gpu = value
+        }
+        if let value = dict["MemoryGiB"] as? Int32 {
+            self.memoryGiB = value
         }
     }
 }
@@ -13608,6 +14246,10 @@ public class GetJobResponseBody : Tea.TeaModel {
 
         public var restartLevelType: String?
 
+        public var restartPods: [String]?
+
+        public var restartRoles: [String]?
+
         public var restartStatus: String?
 
         public var triggerID: String?
@@ -13654,6 +14296,12 @@ public class GetJobResponseBody : Tea.TeaModel {
             if self.restartLevelType != nil {
                 map["RestartLevelType"] = self.restartLevelType!
             }
+            if self.restartPods != nil {
+                map["RestartPods"] = self.restartPods!
+            }
+            if self.restartRoles != nil {
+                map["RestartRoles"] = self.restartRoles!
+            }
             if self.restartStatus != nil {
                 map["RestartStatus"] = self.restartStatus!
             }
@@ -13698,6 +14346,12 @@ public class GetJobResponseBody : Tea.TeaModel {
             }
             if let value = dict["RestartLevelType"] as? String {
                 self.restartLevelType = value
+            }
+            if let value = dict["RestartPods"] as? [String] {
+                self.restartPods = value
+            }
+            if let value = dict["RestartRoles"] as? [String] {
+                self.restartRoles = value
             }
             if let value = dict["RestartStatus"] as? String {
                 self.restartStatus = value
