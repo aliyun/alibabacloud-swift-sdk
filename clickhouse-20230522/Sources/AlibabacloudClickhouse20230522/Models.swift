@@ -2085,6 +2085,183 @@ public class CreateEndpointResponse : Tea.TeaModel {
     }
 }
 
+public class CreateLangfuseInstanceRequest : Tea.TeaModel {
+    public var clickHouseInstanceId: String?
+
+    public var clickHouseInstanceType: String?
+
+    public var clientToken: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clickHouseInstanceId != nil {
+            map["ClickHouseInstanceId"] = self.clickHouseInstanceId!
+        }
+        if self.clickHouseInstanceType != nil {
+            map["ClickHouseInstanceType"] = self.clickHouseInstanceType!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClickHouseInstanceId"] as? String {
+            self.clickHouseInstanceId = value
+        }
+        if let value = dict["ClickHouseInstanceType"] as? String {
+            self.clickHouseInstanceType = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class CreateLangfuseInstanceResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var DBInstanceId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.DBInstanceId != nil {
+                map["DBInstanceId"] = self.DBInstanceId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DBInstanceId"] as? String {
+                self.DBInstanceId = value
+            }
+        }
+    }
+    public var data: CreateLangfuseInstanceResponseBody.Data?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = CreateLangfuseInstanceResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateLangfuseInstanceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateLangfuseInstanceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateLangfuseInstanceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateLangfuseOrgRequest : Tea.TeaModel {
     public var DBInstanceId: String?
 
@@ -8740,6 +8917,451 @@ public class DescribeLangfuseEndpointsResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeLangfuseInstanceAttributeRequest : Tea.TeaModel {
+    public var DBInstanceId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class DescribeLangfuseInstanceAttributeResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class MultiZones : Tea.TeaModel {
+            public var vSwitchIds: [String]?
+
+            public var zoneId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.vSwitchIds != nil {
+                    map["VSwitchIds"] = self.vSwitchIds!
+                }
+                if self.zoneId != nil {
+                    map["ZoneId"] = self.zoneId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["VSwitchIds"] as? [String] {
+                    self.vSwitchIds = value
+                }
+                if let value = dict["ZoneId"] as? String {
+                    self.zoneId = value
+                }
+            }
+        }
+        public var aiGatewayInstanceName: String?
+
+        public var chargeType: String?
+
+        public var clickhouseDatabase: String?
+
+        public var clickhouseInstanceId: String?
+
+        public var clickhouseInstanceType: String?
+
+        public var createTime: String?
+
+        public var DBInstanceId: String?
+
+        public var deploySchema: String?
+
+        public var description_: String?
+
+        public var disableSignup: Bool?
+
+        public var disableUsernamePassword: Bool?
+
+        public var engine: String?
+
+        public var engineVersion: String?
+
+        public var expireTime: String?
+
+        public var instanceClass: String?
+
+        public var latestEngineMinorVersion: String?
+
+        public var lockMode: String?
+
+        public var lockReason: String?
+
+        public var loginEndpointType: String?
+
+        public var maintainEndTime: String?
+
+        public var maintainStartTime: String?
+
+        public var multiZones: [DescribeLangfuseInstanceAttributeResponseBody.Data.MultiZones]?
+
+        public var nodeCount: Int64?
+
+        public var regionId: String?
+
+        public var resourceGroupId: String?
+
+        public var status: String?
+
+        public var upgradeSwitchTime: String?
+
+        public var vSwitchId: String?
+
+        public var vpcId: String?
+
+        public var zoneId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.aiGatewayInstanceName != nil {
+                map["AiGatewayInstanceName"] = self.aiGatewayInstanceName!
+            }
+            if self.chargeType != nil {
+                map["ChargeType"] = self.chargeType!
+            }
+            if self.clickhouseDatabase != nil {
+                map["ClickhouseDatabase"] = self.clickhouseDatabase!
+            }
+            if self.clickhouseInstanceId != nil {
+                map["ClickhouseInstanceId"] = self.clickhouseInstanceId!
+            }
+            if self.clickhouseInstanceType != nil {
+                map["ClickhouseInstanceType"] = self.clickhouseInstanceType!
+            }
+            if self.createTime != nil {
+                map["CreateTime"] = self.createTime!
+            }
+            if self.DBInstanceId != nil {
+                map["DBInstanceId"] = self.DBInstanceId!
+            }
+            if self.deploySchema != nil {
+                map["DeploySchema"] = self.deploySchema!
+            }
+            if self.description_ != nil {
+                map["Description"] = self.description_!
+            }
+            if self.disableSignup != nil {
+                map["DisableSignup"] = self.disableSignup!
+            }
+            if self.disableUsernamePassword != nil {
+                map["DisableUsernamePassword"] = self.disableUsernamePassword!
+            }
+            if self.engine != nil {
+                map["Engine"] = self.engine!
+            }
+            if self.engineVersion != nil {
+                map["EngineVersion"] = self.engineVersion!
+            }
+            if self.expireTime != nil {
+                map["ExpireTime"] = self.expireTime!
+            }
+            if self.instanceClass != nil {
+                map["InstanceClass"] = self.instanceClass!
+            }
+            if self.latestEngineMinorVersion != nil {
+                map["LatestEngineMinorVersion"] = self.latestEngineMinorVersion!
+            }
+            if self.lockMode != nil {
+                map["LockMode"] = self.lockMode!
+            }
+            if self.lockReason != nil {
+                map["LockReason"] = self.lockReason!
+            }
+            if self.loginEndpointType != nil {
+                map["LoginEndpointType"] = self.loginEndpointType!
+            }
+            if self.maintainEndTime != nil {
+                map["MaintainEndTime"] = self.maintainEndTime!
+            }
+            if self.maintainStartTime != nil {
+                map["MaintainStartTime"] = self.maintainStartTime!
+            }
+            if self.multiZones != nil {
+                var tmp : [Any] = []
+                for k in self.multiZones! {
+                    tmp.append(k.toMap())
+                }
+                map["MultiZones"] = tmp
+            }
+            if self.nodeCount != nil {
+                map["NodeCount"] = self.nodeCount!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.resourceGroupId != nil {
+                map["ResourceGroupId"] = self.resourceGroupId!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.upgradeSwitchTime != nil {
+                map["UpgradeSwitchTime"] = self.upgradeSwitchTime!
+            }
+            if self.vSwitchId != nil {
+                map["VSwitchId"] = self.vSwitchId!
+            }
+            if self.vpcId != nil {
+                map["VpcId"] = self.vpcId!
+            }
+            if self.zoneId != nil {
+                map["ZoneId"] = self.zoneId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AiGatewayInstanceName"] as? String {
+                self.aiGatewayInstanceName = value
+            }
+            if let value = dict["ChargeType"] as? String {
+                self.chargeType = value
+            }
+            if let value = dict["ClickhouseDatabase"] as? String {
+                self.clickhouseDatabase = value
+            }
+            if let value = dict["ClickhouseInstanceId"] as? String {
+                self.clickhouseInstanceId = value
+            }
+            if let value = dict["ClickhouseInstanceType"] as? String {
+                self.clickhouseInstanceType = value
+            }
+            if let value = dict["CreateTime"] as? String {
+                self.createTime = value
+            }
+            if let value = dict["DBInstanceId"] as? String {
+                self.DBInstanceId = value
+            }
+            if let value = dict["DeploySchema"] as? String {
+                self.deploySchema = value
+            }
+            if let value = dict["Description"] as? String {
+                self.description_ = value
+            }
+            if let value = dict["DisableSignup"] as? Bool {
+                self.disableSignup = value
+            }
+            if let value = dict["DisableUsernamePassword"] as? Bool {
+                self.disableUsernamePassword = value
+            }
+            if let value = dict["Engine"] as? String {
+                self.engine = value
+            }
+            if let value = dict["EngineVersion"] as? String {
+                self.engineVersion = value
+            }
+            if let value = dict["ExpireTime"] as? String {
+                self.expireTime = value
+            }
+            if let value = dict["InstanceClass"] as? String {
+                self.instanceClass = value
+            }
+            if let value = dict["LatestEngineMinorVersion"] as? String {
+                self.latestEngineMinorVersion = value
+            }
+            if let value = dict["LockMode"] as? String {
+                self.lockMode = value
+            }
+            if let value = dict["LockReason"] as? String {
+                self.lockReason = value
+            }
+            if let value = dict["LoginEndpointType"] as? String {
+                self.loginEndpointType = value
+            }
+            if let value = dict["MaintainEndTime"] as? String {
+                self.maintainEndTime = value
+            }
+            if let value = dict["MaintainStartTime"] as? String {
+                self.maintainStartTime = value
+            }
+            if let value = dict["MultiZones"] as? [Any?] {
+                var tmp : [DescribeLangfuseInstanceAttributeResponseBody.Data.MultiZones] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeLangfuseInstanceAttributeResponseBody.Data.MultiZones()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.multiZones = tmp
+            }
+            if let value = dict["NodeCount"] as? Int64 {
+                self.nodeCount = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["ResourceGroupId"] as? String {
+                self.resourceGroupId = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["UpgradeSwitchTime"] as? String {
+                self.upgradeSwitchTime = value
+            }
+            if let value = dict["VSwitchId"] as? String {
+                self.vSwitchId = value
+            }
+            if let value = dict["VpcId"] as? String {
+                self.vpcId = value
+            }
+            if let value = dict["ZoneId"] as? String {
+                self.zoneId = value
+            }
+        }
+    }
+    public var data: DescribeLangfuseInstanceAttributeResponseBody.Data?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = DescribeLangfuseInstanceAttributeResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribeLangfuseInstanceAttributeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeLangfuseInstanceAttributeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeLangfuseInstanceAttributeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeLangfuseOrgMembershipsRequest : Tea.TeaModel {
     public var DBInstanceId: String?
 
@@ -9834,6 +10456,347 @@ public class DescribeLangfuseProjectsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DescribeLangfuseProjectsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeLangfuseSSOSettingsRequest : Tea.TeaModel {
+    public var DBInstanceId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class DescribeLangfuseSSOSettingsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class SsoConfigs : Tea.TeaModel {
+            public var authAllowAccountLinking: String?
+
+            public var authChecks: String?
+
+            public var authDomainsWithSSOEnforcement: String?
+
+            public var authType: String?
+
+            public var authUrl: String?
+
+            public var clientAuthMethod: String?
+
+            public var clientID: String?
+
+            public var emailClaim: String?
+
+            public var enableSSOAuth: String?
+
+            public var idToken: String?
+
+            public var issuer: String?
+
+            public var nameClaim: String?
+
+            public var scope: String?
+
+            public var ssoConfigId: String?
+
+            public var ssoConfigName: String?
+
+            public var subClaim: String?
+
+            public var tokenUrl: String?
+
+            public var userInfoUrl: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.authAllowAccountLinking != nil {
+                    map["AuthAllowAccountLinking"] = self.authAllowAccountLinking!
+                }
+                if self.authChecks != nil {
+                    map["AuthChecks"] = self.authChecks!
+                }
+                if self.authDomainsWithSSOEnforcement != nil {
+                    map["AuthDomainsWithSSOEnforcement"] = self.authDomainsWithSSOEnforcement!
+                }
+                if self.authType != nil {
+                    map["AuthType"] = self.authType!
+                }
+                if self.authUrl != nil {
+                    map["AuthUrl"] = self.authUrl!
+                }
+                if self.clientAuthMethod != nil {
+                    map["ClientAuthMethod"] = self.clientAuthMethod!
+                }
+                if self.clientID != nil {
+                    map["ClientID"] = self.clientID!
+                }
+                if self.emailClaim != nil {
+                    map["EmailClaim"] = self.emailClaim!
+                }
+                if self.enableSSOAuth != nil {
+                    map["EnableSSOAuth"] = self.enableSSOAuth!
+                }
+                if self.idToken != nil {
+                    map["IdToken"] = self.idToken!
+                }
+                if self.issuer != nil {
+                    map["Issuer"] = self.issuer!
+                }
+                if self.nameClaim != nil {
+                    map["NameClaim"] = self.nameClaim!
+                }
+                if self.scope != nil {
+                    map["Scope"] = self.scope!
+                }
+                if self.ssoConfigId != nil {
+                    map["SsoConfigId"] = self.ssoConfigId!
+                }
+                if self.ssoConfigName != nil {
+                    map["SsoConfigName"] = self.ssoConfigName!
+                }
+                if self.subClaim != nil {
+                    map["SubClaim"] = self.subClaim!
+                }
+                if self.tokenUrl != nil {
+                    map["TokenUrl"] = self.tokenUrl!
+                }
+                if self.userInfoUrl != nil {
+                    map["UserInfoUrl"] = self.userInfoUrl!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AuthAllowAccountLinking"] as? String {
+                    self.authAllowAccountLinking = value
+                }
+                if let value = dict["AuthChecks"] as? String {
+                    self.authChecks = value
+                }
+                if let value = dict["AuthDomainsWithSSOEnforcement"] as? String {
+                    self.authDomainsWithSSOEnforcement = value
+                }
+                if let value = dict["AuthType"] as? String {
+                    self.authType = value
+                }
+                if let value = dict["AuthUrl"] as? String {
+                    self.authUrl = value
+                }
+                if let value = dict["ClientAuthMethod"] as? String {
+                    self.clientAuthMethod = value
+                }
+                if let value = dict["ClientID"] as? String {
+                    self.clientID = value
+                }
+                if let value = dict["EmailClaim"] as? String {
+                    self.emailClaim = value
+                }
+                if let value = dict["EnableSSOAuth"] as? String {
+                    self.enableSSOAuth = value
+                }
+                if let value = dict["IdToken"] as? String {
+                    self.idToken = value
+                }
+                if let value = dict["Issuer"] as? String {
+                    self.issuer = value
+                }
+                if let value = dict["NameClaim"] as? String {
+                    self.nameClaim = value
+                }
+                if let value = dict["Scope"] as? String {
+                    self.scope = value
+                }
+                if let value = dict["SsoConfigId"] as? String {
+                    self.ssoConfigId = value
+                }
+                if let value = dict["SsoConfigName"] as? String {
+                    self.ssoConfigName = value
+                }
+                if let value = dict["SubClaim"] as? String {
+                    self.subClaim = value
+                }
+                if let value = dict["TokenUrl"] as? String {
+                    self.tokenUrl = value
+                }
+                if let value = dict["UserInfoUrl"] as? String {
+                    self.userInfoUrl = value
+                }
+            }
+        }
+        public var ssoConfigs: [DescribeLangfuseSSOSettingsResponseBody.Data.SsoConfigs]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.ssoConfigs != nil {
+                var tmp : [Any] = []
+                for k in self.ssoConfigs! {
+                    tmp.append(k.toMap())
+                }
+                map["SsoConfigs"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["SsoConfigs"] as? [Any?] {
+                var tmp : [DescribeLangfuseSSOSettingsResponseBody.Data.SsoConfigs] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeLangfuseSSOSettingsResponseBody.Data.SsoConfigs()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.ssoConfigs = tmp
+            }
+        }
+    }
+    public var data: DescribeLangfuseSSOSettingsResponseBody.Data?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = DescribeLangfuseSSOSettingsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribeLangfuseSSOSettingsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeLangfuseSSOSettingsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeLangfuseSSOSettingsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -15450,6 +16413,150 @@ public class ModifyDBInstanceConnectionStringResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ModifyDBInstanceConnectionStringResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ModifyLangfuseLoginSettingsRequest : Tea.TeaModel {
+    public var DBInstanceId: String?
+
+    public var disableSignup: Bool?
+
+    public var disableUsernamePassword: Bool?
+
+    public var loginEndpointType: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.DBInstanceId != nil {
+            map["DBInstanceId"] = self.DBInstanceId!
+        }
+        if self.disableSignup != nil {
+            map["DisableSignup"] = self.disableSignup!
+        }
+        if self.disableUsernamePassword != nil {
+            map["DisableUsernamePassword"] = self.disableUsernamePassword!
+        }
+        if self.loginEndpointType != nil {
+            map["LoginEndpointType"] = self.loginEndpointType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DBInstanceId"] as? String {
+            self.DBInstanceId = value
+        }
+        if let value = dict["DisableSignup"] as? Bool {
+            self.disableSignup = value
+        }
+        if let value = dict["DisableUsernamePassword"] as? Bool {
+            self.disableUsernamePassword = value
+        }
+        if let value = dict["LoginEndpointType"] as? String {
+            self.loginEndpointType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class ModifyLangfuseLoginSettingsResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ModifyLangfuseLoginSettingsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyLangfuseLoginSettingsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyLangfuseLoginSettingsResponseBody()
             model.fromMap(value)
             self.body = model
         }
