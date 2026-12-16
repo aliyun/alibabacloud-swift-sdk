@@ -9213,6 +9213,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.destCrossRegion)) {
             query["DestCrossRegion"] = request.destCrossRegion ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.enableImmutableBackup)) {
+            query["EnableImmutableBackup"] = request.enableImmutableBackup!;
+        }
         if (!TeaUtils.Client.isUnset(request.forceCleanOnHighSpaceUsage)) {
             query["ForceCleanOnHighSpaceUsage"] = request.forceCleanOnHighSpaceUsage!;
         }

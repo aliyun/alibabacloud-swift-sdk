@@ -17099,6 +17099,8 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
 
         public var destCrossRegion: String?
 
+        public var enableImmutableBackup: Bool?
+
         public var forceCleanOnHighSpaceUsage: Int32?
 
         public var isCrossRegionDataBackupEnabled: Bool?
@@ -17165,6 +17167,9 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
             if self.destCrossRegion != nil {
                 map["DestCrossRegion"] = self.destCrossRegion!
             }
+            if self.enableImmutableBackup != nil {
+                map["EnableImmutableBackup"] = self.enableImmutableBackup!
+            }
             if self.forceCleanOnHighSpaceUsage != nil {
                 map["ForceCleanOnHighSpaceUsage"] = self.forceCleanOnHighSpaceUsage!
             }
@@ -17229,6 +17234,9 @@ public class DescribeBackupPolicyResponseBody : Tea.TeaModel {
             }
             if let value = dict["DestCrossRegion"] as? String {
                 self.destCrossRegion = value
+            }
+            if let value = dict["EnableImmutableBackup"] as? Bool {
+                self.enableImmutableBackup = value
             }
             if let value = dict["ForceCleanOnHighSpaceUsage"] as? Int32 {
                 self.forceCleanOnHighSpaceUsage = value
@@ -61270,6 +61278,8 @@ public class UpdateBackupPolicyRequest : Tea.TeaModel {
 
     public var destCrossRegion: String?
 
+    public var enableImmutableBackup: Bool?
+
     public var forceCleanOnHighSpaceUsage: Int32?
 
     public var isCrossRegionDataBackupEnabled: Bool?
@@ -61337,6 +61347,9 @@ public class UpdateBackupPolicyRequest : Tea.TeaModel {
         }
         if self.destCrossRegion != nil {
             map["DestCrossRegion"] = self.destCrossRegion!
+        }
+        if self.enableImmutableBackup != nil {
+            map["EnableImmutableBackup"] = self.enableImmutableBackup!
         }
         if self.forceCleanOnHighSpaceUsage != nil {
             map["ForceCleanOnHighSpaceUsage"] = self.forceCleanOnHighSpaceUsage!
@@ -61406,6 +61419,9 @@ public class UpdateBackupPolicyRequest : Tea.TeaModel {
         if let value = dict["DestCrossRegion"] as? String {
             self.destCrossRegion = value
         }
+        if let value = dict["EnableImmutableBackup"] as? Bool {
+            self.enableImmutableBackup = value
+        }
         if let value = dict["ForceCleanOnHighSpaceUsage"] as? Int32 {
             self.forceCleanOnHighSpaceUsage = value
         }
@@ -61461,6 +61477,8 @@ public class UpdateBackupPolicyResponseBody : Tea.TeaModel {
         public var DBInstanceName: String?
 
         public var destCrossRegion: String?
+
+        public var enableImmutableBackup: Bool?
 
         public var forceCleanOnHighSpaceUsage: Int32?
 
@@ -61528,6 +61546,9 @@ public class UpdateBackupPolicyResponseBody : Tea.TeaModel {
             if self.destCrossRegion != nil {
                 map["DestCrossRegion"] = self.destCrossRegion!
             }
+            if self.enableImmutableBackup != nil {
+                map["EnableImmutableBackup"] = self.enableImmutableBackup!
+            }
             if self.forceCleanOnHighSpaceUsage != nil {
                 map["ForceCleanOnHighSpaceUsage"] = self.forceCleanOnHighSpaceUsage!
             }
@@ -61592,6 +61613,9 @@ public class UpdateBackupPolicyResponseBody : Tea.TeaModel {
             }
             if let value = dict["DestCrossRegion"] as? String {
                 self.destCrossRegion = value
+            }
+            if let value = dict["EnableImmutableBackup"] as? Bool {
+                self.enableImmutableBackup = value
             }
             if let value = dict["ForceCleanOnHighSpaceUsage"] as? Int32 {
                 self.forceCleanOnHighSpaceUsage = value
