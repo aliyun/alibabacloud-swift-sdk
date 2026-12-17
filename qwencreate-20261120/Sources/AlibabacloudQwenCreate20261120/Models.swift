@@ -270,11 +270,23 @@ public class CreateVideoTaskRequest : Tea.TeaModel {
     public class Parameters : Tea.TeaModel {
         public var aiWatermark: Bool?
 
+        public var audio: Bool?
+
         public var brandWatermark: Bool?
 
         public var duration: Int32?
 
+        public var outputFormat: String?
+
+        public var ratio: String?
+
+        public var referenceTaskType: String?
+
         public var resolution: String?
+
+        public var returnLastFrame: Bool?
+
+        public var seed: Int32?
 
         public override init() {
             super.init()
@@ -293,14 +305,32 @@ public class CreateVideoTaskRequest : Tea.TeaModel {
             if self.aiWatermark != nil {
                 map["aiWatermark"] = self.aiWatermark!
             }
+            if self.audio != nil {
+                map["audio"] = self.audio!
+            }
             if self.brandWatermark != nil {
                 map["brandWatermark"] = self.brandWatermark!
             }
             if self.duration != nil {
                 map["duration"] = self.duration!
             }
+            if self.outputFormat != nil {
+                map["outputFormat"] = self.outputFormat!
+            }
+            if self.ratio != nil {
+                map["ratio"] = self.ratio!
+            }
+            if self.referenceTaskType != nil {
+                map["referenceTaskType"] = self.referenceTaskType!
+            }
             if self.resolution != nil {
                 map["resolution"] = self.resolution!
+            }
+            if self.returnLastFrame != nil {
+                map["returnLastFrame"] = self.returnLastFrame!
+            }
+            if self.seed != nil {
+                map["seed"] = self.seed!
             }
             return map
         }
@@ -310,14 +340,32 @@ public class CreateVideoTaskRequest : Tea.TeaModel {
             if let value = dict["aiWatermark"] as? Bool {
                 self.aiWatermark = value
             }
+            if let value = dict["audio"] as? Bool {
+                self.audio = value
+            }
             if let value = dict["brandWatermark"] as? Bool {
                 self.brandWatermark = value
             }
             if let value = dict["duration"] as? Int32 {
                 self.duration = value
             }
+            if let value = dict["outputFormat"] as? String {
+                self.outputFormat = value
+            }
+            if let value = dict["ratio"] as? String {
+                self.ratio = value
+            }
+            if let value = dict["referenceTaskType"] as? String {
+                self.referenceTaskType = value
+            }
             if let value = dict["resolution"] as? String {
                 self.resolution = value
+            }
+            if let value = dict["returnLastFrame"] as? Bool {
+                self.returnLastFrame = value
+            }
+            if let value = dict["seed"] as? Int32 {
+                self.seed = value
             }
         }
     }
@@ -1134,6 +1182,10 @@ public class GetGenerationTaskRequest : Tea.TeaModel {
 public class GetGenerationTaskResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Results : Tea.TeaModel {
+            public var lastFrameUrl: String?
+
+            public var outputFormat: String?
+
             public var url: String?
 
             public override init() {
@@ -1150,6 +1202,12 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.lastFrameUrl != nil {
+                    map["lastFrameUrl"] = self.lastFrameUrl!
+                }
+                if self.outputFormat != nil {
+                    map["outputFormat"] = self.outputFormat!
+                }
                 if self.url != nil {
                     map["url"] = self.url!
                 }
@@ -1158,6 +1216,12 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["lastFrameUrl"] as? String {
+                    self.lastFrameUrl = value
+                }
+                if let value = dict["outputFormat"] as? String {
+                    self.outputFormat = value
+                }
                 if let value = dict["url"] as? String {
                     self.url = value
                 }
