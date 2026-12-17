@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -159,6 +160,250 @@ public class AddCustomLineResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = AddCustomLineResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class AddInboundEndpointRequest : Tea.TeaModel {
+    public class IpConfig : Tea.TeaModel {
+        public var azId: String?
+
+        public var cidrBlock: String?
+
+        public var ip: String?
+
+        public var vSwitchId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.azId != nil {
+                map["AzId"] = self.azId!
+            }
+            if self.cidrBlock != nil {
+                map["CidrBlock"] = self.cidrBlock!
+            }
+            if self.ip != nil {
+                map["Ip"] = self.ip!
+            }
+            if self.vSwitchId != nil {
+                map["VSwitchId"] = self.vSwitchId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AzId"] as? String {
+                self.azId = value
+            }
+            if let value = dict["CidrBlock"] as? String {
+                self.cidrBlock = value
+            }
+            if let value = dict["Ip"] as? String {
+                self.ip = value
+            }
+            if let value = dict["VSwitchId"] as? String {
+                self.vSwitchId = value
+            }
+        }
+    }
+    public var clientToken: String?
+
+    public var ipConfig: [AddInboundEndpointRequest.IpConfig]?
+
+    public var lang: String?
+
+    public var name: String?
+
+    public var securityGroupId: String?
+
+    public var specVersion: String?
+
+    public var vpcId: String?
+
+    public var vpcRegionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.ipConfig != nil {
+            var tmp : [Any] = []
+            for k in self.ipConfig! {
+                tmp.append(k.toMap())
+            }
+            map["IpConfig"] = tmp
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
+        }
+        if self.specVersion != nil {
+            map["SpecVersion"] = self.specVersion!
+        }
+        if self.vpcId != nil {
+            map["VpcId"] = self.vpcId!
+        }
+        if self.vpcRegionId != nil {
+            map["VpcRegionId"] = self.vpcRegionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["IpConfig"] as? [Any?] {
+            var tmp : [AddInboundEndpointRequest.IpConfig] = []
+            for v in value {
+                if v != nil {
+                    var model = AddInboundEndpointRequest.IpConfig()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ipConfig = tmp
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
+        }
+        if let value = dict["SpecVersion"] as? String {
+            self.specVersion = value
+        }
+        if let value = dict["VpcId"] as? String {
+            self.vpcId = value
+        }
+        if let value = dict["VpcRegionId"] as? String {
+            self.vpcRegionId = value
+        }
+    }
+}
+
+public class AddInboundEndpointResponseBody : Tea.TeaModel {
+    public var endpointId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.endpointId != nil {
+            map["EndpointId"] = self.endpointId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["EndpointId"] as? String {
+            self.endpointId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class AddInboundEndpointResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AddInboundEndpointResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AddInboundEndpointResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -2077,6 +2322,134 @@ public class DeleteCustomLineResponse : Tea.TeaModel {
     }
 }
 
+public class DeleteInboundEndpointRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var endpointId: String?
+
+    public var lang: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.endpointId != nil {
+            map["EndpointId"] = self.endpointId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["EndpointId"] as? String {
+            self.endpointId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+    }
+}
+
+public class DeleteInboundEndpointResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteInboundEndpointResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteInboundEndpointResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteInboundEndpointResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DeleteResolverEndpointRequest : Tea.TeaModel {
     public var endpointId: String?
 
@@ -3674,6 +4047,756 @@ public class DescribeCustomLinesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DescribeCustomLinesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeInboundEndpointRequest : Tea.TeaModel {
+    public var endpointId: String?
+
+    public var lang: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.endpointId != nil {
+            map["EndpointId"] = self.endpointId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["EndpointId"] as? String {
+            self.endpointId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+    }
+}
+
+public class DescribeInboundEndpointResponseBody : Tea.TeaModel {
+    public class IpConfigs : Tea.TeaModel {
+        public var azId: String?
+
+        public var cidrBlock: String?
+
+        public var ip: String?
+
+        public var vSwitchId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.azId != nil {
+                map["AzId"] = self.azId!
+            }
+            if self.cidrBlock != nil {
+                map["CidrBlock"] = self.cidrBlock!
+            }
+            if self.ip != nil {
+                map["Ip"] = self.ip!
+            }
+            if self.vSwitchId != nil {
+                map["VSwitchId"] = self.vSwitchId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AzId"] as? String {
+                self.azId = value
+            }
+            if let value = dict["CidrBlock"] as? String {
+                self.cidrBlock = value
+            }
+            if let value = dict["Ip"] as? String {
+                self.ip = value
+            }
+            if let value = dict["VSwitchId"] as? String {
+                self.vSwitchId = value
+            }
+        }
+    }
+    public var createTime: String?
+
+    public var createTimestamp: Int64?
+
+    public var endpointType: String?
+
+    public var id: String?
+
+    public var ipConfigs: [DescribeInboundEndpointResponseBody.IpConfigs]?
+
+    public var name: String?
+
+    public var requestId: String?
+
+    public var securityGroupId: String?
+
+    public var specVersion: String?
+
+    public var status: String?
+
+    public var updateTime: String?
+
+    public var updateTimestamp: Int64?
+
+    public var vpcId: String?
+
+    public var vpcName: String?
+
+    public var vpcRegionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.createTime != nil {
+            map["CreateTime"] = self.createTime!
+        }
+        if self.createTimestamp != nil {
+            map["CreateTimestamp"] = self.createTimestamp!
+        }
+        if self.endpointType != nil {
+            map["EndpointType"] = self.endpointType!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.ipConfigs != nil {
+            var tmp : [Any] = []
+            for k in self.ipConfigs! {
+                tmp.append(k.toMap())
+            }
+            map["IpConfigs"] = tmp
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
+        }
+        if self.specVersion != nil {
+            map["SpecVersion"] = self.specVersion!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.updateTime != nil {
+            map["UpdateTime"] = self.updateTime!
+        }
+        if self.updateTimestamp != nil {
+            map["UpdateTimestamp"] = self.updateTimestamp!
+        }
+        if self.vpcId != nil {
+            map["VpcId"] = self.vpcId!
+        }
+        if self.vpcName != nil {
+            map["VpcName"] = self.vpcName!
+        }
+        if self.vpcRegionId != nil {
+            map["VpcRegionId"] = self.vpcRegionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CreateTime"] as? String {
+            self.createTime = value
+        }
+        if let value = dict["CreateTimestamp"] as? Int64 {
+            self.createTimestamp = value
+        }
+        if let value = dict["EndpointType"] as? String {
+            self.endpointType = value
+        }
+        if let value = dict["Id"] as? String {
+            self.id = value
+        }
+        if let value = dict["IpConfigs"] as? [Any?] {
+            var tmp : [DescribeInboundEndpointResponseBody.IpConfigs] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeInboundEndpointResponseBody.IpConfigs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ipConfigs = tmp
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
+        }
+        if let value = dict["SpecVersion"] as? String {
+            self.specVersion = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["UpdateTime"] as? String {
+            self.updateTime = value
+        }
+        if let value = dict["UpdateTimestamp"] as? Int64 {
+            self.updateTimestamp = value
+        }
+        if let value = dict["VpcId"] as? String {
+            self.vpcId = value
+        }
+        if let value = dict["VpcName"] as? String {
+            self.vpcName = value
+        }
+        if let value = dict["VpcRegionId"] as? String {
+            self.vpcRegionId = value
+        }
+    }
+}
+
+public class DescribeInboundEndpointResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeInboundEndpointResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeInboundEndpointResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeInboundEndpointsRequest : Tea.TeaModel {
+    public var lang: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+    }
+}
+
+public class DescribeInboundEndpointsResponseBody : Tea.TeaModel {
+    public class InboundEndpoints : Tea.TeaModel {
+        public class InboundEndpoint : Tea.TeaModel {
+            public class IpConfigs : Tea.TeaModel {
+                public class IpConfig : Tea.TeaModel {
+                    public var azId: String?
+
+                    public var cidrBlock: String?
+
+                    public var ip: String?
+
+                    public var vSwitchId: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.azId != nil {
+                            map["AzId"] = self.azId!
+                        }
+                        if self.cidrBlock != nil {
+                            map["CidrBlock"] = self.cidrBlock!
+                        }
+                        if self.ip != nil {
+                            map["Ip"] = self.ip!
+                        }
+                        if self.vSwitchId != nil {
+                            map["VSwitchId"] = self.vSwitchId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["AzId"] as? String {
+                            self.azId = value
+                        }
+                        if let value = dict["CidrBlock"] as? String {
+                            self.cidrBlock = value
+                        }
+                        if let value = dict["Ip"] as? String {
+                            self.ip = value
+                        }
+                        if let value = dict["VSwitchId"] as? String {
+                            self.vSwitchId = value
+                        }
+                    }
+                }
+                public var ipConfig: [DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint.IpConfigs.IpConfig]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.ipConfig != nil {
+                        var tmp : [Any] = []
+                        for k in self.ipConfig! {
+                            tmp.append(k.toMap())
+                        }
+                        map["IpConfig"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["IpConfig"] as? [Any?] {
+                        var tmp : [DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint.IpConfigs.IpConfig] = []
+                        for v in value {
+                            if v != nil {
+                                var model = DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint.IpConfigs.IpConfig()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.ipConfig = tmp
+                    }
+                }
+            }
+            public var createTime: String?
+
+            public var createTimestamp: Int64?
+
+            public var endpointType: String?
+
+            public var id: String?
+
+            public var ipConfigs: DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint.IpConfigs?
+
+            public var name: String?
+
+            public var securityGroupId: String?
+
+            public var specVersion: String?
+
+            public var status: String?
+
+            public var updateTime: String?
+
+            public var updateTimestamp: Int64?
+
+            public var vpcId: String?
+
+            public var vpcName: String?
+
+            public var vpcRegionId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.ipConfigs?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.createTime != nil {
+                    map["CreateTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["CreateTimestamp"] = self.createTimestamp!
+                }
+                if self.endpointType != nil {
+                    map["EndpointType"] = self.endpointType!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.ipConfigs != nil {
+                    map["IpConfigs"] = self.ipConfigs?.toMap()
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.securityGroupId != nil {
+                    map["SecurityGroupId"] = self.securityGroupId!
+                }
+                if self.specVersion != nil {
+                    map["SpecVersion"] = self.specVersion!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.updateTime != nil {
+                    map["UpdateTime"] = self.updateTime!
+                }
+                if self.updateTimestamp != nil {
+                    map["UpdateTimestamp"] = self.updateTimestamp!
+                }
+                if self.vpcId != nil {
+                    map["VpcId"] = self.vpcId!
+                }
+                if self.vpcName != nil {
+                    map["VpcName"] = self.vpcName!
+                }
+                if self.vpcRegionId != nil {
+                    map["VpcRegionId"] = self.vpcRegionId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CreateTime"] as? String {
+                    self.createTime = value
+                }
+                if let value = dict["CreateTimestamp"] as? Int64 {
+                    self.createTimestamp = value
+                }
+                if let value = dict["EndpointType"] as? String {
+                    self.endpointType = value
+                }
+                if let value = dict["Id"] as? String {
+                    self.id = value
+                }
+                if let value = dict["IpConfigs"] as? [String: Any?] {
+                    var model = DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint.IpConfigs()
+                    model.fromMap(value)
+                    self.ipConfigs = model
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["SecurityGroupId"] as? String {
+                    self.securityGroupId = value
+                }
+                if let value = dict["SpecVersion"] as? String {
+                    self.specVersion = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["UpdateTime"] as? String {
+                    self.updateTime = value
+                }
+                if let value = dict["UpdateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
+                }
+                if let value = dict["VpcId"] as? String {
+                    self.vpcId = value
+                }
+                if let value = dict["VpcName"] as? String {
+                    self.vpcName = value
+                }
+                if let value = dict["VpcRegionId"] as? String {
+                    self.vpcRegionId = value
+                }
+            }
+        }
+        public var inboundEndpoint: [DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.inboundEndpoint != nil {
+                var tmp : [Any] = []
+                for k in self.inboundEndpoint! {
+                    tmp.append(k.toMap())
+                }
+                map["InboundEndpoint"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["InboundEndpoint"] as? [Any?] {
+                var tmp : [DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeInboundEndpointsResponseBody.InboundEndpoints.InboundEndpoint()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.inboundEndpoint = tmp
+            }
+        }
+    }
+    public var inboundEndpoints: DescribeInboundEndpointsResponseBody.InboundEndpoints?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var totalItems: Int32?
+
+    public var totalPages: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.inboundEndpoints?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.inboundEndpoints != nil {
+            map["InboundEndpoints"] = self.inboundEndpoints?.toMap()
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalItems != nil {
+            map["TotalItems"] = self.totalItems!
+        }
+        if self.totalPages != nil {
+            map["TotalPages"] = self.totalPages!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InboundEndpoints"] as? [String: Any?] {
+            var model = DescribeInboundEndpointsResponseBody.InboundEndpoints()
+            model.fromMap(value)
+            self.inboundEndpoints = model
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalItems"] as? Int32 {
+            self.totalItems = value
+        }
+        if let value = dict["TotalPages"] as? Int32 {
+            self.totalPages = value
+        }
+    }
+}
+
+public class DescribeInboundEndpointsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeInboundEndpointsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeInboundEndpointsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -13085,6 +14208,501 @@ public class UpdateCustomLineResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateCustomLineResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateInboundEndpointRequest : Tea.TeaModel {
+    public class IpConfig : Tea.TeaModel {
+        public var azId: String?
+
+        public var cidrBlock: String?
+
+        public var ip: String?
+
+        public var vSwitchId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.azId != nil {
+                map["AzId"] = self.azId!
+            }
+            if self.cidrBlock != nil {
+                map["CidrBlock"] = self.cidrBlock!
+            }
+            if self.ip != nil {
+                map["Ip"] = self.ip!
+            }
+            if self.vSwitchId != nil {
+                map["VSwitchId"] = self.vSwitchId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AzId"] as? String {
+                self.azId = value
+            }
+            if let value = dict["CidrBlock"] as? String {
+                self.cidrBlock = value
+            }
+            if let value = dict["Ip"] as? String {
+                self.ip = value
+            }
+            if let value = dict["VSwitchId"] as? String {
+                self.vSwitchId = value
+            }
+        }
+    }
+    public var clientToken: String?
+
+    public var endpointId: String?
+
+    public var ipConfig: [UpdateInboundEndpointRequest.IpConfig]?
+
+    public var lang: String?
+
+    public var name: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.endpointId != nil {
+            map["EndpointId"] = self.endpointId!
+        }
+        if self.ipConfig != nil {
+            var tmp : [Any] = []
+            for k in self.ipConfig! {
+                tmp.append(k.toMap())
+            }
+            map["IpConfig"] = tmp
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["EndpointId"] as? String {
+            self.endpointId = value
+        }
+        if let value = dict["IpConfig"] as? [Any?] {
+            var tmp : [UpdateInboundEndpointRequest.IpConfig] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateInboundEndpointRequest.IpConfig()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.ipConfig = tmp
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+    }
+}
+
+public class UpdateInboundEndpointResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateInboundEndpointResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateInboundEndpointResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateInboundEndpointResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdatePvtzGlobalAlertRequest : Tea.TeaModel {
+    public class AlertConfig : Tea.TeaModel {
+        public var dingtalkNotice: Bool?
+
+        public var emailNotice: Bool?
+
+        public var noticeType: String?
+
+        public var qpsThreshold: Int64?
+
+        public var smsNotice: Bool?
+
+        public var threshold: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dingtalkNotice != nil {
+                map["DingtalkNotice"] = self.dingtalkNotice!
+            }
+            if self.emailNotice != nil {
+                map["EmailNotice"] = self.emailNotice!
+            }
+            if self.noticeType != nil {
+                map["NoticeType"] = self.noticeType!
+            }
+            if self.qpsThreshold != nil {
+                map["QpsThreshold"] = self.qpsThreshold!
+            }
+            if self.smsNotice != nil {
+                map["SmsNotice"] = self.smsNotice!
+            }
+            if self.threshold != nil {
+                map["Threshold"] = self.threshold!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DingtalkNotice"] as? Bool {
+                self.dingtalkNotice = value
+            }
+            if let value = dict["EmailNotice"] as? Bool {
+                self.emailNotice = value
+            }
+            if let value = dict["NoticeType"] as? String {
+                self.noticeType = value
+            }
+            if let value = dict["QpsThreshold"] as? Int64 {
+                self.qpsThreshold = value
+            }
+            if let value = dict["SmsNotice"] as? Bool {
+                self.smsNotice = value
+            }
+            if let value = dict["Threshold"] as? Int32 {
+                self.threshold = value
+            }
+        }
+    }
+    public var acceptLanguage: String?
+
+    public var alertConfig: [UpdatePvtzGlobalAlertRequest.AlertConfig]?
+
+    public var alertGroup: [String]?
+
+    public var clientToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.acceptLanguage != nil {
+            map["AcceptLanguage"] = self.acceptLanguage!
+        }
+        if self.alertConfig != nil {
+            var tmp : [Any] = []
+            for k in self.alertConfig! {
+                tmp.append(k.toMap())
+            }
+            map["AlertConfig"] = tmp
+        }
+        if self.alertGroup != nil {
+            map["AlertGroup"] = self.alertGroup!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AcceptLanguage"] as? String {
+            self.acceptLanguage = value
+        }
+        if let value = dict["AlertConfig"] as? [Any?] {
+            var tmp : [UpdatePvtzGlobalAlertRequest.AlertConfig] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdatePvtzGlobalAlertRequest.AlertConfig()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.alertConfig = tmp
+        }
+        if let value = dict["AlertGroup"] as? [String] {
+            self.alertGroup = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+    }
+}
+
+public class UpdatePvtzGlobalAlertShrinkRequest : Tea.TeaModel {
+    public var acceptLanguage: String?
+
+    public var alertConfigShrink: String?
+
+    public var alertGroupShrink: String?
+
+    public var clientToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.acceptLanguage != nil {
+            map["AcceptLanguage"] = self.acceptLanguage!
+        }
+        if self.alertConfigShrink != nil {
+            map["AlertConfig"] = self.alertConfigShrink!
+        }
+        if self.alertGroupShrink != nil {
+            map["AlertGroup"] = self.alertGroupShrink!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AcceptLanguage"] as? String {
+            self.acceptLanguage = value
+        }
+        if let value = dict["AlertConfig"] as? String {
+            self.alertConfigShrink = value
+        }
+        if let value = dict["AlertGroup"] as? String {
+            self.alertGroupShrink = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+    }
+}
+
+public class UpdatePvtzGlobalAlertResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class UpdatePvtzGlobalAlertResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdatePvtzGlobalAlertResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdatePvtzGlobalAlertResponseBody()
             model.fromMap(value)
             self.body = model
         }
