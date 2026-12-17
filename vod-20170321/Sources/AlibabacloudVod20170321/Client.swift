@@ -286,6 +286,49 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addMediaConvertTemplateGroupWithOptions(_ request: AddMediaConvertTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddMediaConvertTemplateGroupResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.appId)) {
+            query["AppId"] = request.appId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.groupConfig)) {
+            query["GroupConfig"] = request.groupConfig ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.name)) {
+            query["Name"] = request.name ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.transcodeTemplateGroupId)) {
+            query["TranscodeTemplateGroupId"] = request.transcodeTemplateGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.transcodeTemplateList)) {
+            query["TranscodeTemplateList"] = request.transcodeTemplateList ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddMediaConvertTemplateGroup",
+            "version": "2017-03-21",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddMediaConvertTemplateGroupResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addMediaConvertTemplateGroup(_ request: AddMediaConvertTemplateGroupRequest) async throws -> AddMediaConvertTemplateGroupResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await addMediaConvertTemplateGroupWithOptions(request as! AddMediaConvertTemplateGroupRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func addTranscodeTemplateGroupWithOptions(_ request: AddTranscodeTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddTranscodeTemplateGroupResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1418,6 +1461,43 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteManifestEditTemplate(_ request: DeleteManifestEditTemplateRequest) async throws -> DeleteManifestEditTemplateResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteManifestEditTemplateWithOptions(request as! DeleteManifestEditTemplateRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteMediaConvertTemplateGroupWithOptions(_ request: DeleteMediaConvertTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteMediaConvertTemplateGroupResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.forceDelGroup)) {
+            query["ForceDelGroup"] = request.forceDelGroup ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.transcodeTemplateGroupId)) {
+            query["TranscodeTemplateGroupId"] = request.transcodeTemplateGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.transcodeTemplateIdList)) {
+            query["TranscodeTemplateIdList"] = request.transcodeTemplateIdList ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteMediaConvertTemplateGroup",
+            "version": "2017-03-21",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteMediaConvertTemplateGroupResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteMediaConvertTemplateGroup(_ request: DeleteMediaConvertTemplateGroupRequest) async throws -> DeleteMediaConvertTemplateGroupResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteMediaConvertTemplateGroupWithOptions(request as! DeleteMediaConvertTemplateGroupRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -4617,6 +4697,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMediaConvertTemplateGroupWithOptions(_ request: GetMediaConvertTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetMediaConvertTemplateGroupResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.transcodeTemplateGroupId)) {
+            query["TranscodeTemplateGroupId"] = request.transcodeTemplateGroupId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetMediaConvertTemplateGroup",
+            "version": "2017-03-21",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetMediaConvertTemplateGroupResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMediaConvertTemplateGroup(_ request: GetMediaConvertTemplateGroupRequest) async throws -> GetMediaConvertTemplateGroupResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getMediaConvertTemplateGroupWithOptions(request as! GetMediaConvertTemplateGroupRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getMediaDNAResultWithOptions(_ request: GetMediaDNAResultRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetMediaDNAResultResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -5616,6 +5727,40 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listMediaConvertTemplateGroupWithOptions(_ request: ListMediaConvertTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListMediaConvertTemplateGroupResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListMediaConvertTemplateGroup",
+            "version": "2017-03-21",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListMediaConvertTemplateGroupResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listMediaConvertTemplateGroup(_ request: ListMediaConvertTemplateGroupRequest) async throws -> ListMediaConvertTemplateGroupResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listMediaConvertTemplateGroupWithOptions(request as! ListMediaConvertTemplateGroupRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listSnapshotsWithOptions(_ request: ListSnapshotsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListSnapshotsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -6445,6 +6590,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func setDefaultTranscodeTemplateGroupWithOptions(_ request: SetDefaultTranscodeTemplateGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetDefaultTranscodeTemplateGroupResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.appId)) {
+            query["AppId"] = request.appId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.transcodeTemplateGroupId)) {
             query["TranscodeTemplateGroupId"] = request.transcodeTemplateGroupId ?? "";
         }

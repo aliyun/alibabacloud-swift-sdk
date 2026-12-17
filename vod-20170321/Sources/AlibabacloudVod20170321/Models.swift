@@ -1458,6 +1458,158 @@ public class AddManifestEditTemplateResponse : Tea.TeaModel {
     }
 }
 
+public class AddMediaConvertTemplateGroupRequest : Tea.TeaModel {
+    public var appId: String?
+
+    public var groupConfig: String?
+
+    public var name: String?
+
+    public var transcodeTemplateGroupId: String?
+
+    public var transcodeTemplateList: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appId != nil {
+            map["AppId"] = self.appId!
+        }
+        if self.groupConfig != nil {
+            map["GroupConfig"] = self.groupConfig!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.transcodeTemplateGroupId != nil {
+            map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+        }
+        if self.transcodeTemplateList != nil {
+            map["TranscodeTemplateList"] = self.transcodeTemplateList!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppId"] as? String {
+            self.appId = value
+        }
+        if let value = dict["GroupConfig"] as? String {
+            self.groupConfig = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["TranscodeTemplateGroupId"] as? String {
+            self.transcodeTemplateGroupId = value
+        }
+        if let value = dict["TranscodeTemplateList"] as? String {
+            self.transcodeTemplateList = value
+        }
+    }
+}
+
+public class AddMediaConvertTemplateGroupResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var transcodeTemplateGroupId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.transcodeTemplateGroupId != nil {
+            map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TranscodeTemplateGroupId"] as? String {
+            self.transcodeTemplateGroupId = value
+        }
+    }
+}
+
+public class AddMediaConvertTemplateGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: AddMediaConvertTemplateGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AddMediaConvertTemplateGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class AddTranscodeTemplateGroupRequest : Tea.TeaModel {
     public var appId: String?
 
@@ -6663,6 +6815,142 @@ public class DeleteManifestEditTemplateResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DeleteManifestEditTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteMediaConvertTemplateGroupRequest : Tea.TeaModel {
+    public var forceDelGroup: String?
+
+    public var transcodeTemplateGroupId: String?
+
+    public var transcodeTemplateIdList: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.forceDelGroup != nil {
+            map["ForceDelGroup"] = self.forceDelGroup!
+        }
+        if self.transcodeTemplateGroupId != nil {
+            map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+        }
+        if self.transcodeTemplateIdList != nil {
+            map["TranscodeTemplateIdList"] = self.transcodeTemplateIdList!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ForceDelGroup"] as? String {
+            self.forceDelGroup = value
+        }
+        if let value = dict["TranscodeTemplateGroupId"] as? String {
+            self.transcodeTemplateGroupId = value
+        }
+        if let value = dict["TranscodeTemplateIdList"] as? String {
+            self.transcodeTemplateIdList = value
+        }
+    }
+}
+
+public class DeleteMediaConvertTemplateGroupResponseBody : Tea.TeaModel {
+    public var nonExistTranscodeTemplateIds: [String]?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.nonExistTranscodeTemplateIds != nil {
+            map["NonExistTranscodeTemplateIds"] = self.nonExistTranscodeTemplateIds!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["NonExistTranscodeTemplateIds"] as? [String] {
+            self.nonExistTranscodeTemplateIds = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteMediaConvertTemplateGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteMediaConvertTemplateGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteMediaConvertTemplateGroupResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -31041,6 +31329,355 @@ public class GetMediaAuditResultTimelineResponse : Tea.TeaModel {
     }
 }
 
+public class GetMediaConvertTemplateGroupRequest : Tea.TeaModel {
+    public var transcodeTemplateGroupId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.transcodeTemplateGroupId != nil {
+            map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["TranscodeTemplateGroupId"] as? String {
+            self.transcodeTemplateGroupId = value
+        }
+    }
+}
+
+public class GetMediaConvertTemplateGroupResponseBody : Tea.TeaModel {
+    public class TranscodeTemplateGroup : Tea.TeaModel {
+        public class TranscodeTemplateList : Tea.TeaModel {
+            public var audio: String?
+
+            public var container: String?
+
+            public var definition: String?
+
+            public var encryptSetting: String?
+
+            public var muxConfig: String?
+
+            public var packageSetting: String?
+
+            public var subtitleList: String?
+
+            public var templateName: String?
+
+            public var transConfig: String?
+
+            public var transcodeTemplateId: String?
+
+            public var type: String?
+
+            public var video: String?
+
+            public var watermarkIds: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.audio != nil {
+                    map["Audio"] = self.audio!
+                }
+                if self.container != nil {
+                    map["Container"] = self.container!
+                }
+                if self.definition != nil {
+                    map["Definition"] = self.definition!
+                }
+                if self.encryptSetting != nil {
+                    map["EncryptSetting"] = self.encryptSetting!
+                }
+                if self.muxConfig != nil {
+                    map["MuxConfig"] = self.muxConfig!
+                }
+                if self.packageSetting != nil {
+                    map["PackageSetting"] = self.packageSetting!
+                }
+                if self.subtitleList != nil {
+                    map["SubtitleList"] = self.subtitleList!
+                }
+                if self.templateName != nil {
+                    map["TemplateName"] = self.templateName!
+                }
+                if self.transConfig != nil {
+                    map["TransConfig"] = self.transConfig!
+                }
+                if self.transcodeTemplateId != nil {
+                    map["TranscodeTemplateId"] = self.transcodeTemplateId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                if self.video != nil {
+                    map["Video"] = self.video!
+                }
+                if self.watermarkIds != nil {
+                    map["WatermarkIds"] = self.watermarkIds!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Audio"] as? String {
+                    self.audio = value
+                }
+                if let value = dict["Container"] as? String {
+                    self.container = value
+                }
+                if let value = dict["Definition"] as? String {
+                    self.definition = value
+                }
+                if let value = dict["EncryptSetting"] as? String {
+                    self.encryptSetting = value
+                }
+                if let value = dict["MuxConfig"] as? String {
+                    self.muxConfig = value
+                }
+                if let value = dict["PackageSetting"] as? String {
+                    self.packageSetting = value
+                }
+                if let value = dict["SubtitleList"] as? String {
+                    self.subtitleList = value
+                }
+                if let value = dict["TemplateName"] as? String {
+                    self.templateName = value
+                }
+                if let value = dict["TransConfig"] as? String {
+                    self.transConfig = value
+                }
+                if let value = dict["TranscodeTemplateId"] as? String {
+                    self.transcodeTemplateId = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+                if let value = dict["Video"] as? String {
+                    self.video = value
+                }
+                if let value = dict["WatermarkIds"] as? [String] {
+                    self.watermarkIds = value
+                }
+            }
+        }
+        public var appId: String?
+
+        public var creationTime: String?
+
+        public var groupConfig: String?
+
+        public var modifyTime: String?
+
+        public var name: String?
+
+        public var templateType: String?
+
+        public var transcodeTemplateGroupId: String?
+
+        public var transcodeTemplateList: [GetMediaConvertTemplateGroupResponseBody.TranscodeTemplateGroup.TranscodeTemplateList]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appId != nil {
+                map["AppId"] = self.appId!
+            }
+            if self.creationTime != nil {
+                map["CreationTime"] = self.creationTime!
+            }
+            if self.groupConfig != nil {
+                map["GroupConfig"] = self.groupConfig!
+            }
+            if self.modifyTime != nil {
+                map["ModifyTime"] = self.modifyTime!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.templateType != nil {
+                map["TemplateType"] = self.templateType!
+            }
+            if self.transcodeTemplateGroupId != nil {
+                map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+            }
+            if self.transcodeTemplateList != nil {
+                var tmp : [Any] = []
+                for k in self.transcodeTemplateList! {
+                    tmp.append(k.toMap())
+                }
+                map["TranscodeTemplateList"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AppId"] as? String {
+                self.appId = value
+            }
+            if let value = dict["CreationTime"] as? String {
+                self.creationTime = value
+            }
+            if let value = dict["GroupConfig"] as? String {
+                self.groupConfig = value
+            }
+            if let value = dict["ModifyTime"] as? String {
+                self.modifyTime = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["TemplateType"] as? String {
+                self.templateType = value
+            }
+            if let value = dict["TranscodeTemplateGroupId"] as? String {
+                self.transcodeTemplateGroupId = value
+            }
+            if let value = dict["TranscodeTemplateList"] as? [Any?] {
+                var tmp : [GetMediaConvertTemplateGroupResponseBody.TranscodeTemplateGroup.TranscodeTemplateList] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetMediaConvertTemplateGroupResponseBody.TranscodeTemplateGroup.TranscodeTemplateList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.transcodeTemplateList = tmp
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var transcodeTemplateGroup: GetMediaConvertTemplateGroupResponseBody.TranscodeTemplateGroup?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.transcodeTemplateGroup?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.transcodeTemplateGroup != nil {
+            map["TranscodeTemplateGroup"] = self.transcodeTemplateGroup?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TranscodeTemplateGroup"] as? [String: Any?] {
+            var model = GetMediaConvertTemplateGroupResponseBody.TranscodeTemplateGroup()
+            model.fromMap(value)
+            self.transcodeTemplateGroup = model
+        }
+    }
+}
+
+public class GetMediaConvertTemplateGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetMediaConvertTemplateGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetMediaConvertTemplateGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetMediaDNAResultRequest : Tea.TeaModel {
     public var mediaId: String?
 
@@ -39916,6 +40553,250 @@ public class ListManifestEditTemplateResponse : Tea.TeaModel {
     }
 }
 
+public class ListMediaConvertTemplateGroupRequest : Tea.TeaModel {
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+    }
+}
+
+public class ListMediaConvertTemplateGroupResponseBody : Tea.TeaModel {
+    public class TemplateGroupList : Tea.TeaModel {
+        public var appId: String?
+
+        public var creationTime: String?
+
+        public var groupConfig: String?
+
+        public var modifyTime: String?
+
+        public var name: String?
+
+        public var templateType: String?
+
+        public var transcodeTemplateGroupId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appId != nil {
+                map["AppId"] = self.appId!
+            }
+            if self.creationTime != nil {
+                map["CreationTime"] = self.creationTime!
+            }
+            if self.groupConfig != nil {
+                map["GroupConfig"] = self.groupConfig!
+            }
+            if self.modifyTime != nil {
+                map["ModifyTime"] = self.modifyTime!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.templateType != nil {
+                map["TemplateType"] = self.templateType!
+            }
+            if self.transcodeTemplateGroupId != nil {
+                map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AppId"] as? String {
+                self.appId = value
+            }
+            if let value = dict["CreationTime"] as? String {
+                self.creationTime = value
+            }
+            if let value = dict["GroupConfig"] as? String {
+                self.groupConfig = value
+            }
+            if let value = dict["ModifyTime"] as? String {
+                self.modifyTime = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["TemplateType"] as? String {
+                self.templateType = value
+            }
+            if let value = dict["TranscodeTemplateGroupId"] as? String {
+                self.transcodeTemplateGroupId = value
+            }
+        }
+    }
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var requestId: String?
+
+    public var templateGroupList: [ListMediaConvertTemplateGroupResponseBody.TemplateGroupList]?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.templateGroupList != nil {
+            var tmp : [Any] = []
+            for k in self.templateGroupList! {
+                tmp.append(k.toMap())
+            }
+            map["TemplateGroupList"] = tmp
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TemplateGroupList"] as? [Any?] {
+            var tmp : [ListMediaConvertTemplateGroupResponseBody.TemplateGroupList] = []
+            for v in value {
+                if v != nil {
+                    var model = ListMediaConvertTemplateGroupResponseBody.TemplateGroupList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.templateGroupList = tmp
+        }
+        if let value = dict["TotalCount"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListMediaConvertTemplateGroupResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListMediaConvertTemplateGroupResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListMediaConvertTemplateGroupResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListSnapshotsRequest : Tea.TeaModel {
     public var authTimeout: String?
 
@@ -44900,6 +45781,8 @@ public class SetDefaultAITemplateResponse : Tea.TeaModel {
 }
 
 public class SetDefaultTranscodeTemplateGroupRequest : Tea.TeaModel {
+    public var appId: String?
+
     public var transcodeTemplateGroupId: String?
 
     public override init() {
@@ -44916,6 +45799,9 @@ public class SetDefaultTranscodeTemplateGroupRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.appId != nil {
+            map["AppId"] = self.appId!
+        }
         if self.transcodeTemplateGroupId != nil {
             map["TranscodeTemplateGroupId"] = self.transcodeTemplateGroupId!
         }
@@ -44924,6 +45810,9 @@ public class SetDefaultTranscodeTemplateGroupRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AppId"] as? String {
+            self.appId = value
+        }
         if let value = dict["TranscodeTemplateGroupId"] as? String {
             self.transcodeTemplateGroupId = value
         }
