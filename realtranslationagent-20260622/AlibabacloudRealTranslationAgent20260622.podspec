@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudRealTranslationAgent20260622"
-  spec.version      = "1.0.2"
+  spec.version      = "1.0.3"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud RealTranslationAgent (20260622) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/realtranslationagent-20260622" 
@@ -19,7 +19,7 @@ Pod::Spec.new do |spec|
 
   spec.dependency 'Tea',  '~> 1.0.3'
   spec.dependency 'TeaUtils',  '~> 1.1.1'
-  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.4'
+  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
   spec.dependency 'DarabonbaXML',  '~> 1.0.1'
   spec.dependency 'AlibabaCloudCredentials',  '~> 1.0.1'
   spec.dependency 'TeaFileForm',  '~> 1.0.3'

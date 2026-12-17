@@ -745,6 +745,12 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentRequestId: String?
+
+        public var agentSessionId: String?
+
+        public var agentTraceId: String?
+
         public var baseTaskId: String?
 
         public var config: GetTranslationTaskResponseBody.Data.Config?
@@ -802,6 +808,15 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentRequestId != nil {
+                map["AgentRequestId"] = self.agentRequestId!
+            }
+            if self.agentSessionId != nil {
+                map["AgentSessionId"] = self.agentSessionId!
+            }
+            if self.agentTraceId != nil {
+                map["AgentTraceId"] = self.agentTraceId!
+            }
             if self.baseTaskId != nil {
                 map["BaseTaskId"] = self.baseTaskId!
             }
@@ -874,6 +889,15 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentRequestId"] as? String {
+                self.agentRequestId = value
+            }
+            if let value = dict["AgentSessionId"] as? String {
+                self.agentSessionId = value
+            }
+            if let value = dict["AgentTraceId"] as? String {
+                self.agentTraceId = value
+            }
             if let value = dict["BaseTaskId"] as? String {
                 self.baseTaskId = value
             }
