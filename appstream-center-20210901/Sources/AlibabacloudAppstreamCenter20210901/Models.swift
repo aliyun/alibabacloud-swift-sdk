@@ -7418,6 +7418,8 @@ public class CreateWuyingServerRequest : Tea.TeaModel {
 
         public var serverRunConfig: CreateWuyingServerRequest.ModelConfig.ServerRunConfig?
 
+        public var serverRunConfigMap: [String: Any]?
+
         public override init() {
             super.init()
         }
@@ -7445,6 +7447,9 @@ public class CreateWuyingServerRequest : Tea.TeaModel {
             if self.serverRunConfig != nil {
                 map["ServerRunConfig"] = self.serverRunConfig?.toMap()
             }
+            if self.serverRunConfigMap != nil {
+                map["ServerRunConfigMap"] = self.serverRunConfigMap!
+            }
             return map
         }
 
@@ -7463,6 +7468,9 @@ public class CreateWuyingServerRequest : Tea.TeaModel {
                 var model = CreateWuyingServerRequest.ModelConfig.ServerRunConfig()
                 model.fromMap(value)
                 self.serverRunConfig = model
+            }
+            if let value = dict["ServerRunConfigMap"] as? [String: Any] {
+                self.serverRunConfigMap = value
             }
         }
     }
@@ -9355,6 +9363,8 @@ public class DeleteModelTemplateResponse : Tea.TeaModel {
 }
 
 public class DeleteWuyingServerRequest : Tea.TeaModel {
+    public var productType: String?
+
     public var wuyingServerId: String?
 
     public override init() {
@@ -9371,6 +9381,9 @@ public class DeleteWuyingServerRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.productType != nil {
+            map["ProductType"] = self.productType!
+        }
         if self.wuyingServerId != nil {
             map["WuyingServerId"] = self.wuyingServerId!
         }
@@ -9379,6 +9392,9 @@ public class DeleteWuyingServerRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ProductType"] as? String {
+            self.productType = value
+        }
         if let value = dict["WuyingServerId"] as? String {
             self.wuyingServerId = value
         }
@@ -11441,6 +11457,8 @@ public class DescribeWuyingServerResponseBody : Tea.TeaModel {
 
             public var outputModalities: [String]?
 
+            public var runConfig: [String: Any]?
+
             public var servedModelName: String?
 
             public override init() {
@@ -11484,6 +11502,9 @@ public class DescribeWuyingServerResponseBody : Tea.TeaModel {
                 if self.outputModalities != nil {
                     map["OutputModalities"] = self.outputModalities!
                 }
+                if self.runConfig != nil {
+                    map["RunConfig"] = self.runConfig!
+                }
                 if self.servedModelName != nil {
                     map["ServedModelName"] = self.servedModelName!
                 }
@@ -11518,6 +11539,9 @@ public class DescribeWuyingServerResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["OutputModalities"] as? [String] {
                     self.outputModalities = value
+                }
+                if let value = dict["RunConfig"] as? [String: Any] {
+                    self.runConfig = value
                 }
                 if let value = dict["ServedModelName"] as? String {
                     self.servedModelName = value
@@ -35780,6 +35804,8 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
 
             public var description_: String?
 
+            public var displayProperties: [String: Any]?
+
             public var firstTokenLatencySeconds: Double?
 
             public var imageId: String?
@@ -35810,6 +35836,10 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
 
             public var recommendedMaxNumSeqs: Int32?
 
+            public var runConfigDefaults: [String: Any]?
+
+            public var runConfigOptions: [String: [Any]]?
+
             public override init() {
                 super.init()
             }
@@ -35829,6 +35859,9 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
                 }
                 if self.description_ != nil {
                     map["Description"] = self.description_!
+                }
+                if self.displayProperties != nil {
+                    map["DisplayProperties"] = self.displayProperties!
                 }
                 if self.firstTokenLatencySeconds != nil {
                     map["FirstTokenLatencySeconds"] = self.firstTokenLatencySeconds!
@@ -35875,6 +35908,12 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
                 if self.recommendedMaxNumSeqs != nil {
                     map["RecommendedMaxNumSeqs"] = self.recommendedMaxNumSeqs!
                 }
+                if self.runConfigDefaults != nil {
+                    map["RunConfigDefaults"] = self.runConfigDefaults!
+                }
+                if self.runConfigOptions != nil {
+                    map["RunConfigOptions"] = self.runConfigOptions!
+                }
                 return map
             }
 
@@ -35885,6 +35924,9 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Description"] as? String {
                     self.description_ = value
+                }
+                if let value = dict["DisplayProperties"] as? [String: Any] {
+                    self.displayProperties = value
                 }
                 if let value = dict["FirstTokenLatencySeconds"] as? Double {
                     self.firstTokenLatencySeconds = value
@@ -35930,6 +35972,12 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["RecommendedMaxNumSeqs"] as? Int32 {
                     self.recommendedMaxNumSeqs = value
+                }
+                if let value = dict["RunConfigDefaults"] as? [String: Any] {
+                    self.runConfigDefaults = value
+                }
+                if let value = dict["RunConfigOptions"] as? [String: [Any]] {
+                    self.runConfigOptions = value
                 }
             }
         }
@@ -39498,6 +39546,8 @@ public class ListWuyingServerResponseBody : Tea.TeaModel {
 
             public var outputModalities: [String]?
 
+            public var runConfig: [String: Any]?
+
             public var servedModelName: String?
 
             public override init() {
@@ -39541,6 +39591,9 @@ public class ListWuyingServerResponseBody : Tea.TeaModel {
                 if self.outputModalities != nil {
                     map["OutputModalities"] = self.outputModalities!
                 }
+                if self.runConfig != nil {
+                    map["RunConfig"] = self.runConfig!
+                }
                 if self.servedModelName != nil {
                     map["ServedModelName"] = self.servedModelName!
                 }
@@ -39575,6 +39628,9 @@ public class ListWuyingServerResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["OutputModalities"] as? [String] {
                     self.outputModalities = value
+                }
+                if let value = dict["RunConfig"] as? [String: Any] {
+                    self.runConfig = value
                 }
                 if let value = dict["ServedModelName"] as? String {
                     self.servedModelName = value

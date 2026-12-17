@@ -1564,6 +1564,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteWuyingServerWithOptions(_ request: DeleteWuyingServerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteWuyingServerResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.productType)) {
+            body["ProductType"] = request.productType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.wuyingServerId)) {
             body["WuyingServerId"] = request.wuyingServerId ?? "";
         }
