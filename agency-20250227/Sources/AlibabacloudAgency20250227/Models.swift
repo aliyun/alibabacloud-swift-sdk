@@ -1810,6 +1810,1343 @@ public class GetCommissionDetailFileListResponse : Tea.TeaModel {
     }
 }
 
+public class GetCustomerBasicDetailRequest : Tea.TeaModel {
+    public var businessRelationType: Int32?
+
+    public var customerPk: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.businessRelationType != nil {
+            map["BusinessRelationType"] = self.businessRelationType!
+        }
+        if self.customerPk != nil {
+            map["CustomerPk"] = self.customerPk!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BusinessRelationType"] as? Int32 {
+            self.businessRelationType = value
+        }
+        if let value = dict["CustomerPk"] as? Int64 {
+            self.customerPk = value
+        }
+    }
+}
+
+public class GetCustomerBasicDetailResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var associationTime: Int64?
+
+        public var businessRelationType: Int32?
+
+        public var customerAccount: String?
+
+        public var customerClassification: String?
+
+        public var customerPk: Int64?
+
+        public var customerRebateType: Int32?
+
+        public var email: String?
+
+        public var globalConsumptionTag: String?
+
+        public var maasConsumptionTag: String?
+
+        public var paymentNotificationStatus: Int32?
+
+        public var phone: String?
+
+        public var realName: String?
+
+        public var remark: String?
+
+        public var reportType: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.associationTime != nil {
+                map["AssociationTime"] = self.associationTime!
+            }
+            if self.businessRelationType != nil {
+                map["BusinessRelationType"] = self.businessRelationType!
+            }
+            if self.customerAccount != nil {
+                map["CustomerAccount"] = self.customerAccount!
+            }
+            if self.customerClassification != nil {
+                map["CustomerClassification"] = self.customerClassification!
+            }
+            if self.customerPk != nil {
+                map["CustomerPk"] = self.customerPk!
+            }
+            if self.customerRebateType != nil {
+                map["CustomerRebateType"] = self.customerRebateType!
+            }
+            if self.email != nil {
+                map["Email"] = self.email!
+            }
+            if self.globalConsumptionTag != nil {
+                map["GlobalConsumptionTag"] = self.globalConsumptionTag!
+            }
+            if self.maasConsumptionTag != nil {
+                map["MaasConsumptionTag"] = self.maasConsumptionTag!
+            }
+            if self.paymentNotificationStatus != nil {
+                map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+            }
+            if self.phone != nil {
+                map["Phone"] = self.phone!
+            }
+            if self.realName != nil {
+                map["RealName"] = self.realName!
+            }
+            if self.remark != nil {
+                map["Remark"] = self.remark!
+            }
+            if self.reportType != nil {
+                map["ReportType"] = self.reportType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AssociationTime"] as? Int64 {
+                self.associationTime = value
+            }
+            if let value = dict["BusinessRelationType"] as? Int32 {
+                self.businessRelationType = value
+            }
+            if let value = dict["CustomerAccount"] as? String {
+                self.customerAccount = value
+            }
+            if let value = dict["CustomerClassification"] as? String {
+                self.customerClassification = value
+            }
+            if let value = dict["CustomerPk"] as? Int64 {
+                self.customerPk = value
+            }
+            if let value = dict["CustomerRebateType"] as? Int32 {
+                self.customerRebateType = value
+            }
+            if let value = dict["Email"] as? String {
+                self.email = value
+            }
+            if let value = dict["GlobalConsumptionTag"] as? String {
+                self.globalConsumptionTag = value
+            }
+            if let value = dict["MaasConsumptionTag"] as? String {
+                self.maasConsumptionTag = value
+            }
+            if let value = dict["PaymentNotificationStatus"] as? Int32 {
+                self.paymentNotificationStatus = value
+            }
+            if let value = dict["Phone"] as? String {
+                self.phone = value
+            }
+            if let value = dict["RealName"] as? String {
+                self.realName = value
+            }
+            if let value = dict["Remark"] as? String {
+                self.remark = value
+            }
+            if let value = dict["ReportType"] as? Int32 {
+                self.reportType = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: GetCustomerBasicDetailResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetCustomerBasicDetailResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetCustomerBasicDetailResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCustomerBasicDetailResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCustomerBasicDetailResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetCustomerInvitationListRequest : Tea.TeaModel {
+    public var recordId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.recordId != nil {
+            map["RecordId"] = self.recordId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RecordId"] as? Int64 {
+            self.recordId = value
+        }
+    }
+}
+
+public class GetCustomerInvitationListResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var cancellationTime: Int64?
+
+        public var cancelledBy: String?
+
+        public var customerRebateType: Int32?
+
+        public var invitationEmail: String?
+
+        public var invitationId: Int64?
+
+        public var invitationStatus: Int32?
+
+        public var nickname: String?
+
+        public var recordId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cancellationTime != nil {
+                map["CancellationTime"] = self.cancellationTime!
+            }
+            if self.cancelledBy != nil {
+                map["CancelledBy"] = self.cancelledBy!
+            }
+            if self.customerRebateType != nil {
+                map["CustomerRebateType"] = self.customerRebateType!
+            }
+            if self.invitationEmail != nil {
+                map["InvitationEmail"] = self.invitationEmail!
+            }
+            if self.invitationId != nil {
+                map["InvitationId"] = self.invitationId!
+            }
+            if self.invitationStatus != nil {
+                map["InvitationStatus"] = self.invitationStatus!
+            }
+            if self.nickname != nil {
+                map["Nickname"] = self.nickname!
+            }
+            if self.recordId != nil {
+                map["RecordId"] = self.recordId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CancellationTime"] as? Int64 {
+                self.cancellationTime = value
+            }
+            if let value = dict["CancelledBy"] as? String {
+                self.cancelledBy = value
+            }
+            if let value = dict["CustomerRebateType"] as? Int32 {
+                self.customerRebateType = value
+            }
+            if let value = dict["InvitationEmail"] as? String {
+                self.invitationEmail = value
+            }
+            if let value = dict["InvitationId"] as? Int64 {
+                self.invitationId = value
+            }
+            if let value = dict["InvitationStatus"] as? Int32 {
+                self.invitationStatus = value
+            }
+            if let value = dict["Nickname"] as? String {
+                self.nickname = value
+            }
+            if let value = dict["RecordId"] as? Int64 {
+                self.recordId = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: [GetCustomerInvitationListResponseBody.Data]?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["Data"] = tmp
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [Any?] {
+            var tmp : [GetCustomerInvitationListResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = GetCustomerInvitationListResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetCustomerInvitationListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCustomerInvitationListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCustomerInvitationListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetCustomerListRequest : Tea.TeaModel {
+    public var businessRelationType: Int32?
+
+    public var cashBalanceMax: Double?
+
+    public var cashBalanceMin: Double?
+
+    public var customerAccount: String?
+
+    public var customerClassification: String?
+
+    public var customerPk: Int64?
+
+    public var customerRebateType: Int32?
+
+    public var globalConsumptionTag: [String]?
+
+    public var isNewCustomer: Int32?
+
+    public var maasConsumptionTag: [String]?
+
+    public var maasLibraryType: Int32?
+
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var paymentNotificationStatus: Int32?
+
+    public var pendingInvoiceAmountMax: Double?
+
+    public var pendingInvoiceAmountMin: Double?
+
+    public var planReleaseDateEnd: Int64?
+
+    public var planReleaseDateStart: Int64?
+
+    public var planReleaseReason: Int32?
+
+    public var realName: String?
+
+    public var reportType: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.businessRelationType != nil {
+            map["BusinessRelationType"] = self.businessRelationType!
+        }
+        if self.cashBalanceMax != nil {
+            map["CashBalanceMax"] = self.cashBalanceMax!
+        }
+        if self.cashBalanceMin != nil {
+            map["CashBalanceMin"] = self.cashBalanceMin!
+        }
+        if self.customerAccount != nil {
+            map["CustomerAccount"] = self.customerAccount!
+        }
+        if self.customerClassification != nil {
+            map["CustomerClassification"] = self.customerClassification!
+        }
+        if self.customerPk != nil {
+            map["CustomerPk"] = self.customerPk!
+        }
+        if self.customerRebateType != nil {
+            map["CustomerRebateType"] = self.customerRebateType!
+        }
+        if self.globalConsumptionTag != nil {
+            map["GlobalConsumptionTag"] = self.globalConsumptionTag!
+        }
+        if self.isNewCustomer != nil {
+            map["IsNewCustomer"] = self.isNewCustomer!
+        }
+        if self.maasConsumptionTag != nil {
+            map["MaasConsumptionTag"] = self.maasConsumptionTag!
+        }
+        if self.maasLibraryType != nil {
+            map["MaasLibraryType"] = self.maasLibraryType!
+        }
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.paymentNotificationStatus != nil {
+            map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+        }
+        if self.pendingInvoiceAmountMax != nil {
+            map["PendingInvoiceAmountMax"] = self.pendingInvoiceAmountMax!
+        }
+        if self.pendingInvoiceAmountMin != nil {
+            map["PendingInvoiceAmountMin"] = self.pendingInvoiceAmountMin!
+        }
+        if self.planReleaseDateEnd != nil {
+            map["PlanReleaseDateEnd"] = self.planReleaseDateEnd!
+        }
+        if self.planReleaseDateStart != nil {
+            map["PlanReleaseDateStart"] = self.planReleaseDateStart!
+        }
+        if self.planReleaseReason != nil {
+            map["PlanReleaseReason"] = self.planReleaseReason!
+        }
+        if self.realName != nil {
+            map["RealName"] = self.realName!
+        }
+        if self.reportType != nil {
+            map["ReportType"] = self.reportType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BusinessRelationType"] as? Int32 {
+            self.businessRelationType = value
+        }
+        if let value = dict["CashBalanceMax"] as? Double {
+            self.cashBalanceMax = value
+        }
+        if let value = dict["CashBalanceMin"] as? Double {
+            self.cashBalanceMin = value
+        }
+        if let value = dict["CustomerAccount"] as? String {
+            self.customerAccount = value
+        }
+        if let value = dict["CustomerClassification"] as? String {
+            self.customerClassification = value
+        }
+        if let value = dict["CustomerPk"] as? Int64 {
+            self.customerPk = value
+        }
+        if let value = dict["CustomerRebateType"] as? Int32 {
+            self.customerRebateType = value
+        }
+        if let value = dict["GlobalConsumptionTag"] as? [String] {
+            self.globalConsumptionTag = value
+        }
+        if let value = dict["IsNewCustomer"] as? Int32 {
+            self.isNewCustomer = value
+        }
+        if let value = dict["MaasConsumptionTag"] as? [String] {
+            self.maasConsumptionTag = value
+        }
+        if let value = dict["MaasLibraryType"] as? Int32 {
+            self.maasLibraryType = value
+        }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["PaymentNotificationStatus"] as? Int32 {
+            self.paymentNotificationStatus = value
+        }
+        if let value = dict["PendingInvoiceAmountMax"] as? Double {
+            self.pendingInvoiceAmountMax = value
+        }
+        if let value = dict["PendingInvoiceAmountMin"] as? Double {
+            self.pendingInvoiceAmountMin = value
+        }
+        if let value = dict["PlanReleaseDateEnd"] as? Int64 {
+            self.planReleaseDateEnd = value
+        }
+        if let value = dict["PlanReleaseDateStart"] as? Int64 {
+            self.planReleaseDateStart = value
+        }
+        if let value = dict["PlanReleaseReason"] as? Int32 {
+            self.planReleaseReason = value
+        }
+        if let value = dict["RealName"] as? String {
+            self.realName = value
+        }
+        if let value = dict["ReportType"] as? Int32 {
+            self.reportType = value
+        }
+    }
+}
+
+public class GetCustomerListShrinkRequest : Tea.TeaModel {
+    public var businessRelationType: Int32?
+
+    public var cashBalanceMax: Double?
+
+    public var cashBalanceMin: Double?
+
+    public var customerAccount: String?
+
+    public var customerClassification: String?
+
+    public var customerPk: Int64?
+
+    public var customerRebateType: Int32?
+
+    public var globalConsumptionTagShrink: String?
+
+    public var isNewCustomer: Int32?
+
+    public var maasConsumptionTagShrink: String?
+
+    public var maasLibraryType: Int32?
+
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var paymentNotificationStatus: Int32?
+
+    public var pendingInvoiceAmountMax: Double?
+
+    public var pendingInvoiceAmountMin: Double?
+
+    public var planReleaseDateEnd: Int64?
+
+    public var planReleaseDateStart: Int64?
+
+    public var planReleaseReason: Int32?
+
+    public var realName: String?
+
+    public var reportType: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.businessRelationType != nil {
+            map["BusinessRelationType"] = self.businessRelationType!
+        }
+        if self.cashBalanceMax != nil {
+            map["CashBalanceMax"] = self.cashBalanceMax!
+        }
+        if self.cashBalanceMin != nil {
+            map["CashBalanceMin"] = self.cashBalanceMin!
+        }
+        if self.customerAccount != nil {
+            map["CustomerAccount"] = self.customerAccount!
+        }
+        if self.customerClassification != nil {
+            map["CustomerClassification"] = self.customerClassification!
+        }
+        if self.customerPk != nil {
+            map["CustomerPk"] = self.customerPk!
+        }
+        if self.customerRebateType != nil {
+            map["CustomerRebateType"] = self.customerRebateType!
+        }
+        if self.globalConsumptionTagShrink != nil {
+            map["GlobalConsumptionTag"] = self.globalConsumptionTagShrink!
+        }
+        if self.isNewCustomer != nil {
+            map["IsNewCustomer"] = self.isNewCustomer!
+        }
+        if self.maasConsumptionTagShrink != nil {
+            map["MaasConsumptionTag"] = self.maasConsumptionTagShrink!
+        }
+        if self.maasLibraryType != nil {
+            map["MaasLibraryType"] = self.maasLibraryType!
+        }
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.paymentNotificationStatus != nil {
+            map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+        }
+        if self.pendingInvoiceAmountMax != nil {
+            map["PendingInvoiceAmountMax"] = self.pendingInvoiceAmountMax!
+        }
+        if self.pendingInvoiceAmountMin != nil {
+            map["PendingInvoiceAmountMin"] = self.pendingInvoiceAmountMin!
+        }
+        if self.planReleaseDateEnd != nil {
+            map["PlanReleaseDateEnd"] = self.planReleaseDateEnd!
+        }
+        if self.planReleaseDateStart != nil {
+            map["PlanReleaseDateStart"] = self.planReleaseDateStart!
+        }
+        if self.planReleaseReason != nil {
+            map["PlanReleaseReason"] = self.planReleaseReason!
+        }
+        if self.realName != nil {
+            map["RealName"] = self.realName!
+        }
+        if self.reportType != nil {
+            map["ReportType"] = self.reportType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BusinessRelationType"] as? Int32 {
+            self.businessRelationType = value
+        }
+        if let value = dict["CashBalanceMax"] as? Double {
+            self.cashBalanceMax = value
+        }
+        if let value = dict["CashBalanceMin"] as? Double {
+            self.cashBalanceMin = value
+        }
+        if let value = dict["CustomerAccount"] as? String {
+            self.customerAccount = value
+        }
+        if let value = dict["CustomerClassification"] as? String {
+            self.customerClassification = value
+        }
+        if let value = dict["CustomerPk"] as? Int64 {
+            self.customerPk = value
+        }
+        if let value = dict["CustomerRebateType"] as? Int32 {
+            self.customerRebateType = value
+        }
+        if let value = dict["GlobalConsumptionTag"] as? String {
+            self.globalConsumptionTagShrink = value
+        }
+        if let value = dict["IsNewCustomer"] as? Int32 {
+            self.isNewCustomer = value
+        }
+        if let value = dict["MaasConsumptionTag"] as? String {
+            self.maasConsumptionTagShrink = value
+        }
+        if let value = dict["MaasLibraryType"] as? Int32 {
+            self.maasLibraryType = value
+        }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["PaymentNotificationStatus"] as? Int32 {
+            self.paymentNotificationStatus = value
+        }
+        if let value = dict["PendingInvoiceAmountMax"] as? Double {
+            self.pendingInvoiceAmountMax = value
+        }
+        if let value = dict["PendingInvoiceAmountMin"] as? Double {
+            self.pendingInvoiceAmountMin = value
+        }
+        if let value = dict["PlanReleaseDateEnd"] as? Int64 {
+            self.planReleaseDateEnd = value
+        }
+        if let value = dict["PlanReleaseDateStart"] as? Int64 {
+            self.planReleaseDateStart = value
+        }
+        if let value = dict["PlanReleaseReason"] as? Int32 {
+            self.planReleaseReason = value
+        }
+        if let value = dict["RealName"] as? String {
+            self.realName = value
+        }
+        if let value = dict["ReportType"] as? Int32 {
+            self.reportType = value
+        }
+    }
+}
+
+public class GetCustomerListResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public var associationTime: Int64?
+
+            public var businessRelationType: Int32?
+
+            public var cashBalance: String?
+
+            public var currentMonthConsumptionAmount: String?
+
+            public var customerAccount: String?
+
+            public var customerClassification: String?
+
+            public var customerPk: Int64?
+
+            public var customerRebateType: Int32?
+
+            public var followUpAccountNames: String?
+
+            public var globalConsumptionTag: String?
+
+            public var isNewCustomer: Int32?
+
+            public var maasConsumptionTag: String?
+
+            public var maasLibraryType: Int32?
+
+            public var paymentNotificationStatus: Int32?
+
+            public var pendingInvoiceAmount: String?
+
+            public var planReleaseDate: Int64?
+
+            public var planReleaseReason: Int32?
+
+            public var previousMonthConsumptionAmount: String?
+
+            public var realName: String?
+
+            public var reportType: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.associationTime != nil {
+                    map["AssociationTime"] = self.associationTime!
+                }
+                if self.businessRelationType != nil {
+                    map["BusinessRelationType"] = self.businessRelationType!
+                }
+                if self.cashBalance != nil {
+                    map["CashBalance"] = self.cashBalance!
+                }
+                if self.currentMonthConsumptionAmount != nil {
+                    map["CurrentMonthConsumptionAmount"] = self.currentMonthConsumptionAmount!
+                }
+                if self.customerAccount != nil {
+                    map["CustomerAccount"] = self.customerAccount!
+                }
+                if self.customerClassification != nil {
+                    map["CustomerClassification"] = self.customerClassification!
+                }
+                if self.customerPk != nil {
+                    map["CustomerPk"] = self.customerPk!
+                }
+                if self.customerRebateType != nil {
+                    map["CustomerRebateType"] = self.customerRebateType!
+                }
+                if self.followUpAccountNames != nil {
+                    map["FollowUpAccountNames"] = self.followUpAccountNames!
+                }
+                if self.globalConsumptionTag != nil {
+                    map["GlobalConsumptionTag"] = self.globalConsumptionTag!
+                }
+                if self.isNewCustomer != nil {
+                    map["IsNewCustomer"] = self.isNewCustomer!
+                }
+                if self.maasConsumptionTag != nil {
+                    map["MaasConsumptionTag"] = self.maasConsumptionTag!
+                }
+                if self.maasLibraryType != nil {
+                    map["MaasLibraryType"] = self.maasLibraryType!
+                }
+                if self.paymentNotificationStatus != nil {
+                    map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+                }
+                if self.pendingInvoiceAmount != nil {
+                    map["PendingInvoiceAmount"] = self.pendingInvoiceAmount!
+                }
+                if self.planReleaseDate != nil {
+                    map["PlanReleaseDate"] = self.planReleaseDate!
+                }
+                if self.planReleaseReason != nil {
+                    map["PlanReleaseReason"] = self.planReleaseReason!
+                }
+                if self.previousMonthConsumptionAmount != nil {
+                    map["PreviousMonthConsumptionAmount"] = self.previousMonthConsumptionAmount!
+                }
+                if self.realName != nil {
+                    map["RealName"] = self.realName!
+                }
+                if self.reportType != nil {
+                    map["ReportType"] = self.reportType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AssociationTime"] as? Int64 {
+                    self.associationTime = value
+                }
+                if let value = dict["BusinessRelationType"] as? Int32 {
+                    self.businessRelationType = value
+                }
+                if let value = dict["CashBalance"] as? String {
+                    self.cashBalance = value
+                }
+                if let value = dict["CurrentMonthConsumptionAmount"] as? String {
+                    self.currentMonthConsumptionAmount = value
+                }
+                if let value = dict["CustomerAccount"] as? String {
+                    self.customerAccount = value
+                }
+                if let value = dict["CustomerClassification"] as? String {
+                    self.customerClassification = value
+                }
+                if let value = dict["CustomerPk"] as? Int64 {
+                    self.customerPk = value
+                }
+                if let value = dict["CustomerRebateType"] as? Int32 {
+                    self.customerRebateType = value
+                }
+                if let value = dict["FollowUpAccountNames"] as? String {
+                    self.followUpAccountNames = value
+                }
+                if let value = dict["GlobalConsumptionTag"] as? String {
+                    self.globalConsumptionTag = value
+                }
+                if let value = dict["IsNewCustomer"] as? Int32 {
+                    self.isNewCustomer = value
+                }
+                if let value = dict["MaasConsumptionTag"] as? String {
+                    self.maasConsumptionTag = value
+                }
+                if let value = dict["MaasLibraryType"] as? Int32 {
+                    self.maasLibraryType = value
+                }
+                if let value = dict["PaymentNotificationStatus"] as? Int32 {
+                    self.paymentNotificationStatus = value
+                }
+                if let value = dict["PendingInvoiceAmount"] as? String {
+                    self.pendingInvoiceAmount = value
+                }
+                if let value = dict["PlanReleaseDate"] as? Int64 {
+                    self.planReleaseDate = value
+                }
+                if let value = dict["PlanReleaseReason"] as? Int32 {
+                    self.planReleaseReason = value
+                }
+                if let value = dict["PreviousMonthConsumptionAmount"] as? String {
+                    self.previousMonthConsumptionAmount = value
+                }
+                if let value = dict["RealName"] as? String {
+                    self.realName = value
+                }
+                if let value = dict["ReportType"] as? Int32 {
+                    self.reportType = value
+                }
+            }
+        }
+        public var list: [GetCustomerListResponseBody.Data.List]?
+
+        public var pageNum: Int32?
+
+        public var pageSize: Int32?
+
+        public var total: Int64?
+
+        public var totalPages: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNum != nil {
+                map["PageNum"] = self.pageNum!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            if self.totalPages != nil {
+                map["TotalPages"] = self.totalPages!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [GetCustomerListResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCustomerListResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNum"] as? Int32 {
+                self.pageNum = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+            if let value = dict["TotalPages"] as? Int32 {
+                self.totalPages = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: GetCustomerListResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetCustomerListResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetCustomerListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCustomerListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCustomerListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetCustomerOrderListRequest : Tea.TeaModel {
     public var customerAccount: String?
 
@@ -2501,6 +3838,507 @@ public class GetCustomerOrderListResponse : Tea.TeaModel {
     }
 }
 
+public class GetCustomerReportListRequest : Tea.TeaModel {
+    public var applyType: Int32?
+
+    public var businessRelationType: Int32?
+
+    public var customerAccount: String?
+
+    public var customerPk: Int64?
+
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var reportInvalidTimeEnd: Int64?
+
+    public var reportInvalidTimeStart: Int64?
+
+    public var reportName: String?
+
+    public var reportStatus: Int32?
+
+    public var reportTimeEnd: Int64?
+
+    public var reportTimeStart: Int64?
+
+    public var sceneType: Int32?
+
+    public var submittedByAccount: String?
+
+    public var submittedByName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.applyType != nil {
+            map["ApplyType"] = self.applyType!
+        }
+        if self.businessRelationType != nil {
+            map["BusinessRelationType"] = self.businessRelationType!
+        }
+        if self.customerAccount != nil {
+            map["CustomerAccount"] = self.customerAccount!
+        }
+        if self.customerPk != nil {
+            map["CustomerPk"] = self.customerPk!
+        }
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.reportInvalidTimeEnd != nil {
+            map["ReportInvalidTimeEnd"] = self.reportInvalidTimeEnd!
+        }
+        if self.reportInvalidTimeStart != nil {
+            map["ReportInvalidTimeStart"] = self.reportInvalidTimeStart!
+        }
+        if self.reportName != nil {
+            map["ReportName"] = self.reportName!
+        }
+        if self.reportStatus != nil {
+            map["ReportStatus"] = self.reportStatus!
+        }
+        if self.reportTimeEnd != nil {
+            map["ReportTimeEnd"] = self.reportTimeEnd!
+        }
+        if self.reportTimeStart != nil {
+            map["ReportTimeStart"] = self.reportTimeStart!
+        }
+        if self.sceneType != nil {
+            map["SceneType"] = self.sceneType!
+        }
+        if self.submittedByAccount != nil {
+            map["SubmittedByAccount"] = self.submittedByAccount!
+        }
+        if self.submittedByName != nil {
+            map["SubmittedByName"] = self.submittedByName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ApplyType"] as? Int32 {
+            self.applyType = value
+        }
+        if let value = dict["BusinessRelationType"] as? Int32 {
+            self.businessRelationType = value
+        }
+        if let value = dict["CustomerAccount"] as? String {
+            self.customerAccount = value
+        }
+        if let value = dict["CustomerPk"] as? Int64 {
+            self.customerPk = value
+        }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["ReportInvalidTimeEnd"] as? Int64 {
+            self.reportInvalidTimeEnd = value
+        }
+        if let value = dict["ReportInvalidTimeStart"] as? Int64 {
+            self.reportInvalidTimeStart = value
+        }
+        if let value = dict["ReportName"] as? String {
+            self.reportName = value
+        }
+        if let value = dict["ReportStatus"] as? Int32 {
+            self.reportStatus = value
+        }
+        if let value = dict["ReportTimeEnd"] as? Int64 {
+            self.reportTimeEnd = value
+        }
+        if let value = dict["ReportTimeStart"] as? Int64 {
+            self.reportTimeStart = value
+        }
+        if let value = dict["SceneType"] as? Int32 {
+            self.sceneType = value
+        }
+        if let value = dict["SubmittedByAccount"] as? String {
+            self.submittedByAccount = value
+        }
+        if let value = dict["SubmittedByName"] as? String {
+            self.submittedByName = value
+        }
+    }
+}
+
+public class GetCustomerReportListResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public var applyType: Int32?
+
+            public var associationTime: Int64?
+
+            public var businessRelationType: Int32?
+
+            public var customerAccount: String?
+
+            public var customerPk: Int64?
+
+            public var phone: String?
+
+            public var realName: String?
+
+            public var recordId: Int64?
+
+            public var registrationTime: Int64?
+
+            public var reportInvalidTime: Int64?
+
+            public var reportName: String?
+
+            public var reportStatus: Int32?
+
+            public var reportTime: Int64?
+
+            public var sceneType: Int32?
+
+            public var submittedByAccount: String?
+
+            public var submittedByName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.applyType != nil {
+                    map["ApplyType"] = self.applyType!
+                }
+                if self.associationTime != nil {
+                    map["AssociationTime"] = self.associationTime!
+                }
+                if self.businessRelationType != nil {
+                    map["BusinessRelationType"] = self.businessRelationType!
+                }
+                if self.customerAccount != nil {
+                    map["CustomerAccount"] = self.customerAccount!
+                }
+                if self.customerPk != nil {
+                    map["CustomerPk"] = self.customerPk!
+                }
+                if self.phone != nil {
+                    map["Phone"] = self.phone!
+                }
+                if self.realName != nil {
+                    map["RealName"] = self.realName!
+                }
+                if self.recordId != nil {
+                    map["RecordId"] = self.recordId!
+                }
+                if self.registrationTime != nil {
+                    map["RegistrationTime"] = self.registrationTime!
+                }
+                if self.reportInvalidTime != nil {
+                    map["ReportInvalidTime"] = self.reportInvalidTime!
+                }
+                if self.reportName != nil {
+                    map["ReportName"] = self.reportName!
+                }
+                if self.reportStatus != nil {
+                    map["ReportStatus"] = self.reportStatus!
+                }
+                if self.reportTime != nil {
+                    map["ReportTime"] = self.reportTime!
+                }
+                if self.sceneType != nil {
+                    map["SceneType"] = self.sceneType!
+                }
+                if self.submittedByAccount != nil {
+                    map["SubmittedByAccount"] = self.submittedByAccount!
+                }
+                if self.submittedByName != nil {
+                    map["SubmittedByName"] = self.submittedByName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApplyType"] as? Int32 {
+                    self.applyType = value
+                }
+                if let value = dict["AssociationTime"] as? Int64 {
+                    self.associationTime = value
+                }
+                if let value = dict["BusinessRelationType"] as? Int32 {
+                    self.businessRelationType = value
+                }
+                if let value = dict["CustomerAccount"] as? String {
+                    self.customerAccount = value
+                }
+                if let value = dict["CustomerPk"] as? Int64 {
+                    self.customerPk = value
+                }
+                if let value = dict["Phone"] as? String {
+                    self.phone = value
+                }
+                if let value = dict["RealName"] as? String {
+                    self.realName = value
+                }
+                if let value = dict["RecordId"] as? Int64 {
+                    self.recordId = value
+                }
+                if let value = dict["RegistrationTime"] as? Int64 {
+                    self.registrationTime = value
+                }
+                if let value = dict["ReportInvalidTime"] as? Int64 {
+                    self.reportInvalidTime = value
+                }
+                if let value = dict["ReportName"] as? String {
+                    self.reportName = value
+                }
+                if let value = dict["ReportStatus"] as? Int32 {
+                    self.reportStatus = value
+                }
+                if let value = dict["ReportTime"] as? Int64 {
+                    self.reportTime = value
+                }
+                if let value = dict["SceneType"] as? Int32 {
+                    self.sceneType = value
+                }
+                if let value = dict["SubmittedByAccount"] as? String {
+                    self.submittedByAccount = value
+                }
+                if let value = dict["SubmittedByName"] as? String {
+                    self.submittedByName = value
+                }
+            }
+        }
+        public var list: [GetCustomerReportListResponseBody.Data.List]?
+
+        public var pageNum: Int32?
+
+        public var pageSize: Int32?
+
+        public var total: Int64?
+
+        public var totalPages: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNum != nil {
+                map["PageNum"] = self.pageNum!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            if self.totalPages != nil {
+                map["TotalPages"] = self.totalPages!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [GetCustomerReportListResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetCustomerReportListResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNum"] as? Int32 {
+                self.pageNum = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+            if let value = dict["TotalPages"] as? Int32 {
+                self.totalPages = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: GetCustomerReportListResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetCustomerReportListResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetCustomerReportListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetCustomerReportListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetCustomerReportListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetIntlCommissionDetailFileListRequest : Tea.TeaModel {
     public var billMonth: String?
 
@@ -2796,6 +4634,507 @@ public class GetIntlCommissionDetailFileListResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetIntlCommissionDetailFileListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetReleasedCustomerListRequest : Tea.TeaModel {
+    public var actualReleaseDateEnd: Int64?
+
+    public var actualReleaseDateStart: Int64?
+
+    public var actualReleaseReason: Int32?
+
+    public var businessRelationType: Int32?
+
+    public var cashBalanceMax: Double?
+
+    public var cashBalanceMin: Double?
+
+    public var customerAccount: String?
+
+    public var customerClassification: String?
+
+    public var customerPk: Int64?
+
+    public var customerRebateType: Int32?
+
+    public var pageNum: Int32?
+
+    public var pageSize: Int32?
+
+    public var paymentNotificationStatus: Int32?
+
+    public var pendingInvoiceAmountMax: Double?
+
+    public var pendingInvoiceAmountMin: Double?
+
+    public var realName: String?
+
+    public var reportType: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.actualReleaseDateEnd != nil {
+            map["ActualReleaseDateEnd"] = self.actualReleaseDateEnd!
+        }
+        if self.actualReleaseDateStart != nil {
+            map["ActualReleaseDateStart"] = self.actualReleaseDateStart!
+        }
+        if self.actualReleaseReason != nil {
+            map["ActualReleaseReason"] = self.actualReleaseReason!
+        }
+        if self.businessRelationType != nil {
+            map["BusinessRelationType"] = self.businessRelationType!
+        }
+        if self.cashBalanceMax != nil {
+            map["CashBalanceMax"] = self.cashBalanceMax!
+        }
+        if self.cashBalanceMin != nil {
+            map["CashBalanceMin"] = self.cashBalanceMin!
+        }
+        if self.customerAccount != nil {
+            map["CustomerAccount"] = self.customerAccount!
+        }
+        if self.customerClassification != nil {
+            map["CustomerClassification"] = self.customerClassification!
+        }
+        if self.customerPk != nil {
+            map["CustomerPk"] = self.customerPk!
+        }
+        if self.customerRebateType != nil {
+            map["CustomerRebateType"] = self.customerRebateType!
+        }
+        if self.pageNum != nil {
+            map["PageNum"] = self.pageNum!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.paymentNotificationStatus != nil {
+            map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+        }
+        if self.pendingInvoiceAmountMax != nil {
+            map["PendingInvoiceAmountMax"] = self.pendingInvoiceAmountMax!
+        }
+        if self.pendingInvoiceAmountMin != nil {
+            map["PendingInvoiceAmountMin"] = self.pendingInvoiceAmountMin!
+        }
+        if self.realName != nil {
+            map["RealName"] = self.realName!
+        }
+        if self.reportType != nil {
+            map["ReportType"] = self.reportType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ActualReleaseDateEnd"] as? Int64 {
+            self.actualReleaseDateEnd = value
+        }
+        if let value = dict["ActualReleaseDateStart"] as? Int64 {
+            self.actualReleaseDateStart = value
+        }
+        if let value = dict["ActualReleaseReason"] as? Int32 {
+            self.actualReleaseReason = value
+        }
+        if let value = dict["BusinessRelationType"] as? Int32 {
+            self.businessRelationType = value
+        }
+        if let value = dict["CashBalanceMax"] as? Double {
+            self.cashBalanceMax = value
+        }
+        if let value = dict["CashBalanceMin"] as? Double {
+            self.cashBalanceMin = value
+        }
+        if let value = dict["CustomerAccount"] as? String {
+            self.customerAccount = value
+        }
+        if let value = dict["CustomerClassification"] as? String {
+            self.customerClassification = value
+        }
+        if let value = dict["CustomerPk"] as? Int64 {
+            self.customerPk = value
+        }
+        if let value = dict["CustomerRebateType"] as? Int32 {
+            self.customerRebateType = value
+        }
+        if let value = dict["PageNum"] as? Int32 {
+            self.pageNum = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["PaymentNotificationStatus"] as? Int32 {
+            self.paymentNotificationStatus = value
+        }
+        if let value = dict["PendingInvoiceAmountMax"] as? Double {
+            self.pendingInvoiceAmountMax = value
+        }
+        if let value = dict["PendingInvoiceAmountMin"] as? Double {
+            self.pendingInvoiceAmountMin = value
+        }
+        if let value = dict["RealName"] as? String {
+            self.realName = value
+        }
+        if let value = dict["ReportType"] as? Int32 {
+            self.reportType = value
+        }
+    }
+}
+
+public class GetReleasedCustomerListResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class List : Tea.TeaModel {
+            public var actualReleaseDate: Int64?
+
+            public var actualReleaseReason: Int32?
+
+            public var associationTime: Int64?
+
+            public var businessRelationType: Int32?
+
+            public var cashBalance: String?
+
+            public var customerAccount: String?
+
+            public var customerClassification: String?
+
+            public var customerPk: Int64?
+
+            public var customerRebateType: Int32?
+
+            public var followUpAccountNames: String?
+
+            public var paymentNotificationStatus: Int32?
+
+            public var pendingInvoiceAmount: String?
+
+            public var realName: String?
+
+            public var reportType: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.actualReleaseDate != nil {
+                    map["ActualReleaseDate"] = self.actualReleaseDate!
+                }
+                if self.actualReleaseReason != nil {
+                    map["ActualReleaseReason"] = self.actualReleaseReason!
+                }
+                if self.associationTime != nil {
+                    map["AssociationTime"] = self.associationTime!
+                }
+                if self.businessRelationType != nil {
+                    map["BusinessRelationType"] = self.businessRelationType!
+                }
+                if self.cashBalance != nil {
+                    map["CashBalance"] = self.cashBalance!
+                }
+                if self.customerAccount != nil {
+                    map["CustomerAccount"] = self.customerAccount!
+                }
+                if self.customerClassification != nil {
+                    map["CustomerClassification"] = self.customerClassification!
+                }
+                if self.customerPk != nil {
+                    map["CustomerPk"] = self.customerPk!
+                }
+                if self.customerRebateType != nil {
+                    map["CustomerRebateType"] = self.customerRebateType!
+                }
+                if self.followUpAccountNames != nil {
+                    map["FollowUpAccountNames"] = self.followUpAccountNames!
+                }
+                if self.paymentNotificationStatus != nil {
+                    map["PaymentNotificationStatus"] = self.paymentNotificationStatus!
+                }
+                if self.pendingInvoiceAmount != nil {
+                    map["PendingInvoiceAmount"] = self.pendingInvoiceAmount!
+                }
+                if self.realName != nil {
+                    map["RealName"] = self.realName!
+                }
+                if self.reportType != nil {
+                    map["ReportType"] = self.reportType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ActualReleaseDate"] as? Int64 {
+                    self.actualReleaseDate = value
+                }
+                if let value = dict["ActualReleaseReason"] as? Int32 {
+                    self.actualReleaseReason = value
+                }
+                if let value = dict["AssociationTime"] as? Int64 {
+                    self.associationTime = value
+                }
+                if let value = dict["BusinessRelationType"] as? Int32 {
+                    self.businessRelationType = value
+                }
+                if let value = dict["CashBalance"] as? String {
+                    self.cashBalance = value
+                }
+                if let value = dict["CustomerAccount"] as? String {
+                    self.customerAccount = value
+                }
+                if let value = dict["CustomerClassification"] as? String {
+                    self.customerClassification = value
+                }
+                if let value = dict["CustomerPk"] as? Int64 {
+                    self.customerPk = value
+                }
+                if let value = dict["CustomerRebateType"] as? Int32 {
+                    self.customerRebateType = value
+                }
+                if let value = dict["FollowUpAccountNames"] as? String {
+                    self.followUpAccountNames = value
+                }
+                if let value = dict["PaymentNotificationStatus"] as? Int32 {
+                    self.paymentNotificationStatus = value
+                }
+                if let value = dict["PendingInvoiceAmount"] as? String {
+                    self.pendingInvoiceAmount = value
+                }
+                if let value = dict["RealName"] as? String {
+                    self.realName = value
+                }
+                if let value = dict["ReportType"] as? Int32 {
+                    self.reportType = value
+                }
+            }
+        }
+        public var list: [GetReleasedCustomerListResponseBody.Data.List]?
+
+        public var pageNum: Int32?
+
+        public var pageSize: Int32?
+
+        public var total: Int64?
+
+        public var totalPages: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.list != nil {
+                var tmp : [Any] = []
+                for k in self.list! {
+                    tmp.append(k.toMap())
+                }
+                map["List"] = tmp
+            }
+            if self.pageNum != nil {
+                map["PageNum"] = self.pageNum!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            if self.totalPages != nil {
+                map["TotalPages"] = self.totalPages!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["List"] as? [Any?] {
+                var tmp : [GetReleasedCustomerListResponseBody.Data.List] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetReleasedCustomerListResponseBody.Data.List()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.list = tmp
+            }
+            if let value = dict["PageNum"] as? Int32 {
+                self.pageNum = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+            if let value = dict["TotalPages"] as? Int32 {
+                self.totalPages = value
+            }
+        }
+    }
+    public var accessDeniedDetail: String?
+
+    public var code: String?
+
+    public var data: GetReleasedCustomerListResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accessDeniedDetail != nil {
+            map["AccessDeniedDetail"] = self.accessDeniedDetail!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AccessDeniedDetail"] as? String {
+            self.accessDeniedDetail = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetReleasedCustomerListResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetReleasedCustomerListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetReleasedCustomerListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetReleasedCustomerListResponseBody()
             model.fromMap(value)
             self.body = model
         }

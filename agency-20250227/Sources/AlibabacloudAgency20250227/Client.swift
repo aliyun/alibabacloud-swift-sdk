@@ -341,6 +341,170 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerBasicDetailWithOptions(_ request: GetCustomerBasicDetailRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetCustomerBasicDetailResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.businessRelationType)) {
+            query["BusinessRelationType"] = request.businessRelationType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerPk)) {
+            query["CustomerPk"] = request.customerPk!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetCustomerBasicDetail",
+            "version": "2025-02-27",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetCustomerBasicDetailResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerBasicDetail(_ request: GetCustomerBasicDetailRequest) async throws -> GetCustomerBasicDetailResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getCustomerBasicDetailWithOptions(request as! GetCustomerBasicDetailRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerInvitationListWithOptions(_ request: GetCustomerInvitationListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetCustomerInvitationListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.recordId)) {
+            query["RecordId"] = request.recordId!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetCustomerInvitationList",
+            "version": "2025-02-27",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetCustomerInvitationListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerInvitationList(_ request: GetCustomerInvitationListRequest) async throws -> GetCustomerInvitationListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getCustomerInvitationListWithOptions(request as! GetCustomerInvitationListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerListWithOptions(_ tmpReq: GetCustomerListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetCustomerListResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: GetCustomerListShrinkRequest = GetCustomerListShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.globalConsumptionTag)) {
+            request.globalConsumptionTagShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.globalConsumptionTag, "GlobalConsumptionTag", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.maasConsumptionTag)) {
+            request.maasConsumptionTagShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.maasConsumptionTag, "MaasConsumptionTag", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.businessRelationType)) {
+            query["BusinessRelationType"] = request.businessRelationType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.cashBalanceMax)) {
+            query["CashBalanceMax"] = request.cashBalanceMax!;
+        }
+        if (!TeaUtils.Client.isUnset(request.cashBalanceMin)) {
+            query["CashBalanceMin"] = request.cashBalanceMin!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerAccount)) {
+            query["CustomerAccount"] = request.customerAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customerClassification)) {
+            query["CustomerClassification"] = request.customerClassification ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customerPk)) {
+            query["CustomerPk"] = request.customerPk!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerRebateType)) {
+            query["CustomerRebateType"] = request.customerRebateType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.globalConsumptionTagShrink)) {
+            query["GlobalConsumptionTag"] = request.globalConsumptionTagShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.isNewCustomer)) {
+            query["IsNewCustomer"] = request.isNewCustomer!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maasConsumptionTagShrink)) {
+            query["MaasConsumptionTag"] = request.maasConsumptionTagShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maasLibraryType)) {
+            query["MaasLibraryType"] = request.maasLibraryType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNum)) {
+            query["PageNum"] = request.pageNum!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.paymentNotificationStatus)) {
+            query["PaymentNotificationStatus"] = request.paymentNotificationStatus!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pendingInvoiceAmountMax)) {
+            query["PendingInvoiceAmountMax"] = request.pendingInvoiceAmountMax!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pendingInvoiceAmountMin)) {
+            query["PendingInvoiceAmountMin"] = request.pendingInvoiceAmountMin!;
+        }
+        if (!TeaUtils.Client.isUnset(request.planReleaseDateEnd)) {
+            query["PlanReleaseDateEnd"] = request.planReleaseDateEnd!;
+        }
+        if (!TeaUtils.Client.isUnset(request.planReleaseDateStart)) {
+            query["PlanReleaseDateStart"] = request.planReleaseDateStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.planReleaseReason)) {
+            query["PlanReleaseReason"] = request.planReleaseReason!;
+        }
+        if (!TeaUtils.Client.isUnset(request.realName)) {
+            query["RealName"] = request.realName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reportType)) {
+            query["ReportType"] = request.reportType!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetCustomerList",
+            "version": "2025-02-27",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetCustomerListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerList(_ request: GetCustomerListRequest) async throws -> GetCustomerListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getCustomerListWithOptions(request as! GetCustomerListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getCustomerOrderListWithOptions(_ tmpReq: GetCustomerOrderListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetCustomerOrderListResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: GetCustomerOrderListShrinkRequest = GetCustomerOrderListShrinkRequest([:])
@@ -431,6 +595,79 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerReportListWithOptions(_ request: GetCustomerReportListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetCustomerReportListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.applyType)) {
+            query["ApplyType"] = request.applyType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.businessRelationType)) {
+            query["BusinessRelationType"] = request.businessRelationType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerAccount)) {
+            query["CustomerAccount"] = request.customerAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customerPk)) {
+            query["CustomerPk"] = request.customerPk!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNum)) {
+            query["PageNum"] = request.pageNum!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reportInvalidTimeEnd)) {
+            query["ReportInvalidTimeEnd"] = request.reportInvalidTimeEnd!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reportInvalidTimeStart)) {
+            query["ReportInvalidTimeStart"] = request.reportInvalidTimeStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reportName)) {
+            query["ReportName"] = request.reportName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reportStatus)) {
+            query["ReportStatus"] = request.reportStatus!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reportTimeEnd)) {
+            query["ReportTimeEnd"] = request.reportTimeEnd!;
+        }
+        if (!TeaUtils.Client.isUnset(request.reportTimeStart)) {
+            query["ReportTimeStart"] = request.reportTimeStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sceneType)) {
+            query["SceneType"] = request.sceneType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.submittedByAccount)) {
+            query["SubmittedByAccount"] = request.submittedByAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.submittedByName)) {
+            query["SubmittedByName"] = request.submittedByName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetCustomerReportList",
+            "version": "2025-02-27",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetCustomerReportListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getCustomerReportList(_ request: GetCustomerReportListRequest) async throws -> GetCustomerReportListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getCustomerReportListWithOptions(request as! GetCustomerReportListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getIntlCommissionDetailFileListWithOptions(_ request: GetIntlCommissionDetailFileListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetIntlCommissionDetailFileListResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -477,6 +714,85 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getIntlCommissionDetailFileList(_ request: GetIntlCommissionDetailFileListRequest) async throws -> GetIntlCommissionDetailFileListResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getIntlCommissionDetailFileListWithOptions(request as! GetIntlCommissionDetailFileListRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getReleasedCustomerListWithOptions(_ request: GetReleasedCustomerListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetReleasedCustomerListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.actualReleaseDateEnd)) {
+            query["ActualReleaseDateEnd"] = request.actualReleaseDateEnd!;
+        }
+        if (!TeaUtils.Client.isUnset(request.actualReleaseDateStart)) {
+            query["ActualReleaseDateStart"] = request.actualReleaseDateStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.actualReleaseReason)) {
+            query["ActualReleaseReason"] = request.actualReleaseReason!;
+        }
+        if (!TeaUtils.Client.isUnset(request.businessRelationType)) {
+            query["BusinessRelationType"] = request.businessRelationType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.cashBalanceMax)) {
+            query["CashBalanceMax"] = request.cashBalanceMax!;
+        }
+        if (!TeaUtils.Client.isUnset(request.cashBalanceMin)) {
+            query["CashBalanceMin"] = request.cashBalanceMin!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerAccount)) {
+            query["CustomerAccount"] = request.customerAccount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customerClassification)) {
+            query["CustomerClassification"] = request.customerClassification ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customerPk)) {
+            query["CustomerPk"] = request.customerPk!;
+        }
+        if (!TeaUtils.Client.isUnset(request.customerRebateType)) {
+            query["CustomerRebateType"] = request.customerRebateType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNum)) {
+            query["PageNum"] = request.pageNum!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.paymentNotificationStatus)) {
+            query["PaymentNotificationStatus"] = request.paymentNotificationStatus!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pendingInvoiceAmountMax)) {
+            query["PendingInvoiceAmountMax"] = request.pendingInvoiceAmountMax!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pendingInvoiceAmountMin)) {
+            query["PendingInvoiceAmountMin"] = request.pendingInvoiceAmountMin!;
+        }
+        if (!TeaUtils.Client.isUnset(request.realName)) {
+            query["RealName"] = request.realName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.reportType)) {
+            query["ReportType"] = request.reportType!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetReleasedCustomerList",
+            "version": "2025-02-27",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetReleasedCustomerListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getReleasedCustomerList(_ request: GetReleasedCustomerListRequest) async throws -> GetReleasedCustomerListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getReleasedCustomerListWithOptions(request as! GetReleasedCustomerListRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
