@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -24456,6 +24457,8 @@ public class QueryMediaInfoJobListResponseBody : Tea.TeaModel {
 
                             public var numFrames: String?
 
+                            public var profile: String?
+
                             public var sampleFmt: String?
 
                             public var samplerate: String?
@@ -24517,6 +24520,9 @@ public class QueryMediaInfoJobListResponseBody : Tea.TeaModel {
                                 if self.numFrames != nil {
                                     map["NumFrames"] = self.numFrames!
                                 }
+                                if self.profile != nil {
+                                    map["Profile"] = self.profile!
+                                }
                                 if self.sampleFmt != nil {
                                     map["SampleFmt"] = self.sampleFmt!
                                 }
@@ -24572,6 +24578,9 @@ public class QueryMediaInfoJobListResponseBody : Tea.TeaModel {
                                 }
                                 if let value = dict["NumFrames"] as? String {
                                     self.numFrames = value
+                                }
+                                if let value = dict["Profile"] as? String {
+                                    self.profile = value
                                 }
                                 if let value = dict["SampleFmt"] as? String {
                                     self.sampleFmt = value
@@ -43678,6 +43687,8 @@ public class SubmitMediaInfoJobResponseBody : Tea.TeaModel {
 
                         public var numFrames: String?
 
+                        public var profile: String?
+
                         public var sampleFmt: String?
 
                         public var samplerate: String?
@@ -43739,6 +43750,9 @@ public class SubmitMediaInfoJobResponseBody : Tea.TeaModel {
                             if self.numFrames != nil {
                                 map["NumFrames"] = self.numFrames!
                             }
+                            if self.profile != nil {
+                                map["Profile"] = self.profile!
+                            }
                             if self.sampleFmt != nil {
                                 map["SampleFmt"] = self.sampleFmt!
                             }
@@ -43794,6 +43808,9 @@ public class SubmitMediaInfoJobResponseBody : Tea.TeaModel {
                             }
                             if let value = dict["NumFrames"] as? String {
                                 self.numFrames = value
+                            }
+                            if let value = dict["Profile"] as? String {
+                                self.profile = value
                             }
                             if let value = dict["SampleFmt"] as? String {
                                 self.sampleFmt = value
