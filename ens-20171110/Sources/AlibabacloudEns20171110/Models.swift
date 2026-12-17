@@ -40670,6 +40670,8 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
 
             public var instanceBandwidthTx: Int64?
 
+            public var instancePpsRx: Int64?
+
             public var instanceType: String?
 
             public var instanceTypeId: String?
@@ -40677,6 +40679,8 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
             public var instanceTypeName: String?
 
             public var memorySize: Int32?
+
+            public var queueNumber: Int64?
 
             public override init() {
                 super.init()
@@ -40701,6 +40705,9 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
                 if self.instanceBandwidthTx != nil {
                     map["InstanceBandwidthTx"] = self.instanceBandwidthTx!
                 }
+                if self.instancePpsRx != nil {
+                    map["InstancePpsRx"] = self.instancePpsRx!
+                }
                 if self.instanceType != nil {
                     map["InstanceType"] = self.instanceType!
                 }
@@ -40712,6 +40719,9 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
                 }
                 if self.memorySize != nil {
                     map["MemorySize"] = self.memorySize!
+                }
+                if self.queueNumber != nil {
+                    map["QueueNumber"] = self.queueNumber!
                 }
                 return map
             }
@@ -40727,6 +40737,9 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
                 if let value = dict["InstanceBandwidthTx"] as? Int64 {
                     self.instanceBandwidthTx = value
                 }
+                if let value = dict["InstancePpsRx"] as? Int64 {
+                    self.instancePpsRx = value
+                }
                 if let value = dict["InstanceType"] as? String {
                     self.instanceType = value
                 }
@@ -40738,6 +40751,9 @@ public class DescribeInstanceTypesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["MemorySize"] as? Int32 {
                     self.memorySize = value
+                }
+                if let value = dict["QueueNumber"] as? Int64 {
+                    self.queueNumber = value
                 }
             }
         }
