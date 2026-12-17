@@ -97,20 +97,11 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.distinctField)) {
             query["DistinctField"] = request.distinctField ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.groupByShrink)) {
-            query["GroupBy"] = request.groupByShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted!;
         }
         if (!TeaUtils.Client.isUnset(request.limit)) {
             query["Limit"] = request.limit!;
-        }
-        if (!TeaUtils.Client.isUnset(request.metricsShrink)) {
-            query["Metrics"] = request.metricsShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.mode)) {
             query["Mode"] = request.mode ?? "";
@@ -118,8 +109,19 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.groupByShrink)) {
+            body["GroupBy"] = request.groupByShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.metricsShrink)) {
+            body["Metrics"] = request.metricsShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "AggregateAppDatabaseRecords",
@@ -323,26 +325,28 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bizId)) {
             query["BizId"] = request.bizId ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.expectedRevisionsShrink)) {
-            query["ExpectedRevisions"] = request.expectedRevisionsShrink ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.idsShrink)) {
-            query["Ids"] = request.idsShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.limit)) {
             query["Limit"] = request.limit!;
-        }
-        if (!TeaUtils.Client.isUnset(request.patchShrink)) {
-            query["Patch"] = request.patchShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.expectedRevisionsShrink)) {
+            body["ExpectedRevisions"] = request.expectedRevisionsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.idsShrink)) {
+            body["Ids"] = request.idsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.patchShrink)) {
+            body["Patch"] = request.patchShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "BatchUpdateAppDatabaseRecords",
@@ -386,14 +390,16 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.onExisting)) {
             query["OnExisting"] = request.onExisting ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.recordsShrink)) {
-            query["Records"] = request.recordsShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.recordsShrink)) {
+            body["Records"] = request.recordsShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "BatchUpsertAppDatabaseRecords",
@@ -915,14 +921,16 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.recordShrink)) {
-            query["Record"] = request.recordShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.recordShrink)) {
+            body["Record"] = request.recordShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "CreateAppDatabaseRecord",
@@ -2476,23 +2484,25 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.id)) {
             query["Id"] = request.id ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.includeShrink)) {
-            query["Include"] = request.includeShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted!;
         }
         if (!TeaUtils.Client.isUnset(request.includeDeletedChildren)) {
             query["IncludeDeletedChildren"] = request.includeDeletedChildren!;
         }
-        if (!TeaUtils.Client.isUnset(request.lookupKeyShrink)) {
-            query["LookupKey"] = request.lookupKeyShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.includeShrink)) {
+            body["Include"] = request.includeShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lookupKeyShrink)) {
+            body["LookupKey"] = request.lookupKeyShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "GetAppDatabaseRecord",
@@ -5872,15 +5882,6 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bizId)) {
             query["BizId"] = request.bizId ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.cursorShrink)) {
-            query["Cursor"] = request.cursorShrink ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
-            query["Filters"] = request.filtersShrink ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.includeShrink)) {
-            query["Include"] = request.includeShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.includeDeleted)) {
             query["IncludeDeleted"] = request.includeDeleted!;
         }
@@ -5889,9 +5890,6 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.needTotal)) {
             query["NeedTotal"] = request.needTotal!;
-        }
-        if (!TeaUtils.Client.isUnset(request.orderByShrink)) {
-            query["OrderBy"] = request.orderByShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.page)) {
             query["Page"] = request.page!;
@@ -5902,14 +5900,28 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.paginationMode)) {
             query["PaginationMode"] = request.paginationMode ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.selectShrink)) {
-            query["Select"] = request.selectShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cursorShrink)) {
+            body["Cursor"] = request.cursorShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
+            body["Filters"] = request.filtersShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.includeShrink)) {
+            body["Include"] = request.includeShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.orderByShrink)) {
+            body["OrderBy"] = request.orderByShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.selectShrink)) {
+            body["Select"] = request.selectShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "QueryAppDatabaseRecords",
@@ -7255,9 +7267,6 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bizId)) {
             query["BizId"] = request.bizId ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.categoryIdsShrink)) {
-            query["CategoryIds"] = request.categoryIdsShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
@@ -7267,20 +7276,25 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.externalSyncKey)) {
             query["ExternalSyncKey"] = request.externalSyncKey ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.productShrink)) {
-            query["Product"] = request.productShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.productId)) {
             query["ProductId"] = request.productId ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.skusShrink)) {
-            query["Skus"] = request.skusShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.syncMode)) {
             query["SyncMode"] = request.syncMode ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.categoryIdsShrink)) {
+            body["CategoryIds"] = request.categoryIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productShrink)) {
+            body["Product"] = request.productShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.skusShrink)) {
+            body["Skus"] = request.skusShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "SaveAppProductAtomic",
@@ -8032,14 +8046,16 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.id)) {
             query["Id"] = request.id ?? "";
         }
-        if (!TeaUtils.Client.isUnset(request.patchShrink)) {
-            query["Patch"] = request.patchShrink ?? "";
-        }
         if (!TeaUtils.Client.isUnset(request.table)) {
             query["Table"] = request.table ?? "";
         }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.patchShrink)) {
+            body["Patch"] = request.patchShrink ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "UpdateAppDatabaseRecord",
