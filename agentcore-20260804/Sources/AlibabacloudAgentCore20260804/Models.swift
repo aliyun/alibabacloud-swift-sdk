@@ -15658,15 +15658,25 @@ public class CreateExternalAgentBootstrapTokenResponse : Tea.TeaModel {
 public class CreateIdentityProviderRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class Metadata : Tea.TeaModel {
+            public var agentId: String?
+
             public var appId: String?
 
             public var appKey: String?
 
             public var appSecret: String?
 
+            public var callbackToken: String?
+
+            public var contactSyncSecret: String?
+
             public var corpId: String?
 
+            public var encodingAesKey: String?
+
             public var encryptKey: String?
+
+            public var proxyUrl: String?
 
             public var verificationToken: String?
 
@@ -15684,6 +15694,9 @@ public class CreateIdentityProviderRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.agentId != nil {
+                    map["agentId"] = self.agentId!
+                }
                 if self.appId != nil {
                     map["appId"] = self.appId!
                 }
@@ -15693,11 +15706,23 @@ public class CreateIdentityProviderRequest : Tea.TeaModel {
                 if self.appSecret != nil {
                     map["appSecret"] = self.appSecret!
                 }
+                if self.callbackToken != nil {
+                    map["callbackToken"] = self.callbackToken!
+                }
+                if self.contactSyncSecret != nil {
+                    map["contactSyncSecret"] = self.contactSyncSecret!
+                }
                 if self.corpId != nil {
                     map["corpId"] = self.corpId!
                 }
+                if self.encodingAesKey != nil {
+                    map["encodingAesKey"] = self.encodingAesKey!
+                }
                 if self.encryptKey != nil {
                     map["encryptKey"] = self.encryptKey!
+                }
+                if self.proxyUrl != nil {
+                    map["proxyUrl"] = self.proxyUrl!
                 }
                 if self.verificationToken != nil {
                     map["verificationToken"] = self.verificationToken!
@@ -15707,6 +15732,9 @@ public class CreateIdentityProviderRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["agentId"] as? String {
+                    self.agentId = value
+                }
                 if let value = dict["appId"] as? String {
                     self.appId = value
                 }
@@ -15716,11 +15744,23 @@ public class CreateIdentityProviderRequest : Tea.TeaModel {
                 if let value = dict["appSecret"] as? String {
                     self.appSecret = value
                 }
+                if let value = dict["callbackToken"] as? String {
+                    self.callbackToken = value
+                }
+                if let value = dict["contactSyncSecret"] as? String {
+                    self.contactSyncSecret = value
+                }
                 if let value = dict["corpId"] as? String {
                     self.corpId = value
                 }
+                if let value = dict["encodingAesKey"] as? String {
+                    self.encodingAesKey = value
+                }
                 if let value = dict["encryptKey"] as? String {
                     self.encryptKey = value
+                }
+                if let value = dict["proxyUrl"] as? String {
+                    self.proxyUrl = value
                 }
                 if let value = dict["verificationToken"] as? String {
                     self.verificationToken = value
@@ -26895,6 +26935,52 @@ public class CreateMemoryRuleRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var description_: String?
 
         public var enabled: Bool?
@@ -26902,6 +26988,8 @@ public class CreateMemoryRuleRequest : Tea.TeaModel {
         public var name: String?
 
         public var strategy: CreateMemoryRuleRequest.Body.Strategy?
+
+        public var trigger: CreateMemoryRuleRequest.Body.Trigger?
 
         public override init() {
             super.init()
@@ -26914,6 +27002,7 @@ public class CreateMemoryRuleRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -26929,6 +27018,9 @@ public class CreateMemoryRuleRequest : Tea.TeaModel {
             }
             if self.strategy != nil {
                 map["strategy"] = self.strategy?.toMap()
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             return map
         }
@@ -26948,6 +27040,11 @@ public class CreateMemoryRuleRequest : Tea.TeaModel {
                 var model = CreateMemoryRuleRequest.Body.Strategy()
                 model.fromMap(value)
                 self.strategy = model
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = CreateMemoryRuleRequest.Body.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
         }
     }
@@ -27055,6 +27152,52 @@ public class CreateMemoryRuleResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -27069,6 +27212,8 @@ public class CreateMemoryRuleResponseBody : Tea.TeaModel {
 
         public var strategy: CreateMemoryRuleResponseBody.Data.Strategy?
 
+        public var trigger: CreateMemoryRuleResponseBody.Data.Trigger?
+
         public var updatedAt: String?
 
         public override init() {
@@ -27082,6 +27227,7 @@ public class CreateMemoryRuleResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -27106,6 +27252,9 @@ public class CreateMemoryRuleResponseBody : Tea.TeaModel {
             }
             if self.strategy != nil {
                 map["strategy"] = self.strategy?.toMap()
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -27137,6 +27286,11 @@ public class CreateMemoryRuleResponseBody : Tea.TeaModel {
                 var model = CreateMemoryRuleResponseBody.Data.Strategy()
                 model.fromMap(value)
                 self.strategy = model
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = CreateMemoryRuleResponseBody.Data.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -27306,6 +27460,117 @@ public class CreateMemoryStoreRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: CreateMemoryStoreRequest.Body.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = CreateMemoryStoreRequest.Body.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var description_: String?
 
         public var encryption: CreateMemoryStoreRequest.Body.Encryption?
@@ -27313,6 +27578,8 @@ public class CreateMemoryStoreRequest : Tea.TeaModel {
         public var extractInstructions: String?
 
         public var memoryStoreName: String?
+
+        public var source: CreateMemoryStoreRequest.Body.Source?
 
         public override init() {
             super.init()
@@ -27325,6 +27592,7 @@ public class CreateMemoryStoreRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -27340,6 +27608,9 @@ public class CreateMemoryStoreRequest : Tea.TeaModel {
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             return map
         }
@@ -27359,6 +27630,11 @@ public class CreateMemoryStoreRequest : Tea.TeaModel {
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = CreateMemoryStoreRequest.Body.Source()
+                model.fromMap(value)
+                self.source = model
             }
         }
     }
@@ -27506,6 +27782,147 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ImportProgress : Tea.TeaModel {
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: CreateMemoryStoreResponseBody.Data.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = CreateMemoryStoreResponseBody.Data.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -27516,11 +27933,15 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
 
         public var extractInstructions: String?
 
+        public var importProgress: CreateMemoryStoreResponseBody.Data.ImportProgress?
+
         public var memoryCount: Int64?
 
         public var memoryStoreId: String?
 
         public var memoryStoreName: String?
+
+        public var source: CreateMemoryStoreResponseBody.Data.Source?
 
         public var status: String?
 
@@ -27539,6 +27960,8 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.importProgress?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -27558,6 +27981,9 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
             if self.extractInstructions != nil {
                 map["extractInstructions"] = self.extractInstructions!
             }
+            if self.importProgress != nil {
+                map["importProgress"] = self.importProgress?.toMap()
+            }
             if self.memoryCount != nil {
                 map["memoryCount"] = self.memoryCount!
             }
@@ -27566,6 +27992,9 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -27598,6 +28027,11 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
             if let value = dict["extractInstructions"] as? String {
                 self.extractInstructions = value
             }
+            if let value = dict["importProgress"] as? [String: Any?] {
+                var model = CreateMemoryStoreResponseBody.Data.ImportProgress()
+                model.fromMap(value)
+                self.importProgress = model
+            }
             if let value = dict["memoryCount"] as? Int64 {
                 self.memoryCount = value
             }
@@ -27606,6 +28040,11 @@ public class CreateMemoryStoreResponseBody : Tea.TeaModel {
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = CreateMemoryStoreResponseBody.Data.Source()
+                model.fromMap(value)
+                self.source = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -38490,6 +38929,147 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ImportProgress : Tea.TeaModel {
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: DeleteMemoryStoreResponseBody.Data.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = DeleteMemoryStoreResponseBody.Data.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -38500,11 +39080,15 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
 
         public var extractInstructions: String?
 
+        public var importProgress: DeleteMemoryStoreResponseBody.Data.ImportProgress?
+
         public var memoryCount: Int64?
 
         public var memoryStoreId: String?
 
         public var memoryStoreName: String?
+
+        public var source: DeleteMemoryStoreResponseBody.Data.Source?
 
         public var status: String?
 
@@ -38523,6 +39107,8 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.importProgress?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -38542,6 +39128,9 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
             if self.extractInstructions != nil {
                 map["extractInstructions"] = self.extractInstructions!
             }
+            if self.importProgress != nil {
+                map["importProgress"] = self.importProgress?.toMap()
+            }
             if self.memoryCount != nil {
                 map["memoryCount"] = self.memoryCount!
             }
@@ -38550,6 +39139,9 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -38582,6 +39174,11 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
             if let value = dict["extractInstructions"] as? String {
                 self.extractInstructions = value
             }
+            if let value = dict["importProgress"] as? [String: Any?] {
+                var model = DeleteMemoryStoreResponseBody.Data.ImportProgress()
+                model.fromMap(value)
+                self.importProgress = model
+            }
             if let value = dict["memoryCount"] as? Int64 {
                 self.memoryCount = value
             }
@@ -38590,6 +39187,11 @@ public class DeleteMemoryStoreResponseBody : Tea.TeaModel {
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = DeleteMemoryStoreResponseBody.Data.Source()
+                model.fromMap(value)
+                self.source = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -50222,6 +50824,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
             }
         }
         public class Metadata : Tea.TeaModel {
+            public var agentId: String?
+
             public var appId: String?
 
             public var appKey: String?
@@ -50235,6 +50839,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
             public var entityId: String?
 
             public var loginUrl: String?
+
+            public var proxyUrl: String?
 
             public override init() {
                 super.init()
@@ -50250,6 +50856,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.agentId != nil {
+                    map["agentId"] = self.agentId!
+                }
                 if self.appId != nil {
                     map["appId"] = self.appId!
                 }
@@ -50271,11 +50880,17 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
+                if self.proxyUrl != nil {
+                    map["proxyUrl"] = self.proxyUrl!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["agentId"] as? String {
+                    self.agentId = value
+                }
                 if let value = dict["appId"] as? String {
                     self.appId = value
                 }
@@ -50296,6 +50911,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
+                }
+                if let value = dict["proxyUrl"] as? String {
+                    self.proxyUrl = value
                 }
             }
         }
@@ -58991,6 +59609,52 @@ public class GetMemoryRuleResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -59017,6 +59681,8 @@ public class GetMemoryRuleResponseBody : Tea.TeaModel {
 
         public var taskCount: Int64?
 
+        public var trigger: GetMemoryRuleResponseBody.Data.Trigger?
+
         public var updatedAt: String?
 
         public override init() {
@@ -59030,6 +59696,7 @@ public class GetMemoryRuleResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -59072,6 +59739,9 @@ public class GetMemoryRuleResponseBody : Tea.TeaModel {
             }
             if self.taskCount != nil {
                 map["taskCount"] = self.taskCount!
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -59121,6 +59791,11 @@ public class GetMemoryRuleResponseBody : Tea.TeaModel {
             }
             if let value = dict["taskCount"] as? Int64 {
                 self.taskCount = value
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = GetMemoryRuleResponseBody.Data.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -59338,6 +60013,147 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ImportProgress : Tea.TeaModel {
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: GetMemoryStoreResponseBody.Data.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = GetMemoryStoreResponseBody.Data.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -59348,11 +60164,15 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
 
         public var extractInstructions: String?
 
+        public var importProgress: GetMemoryStoreResponseBody.Data.ImportProgress?
+
         public var memoryCount: Int64?
 
         public var memoryStoreId: String?
 
         public var memoryStoreName: String?
+
+        public var source: GetMemoryStoreResponseBody.Data.Source?
 
         public var status: String?
 
@@ -59371,6 +60191,8 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.importProgress?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -59390,6 +60212,9 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
             if self.extractInstructions != nil {
                 map["extractInstructions"] = self.extractInstructions!
             }
+            if self.importProgress != nil {
+                map["importProgress"] = self.importProgress?.toMap()
+            }
             if self.memoryCount != nil {
                 map["memoryCount"] = self.memoryCount!
             }
@@ -59398,6 +60223,9 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -59430,6 +60258,11 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
             if let value = dict["extractInstructions"] as? String {
                 self.extractInstructions = value
             }
+            if let value = dict["importProgress"] as? [String: Any?] {
+                var model = GetMemoryStoreResponseBody.Data.ImportProgress()
+                model.fromMap(value)
+                self.importProgress = model
+            }
             if let value = dict["memoryCount"] as? Int64 {
                 self.memoryCount = value
             }
@@ -59438,6 +60271,11 @@ public class GetMemoryStoreResponseBody : Tea.TeaModel {
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = GetMemoryStoreResponseBody.Data.Source()
+                model.fromMap(value)
+                self.source = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -75967,6 +76805,8 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
             }
         }
         public class Metadata : Tea.TeaModel {
+            public var agentId: String?
+
             public var appId: String?
 
             public var appKey: String?
@@ -75980,6 +76820,8 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
             public var entityId: String?
 
             public var loginUrl: String?
+
+            public var proxyUrl: String?
 
             public override init() {
                 super.init()
@@ -75995,6 +76837,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.agentId != nil {
+                    map["agentId"] = self.agentId!
+                }
                 if self.appId != nil {
                     map["appId"] = self.appId!
                 }
@@ -76016,11 +76861,17 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
+                if self.proxyUrl != nil {
+                    map["proxyUrl"] = self.proxyUrl!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["agentId"] as? String {
+                    self.agentId = value
+                }
                 if let value = dict["appId"] as? String {
                     self.appId = value
                 }
@@ -76041,6 +76892,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
+                }
+                if let value = dict["proxyUrl"] as? String {
+                    self.proxyUrl = value
                 }
             }
         }
@@ -82311,6 +83165,52 @@ public class ListMemoryRulesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -82325,6 +83225,8 @@ public class ListMemoryRulesResponseBody : Tea.TeaModel {
 
         public var strategy: ListMemoryRulesResponseBody.Items.Strategy?
 
+        public var trigger: ListMemoryRulesResponseBody.Items.Trigger?
+
         public var updatedAt: String?
 
         public override init() {
@@ -82338,6 +83240,7 @@ public class ListMemoryRulesResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -82362,6 +83265,9 @@ public class ListMemoryRulesResponseBody : Tea.TeaModel {
             }
             if self.strategy != nil {
                 map["strategy"] = self.strategy?.toMap()
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -82393,6 +83299,11 @@ public class ListMemoryRulesResponseBody : Tea.TeaModel {
                 var model = ListMemoryRulesResponseBody.Items.Strategy()
                 model.fromMap(value)
                 self.strategy = model
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = ListMemoryRulesResponseBody.Items.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -83212,6 +84123,147 @@ public class ListMemoryStoresResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ImportProgress : Tea.TeaModel {
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: ListMemoryStoresResponseBody.Items.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = ListMemoryStoresResponseBody.Items.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -83220,9 +84272,13 @@ public class ListMemoryStoresResponseBody : Tea.TeaModel {
 
         public var extractInstructions: String?
 
+        public var importProgress: ListMemoryStoresResponseBody.Items.ImportProgress?
+
         public var memoryStoreId: String?
 
         public var memoryStoreName: String?
+
+        public var source: ListMemoryStoresResponseBody.Items.Source?
 
         public var status: String?
 
@@ -83241,6 +84297,8 @@ public class ListMemoryStoresResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.importProgress?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -83257,11 +84315,17 @@ public class ListMemoryStoresResponseBody : Tea.TeaModel {
             if self.extractInstructions != nil {
                 map["extractInstructions"] = self.extractInstructions!
             }
+            if self.importProgress != nil {
+                map["importProgress"] = self.importProgress?.toMap()
+            }
             if self.memoryStoreId != nil {
                 map["memoryStoreId"] = self.memoryStoreId!
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -83291,11 +84355,21 @@ public class ListMemoryStoresResponseBody : Tea.TeaModel {
             if let value = dict["extractInstructions"] as? String {
                 self.extractInstructions = value
             }
+            if let value = dict["importProgress"] as? [String: Any?] {
+                var model = ListMemoryStoresResponseBody.Items.ImportProgress()
+                model.fromMap(value)
+                self.importProgress = model
+            }
             if let value = dict["memoryStoreId"] as? String {
                 self.memoryStoreId = value
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = ListMemoryStoresResponseBody.Items.Source()
+                model.fromMap(value)
+                self.source = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -104846,15 +105920,25 @@ public class UpdateExternalAgentResponse : Tea.TeaModel {
 public class UpdateIdentityProviderRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class Metadata : Tea.TeaModel {
+            public var agentId: String?
+
             public var appId: String?
 
             public var appKey: String?
 
             public var appSecret: String?
 
+            public var callbackToken: String?
+
+            public var contactSyncSecret: String?
+
             public var corpId: String?
 
+            public var encodingAesKey: String?
+
             public var encryptKey: String?
+
+            public var proxyUrl: String?
 
             public var verificationToken: String?
 
@@ -104872,6 +105956,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.agentId != nil {
+                    map["agentId"] = self.agentId!
+                }
                 if self.appId != nil {
                     map["appId"] = self.appId!
                 }
@@ -104881,11 +105968,23 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 if self.appSecret != nil {
                     map["appSecret"] = self.appSecret!
                 }
+                if self.callbackToken != nil {
+                    map["callbackToken"] = self.callbackToken!
+                }
+                if self.contactSyncSecret != nil {
+                    map["contactSyncSecret"] = self.contactSyncSecret!
+                }
                 if self.corpId != nil {
                     map["corpId"] = self.corpId!
                 }
+                if self.encodingAesKey != nil {
+                    map["encodingAesKey"] = self.encodingAesKey!
+                }
                 if self.encryptKey != nil {
                     map["encryptKey"] = self.encryptKey!
+                }
+                if self.proxyUrl != nil {
+                    map["proxyUrl"] = self.proxyUrl!
                 }
                 if self.verificationToken != nil {
                     map["verificationToken"] = self.verificationToken!
@@ -104895,6 +105994,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["agentId"] as? String {
+                    self.agentId = value
+                }
                 if let value = dict["appId"] as? String {
                     self.appId = value
                 }
@@ -104904,11 +106006,23 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 if let value = dict["appSecret"] as? String {
                     self.appSecret = value
                 }
+                if let value = dict["callbackToken"] as? String {
+                    self.callbackToken = value
+                }
+                if let value = dict["contactSyncSecret"] as? String {
+                    self.contactSyncSecret = value
+                }
                 if let value = dict["corpId"] as? String {
                     self.corpId = value
                 }
+                if let value = dict["encodingAesKey"] as? String {
+                    self.encodingAesKey = value
+                }
                 if let value = dict["encryptKey"] as? String {
                     self.encryptKey = value
+                }
+                if let value = dict["proxyUrl"] as? String {
+                    self.proxyUrl = value
                 }
                 if let value = dict["verificationToken"] as? String {
                     self.verificationToken = value
@@ -116684,6 +117798,52 @@ public class UpdateMemoryRuleRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var description_: String?
 
         public var enabled: Bool?
@@ -116691,6 +117851,8 @@ public class UpdateMemoryRuleRequest : Tea.TeaModel {
         public var name: String?
 
         public var strategy: UpdateMemoryRuleRequest.Body.Strategy?
+
+        public var trigger: UpdateMemoryRuleRequest.Body.Trigger?
 
         public override init() {
             super.init()
@@ -116703,6 +117865,7 @@ public class UpdateMemoryRuleRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -116718,6 +117881,9 @@ public class UpdateMemoryRuleRequest : Tea.TeaModel {
             }
             if self.strategy != nil {
                 map["strategy"] = self.strategy?.toMap()
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             return map
         }
@@ -116737,6 +117903,11 @@ public class UpdateMemoryRuleRequest : Tea.TeaModel {
                 var model = UpdateMemoryRuleRequest.Body.Strategy()
                 model.fromMap(value)
                 self.strategy = model
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = UpdateMemoryRuleRequest.Body.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
         }
     }
@@ -116844,6 +118015,52 @@ public class UpdateMemoryRuleResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Trigger : Tea.TeaModel {
+            public var intervalSeconds: Int32?
+
+            public var messageCount: Int32?
+
+            public var tokenCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.intervalSeconds != nil {
+                    map["intervalSeconds"] = self.intervalSeconds!
+                }
+                if self.messageCount != nil {
+                    map["messageCount"] = self.messageCount!
+                }
+                if self.tokenCount != nil {
+                    map["tokenCount"] = self.tokenCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["intervalSeconds"] as? Int32 {
+                    self.intervalSeconds = value
+                }
+                if let value = dict["messageCount"] as? Int32 {
+                    self.messageCount = value
+                }
+                if let value = dict["tokenCount"] as? Int32 {
+                    self.tokenCount = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -116858,6 +118075,8 @@ public class UpdateMemoryRuleResponseBody : Tea.TeaModel {
 
         public var strategy: UpdateMemoryRuleResponseBody.Data.Strategy?
 
+        public var trigger: UpdateMemoryRuleResponseBody.Data.Trigger?
+
         public var updatedAt: String?
 
         public override init() {
@@ -116871,6 +118090,7 @@ public class UpdateMemoryRuleResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.strategy?.validate()
+            try self.trigger?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -116895,6 +118115,9 @@ public class UpdateMemoryRuleResponseBody : Tea.TeaModel {
             }
             if self.strategy != nil {
                 map["strategy"] = self.strategy?.toMap()
+            }
+            if self.trigger != nil {
+                map["trigger"] = self.trigger?.toMap()
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -116926,6 +118149,11 @@ public class UpdateMemoryRuleResponseBody : Tea.TeaModel {
                 var model = UpdateMemoryRuleResponseBody.Data.Strategy()
                 model.fromMap(value)
                 self.strategy = model
+            }
+            if let value = dict["trigger"] as? [String: Any?] {
+                var model = UpdateMemoryRuleResponseBody.Data.Trigger()
+                model.fromMap(value)
+                self.trigger = model
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -117238,6 +118466,147 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ImportProgress : Tea.TeaModel {
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+            }
+        }
+        public class Source : Tea.TeaModel {
+            public class Resource : Tea.TeaModel {
+                public var agentIds: [String]?
+
+                public var agentNames: [String]?
+
+                public var agentSpace: String?
+
+                public var beginTime: String?
+
+                public var minStepCount: Int32?
+
+                public var serviceNames: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.agentIds != nil {
+                        map["agentIds"] = self.agentIds!
+                    }
+                    if self.agentNames != nil {
+                        map["agentNames"] = self.agentNames!
+                    }
+                    if self.agentSpace != nil {
+                        map["agentSpace"] = self.agentSpace!
+                    }
+                    if self.beginTime != nil {
+                        map["beginTime"] = self.beginTime!
+                    }
+                    if self.minStepCount != nil {
+                        map["minStepCount"] = self.minStepCount!
+                    }
+                    if self.serviceNames != nil {
+                        map["serviceNames"] = self.serviceNames!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["agentIds"] as? [String] {
+                        self.agentIds = value
+                    }
+                    if let value = dict["agentNames"] as? [String] {
+                        self.agentNames = value
+                    }
+                    if let value = dict["agentSpace"] as? String {
+                        self.agentSpace = value
+                    }
+                    if let value = dict["beginTime"] as? String {
+                        self.beginTime = value
+                    }
+                    if let value = dict["minStepCount"] as? Int32 {
+                        self.minStepCount = value
+                    }
+                    if let value = dict["serviceNames"] as? [String] {
+                        self.serviceNames = value
+                    }
+                }
+            }
+            public var resource: UpdateMemoryStoreResponseBody.Data.Source.Resource?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.resource?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resource != nil {
+                    map["resource"] = self.resource?.toMap()
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resource"] as? [String: Any?] {
+                    var model = UpdateMemoryStoreResponseBody.Data.Source.Resource()
+                    model.fromMap(value)
+                    self.resource = model
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public var createdAt: String?
 
         public var description_: String?
@@ -117248,11 +118617,15 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
 
         public var extractInstructions: String?
 
+        public var importProgress: UpdateMemoryStoreResponseBody.Data.ImportProgress?
+
         public var memoryCount: Int64?
 
         public var memoryStoreId: String?
 
         public var memoryStoreName: String?
+
+        public var source: UpdateMemoryStoreResponseBody.Data.Source?
 
         public var status: String?
 
@@ -117271,6 +118644,8 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.encryption?.validate()
+            try self.importProgress?.validate()
+            try self.source?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -117290,6 +118665,9 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
             if self.extractInstructions != nil {
                 map["extractInstructions"] = self.extractInstructions!
             }
+            if self.importProgress != nil {
+                map["importProgress"] = self.importProgress?.toMap()
+            }
             if self.memoryCount != nil {
                 map["memoryCount"] = self.memoryCount!
             }
@@ -117298,6 +118676,9 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
             }
             if self.memoryStoreName != nil {
                 map["memoryStoreName"] = self.memoryStoreName!
+            }
+            if self.source != nil {
+                map["source"] = self.source?.toMap()
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -117330,6 +118711,11 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
             if let value = dict["extractInstructions"] as? String {
                 self.extractInstructions = value
             }
+            if let value = dict["importProgress"] as? [String: Any?] {
+                var model = UpdateMemoryStoreResponseBody.Data.ImportProgress()
+                model.fromMap(value)
+                self.importProgress = model
+            }
             if let value = dict["memoryCount"] as? Int64 {
                 self.memoryCount = value
             }
@@ -117338,6 +118724,11 @@ public class UpdateMemoryStoreResponseBody : Tea.TeaModel {
             }
             if let value = dict["memoryStoreName"] as? String {
                 self.memoryStoreName = value
+            }
+            if let value = dict["source"] as? [String: Any?] {
+                var model = UpdateMemoryStoreResponseBody.Data.Source()
+                model.fromMap(value)
+                self.source = model
             }
             if let value = dict["status"] as? String {
                 self.status = value
