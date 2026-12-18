@@ -2698,10 +2698,66 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateNodeAttributeWithOptions(_ tmpReq: UpdateNodeAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateNodeAttributeResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpdateNodeAttributeShrinkRequest = UpdateNodeAttributeShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.networkOptions)) {
+            request.networkOptionsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.nodeIds)) {
+            request.nodeIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.nodeIds, "NodeIds", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.ignoreFailedNodeTasks)) {
+            query["IgnoreFailedNodeTasks"] = request.ignoreFailedNodeTasks!;
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.keyPairName)) {
+            body["KeyPairName"] = request.keyPairName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.loginPassword)) {
+            body["LoginPassword"] = request.loginPassword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.networkOptionsShrink)) {
+            body["NetworkOptions"] = request.networkOptionsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.nodeIdsShrink)) {
+            body["NodeIds"] = request.nodeIdsShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateNodeAttribute",
+            "version": "2022-12-15",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateNodeAttributeResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateNodeAttribute(_ request: UpdateNodeAttributeRequest) async throws -> UpdateNodeAttributeResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateNodeAttributeWithOptions(request as! UpdateNodeAttributeRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func updateNodeGroupWithOptions(_ tmpReq: UpdateNodeGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateNodeGroupResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: UpdateNodeGroupShrinkRequest = UpdateNodeGroupShrinkRequest([:])
         AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.networkOptions)) {
+            request.networkOptionsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.systemDisk)) {
             request.systemDiskShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.systemDisk, "SystemDisk", "json")
         }
@@ -2717,6 +2773,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.loginPassword)) {
             body["LoginPassword"] = request.loginPassword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.networkOptionsShrink)) {
+            body["NetworkOptions"] = request.networkOptionsShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.newNodeGroupName)) {
             body["NewNodeGroupName"] = request.newNodeGroupName ?? "";

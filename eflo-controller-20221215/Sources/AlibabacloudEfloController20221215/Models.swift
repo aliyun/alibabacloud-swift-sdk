@@ -1758,6 +1758,36 @@ public class CreateClusterRequest : Tea.TeaModel {
                 }
             }
         }
+        public class NetworkOptions : Tea.TeaModel {
+            public var enableJumboFrame: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enableJumboFrame != nil {
+                    map["EnableJumboFrame"] = self.enableJumboFrame!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EnableJumboFrame"] as? Bool {
+                    self.enableJumboFrame = value
+                }
+            }
+        }
         public class Nodes : Tea.TeaModel {
             public class DataDisk : Tea.TeaModel {
                 public var burstingEnabled: Bool?
@@ -2012,6 +2042,8 @@ public class CreateClusterRequest : Tea.TeaModel {
 
         public var networkInterface: [CreateClusterRequest.NodeGroups.NetworkInterface]?
 
+        public var networkOptions: CreateClusterRequest.NodeGroups.NetworkOptions?
+
         public var nodeGroupDescription: String?
 
         public var nodeGroupName: String?
@@ -2038,6 +2070,7 @@ public class CreateClusterRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.networkOptions?.validate()
             try self.systemDisk?.validate()
         }
 
@@ -2071,6 +2104,9 @@ public class CreateClusterRequest : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["NetworkInterface"] = tmp
+            }
+            if self.networkOptions != nil {
+                map["NetworkOptions"] = self.networkOptions?.toMap()
             }
             if self.nodeGroupDescription != nil {
                 map["NodeGroupDescription"] = self.nodeGroupDescription!
@@ -2145,6 +2181,11 @@ public class CreateClusterRequest : Tea.TeaModel {
                     }
                 }
                 self.networkInterface = tmp
+            }
+            if let value = dict["NetworkOptions"] as? [String: Any?] {
+                var model = CreateClusterRequest.NodeGroups.NetworkOptions()
+                model.fromMap(value)
+                self.networkOptions = model
             }
             if let value = dict["NodeGroupDescription"] as? String {
                 self.nodeGroupDescription = value
@@ -3791,6 +3832,36 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
                 }
             }
         }
+        public class NetworkOptions : Tea.TeaModel {
+            public var enableJumboFrame: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enableJumboFrame != nil {
+                    map["EnableJumboFrame"] = self.enableJumboFrame!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EnableJumboFrame"] as? Bool {
+                    self.enableJumboFrame = value
+                }
+            }
+        }
         public class SystemDisk : Tea.TeaModel {
             public var category: String?
 
@@ -3867,6 +3938,8 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
 
         public var networkInterface: [CreateNodeGroupRequest.NodeGroup.NetworkInterface]?
 
+        public var networkOptions: CreateNodeGroupRequest.NodeGroup.NetworkOptions?
+
         public var nodeGroupDescription: String?
 
         public var nodeGroupName: String?
@@ -3889,6 +3962,7 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.networkOptions?.validate()
             try self.systemDisk?.validate()
         }
 
@@ -3918,6 +3992,9 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["NetworkInterface"] = tmp
+            }
+            if self.networkOptions != nil {
+                map["NetworkOptions"] = self.networkOptions?.toMap()
             }
             if self.nodeGroupDescription != nil {
                 map["NodeGroupDescription"] = self.nodeGroupDescription!
@@ -3972,6 +4049,11 @@ public class CreateNodeGroupRequest : Tea.TeaModel {
                     }
                 }
                 self.networkInterface = tmp
+            }
+            if let value = dict["NetworkOptions"] as? [String: Any?] {
+                var model = CreateNodeGroupRequest.NodeGroup.NetworkOptions()
+                model.fromMap(value)
+                self.networkOptions = model
             }
             if let value = dict["NodeGroupDescription"] as? String {
                 self.nodeGroupDescription = value
@@ -7593,6 +7675,36 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class NetworkOptions : Tea.TeaModel {
+        public var enableJumboFrame: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.enableJumboFrame != nil {
+                map["EnableJumboFrame"] = self.enableJumboFrame!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EnableJumboFrame"] as? Bool {
+                self.enableJumboFrame = value
+            }
+        }
+    }
     public class Networks : Tea.TeaModel {
         public var bondName: String?
 
@@ -7687,6 +7799,8 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
 
     public var machineType: String?
 
+    public var networkOptions: DescribeNodeResponseBody.NetworkOptions?
+
     public var networks: [DescribeNodeResponseBody.Networks]?
 
     public var nodeGroupId: String?
@@ -7721,6 +7835,7 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.networkOptions?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -7764,6 +7879,9 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
         }
         if self.machineType != nil {
             map["MachineType"] = self.machineType!
+        }
+        if self.networkOptions != nil {
+            map["NetworkOptions"] = self.networkOptions?.toMap()
         }
         if self.networks != nil {
             var tmp : [Any] = []
@@ -7855,6 +7973,11 @@ public class DescribeNodeResponseBody : Tea.TeaModel {
         }
         if let value = dict["MachineType"] as? String {
             self.machineType = value
+        }
+        if let value = dict["NetworkOptions"] as? [String: Any?] {
+            var model = DescribeNodeResponseBody.NetworkOptions()
+            model.fromMap(value)
+            self.networkOptions = model
         }
         if let value = dict["Networks"] as? [Any?] {
             var tmp : [DescribeNodeResponseBody.Networks] = []
@@ -8033,6 +8156,36 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class NetworkOptions : Tea.TeaModel {
+        public var enableJumboFrame: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.enableJumboFrame != nil {
+                map["EnableJumboFrame"] = self.enableJumboFrame!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EnableJumboFrame"] as? Bool {
+                self.enableJumboFrame = value
+            }
+        }
+    }
     public class SystemDisk : Tea.TeaModel {
         public var category: String?
 
@@ -8117,6 +8270,8 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
 
     public var networkInterface: [DescribeNodeGroupResponseBody.NetworkInterface]?
 
+    public var networkOptions: DescribeNodeGroupResponseBody.NetworkOptions?
+
     public var nodeCount: String?
 
     public var nodeGroupDescription: String?
@@ -8147,6 +8302,7 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.networkOptions?.validate()
         try self.systemDisk?.validate()
     }
 
@@ -8188,6 +8344,9 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["NetworkInterface"] = tmp
+        }
+        if self.networkOptions != nil {
+            map["NetworkOptions"] = self.networkOptions?.toMap()
         }
         if self.nodeCount != nil {
             map["NodeCount"] = self.nodeCount!
@@ -8266,6 +8425,11 @@ public class DescribeNodeGroupResponseBody : Tea.TeaModel {
                 }
             }
             self.networkInterface = tmp
+        }
+        if let value = dict["NetworkOptions"] as? [String: Any?] {
+            var model = DescribeNodeGroupResponseBody.NetworkOptions()
+            model.fromMap(value)
+            self.networkOptions = model
         }
         if let value = dict["NodeCount"] as? String {
             self.nodeCount = value
@@ -22178,7 +22342,285 @@ public class UntagResourcesResponse : Tea.TeaModel {
     }
 }
 
+public class UpdateNodeAttributeRequest : Tea.TeaModel {
+    public class NetworkOptions : Tea.TeaModel {
+        public var enableJumboFrame: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.enableJumboFrame != nil {
+                map["EnableJumboFrame"] = self.enableJumboFrame!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EnableJumboFrame"] as? Bool {
+                self.enableJumboFrame = value
+            }
+        }
+    }
+    public var ignoreFailedNodeTasks: Bool?
+
+    public var keyPairName: String?
+
+    public var loginPassword: String?
+
+    public var networkOptions: UpdateNodeAttributeRequest.NetworkOptions?
+
+    public var nodeIds: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.networkOptions?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.ignoreFailedNodeTasks != nil {
+            map["IgnoreFailedNodeTasks"] = self.ignoreFailedNodeTasks!
+        }
+        if self.keyPairName != nil {
+            map["KeyPairName"] = self.keyPairName!
+        }
+        if self.loginPassword != nil {
+            map["LoginPassword"] = self.loginPassword!
+        }
+        if self.networkOptions != nil {
+            map["NetworkOptions"] = self.networkOptions?.toMap()
+        }
+        if self.nodeIds != nil {
+            map["NodeIds"] = self.nodeIds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["IgnoreFailedNodeTasks"] as? Bool {
+            self.ignoreFailedNodeTasks = value
+        }
+        if let value = dict["KeyPairName"] as? String {
+            self.keyPairName = value
+        }
+        if let value = dict["LoginPassword"] as? String {
+            self.loginPassword = value
+        }
+        if let value = dict["NetworkOptions"] as? [String: Any?] {
+            var model = UpdateNodeAttributeRequest.NetworkOptions()
+            model.fromMap(value)
+            self.networkOptions = model
+        }
+        if let value = dict["NodeIds"] as? [String] {
+            self.nodeIds = value
+        }
+    }
+}
+
+public class UpdateNodeAttributeShrinkRequest : Tea.TeaModel {
+    public var ignoreFailedNodeTasks: Bool?
+
+    public var keyPairName: String?
+
+    public var loginPassword: String?
+
+    public var networkOptionsShrink: String?
+
+    public var nodeIdsShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.ignoreFailedNodeTasks != nil {
+            map["IgnoreFailedNodeTasks"] = self.ignoreFailedNodeTasks!
+        }
+        if self.keyPairName != nil {
+            map["KeyPairName"] = self.keyPairName!
+        }
+        if self.loginPassword != nil {
+            map["LoginPassword"] = self.loginPassword!
+        }
+        if self.networkOptionsShrink != nil {
+            map["NetworkOptions"] = self.networkOptionsShrink!
+        }
+        if self.nodeIdsShrink != nil {
+            map["NodeIds"] = self.nodeIdsShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["IgnoreFailedNodeTasks"] as? Bool {
+            self.ignoreFailedNodeTasks = value
+        }
+        if let value = dict["KeyPairName"] as? String {
+            self.keyPairName = value
+        }
+        if let value = dict["LoginPassword"] as? String {
+            self.loginPassword = value
+        }
+        if let value = dict["NetworkOptions"] as? String {
+            self.networkOptionsShrink = value
+        }
+        if let value = dict["NodeIds"] as? String {
+            self.nodeIdsShrink = value
+        }
+    }
+}
+
+public class UpdateNodeAttributeResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class UpdateNodeAttributeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateNodeAttributeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateNodeAttributeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class UpdateNodeGroupRequest : Tea.TeaModel {
+    public class NetworkOptions : Tea.TeaModel {
+        public var enableJumboFrame: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.enableJumboFrame != nil {
+                map["EnableJumboFrame"] = self.enableJumboFrame!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EnableJumboFrame"] as? Bool {
+                self.enableJumboFrame = value
+            }
+        }
+    }
     public class SystemDisk : Tea.TeaModel {
         public var category: String?
 
@@ -22249,6 +22691,8 @@ public class UpdateNodeGroupRequest : Tea.TeaModel {
 
     public var loginPassword: String?
 
+    public var networkOptions: UpdateNodeGroupRequest.NetworkOptions?
+
     public var newNodeGroupName: String?
 
     public var nodeGroupId: String?
@@ -22269,6 +22713,7 @@ public class UpdateNodeGroupRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.networkOptions?.validate()
         try self.systemDisk?.validate()
     }
 
@@ -22285,6 +22730,9 @@ public class UpdateNodeGroupRequest : Tea.TeaModel {
         }
         if self.loginPassword != nil {
             map["LoginPassword"] = self.loginPassword!
+        }
+        if self.networkOptions != nil {
+            map["NetworkOptions"] = self.networkOptions?.toMap()
         }
         if self.newNodeGroupName != nil {
             map["NewNodeGroupName"] = self.newNodeGroupName!
@@ -22318,6 +22766,11 @@ public class UpdateNodeGroupRequest : Tea.TeaModel {
         if let value = dict["LoginPassword"] as? String {
             self.loginPassword = value
         }
+        if let value = dict["NetworkOptions"] as? [String: Any?] {
+            var model = UpdateNodeGroupRequest.NetworkOptions()
+            model.fromMap(value)
+            self.networkOptions = model
+        }
         if let value = dict["NewNodeGroupName"] as? String {
             self.newNodeGroupName = value
         }
@@ -22346,6 +22799,8 @@ public class UpdateNodeGroupShrinkRequest : Tea.TeaModel {
     public var keyPairName: String?
 
     public var loginPassword: String?
+
+    public var networkOptionsShrink: String?
 
     public var newNodeGroupName: String?
 
@@ -22383,6 +22838,9 @@ public class UpdateNodeGroupShrinkRequest : Tea.TeaModel {
         if self.loginPassword != nil {
             map["LoginPassword"] = self.loginPassword!
         }
+        if self.networkOptionsShrink != nil {
+            map["NetworkOptions"] = self.networkOptionsShrink!
+        }
         if self.newNodeGroupName != nil {
             map["NewNodeGroupName"] = self.newNodeGroupName!
         }
@@ -22414,6 +22872,9 @@ public class UpdateNodeGroupShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["LoginPassword"] as? String {
             self.loginPassword = value
+        }
+        if let value = dict["NetworkOptions"] as? String {
+            self.networkOptionsShrink = value
         }
         if let value = dict["NewNodeGroupName"] as? String {
             self.newNodeGroupName = value
