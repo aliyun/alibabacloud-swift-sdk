@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import DarabonbaXML
 import AlibabaCloudCredentials
 import TeaFileForm
@@ -33638,6 +33639,238 @@ public class DescribeJobMonitorRuleResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeJobPerformanceRequest : Tea.TeaModel {
+    public var dtsJobId: String?
+
+    public var endTime: Int64?
+
+    public var fields: String?
+
+    public var jobId: String?
+
+    public var regionId: String?
+
+    public var resourceGroupId: String?
+
+    public var startTime: Int64?
+
+    public var zeroEtlJob: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dtsJobId != nil {
+            map["DtsJobId"] = self.dtsJobId!
+        }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
+        if self.fields != nil {
+            map["Fields"] = self.fields!
+        }
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceGroupId != nil {
+            map["ResourceGroupId"] = self.resourceGroupId!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
+        }
+        if self.zeroEtlJob != nil {
+            map["ZeroEtlJob"] = self.zeroEtlJob!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DtsJobId"] as? String {
+            self.dtsJobId = value
+        }
+        if let value = dict["EndTime"] as? Int64 {
+            self.endTime = value
+        }
+        if let value = dict["Fields"] as? String {
+            self.fields = value
+        }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceGroupId"] as? String {
+            self.resourceGroupId = value
+        }
+        if let value = dict["StartTime"] as? Int64 {
+            self.startTime = value
+        }
+        if let value = dict["ZeroEtlJob"] as? Bool {
+            self.zeroEtlJob = value
+        }
+    }
+}
+
+public class DescribeJobPerformanceResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var data: [String: Any]?
+
+    public var dynamicCode: String?
+
+    public var dynamicMessage: String?
+
+    public var errCode: String?
+
+    public var errMessage: String?
+
+    public var httpStatusCode: Int32?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data!
+        }
+        if self.dynamicCode != nil {
+            map["DynamicCode"] = self.dynamicCode!
+        }
+        if self.dynamicMessage != nil {
+            map["DynamicMessage"] = self.dynamicMessage!
+        }
+        if self.errCode != nil {
+            map["ErrCode"] = self.errCode!
+        }
+        if self.errMessage != nil {
+            map["ErrMessage"] = self.errMessage!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any] {
+            self.data = value
+        }
+        if let value = dict["DynamicCode"] as? String {
+            self.dynamicCode = value
+        }
+        if let value = dict["DynamicMessage"] as? String {
+            self.dynamicMessage = value
+        }
+        if let value = dict["ErrCode"] as? String {
+            self.errCode = value
+        }
+        if let value = dict["ErrMessage"] as? String {
+            self.errMessage = value
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class DescribeJobPerformanceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeJobPerformanceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeJobPerformanceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeMetricListRequest : Tea.TeaModel {
     public var accountId: String?
 
@@ -46263,6 +46496,36 @@ public class ListJobStepRequest : Tea.TeaModel {
 
 public class ListJobStepResponseBody : Tea.TeaModel {
     public class JobSteps : Tea.TeaModel {
+        public class DestConnForUser : Tea.TeaModel {
+            public var eniIp: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.eniIp != nil {
+                    map["EniIp"] = self.eniIp!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EniIp"] as? String {
+                    self.eniIp = value
+                }
+            }
+        }
         public class ErrorDetails : Tea.TeaModel {
             public var errorCode: String?
 
@@ -46298,6 +46561,36 @@ public class ListJobStepResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["HelpUrl"] as? String {
                     self.helpUrl = value
+                }
+            }
+        }
+        public class SrcConnForUser : Tea.TeaModel {
+            public var eniIp: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.eniIp != nil {
+                    map["EniIp"] = self.eniIp!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EniIp"] as? String {
+                    self.eniIp = value
                 }
             }
         }
@@ -46501,6 +46794,8 @@ public class ListJobStepResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var destConnForUser: [ListJobStepResponseBody.JobSteps.DestConnForUser]?
+
         public var errMsg: String?
 
         public var errorDetails: [ListJobStepResponseBody.JobSteps.ErrorDetails]?
@@ -46522,6 +46817,8 @@ public class ListJobStepResponseBody : Tea.TeaModel {
         public var progress: Int32?
 
         public var serial: Int32?
+
+        public var srcConnForUser: [ListJobStepResponseBody.JobSteps.SrcConnForUser]?
 
         public var state: String?
 
@@ -46553,6 +46850,13 @@ public class ListJobStepResponseBody : Tea.TeaModel {
             }
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
+            }
+            if self.destConnForUser != nil {
+                var tmp : [Any] = []
+                for k in self.destConnForUser! {
+                    tmp.append(k.toMap())
+                }
+                map["DestConnForUser"] = tmp
             }
             if self.errMsg != nil {
                 map["ErrMsg"] = self.errMsg!
@@ -46591,6 +46895,13 @@ public class ListJobStepResponseBody : Tea.TeaModel {
             if self.serial != nil {
                 map["Serial"] = self.serial!
             }
+            if self.srcConnForUser != nil {
+                var tmp : [Any] = []
+                for k in self.srcConnForUser! {
+                    tmp.append(k.toMap())
+                }
+                map["SrcConnForUser"] = tmp
+            }
             if self.state != nil {
                 map["State"] = self.state!
             }
@@ -46620,6 +46931,19 @@ public class ListJobStepResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["DestConnForUser"] as? [Any?] {
+                var tmp : [ListJobStepResponseBody.JobSteps.DestConnForUser] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListJobStepResponseBody.JobSteps.DestConnForUser()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.destConnForUser = tmp
             }
             if let value = dict["ErrMsg"] as? String {
                 self.errMsg = value
@@ -46663,6 +46987,19 @@ public class ListJobStepResponseBody : Tea.TeaModel {
             }
             if let value = dict["Serial"] as? Int32 {
                 self.serial = value
+            }
+            if let value = dict["SrcConnForUser"] as? [Any?] {
+                var tmp : [ListJobStepResponseBody.JobSteps.SrcConnForUser] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListJobStepResponseBody.JobSteps.SrcConnForUser()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.srcConnForUser = tmp
             }
             if let value = dict["State"] as? String {
                 self.state = value
@@ -47972,15 +48309,29 @@ public class ModifyDtsJobRequest : Tea.TeaModel {
 
     public var modifyTypeEnum: String?
 
+    public var needRestart: Bool?
+
+    public var onlineDdlShadowTableRule: String?
+
+    public var onlineDdlTrashTableRule: String?
+
     public var regionId: String?
 
     public var reserved: String?
 
     public var resourceGroupId: String?
 
+    public var sqlparserDmsOriginalDdl: Bool?
+
+    public var sqlparserGhostOriginalDdl: Bool?
+
     public var structureInitialization: Bool?
 
     public var synchronizationDirection: String?
+
+    public var whitelistDmsOnlineDdlEnable: Bool?
+
+    public var whitelistGhostOnlineDdlEnable: Bool?
 
     public var zeroEtlJob: Bool?
 
@@ -48028,6 +48379,15 @@ public class ModifyDtsJobRequest : Tea.TeaModel {
         if self.modifyTypeEnum != nil {
             map["ModifyTypeEnum"] = self.modifyTypeEnum!
         }
+        if self.needRestart != nil {
+            map["NeedRestart"] = self.needRestart!
+        }
+        if self.onlineDdlShadowTableRule != nil {
+            map["OnlineDdlShadowTableRule"] = self.onlineDdlShadowTableRule!
+        }
+        if self.onlineDdlTrashTableRule != nil {
+            map["OnlineDdlTrashTableRule"] = self.onlineDdlTrashTableRule!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -48037,11 +48397,23 @@ public class ModifyDtsJobRequest : Tea.TeaModel {
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
+        if self.sqlparserDmsOriginalDdl != nil {
+            map["SqlparserDmsOriginalDdl"] = self.sqlparserDmsOriginalDdl!
+        }
+        if self.sqlparserGhostOriginalDdl != nil {
+            map["SqlparserGhostOriginalDdl"] = self.sqlparserGhostOriginalDdl!
+        }
         if self.structureInitialization != nil {
             map["StructureInitialization"] = self.structureInitialization!
         }
         if self.synchronizationDirection != nil {
             map["SynchronizationDirection"] = self.synchronizationDirection!
+        }
+        if self.whitelistDmsOnlineDdlEnable != nil {
+            map["WhitelistDmsOnlineDdlEnable"] = self.whitelistDmsOnlineDdlEnable!
+        }
+        if self.whitelistGhostOnlineDdlEnable != nil {
+            map["WhitelistGhostOnlineDdlEnable"] = self.whitelistGhostOnlineDdlEnable!
         }
         if self.zeroEtlJob != nil {
             map["ZeroEtlJob"] = self.zeroEtlJob!
@@ -48081,6 +48453,15 @@ public class ModifyDtsJobRequest : Tea.TeaModel {
         if let value = dict["ModifyTypeEnum"] as? String {
             self.modifyTypeEnum = value
         }
+        if let value = dict["NeedRestart"] as? Bool {
+            self.needRestart = value
+        }
+        if let value = dict["OnlineDdlShadowTableRule"] as? String {
+            self.onlineDdlShadowTableRule = value
+        }
+        if let value = dict["OnlineDdlTrashTableRule"] as? String {
+            self.onlineDdlTrashTableRule = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -48090,11 +48471,23 @@ public class ModifyDtsJobRequest : Tea.TeaModel {
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
         }
+        if let value = dict["SqlparserDmsOriginalDdl"] as? Bool {
+            self.sqlparserDmsOriginalDdl = value
+        }
+        if let value = dict["SqlparserGhostOriginalDdl"] as? Bool {
+            self.sqlparserGhostOriginalDdl = value
+        }
         if let value = dict["StructureInitialization"] as? Bool {
             self.structureInitialization = value
         }
         if let value = dict["SynchronizationDirection"] as? String {
             self.synchronizationDirection = value
+        }
+        if let value = dict["WhitelistDmsOnlineDdlEnable"] as? Bool {
+            self.whitelistDmsOnlineDdlEnable = value
+        }
+        if let value = dict["WhitelistGhostOnlineDdlEnable"] as? Bool {
+            self.whitelistGhostOnlineDdlEnable = value
         }
         if let value = dict["ZeroEtlJob"] as? Bool {
             self.zeroEtlJob = value
@@ -48123,15 +48516,29 @@ public class ModifyDtsJobAdvanceRequest : Tea.TeaModel {
 
     public var modifyTypeEnum: String?
 
+    public var needRestart: Bool?
+
+    public var onlineDdlShadowTableRule: String?
+
+    public var onlineDdlTrashTableRule: String?
+
     public var regionId: String?
 
     public var reserved: String?
 
     public var resourceGroupId: String?
 
+    public var sqlparserDmsOriginalDdl: Bool?
+
+    public var sqlparserGhostOriginalDdl: Bool?
+
     public var structureInitialization: Bool?
 
     public var synchronizationDirection: String?
+
+    public var whitelistDmsOnlineDdlEnable: Bool?
+
+    public var whitelistGhostOnlineDdlEnable: Bool?
 
     public var zeroEtlJob: Bool?
 
@@ -48179,6 +48586,15 @@ public class ModifyDtsJobAdvanceRequest : Tea.TeaModel {
         if self.modifyTypeEnum != nil {
             map["ModifyTypeEnum"] = self.modifyTypeEnum!
         }
+        if self.needRestart != nil {
+            map["NeedRestart"] = self.needRestart!
+        }
+        if self.onlineDdlShadowTableRule != nil {
+            map["OnlineDdlShadowTableRule"] = self.onlineDdlShadowTableRule!
+        }
+        if self.onlineDdlTrashTableRule != nil {
+            map["OnlineDdlTrashTableRule"] = self.onlineDdlTrashTableRule!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -48188,11 +48604,23 @@ public class ModifyDtsJobAdvanceRequest : Tea.TeaModel {
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
+        if self.sqlparserDmsOriginalDdl != nil {
+            map["SqlparserDmsOriginalDdl"] = self.sqlparserDmsOriginalDdl!
+        }
+        if self.sqlparserGhostOriginalDdl != nil {
+            map["SqlparserGhostOriginalDdl"] = self.sqlparserGhostOriginalDdl!
+        }
         if self.structureInitialization != nil {
             map["StructureInitialization"] = self.structureInitialization!
         }
         if self.synchronizationDirection != nil {
             map["SynchronizationDirection"] = self.synchronizationDirection!
+        }
+        if self.whitelistDmsOnlineDdlEnable != nil {
+            map["WhitelistDmsOnlineDdlEnable"] = self.whitelistDmsOnlineDdlEnable!
+        }
+        if self.whitelistGhostOnlineDdlEnable != nil {
+            map["WhitelistGhostOnlineDdlEnable"] = self.whitelistGhostOnlineDdlEnable!
         }
         if self.zeroEtlJob != nil {
             map["ZeroEtlJob"] = self.zeroEtlJob!
@@ -48232,6 +48660,15 @@ public class ModifyDtsJobAdvanceRequest : Tea.TeaModel {
         if let value = dict["ModifyTypeEnum"] as? String {
             self.modifyTypeEnum = value
         }
+        if let value = dict["NeedRestart"] as? Bool {
+            self.needRestart = value
+        }
+        if let value = dict["OnlineDdlShadowTableRule"] as? String {
+            self.onlineDdlShadowTableRule = value
+        }
+        if let value = dict["OnlineDdlTrashTableRule"] as? String {
+            self.onlineDdlTrashTableRule = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -48241,11 +48678,23 @@ public class ModifyDtsJobAdvanceRequest : Tea.TeaModel {
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
         }
+        if let value = dict["SqlparserDmsOriginalDdl"] as? Bool {
+            self.sqlparserDmsOriginalDdl = value
+        }
+        if let value = dict["SqlparserGhostOriginalDdl"] as? Bool {
+            self.sqlparserGhostOriginalDdl = value
+        }
         if let value = dict["StructureInitialization"] as? Bool {
             self.structureInitialization = value
         }
         if let value = dict["SynchronizationDirection"] as? String {
             self.synchronizationDirection = value
+        }
+        if let value = dict["WhitelistDmsOnlineDdlEnable"] as? Bool {
+            self.whitelistDmsOnlineDdlEnable = value
+        }
+        if let value = dict["WhitelistGhostOnlineDdlEnable"] as? Bool {
+            self.whitelistGhostOnlineDdlEnable = value
         }
         if let value = dict["ZeroEtlJob"] as? Bool {
             self.zeroEtlJob = value
@@ -48274,15 +48723,29 @@ public class ModifyDtsJobShrinkRequest : Tea.TeaModel {
 
     public var modifyTypeEnum: String?
 
+    public var needRestart: Bool?
+
+    public var onlineDdlShadowTableRule: String?
+
+    public var onlineDdlTrashTableRule: String?
+
     public var regionId: String?
 
     public var reserved: String?
 
     public var resourceGroupId: String?
 
+    public var sqlparserDmsOriginalDdl: Bool?
+
+    public var sqlparserGhostOriginalDdl: Bool?
+
     public var structureInitialization: Bool?
 
     public var synchronizationDirection: String?
+
+    public var whitelistDmsOnlineDdlEnable: Bool?
+
+    public var whitelistGhostOnlineDdlEnable: Bool?
 
     public var zeroEtlJob: Bool?
 
@@ -48330,6 +48793,15 @@ public class ModifyDtsJobShrinkRequest : Tea.TeaModel {
         if self.modifyTypeEnum != nil {
             map["ModifyTypeEnum"] = self.modifyTypeEnum!
         }
+        if self.needRestart != nil {
+            map["NeedRestart"] = self.needRestart!
+        }
+        if self.onlineDdlShadowTableRule != nil {
+            map["OnlineDdlShadowTableRule"] = self.onlineDdlShadowTableRule!
+        }
+        if self.onlineDdlTrashTableRule != nil {
+            map["OnlineDdlTrashTableRule"] = self.onlineDdlTrashTableRule!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -48339,11 +48811,23 @@ public class ModifyDtsJobShrinkRequest : Tea.TeaModel {
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
         }
+        if self.sqlparserDmsOriginalDdl != nil {
+            map["SqlparserDmsOriginalDdl"] = self.sqlparserDmsOriginalDdl!
+        }
+        if self.sqlparserGhostOriginalDdl != nil {
+            map["SqlparserGhostOriginalDdl"] = self.sqlparserGhostOriginalDdl!
+        }
         if self.structureInitialization != nil {
             map["StructureInitialization"] = self.structureInitialization!
         }
         if self.synchronizationDirection != nil {
             map["SynchronizationDirection"] = self.synchronizationDirection!
+        }
+        if self.whitelistDmsOnlineDdlEnable != nil {
+            map["WhitelistDmsOnlineDdlEnable"] = self.whitelistDmsOnlineDdlEnable!
+        }
+        if self.whitelistGhostOnlineDdlEnable != nil {
+            map["WhitelistGhostOnlineDdlEnable"] = self.whitelistGhostOnlineDdlEnable!
         }
         if self.zeroEtlJob != nil {
             map["ZeroEtlJob"] = self.zeroEtlJob!
@@ -48383,6 +48867,15 @@ public class ModifyDtsJobShrinkRequest : Tea.TeaModel {
         if let value = dict["ModifyTypeEnum"] as? String {
             self.modifyTypeEnum = value
         }
+        if let value = dict["NeedRestart"] as? Bool {
+            self.needRestart = value
+        }
+        if let value = dict["OnlineDdlShadowTableRule"] as? String {
+            self.onlineDdlShadowTableRule = value
+        }
+        if let value = dict["OnlineDdlTrashTableRule"] as? String {
+            self.onlineDdlTrashTableRule = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -48392,11 +48885,23 @@ public class ModifyDtsJobShrinkRequest : Tea.TeaModel {
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
         }
+        if let value = dict["SqlparserDmsOriginalDdl"] as? Bool {
+            self.sqlparserDmsOriginalDdl = value
+        }
+        if let value = dict["SqlparserGhostOriginalDdl"] as? Bool {
+            self.sqlparserGhostOriginalDdl = value
+        }
         if let value = dict["StructureInitialization"] as? Bool {
             self.structureInitialization = value
         }
         if let value = dict["SynchronizationDirection"] as? String {
             self.synchronizationDirection = value
+        }
+        if let value = dict["WhitelistDmsOnlineDdlEnable"] as? Bool {
+            self.whitelistDmsOnlineDdlEnable = value
+        }
+        if let value = dict["WhitelistGhostOnlineDdlEnable"] as? Bool {
+            self.whitelistGhostOnlineDdlEnable = value
         }
         if let value = dict["ZeroEtlJob"] as? Bool {
             self.zeroEtlJob = value
