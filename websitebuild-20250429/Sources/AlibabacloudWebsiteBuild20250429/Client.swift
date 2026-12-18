@@ -3298,6 +3298,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAppTranslateConfigWithOptions(_ request: GetAppTranslateConfigRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetAppTranslateConfigResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bizId)) {
+            query["BizId"] = request.bizId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetAppTranslateConfig",
+            "version": "2025-04-29",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetAppTranslateConfigResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getAppTranslateConfig(_ request: GetAppTranslateConfigRequest) async throws -> GetAppTranslateConfigResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getAppTranslateConfigWithOptions(request as! GetAppTranslateConfigRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getAppWebsiteRequirementAnalysisForPartnerWithOptions(_ request: GetAppWebsiteRequirementAnalysisForPartnerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetAppWebsiteRequirementAnalysisForPartnerResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -8371,6 +8402,60 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateAppSupabaseSecret(_ request: UpdateAppSupabaseSecretRequest) async throws -> UpdateAppSupabaseSecretResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await updateAppSupabaseSecretWithOptions(request as! UpdateAppSupabaseSecretRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateAppTranslateConfigWithOptions(_ tmpReq: UpdateAppTranslateConfigRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateAppTranslateConfigResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpdateAppTranslateConfigShrinkRequest = UpdateAppTranslateConfigShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.targetLanguages)) {
+            request.targetLanguagesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.targetLanguages, "TargetLanguages", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bizId)) {
+            query["BizId"] = request.bizId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.displayMode)) {
+            query["DisplayMode"] = request.displayMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.enabled)) {
+            query["Enabled"] = request.enabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.skipBotTranslate)) {
+            query["SkipBotTranslate"] = request.skipBotTranslate!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceLanguage)) {
+            query["SourceLanguage"] = request.sourceLanguage ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetLanguagesShrink)) {
+            query["TargetLanguages"] = request.targetLanguagesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetSelector)) {
+            query["TargetSelector"] = request.targetSelector ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateAppTranslateConfig",
+            "version": "2025-04-29",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateAppTranslateConfigResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateAppTranslateConfig(_ request: UpdateAppTranslateConfigRequest) async throws -> UpdateAppTranslateConfigResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateAppTranslateConfigWithOptions(request as! UpdateAppTranslateConfigRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
