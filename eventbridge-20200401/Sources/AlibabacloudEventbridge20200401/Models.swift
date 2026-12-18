@@ -4065,6 +4065,69 @@ public class SinkAgentCoreKnowledgeBaseParameters : Tea.TeaModel {
     }
 }
 
+public class SinkAgentMQKnowledgeBaseParameters : Tea.TeaModel {
+    public var catalog: String?
+
+    public var knowledgeBaseId: String?
+
+    public var knowledgeBaseName: String?
+
+    public var namespace: String?
+
+    public var roleName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.catalog != nil {
+            map["Catalog"] = self.catalog!
+        }
+        if self.knowledgeBaseId != nil {
+            map["KnowledgeBaseId"] = self.knowledgeBaseId!
+        }
+        if self.knowledgeBaseName != nil {
+            map["KnowledgeBaseName"] = self.knowledgeBaseName!
+        }
+        if self.namespace != nil {
+            map["Namespace"] = self.namespace!
+        }
+        if self.roleName != nil {
+            map["RoleName"] = self.roleName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Catalog"] as? String {
+            self.catalog = value
+        }
+        if let value = dict["KnowledgeBaseId"] as? String {
+            self.knowledgeBaseId = value
+        }
+        if let value = dict["KnowledgeBaseName"] as? String {
+            self.knowledgeBaseName = value
+        }
+        if let value = dict["Namespace"] as? String {
+            self.namespace = value
+        }
+        if let value = dict["RoleName"] as? String {
+            self.roleName = value
+        }
+    }
+}
+
 public class SinkAgentRunParameters : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public var form: String?
@@ -4805,6 +4868,282 @@ public class SinkHttpsParameters : Tea.TeaModel {
             }
         }
     }
+    public class TlsCaCertId : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public class TlsClientCertId : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public class TlsEnabled : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public class TlsProtocols : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public class TlsRoleName : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public class TlsVerifyHostname : Tea.TeaModel {
+        public var form: String?
+
+        public var template: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.form != nil {
+                map["Form"] = self.form!
+            }
+            if self.template != nil {
+                map["Template"] = self.template!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Form"] as? String {
+                self.form = value
+            }
+            if let value = dict["Template"] as? String {
+                self.template = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
     public class URL : Tea.TeaModel {
         public var form: String?
 
@@ -4859,6 +5198,18 @@ public class SinkHttpsParameters : Tea.TeaModel {
 
     public var securityGroupId: String?
 
+    public var tlsCaCertId: SinkHttpsParameters.TlsCaCertId?
+
+    public var tlsClientCertId: SinkHttpsParameters.TlsClientCertId?
+
+    public var tlsEnabled: SinkHttpsParameters.TlsEnabled?
+
+    public var tlsProtocols: SinkHttpsParameters.TlsProtocols?
+
+    public var tlsRoleName: SinkHttpsParameters.TlsRoleName?
+
+    public var tlsVerifyHostname: SinkHttpsParameters.TlsVerifyHostname?
+
     public var token: String?
 
     public var URL: SinkHttpsParameters.URL?
@@ -4878,6 +5229,12 @@ public class SinkHttpsParameters : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.body?.validate()
+        try self.tlsCaCertId?.validate()
+        try self.tlsClientCertId?.validate()
+        try self.tlsEnabled?.validate()
+        try self.tlsProtocols?.validate()
+        try self.tlsRoleName?.validate()
+        try self.tlsVerifyHostname?.validate()
         try self.URL?.validate()
     }
 
@@ -4894,6 +5251,24 @@ public class SinkHttpsParameters : Tea.TeaModel {
         }
         if self.securityGroupId != nil {
             map["SecurityGroupId"] = self.securityGroupId!
+        }
+        if self.tlsCaCertId != nil {
+            map["TlsCaCertId"] = self.tlsCaCertId?.toMap()
+        }
+        if self.tlsClientCertId != nil {
+            map["TlsClientCertId"] = self.tlsClientCertId?.toMap()
+        }
+        if self.tlsEnabled != nil {
+            map["TlsEnabled"] = self.tlsEnabled?.toMap()
+        }
+        if self.tlsProtocols != nil {
+            map["TlsProtocols"] = self.tlsProtocols?.toMap()
+        }
+        if self.tlsRoleName != nil {
+            map["TlsRoleName"] = self.tlsRoleName?.toMap()
+        }
+        if self.tlsVerifyHostname != nil {
+            map["TlsVerifyHostname"] = self.tlsVerifyHostname?.toMap()
         }
         if self.token != nil {
             map["Token"] = self.token!
@@ -4925,6 +5300,36 @@ public class SinkHttpsParameters : Tea.TeaModel {
         }
         if let value = dict["SecurityGroupId"] as? String {
             self.securityGroupId = value
+        }
+        if let value = dict["TlsCaCertId"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsCaCertId()
+            model.fromMap(value)
+            self.tlsCaCertId = model
+        }
+        if let value = dict["TlsClientCertId"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsClientCertId()
+            model.fromMap(value)
+            self.tlsClientCertId = model
+        }
+        if let value = dict["TlsEnabled"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsEnabled()
+            model.fromMap(value)
+            self.tlsEnabled = model
+        }
+        if let value = dict["TlsProtocols"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsProtocols()
+            model.fromMap(value)
+            self.tlsProtocols = model
+        }
+        if let value = dict["TlsRoleName"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsRoleName()
+            model.fromMap(value)
+            self.tlsRoleName = model
+        }
+        if let value = dict["TlsVerifyHostname"] as? [String: Any?] {
+            var model = SinkHttpsParameters.TlsVerifyHostname()
+            model.fromMap(value)
+            self.tlsVerifyHostname = model
         }
         if let value = dict["Token"] as? String {
             self.token = value
@@ -4986,6 +5391,85 @@ public class SinkKnowledgeBaseParameters : Tea.TeaModel {
         }
         if let value = dict["Namespace"] as? String {
             self.namespace = value
+        }
+    }
+}
+
+public class SinkLingqueKnowledgeBaseParameters : Tea.TeaModel {
+    public var agentKey: String?
+
+    public var categoryId: Int64?
+
+    public var config: String?
+
+    public var endDate: String?
+
+    public var roleName: String?
+
+    public var startDate: String?
+
+    public var tagIds: [Int64]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.agentKey != nil {
+            map["AgentKey"] = self.agentKey!
+        }
+        if self.categoryId != nil {
+            map["CategoryId"] = self.categoryId!
+        }
+        if self.config != nil {
+            map["Config"] = self.config!
+        }
+        if self.endDate != nil {
+            map["EndDate"] = self.endDate!
+        }
+        if self.roleName != nil {
+            map["RoleName"] = self.roleName!
+        }
+        if self.startDate != nil {
+            map["StartDate"] = self.startDate!
+        }
+        if self.tagIds != nil {
+            map["TagIds"] = self.tagIds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AgentKey"] as? String {
+            self.agentKey = value
+        }
+        if let value = dict["CategoryId"] as? Int64 {
+            self.categoryId = value
+        }
+        if let value = dict["Config"] as? String {
+            self.config = value
+        }
+        if let value = dict["EndDate"] as? String {
+            self.endDate = value
+        }
+        if let value = dict["RoleName"] as? String {
+            self.roleName = value
+        }
+        if let value = dict["StartDate"] as? String {
+            self.startDate = value
+        }
+        if let value = dict["TagIds"] as? [Int64] {
+            self.tagIds = value
         }
     }
 }
@@ -5863,6 +6347,69 @@ public class SinkRabbitMQMsgSyncParameters : Tea.TeaModel {
         }
         if let value = dict["VpcId"] as? String {
             self.vpcId = value
+        }
+    }
+}
+
+public class SourceDingTalkDocsParameters : Tea.TeaModel {
+    public var appKey: String?
+
+    public var appSecret: String?
+
+    public var loadMode: String?
+
+    public var userId: String?
+
+    public var workspaceName: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appKey != nil {
+            map["AppKey"] = self.appKey!
+        }
+        if self.appSecret != nil {
+            map["AppSecret"] = self.appSecret!
+        }
+        if self.loadMode != nil {
+            map["LoadMode"] = self.loadMode!
+        }
+        if self.userId != nil {
+            map["UserId"] = self.userId!
+        }
+        if self.workspaceName != nil {
+            map["WorkspaceName"] = self.workspaceName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppKey"] as? String {
+            self.appKey = value
+        }
+        if let value = dict["AppSecret"] as? String {
+            self.appSecret = value
+        }
+        if let value = dict["LoadMode"] as? String {
+            self.loadMode = value
+        }
+        if let value = dict["UserId"] as? String {
+            self.userId = value
+        }
+        if let value = dict["WorkspaceName"] as? String {
+            self.workspaceName = value
         }
     }
 }
@@ -14815,6 +15362,282 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                     }
                 }
             }
+            public class TlsCaCertId : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsClientCertId : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsEnabled : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsProtocols : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsRoleName : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsVerifyHostname : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
             public class URL : Tea.TeaModel {
                 public var form: String?
 
@@ -15011,6 +15834,18 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
 
             public var securityGroupId: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.SecurityGroupId?
 
+            public var tlsCaCertId: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsCaCertId?
+
+            public var tlsClientCertId: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsClientCertId?
+
+            public var tlsEnabled: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsEnabled?
+
+            public var tlsProtocols: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsProtocols?
+
+            public var tlsRoleName: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsRoleName?
+
+            public var tlsVerifyHostname: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsVerifyHostname?
+
             public var URL: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.URL?
 
             public var username: CreateEventStreamingRequest.Sink.SinkPrometheusParameters.Username?
@@ -15035,6 +15870,12 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                 try self.networkType?.validate()
                 try self.password?.validate()
                 try self.securityGroupId?.validate()
+                try self.tlsCaCertId?.validate()
+                try self.tlsClientCertId?.validate()
+                try self.tlsEnabled?.validate()
+                try self.tlsProtocols?.validate()
+                try self.tlsRoleName?.validate()
+                try self.tlsVerifyHostname?.validate()
                 try self.URL?.validate()
                 try self.username?.validate()
                 try self.vSwitchId?.validate()
@@ -15060,6 +15901,24 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                 }
                 if self.securityGroupId != nil {
                     map["SecurityGroupId"] = self.securityGroupId?.toMap()
+                }
+                if self.tlsCaCertId != nil {
+                    map["TlsCaCertId"] = self.tlsCaCertId?.toMap()
+                }
+                if self.tlsClientCertId != nil {
+                    map["TlsClientCertId"] = self.tlsClientCertId?.toMap()
+                }
+                if self.tlsEnabled != nil {
+                    map["TlsEnabled"] = self.tlsEnabled?.toMap()
+                }
+                if self.tlsProtocols != nil {
+                    map["TlsProtocols"] = self.tlsProtocols?.toMap()
+                }
+                if self.tlsRoleName != nil {
+                    map["TlsRoleName"] = self.tlsRoleName?.toMap()
+                }
+                if self.tlsVerifyHostname != nil {
+                    map["TlsVerifyHostname"] = self.tlsVerifyHostname?.toMap()
                 }
                 if self.URL != nil {
                     map["URL"] = self.URL?.toMap()
@@ -15107,6 +15966,36 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                     var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.SecurityGroupId()
                     model.fromMap(value)
                     self.securityGroupId = model
+                }
+                if let value = dict["TlsCaCertId"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsCaCertId()
+                    model.fromMap(value)
+                    self.tlsCaCertId = model
+                }
+                if let value = dict["TlsClientCertId"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsClientCertId()
+                    model.fromMap(value)
+                    self.tlsClientCertId = model
+                }
+                if let value = dict["TlsEnabled"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsEnabled()
+                    model.fromMap(value)
+                    self.tlsEnabled = model
+                }
+                if let value = dict["TlsProtocols"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsProtocols()
+                    model.fromMap(value)
+                    self.tlsProtocols = model
+                }
+                if let value = dict["TlsRoleName"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsRoleName()
+                    model.fromMap(value)
+                    self.tlsRoleName = model
+                }
+                if let value = dict["TlsVerifyHostname"] as? [String: Any?] {
+                    var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsVerifyHostname()
+                    model.fromMap(value)
+                    self.tlsVerifyHostname = model
                 }
                 if let value = dict["URL"] as? [String: Any?] {
                     var model = CreateEventStreamingRequest.Sink.SinkPrometheusParameters.URL()
@@ -17459,6 +18348,8 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
         }
         public var sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters?
 
+        public var sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters?
+
         public var sinkAgentRunParameters: SinkAgentRunParameters?
 
         public var sinkApacheKafkaParameters: CreateEventStreamingRequest.Sink.SinkApacheKafkaParameters?
@@ -17493,6 +18384,8 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
 
         public var sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters?
 
+        public var sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters?
+
         public var sinkMNSParameters: CreateEventStreamingRequest.Sink.SinkMNSParameters?
 
         public var sinkMQTTParameters: SinkMQTTParameters?
@@ -17526,6 +18419,7 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.sinkAgentCoreKnowledgeBaseParameters?.validate()
+            try self.sinkAgentMQKnowledgeBaseParameters?.validate()
             try self.sinkAgentRunParameters?.validate()
             try self.sinkApacheKafkaParameters?.validate()
             try self.sinkApacheRocketMQCheckpointParameters?.validate()
@@ -17543,6 +18437,7 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
             try self.sinkHttpsParameters?.validate()
             try self.sinkKafkaParameters?.validate()
             try self.sinkKnowledgeBaseParameters?.validate()
+            try self.sinkLingqueKnowledgeBaseParameters?.validate()
             try self.sinkMNSParameters?.validate()
             try self.sinkMQTTParameters?.validate()
             try self.sinkOSSParameters?.validate()
@@ -17560,6 +18455,9 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
             var map = super.toMap()
             if self.sinkAgentCoreKnowledgeBaseParameters != nil {
                 map["SinkAgentCoreKnowledgeBaseParameters"] = self.sinkAgentCoreKnowledgeBaseParameters?.toMap()
+            }
+            if self.sinkAgentMQKnowledgeBaseParameters != nil {
+                map["SinkAgentMQKnowledgeBaseParameters"] = self.sinkAgentMQKnowledgeBaseParameters?.toMap()
             }
             if self.sinkAgentRunParameters != nil {
                 map["SinkAgentRunParameters"] = self.sinkAgentRunParameters?.toMap()
@@ -17612,6 +18510,9 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
             if self.sinkKnowledgeBaseParameters != nil {
                 map["SinkKnowledgeBaseParameters"] = self.sinkKnowledgeBaseParameters?.toMap()
             }
+            if self.sinkLingqueKnowledgeBaseParameters != nil {
+                map["SinkLingqueKnowledgeBaseParameters"] = self.sinkLingqueKnowledgeBaseParameters?.toMap()
+            }
             if self.sinkMNSParameters != nil {
                 map["SinkMNSParameters"] = self.sinkMNSParameters?.toMap()
             }
@@ -17654,6 +18555,11 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                 var model = SinkAgentCoreKnowledgeBaseParameters()
                 model.fromMap(value)
                 self.sinkAgentCoreKnowledgeBaseParameters = model
+            }
+            if let value = dict["SinkAgentMQKnowledgeBaseParameters"] as? [String: Any?] {
+                var model = SinkAgentMQKnowledgeBaseParameters()
+                model.fromMap(value)
+                self.sinkAgentMQKnowledgeBaseParameters = model
             }
             if let value = dict["SinkAgentRunParameters"] as? [String: Any?] {
                 var model = SinkAgentRunParameters()
@@ -17739,6 +18645,11 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                 var model = SinkKnowledgeBaseParameters()
                 model.fromMap(value)
                 self.sinkKnowledgeBaseParameters = model
+            }
+            if let value = dict["SinkLingqueKnowledgeBaseParameters"] as? [String: Any?] {
+                var model = SinkLingqueKnowledgeBaseParameters()
+                model.fromMap(value)
+                self.sinkLingqueKnowledgeBaseParameters = model
             }
             if let value = dict["SinkMNSParameters"] as? [String: Any?] {
                 var model = CreateEventStreamingRequest.Sink.SinkMNSParameters()
@@ -19226,6 +20137,8 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
 
         public var sourceDTSParameters: CreateEventStreamingRequest.Source.SourceDTSParameters?
 
+        public var sourceDingTalkDocsParameters: SourceDingTalkDocsParameters?
+
         public var sourceEventBusParameters: CreateEventStreamingRequest.Source.SourceEventBusParameters?
 
         public var sourceFeiShuDocsParameters: SourceFeiShuDocsParameters?
@@ -19275,6 +20188,7 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
             try self.sourceCustomizedKafkaConnectorParameters?.validate()
             try self.sourceCustomizedKafkaParameters?.validate()
             try self.sourceDTSParameters?.validate()
+            try self.sourceDingTalkDocsParameters?.validate()
             try self.sourceEventBusParameters?.validate()
             try self.sourceFeiShuDocsParameters?.validate()
             try self.sourceJDBCParameters?.validate()
@@ -19310,6 +20224,9 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
             }
             if self.sourceDTSParameters != nil {
                 map["SourceDTSParameters"] = self.sourceDTSParameters?.toMap()
+            }
+            if self.sourceDingTalkDocsParameters != nil {
+                map["SourceDingTalkDocsParameters"] = self.sourceDingTalkDocsParameters?.toMap()
             }
             if self.sourceEventBusParameters != nil {
                 map["SourceEventBusParameters"] = self.sourceEventBusParameters?.toMap()
@@ -19391,6 +20308,11 @@ public class CreateEventStreamingRequest : Tea.TeaModel {
                 var model = CreateEventStreamingRequest.Source.SourceDTSParameters()
                 model.fromMap(value)
                 self.sourceDTSParameters = model
+            }
+            if let value = dict["SourceDingTalkDocsParameters"] as? [String: Any?] {
+                var model = SourceDingTalkDocsParameters()
+                model.fromMap(value)
+                self.sourceDingTalkDocsParameters = model
             }
             if let value = dict["SourceEventBusParameters"] as? [String: Any?] {
                 var model = CreateEventStreamingRequest.Source.SourceEventBusParameters()
@@ -35134,6 +36056,8 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
             }
             public var sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters?
 
+            public var sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters?
+
             public var sinkAgentRunParameters: SinkAgentRunParameters?
 
             public var sinkApacheKafkaParameters: GetEventStreamingResponseBody.Data.Sink.SinkApacheKafkaParameters?
@@ -35166,6 +36090,8 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
 
             public var sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters?
 
+            public var sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters?
+
             public var sinkMNSParameters: GetEventStreamingResponseBody.Data.Sink.SinkMNSParameters?
 
             public var sinkMQTTParameters: SinkMQTTParameters?
@@ -35197,6 +36123,7 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.sinkAgentCoreKnowledgeBaseParameters?.validate()
+                try self.sinkAgentMQKnowledgeBaseParameters?.validate()
                 try self.sinkAgentRunParameters?.validate()
                 try self.sinkApacheKafkaParameters?.validate()
                 try self.sinkApacheRocketMQCheckpointParameters?.validate()
@@ -35213,6 +36140,7 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                 try self.sinkHttpsParameters?.validate()
                 try self.sinkKafkaParameters?.validate()
                 try self.sinkKnowledgeBaseParameters?.validate()
+                try self.sinkLingqueKnowledgeBaseParameters?.validate()
                 try self.sinkMNSParameters?.validate()
                 try self.sinkMQTTParameters?.validate()
                 try self.sinkOSSParameters?.validate()
@@ -35229,6 +36157,9 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.sinkAgentCoreKnowledgeBaseParameters != nil {
                     map["SinkAgentCoreKnowledgeBaseParameters"] = self.sinkAgentCoreKnowledgeBaseParameters?.toMap()
+                }
+                if self.sinkAgentMQKnowledgeBaseParameters != nil {
+                    map["SinkAgentMQKnowledgeBaseParameters"] = self.sinkAgentMQKnowledgeBaseParameters?.toMap()
                 }
                 if self.sinkAgentRunParameters != nil {
                     map["SinkAgentRunParameters"] = self.sinkAgentRunParameters?.toMap()
@@ -35278,6 +36209,9 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                 if self.sinkKnowledgeBaseParameters != nil {
                     map["SinkKnowledgeBaseParameters"] = self.sinkKnowledgeBaseParameters?.toMap()
                 }
+                if self.sinkLingqueKnowledgeBaseParameters != nil {
+                    map["SinkLingqueKnowledgeBaseParameters"] = self.sinkLingqueKnowledgeBaseParameters?.toMap()
+                }
                 if self.sinkMNSParameters != nil {
                     map["SinkMNSParameters"] = self.sinkMNSParameters?.toMap()
                 }
@@ -35317,6 +36251,11 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                     var model = SinkAgentCoreKnowledgeBaseParameters()
                     model.fromMap(value)
                     self.sinkAgentCoreKnowledgeBaseParameters = model
+                }
+                if let value = dict["SinkAgentMQKnowledgeBaseParameters"] as? [String: Any?] {
+                    var model = SinkAgentMQKnowledgeBaseParameters()
+                    model.fromMap(value)
+                    self.sinkAgentMQKnowledgeBaseParameters = model
                 }
                 if let value = dict["SinkAgentRunParameters"] as? [String: Any?] {
                     var model = SinkAgentRunParameters()
@@ -35397,6 +36336,11 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                     var model = SinkKnowledgeBaseParameters()
                     model.fromMap(value)
                     self.sinkKnowledgeBaseParameters = model
+                }
+                if let value = dict["SinkLingqueKnowledgeBaseParameters"] as? [String: Any?] {
+                    var model = SinkLingqueKnowledgeBaseParameters()
+                    model.fromMap(value)
+                    self.sinkLingqueKnowledgeBaseParameters = model
                 }
                 if let value = dict["SinkMNSParameters"] as? [String: Any?] {
                     var model = GetEventStreamingResponseBody.Data.Sink.SinkMNSParameters()
@@ -36863,6 +37807,8 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
 
             public var sourceDTSParameters: GetEventStreamingResponseBody.Data.Source.SourceDTSParameters?
 
+            public var sourceDingTalkDocsParameters: SourceDingTalkDocsParameters?
+
             public var sourceEventBusParameters: GetEventStreamingResponseBody.Data.Source.SourceEventBusParameters?
 
             public var sourceFeiShuDocsParameters: SourceFeiShuDocsParameters?
@@ -36912,6 +37858,7 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                 try self.sourceCustomizedKafkaConnectorParameters?.validate()
                 try self.sourceCustomizedKafkaParameters?.validate()
                 try self.sourceDTSParameters?.validate()
+                try self.sourceDingTalkDocsParameters?.validate()
                 try self.sourceEventBusParameters?.validate()
                 try self.sourceFeiShuDocsParameters?.validate()
                 try self.sourceJDBCParameters?.validate()
@@ -36947,6 +37894,9 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                 }
                 if self.sourceDTSParameters != nil {
                     map["SourceDTSParameters"] = self.sourceDTSParameters?.toMap()
+                }
+                if self.sourceDingTalkDocsParameters != nil {
+                    map["SourceDingTalkDocsParameters"] = self.sourceDingTalkDocsParameters?.toMap()
                 }
                 if self.sourceEventBusParameters != nil {
                     map["SourceEventBusParameters"] = self.sourceEventBusParameters?.toMap()
@@ -37028,6 +37978,11 @@ public class GetEventStreamingResponseBody : Tea.TeaModel {
                     var model = GetEventStreamingResponseBody.Data.Source.SourceDTSParameters()
                     model.fromMap(value)
                     self.sourceDTSParameters = model
+                }
+                if let value = dict["SourceDingTalkDocsParameters"] as? [String: Any?] {
+                    var model = SourceDingTalkDocsParameters()
+                    model.fromMap(value)
+                    self.sourceDingTalkDocsParameters = model
                 }
                 if let value = dict["SourceEventBusParameters"] as? [String: Any?] {
                     var model = GetEventStreamingResponseBody.Data.Source.SourceEventBusParameters()
@@ -49274,6 +50229,8 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                 }
                 public var sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters?
 
+                public var sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters?
+
                 public var sinkAgentRunParameters: SinkAgentRunParameters?
 
                 public var sinkApacheRocketMQCheckpointParameters: ListEventStreamingsResponseBody.Data.EventStreamings.Sink.SinkApacheRocketMQCheckpointParameters?
@@ -49303,6 +50260,8 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                 public var sinkKafkaParameters: ListEventStreamingsResponseBody.Data.EventStreamings.Sink.SinkKafkaParameters?
 
                 public var sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters?
+
+                public var sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters?
 
                 public var sinkMNSParameters: ListEventStreamingsResponseBody.Data.EventStreamings.Sink.SinkMNSParameters?
 
@@ -49335,6 +50294,7 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
 
                 public override func validate() throws -> Void {
                     try self.sinkAgentCoreKnowledgeBaseParameters?.validate()
+                    try self.sinkAgentMQKnowledgeBaseParameters?.validate()
                     try self.sinkAgentRunParameters?.validate()
                     try self.sinkApacheRocketMQCheckpointParameters?.validate()
                     try self.sinkApiDestinationParameters?.validate()
@@ -49350,6 +50310,7 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                     try self.sinkHttpsParameters?.validate()
                     try self.sinkKafkaParameters?.validate()
                     try self.sinkKnowledgeBaseParameters?.validate()
+                    try self.sinkLingqueKnowledgeBaseParameters?.validate()
                     try self.sinkMNSParameters?.validate()
                     try self.sinkMQTTParameters?.validate()
                     try self.sinkOSSParameters?.validate()
@@ -49366,6 +50327,9 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                     var map = super.toMap()
                     if self.sinkAgentCoreKnowledgeBaseParameters != nil {
                         map["SinkAgentCoreKnowledgeBaseParameters"] = self.sinkAgentCoreKnowledgeBaseParameters?.toMap()
+                    }
+                    if self.sinkAgentMQKnowledgeBaseParameters != nil {
+                        map["SinkAgentMQKnowledgeBaseParameters"] = self.sinkAgentMQKnowledgeBaseParameters?.toMap()
                     }
                     if self.sinkAgentRunParameters != nil {
                         map["SinkAgentRunParameters"] = self.sinkAgentRunParameters?.toMap()
@@ -49412,6 +50376,9 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                     if self.sinkKnowledgeBaseParameters != nil {
                         map["SinkKnowledgeBaseParameters"] = self.sinkKnowledgeBaseParameters?.toMap()
                     }
+                    if self.sinkLingqueKnowledgeBaseParameters != nil {
+                        map["SinkLingqueKnowledgeBaseParameters"] = self.sinkLingqueKnowledgeBaseParameters?.toMap()
+                    }
                     if self.sinkMNSParameters != nil {
                         map["SinkMNSParameters"] = self.sinkMNSParameters?.toMap()
                     }
@@ -49451,6 +50418,11 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                         var model = SinkAgentCoreKnowledgeBaseParameters()
                         model.fromMap(value)
                         self.sinkAgentCoreKnowledgeBaseParameters = model
+                    }
+                    if let value = dict["SinkAgentMQKnowledgeBaseParameters"] as? [String: Any?] {
+                        var model = SinkAgentMQKnowledgeBaseParameters()
+                        model.fromMap(value)
+                        self.sinkAgentMQKnowledgeBaseParameters = model
                     }
                     if let value = dict["SinkAgentRunParameters"] as? [String: Any?] {
                         var model = SinkAgentRunParameters()
@@ -49526,6 +50498,11 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                         var model = SinkKnowledgeBaseParameters()
                         model.fromMap(value)
                         self.sinkKnowledgeBaseParameters = model
+                    }
+                    if let value = dict["SinkLingqueKnowledgeBaseParameters"] as? [String: Any?] {
+                        var model = SinkLingqueKnowledgeBaseParameters()
+                        model.fromMap(value)
+                        self.sinkLingqueKnowledgeBaseParameters = model
                     }
                     if let value = dict["SinkMNSParameters"] as? [String: Any?] {
                         var model = ListEventStreamingsResponseBody.Data.EventStreamings.Sink.SinkMNSParameters()
@@ -50783,6 +51760,8 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
 
                 public var sourceDTSParameters: ListEventStreamingsResponseBody.Data.EventStreamings.Source.SourceDTSParameters?
 
+                public var sourceDingTalkDocsParameters: SourceDingTalkDocsParameters?
+
                 public var sourceEventBusParameters: ListEventStreamingsResponseBody.Data.EventStreamings.Source.SourceEventBusParameters?
 
                 public var sourceFeiShuDocsParameters: SourceFeiShuDocsParameters?
@@ -50831,6 +51810,7 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                     try self.sourceCustomizedKafkaConnectorParameters?.validate()
                     try self.sourceCustomizedKafkaParameters?.validate()
                     try self.sourceDTSParameters?.validate()
+                    try self.sourceDingTalkDocsParameters?.validate()
                     try self.sourceEventBusParameters?.validate()
                     try self.sourceFeiShuDocsParameters?.validate()
                     try self.sourceJDBCParameters?.validate()
@@ -50863,6 +51843,9 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                     }
                     if self.sourceDTSParameters != nil {
                         map["SourceDTSParameters"] = self.sourceDTSParameters?.toMap()
+                    }
+                    if self.sourceDingTalkDocsParameters != nil {
+                        map["SourceDingTalkDocsParameters"] = self.sourceDingTalkDocsParameters?.toMap()
                     }
                     if self.sourceEventBusParameters != nil {
                         map["SourceEventBusParameters"] = self.sourceEventBusParameters?.toMap()
@@ -50939,6 +51922,11 @@ public class ListEventStreamingsResponseBody : Tea.TeaModel {
                         var model = ListEventStreamingsResponseBody.Data.EventStreamings.Source.SourceDTSParameters()
                         model.fromMap(value)
                         self.sourceDTSParameters = model
+                    }
+                    if let value = dict["SourceDingTalkDocsParameters"] as? [String: Any?] {
+                        var model = SourceDingTalkDocsParameters()
+                        model.fromMap(value)
+                        self.sourceDingTalkDocsParameters = model
                     }
                     if let value = dict["SourceEventBusParameters"] as? [String: Any?] {
                         var model = ListEventStreamingsResponseBody.Data.EventStreamings.Source.SourceEventBusParameters()
@@ -68093,6 +69081,282 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                     }
                 }
             }
+            public class TlsCaCertId : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsClientCertId : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsEnabled : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsProtocols : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsRoleName : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public class TlsVerifyHostname : Tea.TeaModel {
+                public var form: String?
+
+                public var template: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.form != nil {
+                        map["Form"] = self.form!
+                    }
+                    if self.template != nil {
+                        map["Template"] = self.template!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Form"] as? String {
+                        self.form = value
+                    }
+                    if let value = dict["Template"] as? String {
+                        self.template = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
             public class URL : Tea.TeaModel {
                 public var form: String?
 
@@ -68289,6 +69553,18 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
 
             public var securityGroupId: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.SecurityGroupId?
 
+            public var tlsCaCertId: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsCaCertId?
+
+            public var tlsClientCertId: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsClientCertId?
+
+            public var tlsEnabled: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsEnabled?
+
+            public var tlsProtocols: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsProtocols?
+
+            public var tlsRoleName: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsRoleName?
+
+            public var tlsVerifyHostname: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsVerifyHostname?
+
             public var URL: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.URL?
 
             public var username: UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.Username?
@@ -68313,6 +69589,12 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                 try self.networkType?.validate()
                 try self.password?.validate()
                 try self.securityGroupId?.validate()
+                try self.tlsCaCertId?.validate()
+                try self.tlsClientCertId?.validate()
+                try self.tlsEnabled?.validate()
+                try self.tlsProtocols?.validate()
+                try self.tlsRoleName?.validate()
+                try self.tlsVerifyHostname?.validate()
                 try self.URL?.validate()
                 try self.username?.validate()
                 try self.vSwitchId?.validate()
@@ -68338,6 +69620,24 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                 }
                 if self.securityGroupId != nil {
                     map["SecurityGroupId"] = self.securityGroupId?.toMap()
+                }
+                if self.tlsCaCertId != nil {
+                    map["TlsCaCertId"] = self.tlsCaCertId?.toMap()
+                }
+                if self.tlsClientCertId != nil {
+                    map["TlsClientCertId"] = self.tlsClientCertId?.toMap()
+                }
+                if self.tlsEnabled != nil {
+                    map["TlsEnabled"] = self.tlsEnabled?.toMap()
+                }
+                if self.tlsProtocols != nil {
+                    map["TlsProtocols"] = self.tlsProtocols?.toMap()
+                }
+                if self.tlsRoleName != nil {
+                    map["TlsRoleName"] = self.tlsRoleName?.toMap()
+                }
+                if self.tlsVerifyHostname != nil {
+                    map["TlsVerifyHostname"] = self.tlsVerifyHostname?.toMap()
                 }
                 if self.URL != nil {
                     map["URL"] = self.URL?.toMap()
@@ -68385,6 +69685,36 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                     var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.SecurityGroupId()
                     model.fromMap(value)
                     self.securityGroupId = model
+                }
+                if let value = dict["TlsCaCertId"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsCaCertId()
+                    model.fromMap(value)
+                    self.tlsCaCertId = model
+                }
+                if let value = dict["TlsClientCertId"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsClientCertId()
+                    model.fromMap(value)
+                    self.tlsClientCertId = model
+                }
+                if let value = dict["TlsEnabled"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsEnabled()
+                    model.fromMap(value)
+                    self.tlsEnabled = model
+                }
+                if let value = dict["TlsProtocols"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsProtocols()
+                    model.fromMap(value)
+                    self.tlsProtocols = model
+                }
+                if let value = dict["TlsRoleName"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsRoleName()
+                    model.fromMap(value)
+                    self.tlsRoleName = model
+                }
+                if let value = dict["TlsVerifyHostname"] as? [String: Any?] {
+                    var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.TlsVerifyHostname()
+                    model.fromMap(value)
+                    self.tlsVerifyHostname = model
                 }
                 if let value = dict["URL"] as? [String: Any?] {
                     var model = UpdateEventStreamingRequest.Sink.SinkPrometheusParameters.URL()
@@ -70737,6 +72067,8 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
         }
         public var sinkAgentCoreKnowledgeBaseParameters: SinkAgentCoreKnowledgeBaseParameters?
 
+        public var sinkAgentMQKnowledgeBaseParameters: SinkAgentMQKnowledgeBaseParameters?
+
         public var sinkAgentRunParameters: SinkAgentRunParameters?
 
         public var sinkApacheKafkaParameters: UpdateEventStreamingRequest.Sink.SinkApacheKafkaParameters?
@@ -70771,6 +72103,8 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
 
         public var sinkKnowledgeBaseParameters: SinkKnowledgeBaseParameters?
 
+        public var sinkLingqueKnowledgeBaseParameters: SinkLingqueKnowledgeBaseParameters?
+
         public var sinkMNSParameters: UpdateEventStreamingRequest.Sink.SinkMNSParameters?
 
         public var sinkMQTTParameters: SinkMQTTParameters?
@@ -70804,6 +72138,7 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.sinkAgentCoreKnowledgeBaseParameters?.validate()
+            try self.sinkAgentMQKnowledgeBaseParameters?.validate()
             try self.sinkAgentRunParameters?.validate()
             try self.sinkApacheKafkaParameters?.validate()
             try self.sinkApacheRocketMQCheckpointParameters?.validate()
@@ -70821,6 +72156,7 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
             try self.sinkHttpsParameters?.validate()
             try self.sinkKafkaParameters?.validate()
             try self.sinkKnowledgeBaseParameters?.validate()
+            try self.sinkLingqueKnowledgeBaseParameters?.validate()
             try self.sinkMNSParameters?.validate()
             try self.sinkMQTTParameters?.validate()
             try self.sinkOSSParameters?.validate()
@@ -70838,6 +72174,9 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
             var map = super.toMap()
             if self.sinkAgentCoreKnowledgeBaseParameters != nil {
                 map["SinkAgentCoreKnowledgeBaseParameters"] = self.sinkAgentCoreKnowledgeBaseParameters?.toMap()
+            }
+            if self.sinkAgentMQKnowledgeBaseParameters != nil {
+                map["SinkAgentMQKnowledgeBaseParameters"] = self.sinkAgentMQKnowledgeBaseParameters?.toMap()
             }
             if self.sinkAgentRunParameters != nil {
                 map["SinkAgentRunParameters"] = self.sinkAgentRunParameters?.toMap()
@@ -70890,6 +72229,9 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
             if self.sinkKnowledgeBaseParameters != nil {
                 map["SinkKnowledgeBaseParameters"] = self.sinkKnowledgeBaseParameters?.toMap()
             }
+            if self.sinkLingqueKnowledgeBaseParameters != nil {
+                map["SinkLingqueKnowledgeBaseParameters"] = self.sinkLingqueKnowledgeBaseParameters?.toMap()
+            }
             if self.sinkMNSParameters != nil {
                 map["SinkMNSParameters"] = self.sinkMNSParameters?.toMap()
             }
@@ -70932,6 +72274,11 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                 var model = SinkAgentCoreKnowledgeBaseParameters()
                 model.fromMap(value)
                 self.sinkAgentCoreKnowledgeBaseParameters = model
+            }
+            if let value = dict["SinkAgentMQKnowledgeBaseParameters"] as? [String: Any?] {
+                var model = SinkAgentMQKnowledgeBaseParameters()
+                model.fromMap(value)
+                self.sinkAgentMQKnowledgeBaseParameters = model
             }
             if let value = dict["SinkAgentRunParameters"] as? [String: Any?] {
                 var model = SinkAgentRunParameters()
@@ -71017,6 +72364,11 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                 var model = SinkKnowledgeBaseParameters()
                 model.fromMap(value)
                 self.sinkKnowledgeBaseParameters = model
+            }
+            if let value = dict["SinkLingqueKnowledgeBaseParameters"] as? [String: Any?] {
+                var model = SinkLingqueKnowledgeBaseParameters()
+                model.fromMap(value)
+                self.sinkLingqueKnowledgeBaseParameters = model
             }
             if let value = dict["SinkMNSParameters"] as? [String: Any?] {
                 var model = UpdateEventStreamingRequest.Sink.SinkMNSParameters()
@@ -72480,6 +73832,8 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
 
         public var sourceDTSParameters: UpdateEventStreamingRequest.Source.SourceDTSParameters?
 
+        public var sourceDingTalkDocsParameters: SourceDingTalkDocsParameters?
+
         public var sourceEventBusParameters: UpdateEventStreamingRequest.Source.SourceEventBusParameters?
 
         public var sourceFeiShuDocsParameters: SourceFeiShuDocsParameters?
@@ -72529,6 +73883,7 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
             try self.sourceCustomizedKafkaConnectorParameters?.validate()
             try self.sourceCustomizedKafkaParameters?.validate()
             try self.sourceDTSParameters?.validate()
+            try self.sourceDingTalkDocsParameters?.validate()
             try self.sourceEventBusParameters?.validate()
             try self.sourceFeiShuDocsParameters?.validate()
             try self.sourceJDBCParameters?.validate()
@@ -72564,6 +73919,9 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
             }
             if self.sourceDTSParameters != nil {
                 map["SourceDTSParameters"] = self.sourceDTSParameters?.toMap()
+            }
+            if self.sourceDingTalkDocsParameters != nil {
+                map["SourceDingTalkDocsParameters"] = self.sourceDingTalkDocsParameters?.toMap()
             }
             if self.sourceEventBusParameters != nil {
                 map["SourceEventBusParameters"] = self.sourceEventBusParameters?.toMap()
@@ -72645,6 +74003,11 @@ public class UpdateEventStreamingRequest : Tea.TeaModel {
                 var model = UpdateEventStreamingRequest.Source.SourceDTSParameters()
                 model.fromMap(value)
                 self.sourceDTSParameters = model
+            }
+            if let value = dict["SourceDingTalkDocsParameters"] as? [String: Any?] {
+                var model = SourceDingTalkDocsParameters()
+                model.fromMap(value)
+                self.sourceDingTalkDocsParameters = model
             }
             if let value = dict["SourceEventBusParameters"] as? [String: Any?] {
                 var model = UpdateEventStreamingRequest.Source.SourceEventBusParameters()
