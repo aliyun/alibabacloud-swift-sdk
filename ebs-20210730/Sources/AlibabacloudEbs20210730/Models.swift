@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1567,6 +1568,274 @@ public class CreateDiagnoseReportResponse : Tea.TeaModel {
     }
 }
 
+public class CreateDiskPoolRequest : Tea.TeaModel {
+    public class Tag : Tea.TeaModel {
+        public var key: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.key != nil {
+                map["Key"] = self.key!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Key"] as? String {
+                self.key = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
+    public var capacityGb: Int64?
+
+    public var clientToken: String?
+
+    public var diskPoolName: String?
+
+    public var enableAutoExpand: Bool?
+
+    public var expandTargetThreshold: Double?
+
+    public var expandTriggerFreeThreshold: Double?
+
+    public var paymentType: String?
+
+    public var regionId: String?
+
+    public var resourceGroupId: String?
+
+    public var tag: [CreateDiskPoolRequest.Tag]?
+
+    public var type: String?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.capacityGb != nil {
+            map["CapacityGb"] = self.capacityGb!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolName != nil {
+            map["DiskPoolName"] = self.diskPoolName!
+        }
+        if self.enableAutoExpand != nil {
+            map["EnableAutoExpand"] = self.enableAutoExpand!
+        }
+        if self.expandTargetThreshold != nil {
+            map["ExpandTargetThreshold"] = self.expandTargetThreshold!
+        }
+        if self.expandTriggerFreeThreshold != nil {
+            map["ExpandTriggerFreeThreshold"] = self.expandTriggerFreeThreshold!
+        }
+        if self.paymentType != nil {
+            map["PaymentType"] = self.paymentType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceGroupId != nil {
+            map["ResourceGroupId"] = self.resourceGroupId!
+        }
+        if self.tag != nil {
+            var tmp : [Any] = []
+            for k in self.tag! {
+                tmp.append(k.toMap())
+            }
+            map["Tag"] = tmp
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CapacityGb"] as? Int64 {
+            self.capacityGb = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolName"] as? String {
+            self.diskPoolName = value
+        }
+        if let value = dict["EnableAutoExpand"] as? Bool {
+            self.enableAutoExpand = value
+        }
+        if let value = dict["ExpandTargetThreshold"] as? Double {
+            self.expandTargetThreshold = value
+        }
+        if let value = dict["ExpandTriggerFreeThreshold"] as? Double {
+            self.expandTriggerFreeThreshold = value
+        }
+        if let value = dict["PaymentType"] as? String {
+            self.paymentType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceGroupId"] as? String {
+            self.resourceGroupId = value
+        }
+        if let value = dict["Tag"] as? [Any?] {
+            var tmp : [CreateDiskPoolRequest.Tag] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateDiskPoolRequest.Tag()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tag = tmp
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class CreateDiskPoolResponseBody : Tea.TeaModel {
+    public var diskPoolId: String?
+
+    public var orderId: Int64?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.diskPoolId != nil {
+            map["DiskPoolId"] = self.diskPoolId!
+        }
+        if self.orderId != nil {
+            map["OrderId"] = self.orderId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DiskPoolId"] as? String {
+            self.diskPoolId = value
+        }
+        if let value = dict["OrderId"] as? Int64 {
+            self.orderId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateDiskPoolResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateDiskPoolResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateDiskPoolResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateDiskReplicaGroupRequest : Tea.TeaModel {
     public class Tag : Tea.TeaModel {
         public var key: String?
@@ -3021,6 +3290,142 @@ public class DeleteAppResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DeleteAppResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteDiskPoolRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var diskPoolId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolId != nil {
+            map["DiskPoolId"] = self.diskPoolId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolId"] as? String {
+            self.diskPoolId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class DeleteDiskPoolResponseBody : Tea.TeaModel {
+    public var diskCount: Int64?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.diskCount != nil {
+            map["DiskCount"] = self.diskCount!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DiskCount"] as? Int64 {
+            self.diskCount = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteDiskPoolResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteDiskPoolResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteDiskPoolResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -10678,6 +11083,419 @@ public class FailoverDiskReplicaPairResponse : Tea.TeaModel {
     }
 }
 
+public class GetDiskPoolRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var diskPoolId: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolId != nil {
+            map["DiskPoolId"] = self.diskPoolId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolId"] as? String {
+            self.diskPoolId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class GetDiskPoolResponseBody : Tea.TeaModel {
+    public class DiskPool : Tea.TeaModel {
+        public class Tag : Tea.TeaModel {
+            public var key: String?
+
+            public var value: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.key != nil {
+                    map["Key"] = self.key!
+                }
+                if self.value != nil {
+                    map["Value"] = self.value!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Key"] as? String {
+                    self.key = value
+                }
+                if let value = dict["Value"] as? String {
+                    self.value = value
+                }
+            }
+        }
+        public var aliUid: String?
+
+        public var autoResizePolicy: String?
+
+        public var bpsPerGb: Double?
+
+        public var capacityGb: Int64?
+
+        public var createAt: Int64?
+
+        public var deleteAt: Int64?
+
+        public var deviceCreatedCount: Int64?
+
+        public var deviceCreatedSizeGb: Int64?
+
+        public var diskCategory: String?
+
+        public var diskPoolId: String?
+
+        public var diskPoolName: String?
+
+        public var enableAutoExpand: Bool?
+
+        public var enableAutoShrink: Bool?
+
+        public var expandTargetThreshold: Double?
+
+        public var expandTriggerFreeThreshold: Double?
+
+        public var lastResizeAt: Int64?
+
+        public var modifyAt: Int64?
+
+        public var paymentType: String?
+
+        public var regionId: String?
+
+        public var resourceGroupId: String?
+
+        public var status: String?
+
+        public var tag: [GetDiskPoolResponseBody.DiskPool.Tag]?
+
+        public var type: String?
+
+        public var typeChangedAt: Int64?
+
+        public var zoneId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.aliUid != nil {
+                map["AliUid"] = self.aliUid!
+            }
+            if self.autoResizePolicy != nil {
+                map["AutoResizePolicy"] = self.autoResizePolicy!
+            }
+            if self.bpsPerGb != nil {
+                map["BpsPerGb"] = self.bpsPerGb!
+            }
+            if self.capacityGb != nil {
+                map["CapacityGb"] = self.capacityGb!
+            }
+            if self.createAt != nil {
+                map["CreateAt"] = self.createAt!
+            }
+            if self.deleteAt != nil {
+                map["DeleteAt"] = self.deleteAt!
+            }
+            if self.deviceCreatedCount != nil {
+                map["DeviceCreatedCount"] = self.deviceCreatedCount!
+            }
+            if self.deviceCreatedSizeGb != nil {
+                map["DeviceCreatedSizeGb"] = self.deviceCreatedSizeGb!
+            }
+            if self.diskCategory != nil {
+                map["DiskCategory"] = self.diskCategory!
+            }
+            if self.diskPoolId != nil {
+                map["DiskPoolId"] = self.diskPoolId!
+            }
+            if self.diskPoolName != nil {
+                map["DiskPoolName"] = self.diskPoolName!
+            }
+            if self.enableAutoExpand != nil {
+                map["EnableAutoExpand"] = self.enableAutoExpand!
+            }
+            if self.enableAutoShrink != nil {
+                map["EnableAutoShrink"] = self.enableAutoShrink!
+            }
+            if self.expandTargetThreshold != nil {
+                map["ExpandTargetThreshold"] = self.expandTargetThreshold!
+            }
+            if self.expandTriggerFreeThreshold != nil {
+                map["ExpandTriggerFreeThreshold"] = self.expandTriggerFreeThreshold!
+            }
+            if self.lastResizeAt != nil {
+                map["LastResizeAt"] = self.lastResizeAt!
+            }
+            if self.modifyAt != nil {
+                map["ModifyAt"] = self.modifyAt!
+            }
+            if self.paymentType != nil {
+                map["PaymentType"] = self.paymentType!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.resourceGroupId != nil {
+                map["ResourceGroupId"] = self.resourceGroupId!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tag != nil {
+                var tmp : [Any] = []
+                for k in self.tag! {
+                    tmp.append(k.toMap())
+                }
+                map["Tag"] = tmp
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            if self.typeChangedAt != nil {
+                map["TypeChangedAt"] = self.typeChangedAt!
+            }
+            if self.zoneId != nil {
+                map["ZoneId"] = self.zoneId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AliUid"] as? String {
+                self.aliUid = value
+            }
+            if let value = dict["AutoResizePolicy"] as? String {
+                self.autoResizePolicy = value
+            }
+            if let value = dict["BpsPerGb"] as? Double {
+                self.bpsPerGb = value
+            }
+            if let value = dict["CapacityGb"] as? Int64 {
+                self.capacityGb = value
+            }
+            if let value = dict["CreateAt"] as? Int64 {
+                self.createAt = value
+            }
+            if let value = dict["DeleteAt"] as? Int64 {
+                self.deleteAt = value
+            }
+            if let value = dict["DeviceCreatedCount"] as? Int64 {
+                self.deviceCreatedCount = value
+            }
+            if let value = dict["DeviceCreatedSizeGb"] as? Int64 {
+                self.deviceCreatedSizeGb = value
+            }
+            if let value = dict["DiskCategory"] as? String {
+                self.diskCategory = value
+            }
+            if let value = dict["DiskPoolId"] as? String {
+                self.diskPoolId = value
+            }
+            if let value = dict["DiskPoolName"] as? String {
+                self.diskPoolName = value
+            }
+            if let value = dict["EnableAutoExpand"] as? Bool {
+                self.enableAutoExpand = value
+            }
+            if let value = dict["EnableAutoShrink"] as? Bool {
+                self.enableAutoShrink = value
+            }
+            if let value = dict["ExpandTargetThreshold"] as? Double {
+                self.expandTargetThreshold = value
+            }
+            if let value = dict["ExpandTriggerFreeThreshold"] as? Double {
+                self.expandTriggerFreeThreshold = value
+            }
+            if let value = dict["LastResizeAt"] as? Int64 {
+                self.lastResizeAt = value
+            }
+            if let value = dict["ModifyAt"] as? Int64 {
+                self.modifyAt = value
+            }
+            if let value = dict["PaymentType"] as? String {
+                self.paymentType = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["ResourceGroupId"] as? String {
+                self.resourceGroupId = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["Tag"] as? [Any?] {
+                var tmp : [GetDiskPoolResponseBody.DiskPool.Tag] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDiskPoolResponseBody.DiskPool.Tag()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.tag = tmp
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+            if let value = dict["TypeChangedAt"] as? Int64 {
+                self.typeChangedAt = value
+            }
+            if let value = dict["ZoneId"] as? String {
+                self.zoneId = value
+            }
+        }
+    }
+    public var diskPool: GetDiskPoolResponseBody.DiskPool?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.diskPool?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.diskPool != nil {
+            map["DiskPool"] = self.diskPool?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DiskPool"] as? [String: Any?] {
+            var model = GetDiskPoolResponseBody.DiskPool()
+            model.fromMap(value)
+            self.diskPool = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetDiskPoolResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDiskPoolResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDiskPoolResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetReportRequest : Tea.TeaModel {
     public var appName: String?
 
@@ -10920,6 +11738,442 @@ public class GetReportResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetReportResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListDiskPoolsRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var diskPoolIds: [String]?
+
+    public var diskPoolName: String?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var regionId: String?
+
+    public var status: [String]?
+
+    public var zoneId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolIds != nil {
+            map["DiskPoolIds"] = self.diskPoolIds!
+        }
+        if self.diskPoolName != nil {
+            map["DiskPoolName"] = self.diskPoolName!
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.zoneId != nil {
+            map["ZoneId"] = self.zoneId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolIds"] as? [String] {
+            self.diskPoolIds = value
+        }
+        if let value = dict["DiskPoolName"] as? String {
+            self.diskPoolName = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Status"] as? [String] {
+            self.status = value
+        }
+        if let value = dict["ZoneId"] as? String {
+            self.zoneId = value
+        }
+    }
+}
+
+public class ListDiskPoolsResponseBody : Tea.TeaModel {
+    public class DiskPools : Tea.TeaModel {
+        public var aliUid: String?
+
+        public var autoResizePolicy: String?
+
+        public var bpsPerGb: Double?
+
+        public var capacityGb: Int64?
+
+        public var createAt: Int64?
+
+        public var deleteAt: Int64?
+
+        public var deviceCreatedCount: Int64?
+
+        public var deviceCreatedSizeGb: Int64?
+
+        public var deviceUsedSizeBytes: Int64?
+
+        public var diskCategory: String?
+
+        public var diskPoolId: String?
+
+        public var diskPoolName: String?
+
+        public var enableAutoExpand: Bool?
+
+        public var enableAutoShrink: Bool?
+
+        public var lastResizeAt: Int64?
+
+        public var modifyAt: Int64?
+
+        public var regionId: String?
+
+        public var status: String?
+
+        public var type: String?
+
+        public var typeChangedAt: Int64?
+
+        public var zoneId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.aliUid != nil {
+                map["AliUid"] = self.aliUid!
+            }
+            if self.autoResizePolicy != nil {
+                map["AutoResizePolicy"] = self.autoResizePolicy!
+            }
+            if self.bpsPerGb != nil {
+                map["BpsPerGb"] = self.bpsPerGb!
+            }
+            if self.capacityGb != nil {
+                map["CapacityGb"] = self.capacityGb!
+            }
+            if self.createAt != nil {
+                map["CreateAt"] = self.createAt!
+            }
+            if self.deleteAt != nil {
+                map["DeleteAt"] = self.deleteAt!
+            }
+            if self.deviceCreatedCount != nil {
+                map["DeviceCreatedCount"] = self.deviceCreatedCount!
+            }
+            if self.deviceCreatedSizeGb != nil {
+                map["DeviceCreatedSizeGb"] = self.deviceCreatedSizeGb!
+            }
+            if self.deviceUsedSizeBytes != nil {
+                map["DeviceUsedSizeBytes"] = self.deviceUsedSizeBytes!
+            }
+            if self.diskCategory != nil {
+                map["DiskCategory"] = self.diskCategory!
+            }
+            if self.diskPoolId != nil {
+                map["DiskPoolId"] = self.diskPoolId!
+            }
+            if self.diskPoolName != nil {
+                map["DiskPoolName"] = self.diskPoolName!
+            }
+            if self.enableAutoExpand != nil {
+                map["EnableAutoExpand"] = self.enableAutoExpand!
+            }
+            if self.enableAutoShrink != nil {
+                map["EnableAutoShrink"] = self.enableAutoShrink!
+            }
+            if self.lastResizeAt != nil {
+                map["LastResizeAt"] = self.lastResizeAt!
+            }
+            if self.modifyAt != nil {
+                map["ModifyAt"] = self.modifyAt!
+            }
+            if self.regionId != nil {
+                map["RegionId"] = self.regionId!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            if self.typeChangedAt != nil {
+                map["TypeChangedAt"] = self.typeChangedAt!
+            }
+            if self.zoneId != nil {
+                map["ZoneId"] = self.zoneId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AliUid"] as? String {
+                self.aliUid = value
+            }
+            if let value = dict["AutoResizePolicy"] as? String {
+                self.autoResizePolicy = value
+            }
+            if let value = dict["BpsPerGb"] as? Double {
+                self.bpsPerGb = value
+            }
+            if let value = dict["CapacityGb"] as? Int64 {
+                self.capacityGb = value
+            }
+            if let value = dict["CreateAt"] as? Int64 {
+                self.createAt = value
+            }
+            if let value = dict["DeleteAt"] as? Int64 {
+                self.deleteAt = value
+            }
+            if let value = dict["DeviceCreatedCount"] as? Int64 {
+                self.deviceCreatedCount = value
+            }
+            if let value = dict["DeviceCreatedSizeGb"] as? Int64 {
+                self.deviceCreatedSizeGb = value
+            }
+            if let value = dict["DeviceUsedSizeBytes"] as? Int64 {
+                self.deviceUsedSizeBytes = value
+            }
+            if let value = dict["DiskCategory"] as? String {
+                self.diskCategory = value
+            }
+            if let value = dict["DiskPoolId"] as? String {
+                self.diskPoolId = value
+            }
+            if let value = dict["DiskPoolName"] as? String {
+                self.diskPoolName = value
+            }
+            if let value = dict["EnableAutoExpand"] as? Bool {
+                self.enableAutoExpand = value
+            }
+            if let value = dict["EnableAutoShrink"] as? Bool {
+                self.enableAutoShrink = value
+            }
+            if let value = dict["LastResizeAt"] as? Int64 {
+                self.lastResizeAt = value
+            }
+            if let value = dict["ModifyAt"] as? Int64 {
+                self.modifyAt = value
+            }
+            if let value = dict["RegionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+            if let value = dict["TypeChangedAt"] as? Int64 {
+                self.typeChangedAt = value
+            }
+            if let value = dict["ZoneId"] as? String {
+                self.zoneId = value
+            }
+        }
+    }
+    public var diskPools: [ListDiskPoolsResponseBody.DiskPools]?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var requestId: String?
+
+    public var totalCount: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.diskPools != nil {
+            var tmp : [Any] = []
+            for k in self.diskPools! {
+                tmp.append(k.toMap())
+            }
+            map["DiskPools"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DiskPools"] as? [Any?] {
+            var tmp : [ListDiskPoolsResponseBody.DiskPools] = []
+            for v in value {
+                if v != nil {
+                    var model = ListDiskPoolsResponseBody.DiskPools()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.diskPools = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalCount"] as? Int64 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListDiskPoolsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListDiskPoolsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListDiskPoolsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -14777,6 +16031,166 @@ public class UntagResourcesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UntagResourcesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateDiskPoolRequest : Tea.TeaModel {
+    public var capacityGb: Int64?
+
+    public var clientToken: String?
+
+    public var diskPoolId: String?
+
+    public var modifyType: String?
+
+    public var regionId: String?
+
+    public var type: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.capacityGb != nil {
+            map["CapacityGb"] = self.capacityGb!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolId != nil {
+            map["DiskPoolId"] = self.diskPoolId!
+        }
+        if self.modifyType != nil {
+            map["ModifyType"] = self.modifyType!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CapacityGb"] as? Int64 {
+            self.capacityGb = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolId"] as? String {
+            self.diskPoolId = value
+        }
+        if let value = dict["ModifyType"] as? String {
+            self.modifyType = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+    }
+}
+
+public class UpdateDiskPoolResponseBody : Tea.TeaModel {
+    public var orderId: Int64?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.orderId != nil {
+            map["OrderId"] = self.orderId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["OrderId"] as? Int64 {
+            self.orderId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateDiskPoolResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateDiskPoolResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateDiskPoolResponseBody()
             model.fromMap(value)
             self.body = model
         }
