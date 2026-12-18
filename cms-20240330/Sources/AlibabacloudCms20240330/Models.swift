@@ -47461,6 +47461,60 @@ public class GetAddonResponseBody : Tea.TeaModel {
                 }
             }
             public class Policies : Tea.TeaModel {
+                public class BindEntity : Tea.TeaModel {
+                    public var entityGroupMode: Bool?
+
+                    public var entityType: String?
+
+                    public var singleEntityMode: Bool?
+
+                    public var vpcIdFieldKey: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.entityGroupMode != nil {
+                            map["entityGroupMode"] = self.entityGroupMode!
+                        }
+                        if self.entityType != nil {
+                            map["entityType"] = self.entityType!
+                        }
+                        if self.singleEntityMode != nil {
+                            map["singleEntityMode"] = self.singleEntityMode!
+                        }
+                        if self.vpcIdFieldKey != nil {
+                            map["vpcIdFieldKey"] = self.vpcIdFieldKey!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["entityGroupMode"] as? Bool {
+                            self.entityGroupMode = value
+                        }
+                        if let value = dict["entityType"] as? String {
+                            self.entityType = value
+                        }
+                        if let value = dict["singleEntityMode"] as? Bool {
+                            self.singleEntityMode = value
+                        }
+                        if let value = dict["vpcIdFieldKey"] as? String {
+                            self.vpcIdFieldKey = value
+                        }
+                    }
+                }
                 public class MetricCheckRule : Tea.TeaModel {
                     public var promQL: [String]?
 
@@ -47547,6 +47601,8 @@ public class GetAddonResponseBody : Tea.TeaModel {
                 }
                 public var alertDefaultStatus: String?
 
+                public var bindEntity: GetAddonResponseBody.Data.Environments.Policies.BindEntity?
+
                 public var defaultInstall: Bool?
 
                 public var enableServiceAccount: Bool?
@@ -47569,6 +47625,7 @@ public class GetAddonResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.bindEntity?.validate()
                     try self.metricCheckRule?.validate()
                 }
 
@@ -47576,6 +47633,9 @@ public class GetAddonResponseBody : Tea.TeaModel {
                     var map = super.toMap()
                     if self.alertDefaultStatus != nil {
                         map["alertDefaultStatus"] = self.alertDefaultStatus!
+                    }
+                    if self.bindEntity != nil {
+                        map["bindEntity"] = self.bindEntity?.toMap()
                     }
                     if self.defaultInstall != nil {
                         map["defaultInstall"] = self.defaultInstall!
@@ -47606,6 +47666,11 @@ public class GetAddonResponseBody : Tea.TeaModel {
                     guard let dict else { return }
                     if let value = dict["alertDefaultStatus"] as? String {
                         self.alertDefaultStatus = value
+                    }
+                    if let value = dict["bindEntity"] as? [String: Any?] {
+                        var model = GetAddonResponseBody.Data.Environments.Policies.BindEntity()
+                        model.fromMap(value)
+                        self.bindEntity = model
                     }
                     if let value = dict["defaultInstall"] as? Bool {
                         self.defaultInstall = value
@@ -64533,6 +64598,60 @@ public class ListAddonsResponseBody : Tea.TeaModel {
                 }
             }
             public class Policies : Tea.TeaModel {
+                public class BindEntity : Tea.TeaModel {
+                    public var entityGroupMode: Bool?
+
+                    public var entityType: String?
+
+                    public var singleEntityMode: Bool?
+
+                    public var vpcIdFieldKey: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.entityGroupMode != nil {
+                            map["entityGroupMode"] = self.entityGroupMode!
+                        }
+                        if self.entityType != nil {
+                            map["entityType"] = self.entityType!
+                        }
+                        if self.singleEntityMode != nil {
+                            map["singleEntityMode"] = self.singleEntityMode!
+                        }
+                        if self.vpcIdFieldKey != nil {
+                            map["vpcIdFieldKey"] = self.vpcIdFieldKey!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["entityGroupMode"] as? Bool {
+                            self.entityGroupMode = value
+                        }
+                        if let value = dict["entityType"] as? String {
+                            self.entityType = value
+                        }
+                        if let value = dict["singleEntityMode"] as? Bool {
+                            self.singleEntityMode = value
+                        }
+                        if let value = dict["vpcIdFieldKey"] as? String {
+                            self.vpcIdFieldKey = value
+                        }
+                    }
+                }
                 public class MetricCheckRule : Tea.TeaModel {
                     public var promQL: [String]?
 
@@ -64619,6 +64738,8 @@ public class ListAddonsResponseBody : Tea.TeaModel {
                 }
                 public var alertDefaultStatus: String?
 
+                public var bindEntity: ListAddonsResponseBody.Addons.Environments.Policies.BindEntity?
+
                 public var defaultInstall: Bool?
 
                 public var enableServiceAccount: Bool?
@@ -64641,6 +64762,7 @@ public class ListAddonsResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.bindEntity?.validate()
                     try self.metricCheckRule?.validate()
                 }
 
@@ -64648,6 +64770,9 @@ public class ListAddonsResponseBody : Tea.TeaModel {
                     var map = super.toMap()
                     if self.alertDefaultStatus != nil {
                         map["alertDefaultStatus"] = self.alertDefaultStatus!
+                    }
+                    if self.bindEntity != nil {
+                        map["bindEntity"] = self.bindEntity?.toMap()
                     }
                     if self.defaultInstall != nil {
                         map["defaultInstall"] = self.defaultInstall!
@@ -64678,6 +64803,11 @@ public class ListAddonsResponseBody : Tea.TeaModel {
                     guard let dict else { return }
                     if let value = dict["alertDefaultStatus"] as? String {
                         self.alertDefaultStatus = value
+                    }
+                    if let value = dict["bindEntity"] as? [String: Any?] {
+                        var model = ListAddonsResponseBody.Addons.Environments.Policies.BindEntity()
+                        model.fromMap(value)
+                        self.bindEntity = model
                     }
                     if let value = dict["defaultInstall"] as? Bool {
                         self.defaultInstall = value
