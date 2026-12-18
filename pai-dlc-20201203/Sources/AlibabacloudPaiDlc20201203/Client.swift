@@ -124,6 +124,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.priority)) {
             body["Priority"] = request.priority!;
         }
+        if (!TeaUtils.Client.isUnset(request.profileSpec)) {
+            body["ProfileSpec"] = request.profileSpec!;
+        }
         if (!TeaUtils.Client.isUnset(request.resourceId)) {
             body["ResourceId"] = request.resourceId ?? "";
         }

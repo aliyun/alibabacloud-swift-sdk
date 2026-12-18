@@ -4959,6 +4959,8 @@ public class PaiDashboard : Tea.TeaModel {
 
     public var nasPath: String?
 
+    public var nasUri: String?
+
     public var podResources: PaiDashboardPodResources?
 
     public var priority: Int32?
@@ -5061,6 +5063,9 @@ public class PaiDashboard : Tea.TeaModel {
         }
         if self.nasPath != nil {
             map["NasPath"] = self.nasPath!
+        }
+        if self.nasUri != nil {
+            map["NasUri"] = self.nasUri!
         }
         if self.podResources != nil {
             map["PodResources"] = self.podResources?.toMap()
@@ -5187,6 +5192,9 @@ public class PaiDashboard : Tea.TeaModel {
         if let value = dict["NasPath"] as? String {
             self.nasPath = value
         }
+        if let value = dict["NasUri"] as? String {
+            self.nasUri = value
+        }
         if let value = dict["PodResources"] as? [String: Any?] {
             var model = PaiDashboardPodResources()
             model.fromMap(value)
@@ -5278,7 +5286,11 @@ public class PaiDashboardImportMount : Tea.TeaModel {
 
     public var mountPath: String?
 
+    public var roleArn: String?
+
     public var sourceSubPath: String?
+
+    public var uri: String?
 
     public override init() {
         super.init()
@@ -5309,8 +5321,14 @@ public class PaiDashboardImportMount : Tea.TeaModel {
         if self.mountPath != nil {
             map["MountPath"] = self.mountPath!
         }
+        if self.roleArn != nil {
+            map["RoleArn"] = self.roleArn!
+        }
         if self.sourceSubPath != nil {
             map["SourceSubPath"] = self.sourceSubPath!
+        }
+        if self.uri != nil {
+            map["Uri"] = self.uri!
         }
         return map
     }
@@ -5332,8 +5350,14 @@ public class PaiDashboardImportMount : Tea.TeaModel {
         if let value = dict["MountPath"] as? String {
             self.mountPath = value
         }
+        if let value = dict["RoleArn"] as? String {
+            self.roleArn = value
+        }
         if let value = dict["SourceSubPath"] as? String {
             self.sourceSubPath = value
+        }
+        if let value = dict["Uri"] as? String {
+            self.uri = value
         }
     }
 }
@@ -5345,7 +5369,11 @@ public class PaiDashboardImportMountInput : Tea.TeaModel {
 
     public var id: String?
 
+    public var roleArn: String?
+
     public var sourceSubPath: String?
+
+    public var uri: String?
 
     public override init() {
         super.init()
@@ -5370,8 +5398,14 @@ public class PaiDashboardImportMountInput : Tea.TeaModel {
         if self.id != nil {
             map["Id"] = self.id!
         }
+        if self.roleArn != nil {
+            map["RoleArn"] = self.roleArn!
+        }
         if self.sourceSubPath != nil {
             map["SourceSubPath"] = self.sourceSubPath!
+        }
+        if self.uri != nil {
+            map["Uri"] = self.uri!
         }
         return map
     }
@@ -5387,8 +5421,14 @@ public class PaiDashboardImportMountInput : Tea.TeaModel {
         if let value = dict["Id"] as? String {
             self.id = value
         }
+        if let value = dict["RoleArn"] as? String {
+            self.roleArn = value
+        }
         if let value = dict["SourceSubPath"] as? String {
             self.sourceSubPath = value
+        }
+        if let value = dict["Uri"] as? String {
+            self.uri = value
         }
     }
 }
@@ -5738,6 +5778,149 @@ public class PodNetworkInterface : Tea.TeaModel {
         }
         if let value = dict["Ip"] as? String {
             self.ip = value
+        }
+    }
+}
+
+public class ProfileSpec : Tea.TeaModel {
+    public class Modules : Tea.TeaModel {
+        public class Params : Tea.TeaModel {
+            public var key: String?
+
+            public var value: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.key != nil {
+                    map["Key"] = self.key!
+                }
+                if self.value != nil {
+                    map["Value"] = self.value!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Key"] as? String {
+                    self.key = value
+                }
+                if let value = dict["Value"] as? String {
+                    self.value = value
+                }
+            }
+        }
+        public var name: String?
+
+        public var params: [ProfileSpec.Modules.Params]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.params != nil {
+                var tmp : [Any] = []
+                for k in self.params! {
+                    tmp.append(k.toMap())
+                }
+                map["Params"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["Params"] as? [Any?] {
+                var tmp : [ProfileSpec.Modules.Params] = []
+                for v in value {
+                    if v != nil {
+                        var model = ProfileSpec.Modules.Params()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.params = tmp
+            }
+        }
+    }
+    public var modules: [ProfileSpec.Modules]?
+
+    public var windowSeconds: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.modules != nil {
+            var tmp : [Any] = []
+            for k in self.modules! {
+                tmp.append(k.toMap())
+            }
+            map["Modules"] = tmp
+        }
+        if self.windowSeconds != nil {
+            map["WindowSeconds"] = self.windowSeconds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Modules"] as? [Any?] {
+            var tmp : [ProfileSpec.Modules] = []
+            for v in value {
+                if v != nil {
+                    var model = ProfileSpec.Modules()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.modules = tmp
+        }
+        if let value = dict["WindowSeconds"] as? Int32 {
+            self.windowSeconds = value
         }
     }
 }
@@ -11756,6 +11939,148 @@ public class CreateJobRequest : Tea.TeaModel {
             }
         }
     }
+    public class ProfileSpec : Tea.TeaModel {
+        public class Modules : Tea.TeaModel {
+            public class Params : Tea.TeaModel {
+                public var key: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.key != nil {
+                        map["Key"] = self.key!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Key"] as? String {
+                        self.key = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public var name: String?
+
+            public var params: [CreateJobRequest.ProfileSpec.Modules.Params]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.params != nil {
+                    var tmp : [Any] = []
+                    for k in self.params! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Params"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Params"] as? [Any?] {
+                    var tmp : [CreateJobRequest.ProfileSpec.Modules.Params] = []
+                    for v in value {
+                        if v != nil {
+                            var model = CreateJobRequest.ProfileSpec.Modules.Params()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.params = tmp
+                }
+            }
+        }
+        public var modules: [CreateJobRequest.ProfileSpec.Modules]?
+
+        public var windowSeconds: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.modules != nil {
+                var tmp : [Any] = []
+                for k in self.modules! {
+                    tmp.append(k.toMap())
+                }
+                map["Modules"] = tmp
+            }
+            if self.windowSeconds != nil {
+                map["WindowSeconds"] = self.windowSeconds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Modules"] as? [Any?] {
+                var tmp : [CreateJobRequest.ProfileSpec.Modules] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateJobRequest.ProfileSpec.Modules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.modules = tmp
+            }
+            if let value = dict["WindowSeconds"] as? Int32 {
+                self.windowSeconds = value
+            }
+        }
+    }
     public class UserVpc : Tea.TeaModel {
         public var defaultRoute: String?
 
@@ -11850,6 +12175,8 @@ public class CreateJobRequest : Tea.TeaModel {
 
     public var priority: Int32?
 
+    public var profileSpec: CreateJobRequest.ProfileSpec?
+
     public var resourceId: String?
 
     public var schedulingStrategy: String?
@@ -11885,6 +12212,7 @@ public class CreateJobRequest : Tea.TeaModel {
         try self.codeSource?.validate()
         try self.credentialConfig?.validate()
         try self.elasticSpec?.validate()
+        try self.profileSpec?.validate()
         try self.settings?.validate()
         try self.userVpc?.validate()
     }
@@ -11950,6 +12278,9 @@ public class CreateJobRequest : Tea.TeaModel {
         }
         if self.priority != nil {
             map["Priority"] = self.priority!
+        }
+        if self.profileSpec != nil {
+            map["ProfileSpec"] = self.profileSpec?.toMap()
         }
         if self.resourceId != nil {
             map["ResourceId"] = self.resourceId!
@@ -12072,6 +12403,11 @@ public class CreateJobRequest : Tea.TeaModel {
         }
         if let value = dict["Priority"] as? Int32 {
             self.priority = value
+        }
+        if let value = dict["ProfileSpec"] as? [String: Any?] {
+            var model = CreateJobRequest.ProfileSpec()
+            model.fromMap(value)
+            self.profileSpec = model
         }
         if let value = dict["ResourceId"] as? String {
             self.resourceId = value
@@ -14135,6 +14471,148 @@ public class GetJobResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class ProfileSpec : Tea.TeaModel {
+        public class Modules : Tea.TeaModel {
+            public class Params : Tea.TeaModel {
+                public var key: String?
+
+                public var value: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.key != nil {
+                        map["Key"] = self.key!
+                    }
+                    if self.value != nil {
+                        map["Value"] = self.value!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Key"] as? String {
+                        self.key = value
+                    }
+                    if let value = dict["Value"] as? String {
+                        self.value = value
+                    }
+                }
+            }
+            public var name: String?
+
+            public var params: [GetJobResponseBody.ProfileSpec.Modules.Params]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.params != nil {
+                    var tmp : [Any] = []
+                    for k in self.params! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Params"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Params"] as? [Any?] {
+                    var tmp : [GetJobResponseBody.ProfileSpec.Modules.Params] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetJobResponseBody.ProfileSpec.Modules.Params()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.params = tmp
+                }
+            }
+        }
+        public var modules: [GetJobResponseBody.ProfileSpec.Modules]?
+
+        public var windowSeconds: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.modules != nil {
+                var tmp : [Any] = []
+                for k in self.modules! {
+                    tmp.append(k.toMap())
+                }
+                map["Modules"] = tmp
+            }
+            if self.windowSeconds != nil {
+                map["WindowSeconds"] = self.windowSeconds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Modules"] as? [Any?] {
+                var tmp : [GetJobResponseBody.ProfileSpec.Modules] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetJobResponseBody.ProfileSpec.Modules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.modules = tmp
+            }
+            if let value = dict["WindowSeconds"] as? Int32 {
+                self.windowSeconds = value
+            }
+        }
+    }
     public class RestartRecord : Tea.TeaModel {
         public class DetailErrorInfoList : Tea.TeaModel {
             public var addJobLevelBlacklist: Bool?
@@ -14447,6 +14925,8 @@ public class GetJobResponseBody : Tea.TeaModel {
 
     public var envs: [String: String]?
 
+    public var GPUProfilingInjected: Bool?
+
     public var gmtCreateTime: String?
 
     public var gmtFailedTime: String?
@@ -14472,6 +14952,8 @@ public class GetJobResponseBody : Tea.TeaModel {
     public var pods: [GetJobResponseBody.Pods]?
 
     public var priority: Int32?
+
+    public var profileSpec: GetJobResponseBody.ProfileSpec?
 
     public var reasonCode: String?
 
@@ -14542,6 +15024,7 @@ public class GetJobResponseBody : Tea.TeaModel {
         try self.codeSource?.validate()
         try self.credentialConfig?.validate()
         try self.elasticSpec?.validate()
+        try self.profileSpec?.validate()
         try self.settings?.validate()
         try self.updateJobContext?.validate()
         try self.userVpc?.validate()
@@ -14593,6 +15076,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         if self.envs != nil {
             map["Envs"] = self.envs!
         }
+        if self.GPUProfilingInjected != nil {
+            map["GPUProfilingInjected"] = self.GPUProfilingInjected!
+        }
         if self.gmtCreateTime != nil {
             map["GmtCreateTime"] = self.gmtCreateTime!
         }
@@ -14643,6 +15129,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if self.priority != nil {
             map["Priority"] = self.priority!
+        }
+        if self.profileSpec != nil {
+            map["ProfileSpec"] = self.profileSpec?.toMap()
         }
         if self.reasonCode != nil {
             map["ReasonCode"] = self.reasonCode!
@@ -14803,6 +15292,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         if let value = dict["Envs"] as? [String: String] {
             self.envs = value
         }
+        if let value = dict["GPUProfilingInjected"] as? Bool {
+            self.GPUProfilingInjected = value
+        }
         if let value = dict["GmtCreateTime"] as? String {
             self.gmtCreateTime = value
         }
@@ -14871,6 +15363,11 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if let value = dict["Priority"] as? Int32 {
             self.priority = value
+        }
+        if let value = dict["ProfileSpec"] as? [String: Any?] {
+            var model = GetJobResponseBody.ProfileSpec()
+            model.fromMap(value)
+            self.profileSpec = model
         }
         if let value = dict["ReasonCode"] as? String {
             self.reasonCode = value
