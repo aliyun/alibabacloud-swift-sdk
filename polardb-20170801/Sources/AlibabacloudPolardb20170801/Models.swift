@@ -19663,11 +19663,15 @@ public class CreateNetworkChannelRequest : Tea.TeaModel {
 
     public var DBClusterId: String?
 
+    public var endpointId: String?
+
     public var notes: String?
 
     public var ownerAccount: String?
 
     public var ownerId: Int64?
+
+    public var rebuildIfExists: Bool?
 
     public var regionId: String?
 
@@ -19710,6 +19714,9 @@ public class CreateNetworkChannelRequest : Tea.TeaModel {
         if self.DBClusterId != nil {
             map["DBClusterId"] = self.DBClusterId!
         }
+        if self.endpointId != nil {
+            map["EndpointId"] = self.endpointId!
+        }
         if self.notes != nil {
             map["Notes"] = self.notes!
         }
@@ -19718,6 +19725,9 @@ public class CreateNetworkChannelRequest : Tea.TeaModel {
         }
         if self.ownerId != nil {
             map["OwnerId"] = self.ownerId!
+        }
+        if self.rebuildIfExists != nil {
+            map["RebuildIfExists"] = self.rebuildIfExists!
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
@@ -19760,6 +19770,9 @@ public class CreateNetworkChannelRequest : Tea.TeaModel {
         if let value = dict["DBClusterId"] as? String {
             self.DBClusterId = value
         }
+        if let value = dict["EndpointId"] as? String {
+            self.endpointId = value
+        }
         if let value = dict["Notes"] as? String {
             self.notes = value
         }
@@ -19768,6 +19781,9 @@ public class CreateNetworkChannelRequest : Tea.TeaModel {
         }
         if let value = dict["OwnerId"] as? Int64 {
             self.ownerId = value
+        }
+        if let value = dict["RebuildIfExists"] as? Bool {
+            self.rebuildIfExists = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
@@ -94319,7 +94335,11 @@ public class DescribeNetworkChannelResponseBody : Tea.TeaModel {
     public class ChannelInfos : Tea.TeaModel {
         public var channelName: String?
 
+        public var channelStatus: String?
+
         public var DBClusterId: String?
+
+        public var endpointId: String?
 
         public var eniId: String?
 
@@ -94354,8 +94374,14 @@ public class DescribeNetworkChannelResponseBody : Tea.TeaModel {
             if self.channelName != nil {
                 map["ChannelName"] = self.channelName!
             }
+            if self.channelStatus != nil {
+                map["ChannelStatus"] = self.channelStatus!
+            }
             if self.DBClusterId != nil {
                 map["DBClusterId"] = self.DBClusterId!
+            }
+            if self.endpointId != nil {
+                map["EndpointId"] = self.endpointId!
             }
             if self.eniId != nil {
                 map["EniId"] = self.eniId!
@@ -94389,8 +94415,14 @@ public class DescribeNetworkChannelResponseBody : Tea.TeaModel {
             if let value = dict["ChannelName"] as? String {
                 self.channelName = value
             }
+            if let value = dict["ChannelStatus"] as? String {
+                self.channelStatus = value
+            }
             if let value = dict["DBClusterId"] as? String {
                 self.DBClusterId = value
+            }
+            if let value = dict["EndpointId"] as? String {
+                self.endpointId = value
             }
             if let value = dict["EniId"] as? String {
                 self.eniId = value
