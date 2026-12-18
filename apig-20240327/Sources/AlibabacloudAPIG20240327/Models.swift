@@ -5130,6 +5130,125 @@ public class GatewayLogConfig : Tea.TeaModel {
     }
 }
 
+public class GatewayNetworkAccessOperation : Tea.TeaModel {
+    public var effectiveNetworkAccessType: String?
+
+    public var endpointSecurityGroupId: String?
+
+    public var lastErrorCode: String?
+
+    public var lastErrorMessage: String?
+
+    public var observedAt: String?
+
+    public var operationId: String?
+
+    public var resourceMayBeCharged: Bool?
+
+    public var retryable: Bool?
+
+    public var sourceNetworkAccessType: String?
+
+    public var stage: String?
+
+    public var status: String?
+
+    public var targetNetworkAccessType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.effectiveNetworkAccessType != nil {
+            map["effectiveNetworkAccessType"] = self.effectiveNetworkAccessType!
+        }
+        if self.endpointSecurityGroupId != nil {
+            map["endpointSecurityGroupId"] = self.endpointSecurityGroupId!
+        }
+        if self.lastErrorCode != nil {
+            map["lastErrorCode"] = self.lastErrorCode!
+        }
+        if self.lastErrorMessage != nil {
+            map["lastErrorMessage"] = self.lastErrorMessage!
+        }
+        if self.observedAt != nil {
+            map["observedAt"] = self.observedAt!
+        }
+        if self.operationId != nil {
+            map["operationId"] = self.operationId!
+        }
+        if self.resourceMayBeCharged != nil {
+            map["resourceMayBeCharged"] = self.resourceMayBeCharged!
+        }
+        if self.retryable != nil {
+            map["retryable"] = self.retryable!
+        }
+        if self.sourceNetworkAccessType != nil {
+            map["sourceNetworkAccessType"] = self.sourceNetworkAccessType!
+        }
+        if self.stage != nil {
+            map["stage"] = self.stage!
+        }
+        if self.status != nil {
+            map["status"] = self.status!
+        }
+        if self.targetNetworkAccessType != nil {
+            map["targetNetworkAccessType"] = self.targetNetworkAccessType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["effectiveNetworkAccessType"] as? String {
+            self.effectiveNetworkAccessType = value
+        }
+        if let value = dict["endpointSecurityGroupId"] as? String {
+            self.endpointSecurityGroupId = value
+        }
+        if let value = dict["lastErrorCode"] as? String {
+            self.lastErrorCode = value
+        }
+        if let value = dict["lastErrorMessage"] as? String {
+            self.lastErrorMessage = value
+        }
+        if let value = dict["observedAt"] as? String {
+            self.observedAt = value
+        }
+        if let value = dict["operationId"] as? String {
+            self.operationId = value
+        }
+        if let value = dict["resourceMayBeCharged"] as? Bool {
+            self.resourceMayBeCharged = value
+        }
+        if let value = dict["retryable"] as? Bool {
+            self.retryable = value
+        }
+        if let value = dict["sourceNetworkAccessType"] as? String {
+            self.sourceNetworkAccessType = value
+        }
+        if let value = dict["stage"] as? String {
+            self.stage = value
+        }
+        if let value = dict["status"] as? String {
+            self.status = value
+        }
+        if let value = dict["targetNetworkAccessType"] as? String {
+            self.targetNetworkAccessType = value
+        }
+    }
+}
+
 public class HiMarketAgentConfig : Tea.TeaModel {
     public class AgentAPIConfig : Tea.TeaModel {
         public var agentProtocols: [String]?
@@ -7365,6 +7484,8 @@ public class HttpApiApiInfo : Tea.TeaModel {
 
         public var subDomains: [HttpApiApiInfo.Environments.SubDomains]?
 
+        public var subDomainsPublished: Bool?
+
         public override init() {
             super.init()
         }
@@ -7421,6 +7542,9 @@ public class HttpApiApiInfo : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["subDomains"] = tmp
+            }
+            if self.subDomainsPublished != nil {
+                map["subDomainsPublished"] = self.subDomainsPublished!
             }
             return map
         }
@@ -7488,6 +7612,9 @@ public class HttpApiApiInfo : Tea.TeaModel {
                     }
                 }
                 self.subDomains = tmp
+            }
+            if let value = dict["subDomainsPublished"] as? Bool {
+                self.subDomainsPublished = value
             }
         }
     }
@@ -9195,6 +9322,8 @@ public class HttpApiPolicyConfigs : Tea.TeaModel {
 
     public var semanticRouterConfig: HttpApiPolicyConfigs.SemanticRouterConfig?
 
+    public var systemParametersConfig: HttpRouteSystemParameters?
+
     public var type: String?
 
     public override init() {
@@ -9217,6 +9346,7 @@ public class HttpApiPolicyConfigs : Tea.TeaModel {
         try self.aiToolSelectionConfig?.validate()
         try self.policyReference?.validate()
         try self.semanticRouterConfig?.validate()
+        try self.systemParametersConfig?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -9253,6 +9383,9 @@ public class HttpApiPolicyConfigs : Tea.TeaModel {
         }
         if self.semanticRouterConfig != nil {
             map["semanticRouterConfig"] = self.semanticRouterConfig?.toMap()
+        }
+        if self.systemParametersConfig != nil {
+            map["systemParametersConfig"] = self.systemParametersConfig?.toMap()
         }
         if self.type != nil {
             map["type"] = self.type!
@@ -9314,6 +9447,11 @@ public class HttpApiPolicyConfigs : Tea.TeaModel {
             var model = HttpApiPolicyConfigs.SemanticRouterConfig()
             model.fromMap(value)
             self.semanticRouterConfig = model
+        }
+        if let value = dict["systemParametersConfig"] as? [String: Any?] {
+            var model = HttpRouteSystemParameters()
+            model.fromMap(value)
+            self.systemParametersConfig = model
         }
         if let value = dict["type"] as? String {
             self.type = value
@@ -11038,6 +11176,8 @@ public class HttpRoute : Tea.TeaModel {
 
         public var subDomains: [HttpRoute.EnvironmentInfo.SubDomains]?
 
+        public var subDomainsPublished: Bool?
+
         public override init() {
             super.init()
         }
@@ -11072,6 +11212,9 @@ public class HttpRoute : Tea.TeaModel {
                 }
                 map["subDomains"] = tmp
             }
+            if self.subDomainsPublished != nil {
+                map["subDomainsPublished"] = self.subDomainsPublished!
+            }
             return map
         }
 
@@ -11103,6 +11246,9 @@ public class HttpRoute : Tea.TeaModel {
                     }
                 }
                 self.subDomains = tmp
+            }
+            if let value = dict["subDomainsPublished"] as? Bool {
+                self.subDomainsPublished = value
             }
         }
     }
@@ -11241,6 +11387,10 @@ public class HttpRoute : Tea.TeaModel {
 
     public var name: String?
 
+    public var policyConfigs: [HttpApiPolicyConfigs]?
+
+    public var policyRevision: String?
+
     public var routeId: String?
 
     public var updateTimestamp: Int64?
@@ -11303,6 +11453,16 @@ public class HttpRoute : Tea.TeaModel {
         }
         if self.name != nil {
             map["name"] = self.name!
+        }
+        if self.policyConfigs != nil {
+            var tmp : [Any] = []
+            for k in self.policyConfigs! {
+                tmp.append(k.toMap())
+            }
+            map["policyConfigs"] = tmp
+        }
+        if self.policyRevision != nil {
+            map["policyRevision"] = self.policyRevision!
         }
         if self.routeId != nil {
             map["routeId"] = self.routeId!
@@ -11370,6 +11530,22 @@ public class HttpRoute : Tea.TeaModel {
         }
         if let value = dict["name"] as? String {
             self.name = value
+        }
+        if let value = dict["policyConfigs"] as? [Any?] {
+            var tmp : [HttpApiPolicyConfigs] = []
+            for v in value {
+                if v != nil {
+                    var model = HttpApiPolicyConfigs()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.policyConfigs = tmp
+        }
+        if let value = dict["policyRevision"] as? String {
+            self.policyRevision = value
         }
         if let value = dict["routeId"] as? String {
             self.routeId = value
@@ -11600,6 +11776,112 @@ public class HttpRouteMatch : Tea.TeaModel {
                 }
             }
             self.queryParams = tmp
+        }
+    }
+}
+
+public class HttpRouteSystemParameterMapping : Tea.TeaModel {
+    public var name: String?
+
+    public var source: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.name != nil {
+            map["name"] = self.name!
+        }
+        if self.source != nil {
+            map["source"] = self.source!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["name"] as? String {
+            self.name = value
+        }
+        if let value = dict["source"] as? String {
+            self.source = value
+        }
+    }
+}
+
+public class HttpRouteSystemParameters : Tea.TeaModel {
+    public var headerParameters: [HttpRouteSystemParameterMapping]?
+
+    public var queryParameters: [HttpRouteSystemParameterMapping]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headerParameters != nil {
+            var tmp : [Any] = []
+            for k in self.headerParameters! {
+                tmp.append(k.toMap())
+            }
+            map["headerParameters"] = tmp
+        }
+        if self.queryParameters != nil {
+            var tmp : [Any] = []
+            for k in self.queryParameters! {
+                tmp.append(k.toMap())
+            }
+            map["queryParameters"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headerParameters"] as? [Any?] {
+            var tmp : [HttpRouteSystemParameterMapping] = []
+            for v in value {
+                if v != nil {
+                    var model = HttpRouteSystemParameterMapping()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.headerParameters = tmp
+        }
+        if let value = dict["queryParameters"] as? [Any?] {
+            var tmp : [HttpRouteSystemParameterMapping] = []
+            for v in value {
+                if v != nil {
+                    var model = HttpRouteSystemParameterMapping()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.queryParameters = tmp
         }
     }
 }
@@ -47228,6 +47510,10 @@ public class GetGatewayResponseBody : Tea.TeaModel {
 
         public var networkAccessConfig: GetGatewayResponseBody.Data.NetworkAccessConfig?
 
+        public var networkAccessMutationEnabled: Bool?
+
+        public var networkAccessOperation: GatewayNetworkAccessOperation?
+
         public var privateLink: GetGatewayResponseBody.Data.PrivateLink?
 
         public var replicas: String?
@@ -47270,6 +47556,7 @@ public class GetGatewayResponseBody : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.maintenancePeriod?.validate()
             try self.networkAccessConfig?.validate()
+            try self.networkAccessOperation?.validate()
             try self.privateLink?.validate()
             try self.securityGroup?.validate()
             try self.vSwitch?.validate()
@@ -47330,6 +47617,12 @@ public class GetGatewayResponseBody : Tea.TeaModel {
             }
             if self.networkAccessConfig != nil {
                 map["networkAccessConfig"] = self.networkAccessConfig?.toMap()
+            }
+            if self.networkAccessMutationEnabled != nil {
+                map["networkAccessMutationEnabled"] = self.networkAccessMutationEnabled!
+            }
+            if self.networkAccessOperation != nil {
+                map["networkAccessOperation"] = self.networkAccessOperation?.toMap()
             }
             if self.privateLink != nil {
                 map["privateLink"] = self.privateLink?.toMap()
@@ -47461,6 +47754,14 @@ public class GetGatewayResponseBody : Tea.TeaModel {
                 var model = GetGatewayResponseBody.Data.NetworkAccessConfig()
                 model.fromMap(value)
                 self.networkAccessConfig = model
+            }
+            if let value = dict["networkAccessMutationEnabled"] as? Bool {
+                self.networkAccessMutationEnabled = value
+            }
+            if let value = dict["networkAccessOperation"] as? [String: Any?] {
+                var model = GatewayNetworkAccessOperation()
+                model.fromMap(value)
+                self.networkAccessOperation = model
             }
             if let value = dict["privateLink"] as? [String: Any?] {
                 var model = GetGatewayResponseBody.Data.PrivateLink()
@@ -70293,6 +70594,10 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
 
             public var networkAccessConfig: ListGatewaysResponseBody.Data.Items.NetworkAccessConfig?
 
+            public var networkAccessMutationEnabled: Bool?
+
+            public var networkAccessOperation: GatewayNetworkAccessOperation?
+
             public var privateLink: ListGatewaysResponseBody.Data.Items.PrivateLink?
 
             public var replicas: String?
@@ -70332,6 +70637,7 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.networkAccessConfig?.validate()
+                try self.networkAccessOperation?.validate()
                 try self.privateLink?.validate()
                 try self.securityGroup?.validate()
                 try self.vSwitch?.validate()
@@ -70382,6 +70688,12 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
                 }
                 if self.networkAccessConfig != nil {
                     map["networkAccessConfig"] = self.networkAccessConfig?.toMap()
+                }
+                if self.networkAccessMutationEnabled != nil {
+                    map["networkAccessMutationEnabled"] = self.networkAccessMutationEnabled!
+                }
+                if self.networkAccessOperation != nil {
+                    map["networkAccessOperation"] = self.networkAccessOperation?.toMap()
                 }
                 if self.privateLink != nil {
                     map["privateLink"] = self.privateLink?.toMap()
@@ -70492,6 +70804,14 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
                     var model = ListGatewaysResponseBody.Data.Items.NetworkAccessConfig()
                     model.fromMap(value)
                     self.networkAccessConfig = model
+                }
+                if let value = dict["networkAccessMutationEnabled"] as? Bool {
+                    self.networkAccessMutationEnabled = value
+                }
+                if let value = dict["networkAccessOperation"] as? [String: Any?] {
+                    var model = GatewayNetworkAccessOperation()
+                    model.fromMap(value)
+                    self.networkAccessOperation = model
                 }
                 if let value = dict["privateLink"] as? [String: Any?] {
                     var model = ListGatewaysResponseBody.Data.Items.PrivateLink()
@@ -94972,6 +95292,8 @@ public class UpdateHttpApiRouteRequest : Tea.TeaModel {
 
     public var environmentId: String?
 
+    public var expectedPolicyRevision: String?
+
     public var gatewayId: String?
 
     public var match: HttpRouteMatch?
@@ -95013,6 +95335,9 @@ public class UpdateHttpApiRouteRequest : Tea.TeaModel {
         if self.environmentId != nil {
             map["environmentId"] = self.environmentId!
         }
+        if self.expectedPolicyRevision != nil {
+            map["expectedPolicyRevision"] = self.expectedPolicyRevision!
+        }
         if self.gatewayId != nil {
             map["gatewayId"] = self.gatewayId!
         }
@@ -95052,6 +95377,9 @@ public class UpdateHttpApiRouteRequest : Tea.TeaModel {
         }
         if let value = dict["environmentId"] as? String {
             self.environmentId = value
+        }
+        if let value = dict["expectedPolicyRevision"] as? String {
+            self.expectedPolicyRevision = value
         }
         if let value = dict["gatewayId"] as? String {
             self.gatewayId = value
@@ -98659,6 +98987,10 @@ public class UpdateModelTokenRateLimitResponse : Tea.TeaModel {
 }
 
 public class UpdateNetworkAccessRequest : Tea.TeaModel {
+    public var endpointSecurityGroupId: String?
+
+    public var expectedOperationId: String?
+
     public var networkAccessType: String?
 
     public override init() {
@@ -98675,6 +99007,12 @@ public class UpdateNetworkAccessRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.endpointSecurityGroupId != nil {
+            map["endpointSecurityGroupId"] = self.endpointSecurityGroupId!
+        }
+        if self.expectedOperationId != nil {
+            map["expectedOperationId"] = self.expectedOperationId!
+        }
         if self.networkAccessType != nil {
             map["networkAccessType"] = self.networkAccessType!
         }
@@ -98683,6 +99021,12 @@ public class UpdateNetworkAccessRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["endpointSecurityGroupId"] as? String {
+            self.endpointSecurityGroupId = value
+        }
+        if let value = dict["expectedOperationId"] as? String {
+            self.expectedOperationId = value
+        }
         if let value = dict["networkAccessType"] as? String {
             self.networkAccessType = value
         }
@@ -98690,7 +99034,42 @@ public class UpdateNetworkAccessRequest : Tea.TeaModel {
 }
 
 public class UpdateNetworkAccessResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var networkAccessOperation: GatewayNetworkAccessOperation?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.networkAccessOperation?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.networkAccessOperation != nil {
+                map["networkAccessOperation"] = self.networkAccessOperation?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["networkAccessOperation"] as? [String: Any?] {
+                var model = GatewayNetworkAccessOperation()
+                model.fromMap(value)
+                self.networkAccessOperation = model
+            }
+        }
+    }
     public var code: String?
+
+    public var data: UpdateNetworkAccessResponseBody.Data?
 
     public var message: String?
 
@@ -98706,12 +99085,16 @@ public class UpdateNetworkAccessResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.data?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
         if self.code != nil {
             map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
         }
         if self.message != nil {
             map["message"] = self.message!
@@ -98726,6 +99109,11 @@ public class UpdateNetworkAccessResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["code"] as? String {
             self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = UpdateNetworkAccessResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
         }
         if let value = dict["message"] as? String {
             self.message = value

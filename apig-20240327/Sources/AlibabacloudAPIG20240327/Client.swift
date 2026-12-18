@@ -10454,6 +10454,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.environmentId)) {
             body["environmentId"] = request.environmentId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.expectedPolicyRevision)) {
+            body["expectedPolicyRevision"] = request.expectedPolicyRevision ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.gatewayId)) {
             body["gatewayId"] = request.gatewayId ?? "";
         }
@@ -10864,6 +10867,12 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateNetworkAccessWithOptions(_ gatewayId: String, _ request: UpdateNetworkAccessRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateNetworkAccessResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.endpointSecurityGroupId)) {
+            query["endpointSecurityGroupId"] = request.endpointSecurityGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedOperationId)) {
+            query["expectedOperationId"] = request.expectedOperationId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.networkAccessType)) {
             query["networkAccessType"] = request.networkAccessType ?? "";
         }
