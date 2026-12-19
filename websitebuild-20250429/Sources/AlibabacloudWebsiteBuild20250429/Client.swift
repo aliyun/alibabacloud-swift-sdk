@@ -5859,6 +5859,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.resourceCode)) {
             query["ResourceCode"] = request.resourceCode ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.usageKey)) {
+            query["UsageKey"] = request.usageKey ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.useTime)) {
             query["UseTime"] = request.useTime ?? "";
         }

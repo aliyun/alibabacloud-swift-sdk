@@ -54959,6 +54959,8 @@ public class PushResourceMeasureRequest : Tea.TeaModel {
 
     public var resourceCode: String?
 
+    public var usageKey: String?
+
     public var useTime: String?
 
     public var useType: String?
@@ -54998,6 +55000,9 @@ public class PushResourceMeasureRequest : Tea.TeaModel {
         if self.resourceCode != nil {
             map["ResourceCode"] = self.resourceCode!
         }
+        if self.usageKey != nil {
+            map["UsageKey"] = self.usageKey!
+        }
         if self.useTime != nil {
             map["UseTime"] = self.useTime!
         }
@@ -55029,6 +55034,9 @@ public class PushResourceMeasureRequest : Tea.TeaModel {
         }
         if let value = dict["ResourceCode"] as? String {
             self.resourceCode = value
+        }
+        if let value = dict["UsageKey"] as? String {
+            self.usageKey = value
         }
         if let value = dict["UseTime"] as? String {
             self.useTime = value
@@ -56783,6 +56791,8 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
 
             public var amountStr: String?
 
+            public var attributionType: String?
+
             public var consumeTime: String?
 
             public var consumeType: String?
@@ -56792,6 +56802,10 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
             public var recordKey: String?
 
             public var sceneName: String?
+
+            public var siteId: String?
+
+            public var sourceEventId: String?
 
             public override init() {
                 super.init()
@@ -56813,6 +56827,9 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
                 if self.amountStr != nil {
                     map["AmountStr"] = self.amountStr!
                 }
+                if self.attributionType != nil {
+                    map["AttributionType"] = self.attributionType!
+                }
                 if self.consumeTime != nil {
                     map["ConsumeTime"] = self.consumeTime!
                 }
@@ -56828,6 +56845,12 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
                 if self.sceneName != nil {
                     map["SceneName"] = self.sceneName!
                 }
+                if self.siteId != nil {
+                    map["SiteId"] = self.siteId!
+                }
+                if self.sourceEventId != nil {
+                    map["SourceEventId"] = self.sourceEventId!
+                }
                 return map
             }
 
@@ -56838,6 +56861,9 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["AmountStr"] as? String {
                     self.amountStr = value
+                }
+                if let value = dict["AttributionType"] as? String {
+                    self.attributionType = value
                 }
                 if let value = dict["ConsumeTime"] as? String {
                     self.consumeTime = value
@@ -56853,6 +56879,12 @@ public class QueryInspirationConsumeRecordsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["SceneName"] as? String {
                     self.sceneName = value
+                }
+                if let value = dict["SiteId"] as? String {
+                    self.siteId = value
+                }
+                if let value = dict["SourceEventId"] as? String {
+                    self.sourceEventId = value
                 }
             }
         }
