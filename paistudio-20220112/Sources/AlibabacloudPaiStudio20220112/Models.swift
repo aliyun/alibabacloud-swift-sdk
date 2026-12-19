@@ -4989,6 +4989,45 @@ public class NodeViewMetric : Tea.TeaModel {
     }
 }
 
+public class NonBlockingScheduleConfig : Tea.TeaModel {
+    public var enabled: Bool?
+
+    public var enabledBy: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.enabled != nil {
+            map["Enabled"] = self.enabled!
+        }
+        if self.enabledBy != nil {
+            map["EnabledBy"] = self.enabledBy!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Enabled"] as? Bool {
+            self.enabled = value
+        }
+        if let value = dict["EnabledBy"] as? String {
+            self.enabledBy = value
+        }
+    }
+}
+
 public class OversoldUsageConfig : Tea.TeaModel {
     public var disabled: Bool?
 
@@ -5766,6 +5805,10 @@ public class QuotaConfig : Tea.TeaModel {
 
     public var isEncryptedResource: Bool?
 
+    public var nodeBindingModes: [String]?
+
+    public var nonBlockingScheduleConfig: NonBlockingScheduleConfig?
+
     public var oversoldUsageConfig: OversoldUsageConfig?
 
     public var resourceSpecs: [WorkspaceSpecs]?
@@ -5798,6 +5841,7 @@ public class QuotaConfig : Tea.TeaModel {
     public override func validate() throws -> Void {
         try self.ACS?.validate()
         try self.eniCacheConfig?.validate()
+        try self.nonBlockingScheduleConfig?.validate()
         try self.oversoldUsageConfig?.validate()
         try self.sandboxCacheConfig?.validate()
         try self.selfQuotaPreemptionConfig?.validate()
@@ -5836,6 +5880,12 @@ public class QuotaConfig : Tea.TeaModel {
         }
         if self.isEncryptedResource != nil {
             map["IsEncryptedResource"] = self.isEncryptedResource!
+        }
+        if self.nodeBindingModes != nil {
+            map["NodeBindingModes"] = self.nodeBindingModes!
+        }
+        if self.nonBlockingScheduleConfig != nil {
+            map["NonBlockingScheduleConfig"] = self.nonBlockingScheduleConfig?.toMap()
         }
         if self.oversoldUsageConfig != nil {
             map["OversoldUsageConfig"] = self.oversoldUsageConfig?.toMap()
@@ -5909,6 +5959,14 @@ public class QuotaConfig : Tea.TeaModel {
         }
         if let value = dict["IsEncryptedResource"] as? Bool {
             self.isEncryptedResource = value
+        }
+        if let value = dict["NodeBindingModes"] as? [String] {
+            self.nodeBindingModes = value
+        }
+        if let value = dict["NonBlockingScheduleConfig"] as? [String: Any?] {
+            var model = NonBlockingScheduleConfig()
+            model.fromMap(value)
+            self.nonBlockingScheduleConfig = model
         }
         if let value = dict["OversoldUsageConfig"] as? [String: Any?] {
             var model = OversoldUsageConfig()
@@ -13291,7 +13349,99 @@ public class GetQuotaWorkloadDiagnosisResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class SchedulingDiagnosis : Tea.TeaModel {
+            public var availableNodeNames: [String]?
+
+            public var schedulableNum: Int32?
+
+            public var taskNum: Int32?
+
+            public var totalNodes: [NodeSnapshot]?
+
+            public var unschedulableNodes: [UnschedulableNodeDetail]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.availableNodeNames != nil {
+                    map["AvailableNodeNames"] = self.availableNodeNames!
+                }
+                if self.schedulableNum != nil {
+                    map["SchedulableNum"] = self.schedulableNum!
+                }
+                if self.taskNum != nil {
+                    map["TaskNum"] = self.taskNum!
+                }
+                if self.totalNodes != nil {
+                    var tmp : [Any] = []
+                    for k in self.totalNodes! {
+                        tmp.append(k.toMap())
+                    }
+                    map["TotalNodes"] = tmp
+                }
+                if self.unschedulableNodes != nil {
+                    var tmp : [Any] = []
+                    for k in self.unschedulableNodes! {
+                        tmp.append(k.toMap())
+                    }
+                    map["UnschedulableNodes"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AvailableNodeNames"] as? [String] {
+                    self.availableNodeNames = value
+                }
+                if let value = dict["SchedulableNum"] as? Int32 {
+                    self.schedulableNum = value
+                }
+                if let value = dict["TaskNum"] as? Int32 {
+                    self.taskNum = value
+                }
+                if let value = dict["TotalNodes"] as? [Any?] {
+                    var tmp : [NodeSnapshot] = []
+                    for v in value {
+                        if v != nil {
+                            var model = NodeSnapshot()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.totalNodes = tmp
+                }
+                if let value = dict["UnschedulableNodes"] as? [Any?] {
+                    var tmp : [UnschedulableNodeDetail] = []
+                    for v in value {
+                        if v != nil {
+                            var model = UnschedulableNodeDetail()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.unschedulableNodes = tmp
+                }
+            }
+        }
         public var resourceDiagnosis: GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.ResourceDiagnosis?
+
+        public var schedulingDiagnosis: GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.SchedulingDiagnosis?
 
         public var workloadId: String?
 
@@ -13306,12 +13456,16 @@ public class GetQuotaWorkloadDiagnosisResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.resourceDiagnosis?.validate()
+            try self.schedulingDiagnosis?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
             if self.resourceDiagnosis != nil {
                 map["ResourceDiagnosis"] = self.resourceDiagnosis?.toMap()
+            }
+            if self.schedulingDiagnosis != nil {
+                map["SchedulingDiagnosis"] = self.schedulingDiagnosis?.toMap()
             }
             if self.workloadId != nil {
                 map["WorkloadId"] = self.workloadId!
@@ -13325,6 +13479,11 @@ public class GetQuotaWorkloadDiagnosisResponseBody : Tea.TeaModel {
                 var model = GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.ResourceDiagnosis()
                 model.fromMap(value)
                 self.resourceDiagnosis = model
+            }
+            if let value = dict["SchedulingDiagnosis"] as? [String: Any?] {
+                var model = GetQuotaWorkloadDiagnosisResponseBody.Diagnosis.SchedulingDiagnosis()
+                model.fromMap(value)
+                self.schedulingDiagnosis = model
             }
             if let value = dict["WorkloadId"] as? String {
                 self.workloadId = value
