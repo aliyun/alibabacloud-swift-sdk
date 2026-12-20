@@ -2321,6 +2321,51 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func prepareMcpAuthorizationWithOptions(_ tmpReq: PrepareMcpAuthorizationRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> PrepareMcpAuthorizationResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: PrepareMcpAuthorizationShrinkRequest = PrepareMcpAuthorizationShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.resource)) {
+            request.resourceShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.resource, "Resource", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.businessChannel)) {
+            body["BusinessChannel"] = request.businessChannel ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.endUserId)) {
+            body["EndUserId"] = request.endUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expiration)) {
+            body["Expiration"] = request.expiration!;
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceShrink)) {
+            body["Resource"] = request.resourceShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "PrepareMcpAuthorization",
+            "version": "2021-03-08",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(PrepareMcpAuthorizationResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func prepareMcpAuthorization(_ request: PrepareMcpAuthorizationRequest) async throws -> PrepareMcpAuthorizationResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await prepareMcpAuthorizationWithOptions(request as! PrepareMcpAuthorizationRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func querySyncStatusByAliUidWithOptions(_ request: QuerySyncStatusByAliUidRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> QuerySyncStatusByAliUidResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
