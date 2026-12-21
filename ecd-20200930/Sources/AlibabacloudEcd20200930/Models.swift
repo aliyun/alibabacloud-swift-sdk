@@ -8414,6 +8414,12 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
 
     public var appScreenshotBuckets: [CreateCenterPolicyRequest.AppScreenshotBuckets]?
 
+    public var appScreenshotNoticeColor: String?
+
+    public var appScreenshotNoticeEn: String?
+
+    public var appScreenshotNoticeZh: String?
+
     public var authorizeAccessPolicyRule: [CreateCenterPolicyRequest.AuthorizeAccessPolicyRule]?
 
     public var authorizeSecurityPolicyRule: [CreateCenterPolicyRequest.AuthorizeSecurityPolicyRule]?
@@ -8537,6 +8543,8 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
     public var memorySampleDuration: Int32?
 
     public var memorySingleRateLimit: Int32?
+
+    public var mindCenterConfig: String?
 
     public var mobileRestart: String?
 
@@ -8729,6 +8737,15 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["AppScreenshotBuckets"] = tmp
+        }
+        if self.appScreenshotNoticeColor != nil {
+            map["AppScreenshotNoticeColor"] = self.appScreenshotNoticeColor!
+        }
+        if self.appScreenshotNoticeEn != nil {
+            map["AppScreenshotNoticeEn"] = self.appScreenshotNoticeEn!
+        }
+        if self.appScreenshotNoticeZh != nil {
+            map["AppScreenshotNoticeZh"] = self.appScreenshotNoticeZh!
         }
         if self.authorizeAccessPolicyRule != nil {
             var tmp : [Any] = []
@@ -8943,6 +8960,9 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
         }
         if self.memorySingleRateLimit != nil {
             map["MemorySingleRateLimit"] = self.memorySingleRateLimit!
+        }
+        if self.mindCenterConfig != nil {
+            map["MindCenterConfig"] = self.mindCenterConfig!
         }
         if self.mobileRestart != nil {
             map["MobileRestart"] = self.mobileRestart!
@@ -9223,6 +9243,15 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
             }
             self.appScreenshotBuckets = tmp
         }
+        if let value = dict["AppScreenshotNoticeColor"] as? String {
+            self.appScreenshotNoticeColor = value
+        }
+        if let value = dict["AppScreenshotNoticeEn"] as? String {
+            self.appScreenshotNoticeEn = value
+        }
+        if let value = dict["AppScreenshotNoticeZh"] as? String {
+            self.appScreenshotNoticeZh = value
+        }
         if let value = dict["AuthorizeAccessPolicyRule"] as? [Any?] {
             var tmp : [CreateCenterPolicyRequest.AuthorizeAccessPolicyRule] = []
             for v in value {
@@ -9478,6 +9507,9 @@ public class CreateCenterPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["MemorySingleRateLimit"] as? Int32 {
             self.memorySingleRateLimit = value
+        }
+        if let value = dict["MindCenterConfig"] as? String {
+            self.mindCenterConfig = value
         }
         if let value = dict["MobileRestart"] as? String {
             self.mobileRestart = value
@@ -18013,6 +18045,8 @@ public class CreateSnapshotRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var retentionDays: Int32?
+
     public var snapshotName: String?
 
     public var sourceDiskType: String?
@@ -18040,6 +18074,9 @@ public class CreateSnapshotRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.retentionDays != nil {
+            map["RetentionDays"] = self.retentionDays!
+        }
         if self.snapshotName != nil {
             map["SnapshotName"] = self.snapshotName!
         }
@@ -18059,6 +18096,9 @@ public class CreateSnapshotRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["RetentionDays"] as? Int32 {
+            self.retentionDays = value
         }
         if let value = dict["SnapshotName"] as? String {
             self.snapshotName = value
@@ -26022,6 +26062,12 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
 
         public var appScreenshotBuckets: [DescribeCenterPolicyListResponseBody.DescribePolicyGroups.AppScreenshotBuckets]?
 
+        public var appScreenshotNoticeColor: String?
+
+        public var appScreenshotNoticeEn: String?
+
+        public var appScreenshotNoticeZh: String?
+
         public var authorizeAccessPolicyRules: [DescribeCenterPolicyListResponseBody.DescribePolicyGroups.AuthorizeAccessPolicyRules]?
 
         public var authorizeSecurityPolicyRules: [DescribeCenterPolicyListResponseBody.DescribePolicyGroups.AuthorizeSecurityPolicyRules]?
@@ -26159,6 +26205,8 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
         public var memorySampleDuration: Int32?
 
         public var memorySingleRateLimit: Int32?
+
+        public var mindCenterConfig: String?
 
         public var mobileRestart: String?
 
@@ -26356,6 +26404,15 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["AppScreenshotBuckets"] = tmp
+            }
+            if self.appScreenshotNoticeColor != nil {
+                map["AppScreenshotNoticeColor"] = self.appScreenshotNoticeColor!
+            }
+            if self.appScreenshotNoticeEn != nil {
+                map["AppScreenshotNoticeEn"] = self.appScreenshotNoticeEn!
+            }
+            if self.appScreenshotNoticeZh != nil {
+                map["AppScreenshotNoticeZh"] = self.appScreenshotNoticeZh!
             }
             if self.authorizeAccessPolicyRules != nil {
                 var tmp : [Any] = []
@@ -26587,6 +26644,9 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
             }
             if self.memorySingleRateLimit != nil {
                 map["MemorySingleRateLimit"] = self.memorySingleRateLimit!
+            }
+            if self.mindCenterConfig != nil {
+                map["MindCenterConfig"] = self.mindCenterConfig!
             }
             if self.mobileRestart != nil {
                 map["MobileRestart"] = self.mobileRestart!
@@ -26869,6 +26929,15 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
                 }
                 self.appScreenshotBuckets = tmp
             }
+            if let value = dict["AppScreenshotNoticeColor"] as? String {
+                self.appScreenshotNoticeColor = value
+            }
+            if let value = dict["AppScreenshotNoticeEn"] as? String {
+                self.appScreenshotNoticeEn = value
+            }
+            if let value = dict["AppScreenshotNoticeZh"] as? String {
+                self.appScreenshotNoticeZh = value
+            }
             if let value = dict["AuthorizeAccessPolicyRules"] as? [Any?] {
                 var tmp : [DescribeCenterPolicyListResponseBody.DescribePolicyGroups.AuthorizeAccessPolicyRules] = []
                 for v in value {
@@ -27135,6 +27204,9 @@ public class DescribeCenterPolicyListResponseBody : Tea.TeaModel {
             }
             if let value = dict["MemorySingleRateLimit"] as? Int32 {
                 self.memorySingleRateLimit = value
+            }
+            if let value = dict["MindCenterConfig"] as? String {
+                self.mindCenterConfig = value
             }
             if let value = dict["MobileRestart"] as? String {
                 self.mobileRestart = value
@@ -48452,6 +48524,12 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
 
         public var appScreenshotBuckets: [DescribePolicyGroupsResponseBody.DescribePolicyGroups.AppScreenshotBuckets]?
 
+        public var appScreenshotNoticeColor: String?
+
+        public var appScreenshotNoticeEn: String?
+
+        public var appScreenshotNoticeZh: String?
+
         public var authorizeAccessPolicyRules: [DescribePolicyGroupsResponseBody.DescribePolicyGroups.AuthorizeAccessPolicyRules]?
 
         public var authorizeSecurityPolicyRules: [DescribePolicyGroupsResponseBody.DescribePolicyGroups.AuthorizeSecurityPolicyRules]?
@@ -48587,6 +48665,8 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
         public var memorySampleDuration: Int32?
 
         public var memorySingleRateLimit: Int32?
+
+        public var mindCenterConfig: String?
 
         public var mobileRestart: String?
 
@@ -48787,6 +48867,15 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["AppScreenshotBuckets"] = tmp
+            }
+            if self.appScreenshotNoticeColor != nil {
+                map["AppScreenshotNoticeColor"] = self.appScreenshotNoticeColor!
+            }
+            if self.appScreenshotNoticeEn != nil {
+                map["AppScreenshotNoticeEn"] = self.appScreenshotNoticeEn!
+            }
+            if self.appScreenshotNoticeZh != nil {
+                map["AppScreenshotNoticeZh"] = self.appScreenshotNoticeZh!
             }
             if self.authorizeAccessPolicyRules != nil {
                 var tmp : [Any] = []
@@ -49015,6 +49104,9 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
             }
             if self.memorySingleRateLimit != nil {
                 map["MemorySingleRateLimit"] = self.memorySingleRateLimit!
+            }
+            if self.mindCenterConfig != nil {
+                map["MindCenterConfig"] = self.mindCenterConfig!
             }
             if self.mobileRestart != nil {
                 map["MobileRestart"] = self.mobileRestart!
@@ -49307,6 +49399,15 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
                 }
                 self.appScreenshotBuckets = tmp
             }
+            if let value = dict["AppScreenshotNoticeColor"] as? String {
+                self.appScreenshotNoticeColor = value
+            }
+            if let value = dict["AppScreenshotNoticeEn"] as? String {
+                self.appScreenshotNoticeEn = value
+            }
+            if let value = dict["AppScreenshotNoticeZh"] as? String {
+                self.appScreenshotNoticeZh = value
+            }
             if let value = dict["AuthorizeAccessPolicyRules"] as? [Any?] {
                 var tmp : [DescribePolicyGroupsResponseBody.DescribePolicyGroups.AuthorizeAccessPolicyRules] = []
                 for v in value {
@@ -49570,6 +49671,9 @@ public class DescribePolicyGroupsResponseBody : Tea.TeaModel {
             }
             if let value = dict["MemorySingleRateLimit"] as? Int32 {
                 self.memorySingleRateLimit = value
+            }
+            if let value = dict["MindCenterConfig"] as? String {
+                self.mindCenterConfig = value
             }
             if let value = dict["MobileRestart"] as? String {
                 self.mobileRestart = value
@@ -71853,6 +71957,12 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
 
     public var appScreenshotBuckets: [ModifyCenterPolicyRequest.AppScreenshotBuckets]?
 
+    public var appScreenshotNoticeColor: String?
+
+    public var appScreenshotNoticeEn: String?
+
+    public var appScreenshotNoticeZh: String?
+
     public var authorizeAccessPolicyRule: [ModifyCenterPolicyRequest.AuthorizeAccessPolicyRule]?
 
     public var authorizeSecurityPolicyRule: [ModifyCenterPolicyRequest.AuthorizeSecurityPolicyRule]?
@@ -71974,6 +72084,8 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
     public var memorySampleDuration: Int32?
 
     public var memorySingleRateLimit: Int32?
+
+    public var mindCenterConfig: String?
 
     public var mobileRestart: String?
 
@@ -72172,6 +72284,15 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["AppScreenshotBuckets"] = tmp
+        }
+        if self.appScreenshotNoticeColor != nil {
+            map["AppScreenshotNoticeColor"] = self.appScreenshotNoticeColor!
+        }
+        if self.appScreenshotNoticeEn != nil {
+            map["AppScreenshotNoticeEn"] = self.appScreenshotNoticeEn!
+        }
+        if self.appScreenshotNoticeZh != nil {
+            map["AppScreenshotNoticeZh"] = self.appScreenshotNoticeZh!
         }
         if self.authorizeAccessPolicyRule != nil {
             var tmp : [Any] = []
@@ -72383,6 +72504,9 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
         }
         if self.memorySingleRateLimit != nil {
             map["MemorySingleRateLimit"] = self.memorySingleRateLimit!
+        }
+        if self.mindCenterConfig != nil {
+            map["MindCenterConfig"] = self.mindCenterConfig!
         }
         if self.mobileRestart != nil {
             map["MobileRestart"] = self.mobileRestart!
@@ -72680,6 +72804,15 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
             }
             self.appScreenshotBuckets = tmp
         }
+        if let value = dict["AppScreenshotNoticeColor"] as? String {
+            self.appScreenshotNoticeColor = value
+        }
+        if let value = dict["AppScreenshotNoticeEn"] as? String {
+            self.appScreenshotNoticeEn = value
+        }
+        if let value = dict["AppScreenshotNoticeZh"] as? String {
+            self.appScreenshotNoticeZh = value
+        }
         if let value = dict["AuthorizeAccessPolicyRule"] as? [Any?] {
             var tmp : [ModifyCenterPolicyRequest.AuthorizeAccessPolicyRule] = []
             for v in value {
@@ -72932,6 +73065,9 @@ public class ModifyCenterPolicyRequest : Tea.TeaModel {
         }
         if let value = dict["MemorySingleRateLimit"] as? Int32 {
             self.memorySingleRateLimit = value
+        }
+        if let value = dict["MindCenterConfig"] as? String {
+            self.mindCenterConfig = value
         }
         if let value = dict["MobileRestart"] as? String {
             self.mobileRestart = value

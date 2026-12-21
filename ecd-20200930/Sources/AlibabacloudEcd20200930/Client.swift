@@ -1966,6 +1966,15 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.appScreenshotBuckets)) {
             query["AppScreenshotBuckets"] = request.appScreenshotBuckets ?? [];
         }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeColor)) {
+            query["AppScreenshotNoticeColor"] = request.appScreenshotNoticeColor ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeEn)) {
+            query["AppScreenshotNoticeEn"] = request.appScreenshotNoticeEn ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeZh)) {
+            query["AppScreenshotNoticeZh"] = request.appScreenshotNoticeZh ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.authorizeAccessPolicyRule)) {
             query["AuthorizeAccessPolicyRule"] = request.authorizeAccessPolicyRule ?? [];
         }
@@ -2151,6 +2160,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.memorySingleRateLimit)) {
             query["MemorySingleRateLimit"] = request.memorySingleRateLimit!;
+        }
+        if (!TeaUtils.Client.isUnset(request.mindCenterConfig)) {
+            query["MindCenterConfig"] = request.mindCenterConfig ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.mobileRestart)) {
             query["MobileRestart"] = request.mobileRestart ?? "";
@@ -4095,6 +4107,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.retentionDays)) {
+            query["RetentionDays"] = request.retentionDays!;
         }
         if (!TeaUtils.Client.isUnset(request.snapshotName)) {
             query["SnapshotName"] = request.snapshotName ?? "";
@@ -12516,6 +12531,15 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.appScreenshotBuckets)) {
             query["AppScreenshotBuckets"] = request.appScreenshotBuckets ?? [];
         }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeColor)) {
+            query["AppScreenshotNoticeColor"] = request.appScreenshotNoticeColor ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeEn)) {
+            query["AppScreenshotNoticeEn"] = request.appScreenshotNoticeEn ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.appScreenshotNoticeZh)) {
+            query["AppScreenshotNoticeZh"] = request.appScreenshotNoticeZh ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.authorizeAccessPolicyRule)) {
             query["AuthorizeAccessPolicyRule"] = request.authorizeAccessPolicyRule ?? [];
         }
@@ -12698,6 +12722,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.memorySingleRateLimit)) {
             query["MemorySingleRateLimit"] = request.memorySingleRateLimit!;
+        }
+        if (!TeaUtils.Client.isUnset(request.mindCenterConfig)) {
+            query["MindCenterConfig"] = request.mindCenterConfig ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.mobileRestart)) {
             query["MobileRestart"] = request.mobileRestart ?? "";
