@@ -371,6 +371,8 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
 
     public var fileUrl: String?
 
+    public var ingredientFileUrl: String?
+
     public var objectKey: String?
 
     public var softwareAgent: String?
@@ -415,6 +417,9 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
         if self.fileUrl != nil {
             map["FileUrl"] = self.fileUrl!
         }
+        if self.ingredientFileUrl != nil {
+            map["IngredientFileUrl"] = self.ingredientFileUrl!
+        }
         if self.objectKey != nil {
             map["ObjectKey"] = self.objectKey!
         }
@@ -455,6 +460,9 @@ public class CreateC2paSignTaskRequest : Tea.TeaModel {
         }
         if let value = dict["FileUrl"] as? String {
             self.fileUrl = value
+        }
+        if let value = dict["IngredientFileUrl"] as? String {
+            self.ingredientFileUrl = value
         }
         if let value = dict["ObjectKey"] as? String {
             self.objectKey = value
@@ -2125,6 +2133,8 @@ public class CreateWatermarkSignTaskRequest : Tea.TeaModel {
 
     public var fileUrl: String?
 
+    public var ingredientFileUrl: String?
+
     public var level: String?
 
     public var reserved: String?
@@ -2170,6 +2180,9 @@ public class CreateWatermarkSignTaskRequest : Tea.TeaModel {
         if self.fileUrl != nil {
             map["FileUrl"] = self.fileUrl!
         }
+        if self.ingredientFileUrl != nil {
+            map["IngredientFileUrl"] = self.ingredientFileUrl!
+        }
         if self.level != nil {
             map["Level"] = self.level!
         }
@@ -2213,6 +2226,9 @@ public class CreateWatermarkSignTaskRequest : Tea.TeaModel {
         }
         if let value = dict["FileUrl"] as? String {
             self.fileUrl = value
+        }
+        if let value = dict["IngredientFileUrl"] as? String {
+            self.ingredientFileUrl = value
         }
         if let value = dict["Level"] as? String {
             self.level = value
@@ -3369,8 +3385,6 @@ public class EmbedTextWatermarkResponse : Tea.TeaModel {
 public class ExtractTextWatermarkRequest : Tea.TeaModel {
     public var fromStart: Bool?
 
-    public var includePoints: Bool?
-
     public var text: String?
 
     public override init() {
@@ -3390,9 +3404,6 @@ public class ExtractTextWatermarkRequest : Tea.TeaModel {
         if self.fromStart != nil {
             map["FromStart"] = self.fromStart!
         }
-        if self.includePoints != nil {
-            map["IncludePoints"] = self.includePoints!
-        }
         if self.text != nil {
             map["Text"] = self.text!
         }
@@ -3404,9 +3415,6 @@ public class ExtractTextWatermarkRequest : Tea.TeaModel {
         if let value = dict["FromStart"] as? Bool {
             self.fromStart = value
         }
-        if let value = dict["IncludePoints"] as? Bool {
-            self.includePoints = value
-        }
         if let value = dict["Text"] as? String {
             self.text = value
         }
@@ -3414,52 +3422,6 @@ public class ExtractTextWatermarkRequest : Tea.TeaModel {
 }
 
 public class ExtractTextWatermarkResponseBody : Tea.TeaModel {
-    public class PointSummary : Tea.TeaModel {
-        public var detected: Int32?
-
-        public var layer: String?
-
-        public var matched: Int32?
-
-        public override init() {
-            super.init()
-        }
-
-        public init(_ dict: [String: Any]) {
-            super.init()
-            self.fromMap(dict)
-        }
-
-        public override func validate() throws -> Void {
-        }
-
-        public override func toMap() -> [String : Any] {
-            var map = super.toMap()
-            if self.detected != nil {
-                map["Detected"] = self.detected!
-            }
-            if self.layer != nil {
-                map["Layer"] = self.layer!
-            }
-            if self.matched != nil {
-                map["Matched"] = self.matched!
-            }
-            return map
-        }
-
-        public override func fromMap(_ dict: [String: Any?]?) -> Void {
-            guard let dict else { return }
-            if let value = dict["Detected"] as? Int32 {
-                self.detected = value
-            }
-            if let value = dict["Layer"] as? String {
-                self.layer = value
-            }
-            if let value = dict["Matched"] as? Int32 {
-                self.matched = value
-            }
-        }
-    }
     public var code: String?
 
     public var decisionCode: Int32?
@@ -3471,10 +3433,6 @@ public class ExtractTextWatermarkResponseBody : Tea.TeaModel {
     public var httpStatusCode: String?
 
     public var message: String?
-
-    public var pointSummary: [ExtractTextWatermarkResponseBody.PointSummary]?
-
-    public var pointsDetailJson: String?
 
     public var possibleWatermarkProbability: Double?
 
@@ -3518,16 +3476,6 @@ public class ExtractTextWatermarkResponseBody : Tea.TeaModel {
         if self.message != nil {
             map["Message"] = self.message!
         }
-        if self.pointSummary != nil {
-            var tmp : [Any] = []
-            for k in self.pointSummary! {
-                tmp.append(k.toMap())
-            }
-            map["PointSummary"] = tmp
-        }
-        if self.pointsDetailJson != nil {
-            map["PointsDetailJson"] = self.pointsDetailJson!
-        }
         if self.possibleWatermarkProbability != nil {
             map["PossibleWatermarkProbability"] = self.possibleWatermarkProbability!
         }
@@ -3565,22 +3513,6 @@ public class ExtractTextWatermarkResponseBody : Tea.TeaModel {
         }
         if let value = dict["Message"] as? String {
             self.message = value
-        }
-        if let value = dict["PointSummary"] as? [Any?] {
-            var tmp : [ExtractTextWatermarkResponseBody.PointSummary] = []
-            for v in value {
-                if v != nil {
-                    var model = ExtractTextWatermarkResponseBody.PointSummary()
-                    if v != nil {
-                        model.fromMap(v as? [String: Any?])
-                    }
-                    tmp.append(model)
-                }
-            }
-            self.pointSummary = tmp
-        }
-        if let value = dict["PointsDetailJson"] as? String {
-            self.pointsDetailJson = value
         }
         if let value = dict["PossibleWatermarkProbability"] as? Double {
             self.possibleWatermarkProbability = value
@@ -6376,6 +6308,182 @@ public class GetWatermarkSignTaskResultResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetWatermarkSignTaskResultResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListOssObjectRequest : Tea.TeaModel {
+    public var bucketName: String?
+
+    public var bucketRegionId: String?
+
+    public var sourcePrefix: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bucketName != nil {
+            map["BucketName"] = self.bucketName!
+        }
+        if self.bucketRegionId != nil {
+            map["BucketRegionId"] = self.bucketRegionId!
+        }
+        if self.sourcePrefix != nil {
+            map["SourcePrefix"] = self.sourcePrefix!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BucketName"] as? String {
+            self.bucketName = value
+        }
+        if let value = dict["BucketRegionId"] as? String {
+            self.bucketRegionId = value
+        }
+        if let value = dict["SourcePrefix"] as? String {
+            self.sourcePrefix = value
+        }
+    }
+}
+
+public class ListOssObjectResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var fileCount: Int64?
+
+    public var httpStatusCode: Int32?
+
+    public var limitExceeded: Bool?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.fileCount != nil {
+            map["FileCount"] = self.fileCount!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.limitExceeded != nil {
+            map["LimitExceeded"] = self.limitExceeded!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["FileCount"] as? Int64 {
+            self.fileCount = value
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["LimitExceeded"] as? Bool {
+            self.limitExceeded = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListOssObjectResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListOssObjectResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListOssObjectResponseBody()
             model.fromMap(value)
             self.body = model
         }

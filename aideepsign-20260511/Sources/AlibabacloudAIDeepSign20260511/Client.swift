@@ -126,6 +126,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.fileUrl)) {
             query["FileUrl"] = request.fileUrl ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.ingredientFileUrl)) {
+            query["IngredientFileUrl"] = request.ingredientFileUrl ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.objectKey)) {
             query["ObjectKey"] = request.objectKey ?? "";
         }
@@ -528,6 +531,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.fileUrl)) {
             query["FileUrl"] = request.fileUrl ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.ingredientFileUrl)) {
+            query["IngredientFileUrl"] = request.ingredientFileUrl ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.level)) {
             query["Level"] = request.level ?? "";
         }
@@ -767,9 +773,6 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.fromStart)) {
             query["FromStart"] = request.fromStart!;
-        }
-        if (!TeaUtils.Client.isUnset(request.includePoints)) {
-            query["IncludePoints"] = request.includePoints!;
         }
         if (!TeaUtils.Client.isUnset(request.text)) {
             query["Text"] = request.text ?? "";
@@ -1124,6 +1127,43 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getWatermarkSignTaskResult(_ request: GetWatermarkSignTaskResultRequest) async throws -> GetWatermarkSignTaskResultResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getWatermarkSignTaskResultWithOptions(request as! GetWatermarkSignTaskResultRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listOssObjectWithOptions(_ request: ListOssObjectRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListOssObjectResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bucketName)) {
+            query["BucketName"] = request.bucketName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.bucketRegionId)) {
+            query["BucketRegionId"] = request.bucketRegionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sourcePrefix)) {
+            query["SourcePrefix"] = request.sourcePrefix ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListOssObject",
+            "version": "2026-05-11",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListOssObjectResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listOssObject(_ request: ListOssObjectRequest) async throws -> ListOssObjectResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listOssObjectWithOptions(request as! ListOssObjectRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
