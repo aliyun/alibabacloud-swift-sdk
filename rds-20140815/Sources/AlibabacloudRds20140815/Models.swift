@@ -25924,6 +25924,8 @@ public class DescribeAuditLogSchemaResponse : Tea.TeaModel {
 public class DescribeAuditStoragePriceRequest : Tea.TeaModel {
     public var assumedStorageGB: Double?
 
+    public var commodityCode: String?
+
     public var DBInstanceId: String?
 
     public var estimateHours: Int32?
@@ -25945,6 +25947,9 @@ public class DescribeAuditStoragePriceRequest : Tea.TeaModel {
         if self.assumedStorageGB != nil {
             map["AssumedStorageGB"] = self.assumedStorageGB!
         }
+        if self.commodityCode != nil {
+            map["CommodityCode"] = self.commodityCode!
+        }
         if self.DBInstanceId != nil {
             map["DBInstanceId"] = self.DBInstanceId!
         }
@@ -25958,6 +25963,9 @@ public class DescribeAuditStoragePriceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AssumedStorageGB"] as? Double {
             self.assumedStorageGB = value
+        }
+        if let value = dict["CommodityCode"] as? String {
+            self.commodityCode = value
         }
         if let value = dict["DBInstanceId"] as? String {
             self.DBInstanceId = value
