@@ -31288,6 +31288,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.currentPage)) {
             query["CurrentPage"] = request.currentPage!;
         }
+        if (!TeaUtils.Client.isUnset(request.deepAnalyzeStatus)) {
+            query["DeepAnalyzeStatus"] = request.deepAnalyzeStatus ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.eventId)) {
             query["EventId"] = request.eventId!;
         }

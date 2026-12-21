@@ -157841,6 +157841,76 @@ public class GetObjectScanEventRequest : Tea.TeaModel {
 
 public class GetObjectScanEventResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class DeepAnalyzeInfo : Tea.TeaModel {
+            public var analyzedAt: Int64?
+
+            public var conclusion: String?
+
+            public var durationMs: Int64?
+
+            public var reportUrl: String?
+
+            public var status: String?
+
+            public var suggestion: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.analyzedAt != nil {
+                    map["AnalyzedAt"] = self.analyzedAt!
+                }
+                if self.conclusion != nil {
+                    map["Conclusion"] = self.conclusion!
+                }
+                if self.durationMs != nil {
+                    map["DurationMs"] = self.durationMs!
+                }
+                if self.reportUrl != nil {
+                    map["ReportUrl"] = self.reportUrl!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.suggestion != nil {
+                    map["Suggestion"] = self.suggestion!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AnalyzedAt"] as? Int64 {
+                    self.analyzedAt = value
+                }
+                if let value = dict["Conclusion"] as? String {
+                    self.conclusion = value
+                }
+                if let value = dict["DurationMs"] as? Int64 {
+                    self.durationMs = value
+                }
+                if let value = dict["ReportUrl"] as? String {
+                    self.reportUrl = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["Suggestion"] as? String {
+                    self.suggestion = value
+                }
+            }
+        }
         public class Details : Tea.TeaModel {
             public var infoType: String?
 
@@ -157911,6 +157981,10 @@ public class GetObjectScanEventResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var deepAnalyzeInfo: GetObjectScanEventResponseBody.Data.DeepAnalyzeInfo?
+
+        public var deepAnalyzeStatus: String?
+
         public var details: [GetObjectScanEventResponseBody.Data.Details]?
 
         public var eventName: String?
@@ -157929,10 +158003,17 @@ public class GetObjectScanEventResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.deepAnalyzeInfo?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.deepAnalyzeInfo != nil {
+                map["DeepAnalyzeInfo"] = self.deepAnalyzeInfo?.toMap()
+            }
+            if self.deepAnalyzeStatus != nil {
+                map["DeepAnalyzeStatus"] = self.deepAnalyzeStatus!
+            }
             if self.details != nil {
                 var tmp : [Any] = []
                 for k in self.details! {
@@ -157954,6 +158035,14 @@ public class GetObjectScanEventResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["DeepAnalyzeInfo"] as? [String: Any?] {
+                var model = GetObjectScanEventResponseBody.Data.DeepAnalyzeInfo()
+                model.fromMap(value)
+                self.deepAnalyzeInfo = model
+            }
+            if let value = dict["DeepAnalyzeStatus"] as? String {
+                self.deepAnalyzeStatus = value
+            }
             if let value = dict["Details"] as? [Any?] {
                 var tmp : [GetObjectScanEventResponseBody.Data.Details] = []
                 for v in value {
@@ -160715,6 +160804,8 @@ public class GetOssBucketScanStatisticRequest : Tea.TeaModel {
 
 public class GetOssBucketScanStatisticResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var deepAnalyzeCount: Int64?
+
         public var expireTime: Int64?
 
         public var highRisk: Int64?
@@ -160755,6 +160846,9 @@ public class GetOssBucketScanStatisticResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.deepAnalyzeCount != nil {
+                map["DeepAnalyzeCount"] = self.deepAnalyzeCount!
+            }
             if self.expireTime != nil {
                 map["ExpireTime"] = self.expireTime!
             }
@@ -160799,6 +160893,9 @@ public class GetOssBucketScanStatisticResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["DeepAnalyzeCount"] as? Int64 {
+                self.deepAnalyzeCount = value
+            }
             if let value = dict["ExpireTime"] as? Int64 {
                 self.expireTime = value
             }
@@ -205282,6 +205379,8 @@ public class ListObjectScanEventRequest : Tea.TeaModel {
 
     public var currentPage: Int32?
 
+    public var deepAnalyzeStatus: String?
+
     public var eventId: Int64?
 
     public var eventName: String?
@@ -205331,6 +205430,9 @@ public class ListObjectScanEventRequest : Tea.TeaModel {
         }
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
+        }
+        if self.deepAnalyzeStatus != nil {
+            map["DeepAnalyzeStatus"] = self.deepAnalyzeStatus!
         }
         if self.eventId != nil {
             map["EventId"] = self.eventId!
@@ -205384,6 +205486,9 @@ public class ListObjectScanEventRequest : Tea.TeaModel {
         }
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
+        }
+        if let value = dict["DeepAnalyzeStatus"] as? String {
+            self.deepAnalyzeStatus = value
         }
         if let value = dict["EventId"] as? Int64 {
             self.eventId = value
@@ -205492,6 +205597,8 @@ public class ListObjectScanEventResponseBody : Tea.TeaModel {
 
         public var bucketName: String?
 
+        public var deepAnalyzeStatus: String?
+
         public var details: [ListObjectScanEventResponseBody.Data.Details]?
 
         public var displaySandboxResult: String?
@@ -205549,6 +205656,9 @@ public class ListObjectScanEventResponseBody : Tea.TeaModel {
             }
             if self.bucketName != nil {
                 map["BucketName"] = self.bucketName!
+            }
+            if self.deepAnalyzeStatus != nil {
+                map["DeepAnalyzeStatus"] = self.deepAnalyzeStatus!
             }
             if self.details != nil {
                 var tmp : [Any] = []
@@ -205621,6 +205731,9 @@ public class ListObjectScanEventResponseBody : Tea.TeaModel {
             }
             if let value = dict["BucketName"] as? String {
                 self.bucketName = value
+            }
+            if let value = dict["DeepAnalyzeStatus"] as? String {
+                self.deepAnalyzeStatus = value
             }
             if let value = dict["Details"] as? [Any?] {
                 var tmp : [ListObjectScanEventResponseBody.Data.Details] = []
