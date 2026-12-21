@@ -325,6 +325,150 @@ public class CancelDashboardExecutionResponse : Tea.TeaModel {
     }
 }
 
+public class CancelEmbodiedOperatorTaskRequest : Tea.TeaModel {
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class CancelEmbodiedOperatorTaskResponseBody : Tea.TeaModel {
+    public var cancelRequested: Bool?
+
+    public var requestId: String?
+
+    public var state: String?
+
+    public var success: Bool?
+
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cancelRequested != nil {
+            map["CancelRequested"] = self.cancelRequested!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.state != nil {
+            map["State"] = self.state!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CancelRequested"] as? Bool {
+            self.cancelRequested = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["State"] as? String {
+            self.state = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class CancelEmbodiedOperatorTaskResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CancelEmbodiedOperatorTaskResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CancelEmbodiedOperatorTaskResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateAgentRequest : Tea.TeaModel {
     public var description_: String?
 
@@ -4024,6 +4168,433 @@ public class GetDashboardExecutionResultResponse : Tea.TeaModel {
     }
 }
 
+public class GetEmbodiedOperatorTaskRequest : Tea.TeaModel {
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class GetEmbodiedOperatorTaskResponseBody : Tea.TeaModel {
+    public class Input : Tea.TeaModel {
+        public var datasetId: String?
+
+        public var datasetUris: [String]?
+
+        public var sourceId: String?
+
+        public var type: String?
+
+        public var versionId: String?
+
+        public var videoUri: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.datasetId != nil {
+                map["DatasetId"] = self.datasetId!
+            }
+            if self.datasetUris != nil {
+                map["DatasetUris"] = self.datasetUris!
+            }
+            if self.sourceId != nil {
+                map["SourceId"] = self.sourceId!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            if self.versionId != nil {
+                map["VersionId"] = self.versionId!
+            }
+            if self.videoUri != nil {
+                map["VideoUri"] = self.videoUri!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DatasetId"] as? String {
+                self.datasetId = value
+            }
+            if let value = dict["DatasetUris"] as? [String] {
+                self.datasetUris = value
+            }
+            if let value = dict["SourceId"] as? String {
+                self.sourceId = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+            if let value = dict["VersionId"] as? String {
+                self.versionId = value
+            }
+            if let value = dict["VideoUri"] as? String {
+                self.videoUri = value
+            }
+        }
+    }
+    public class Parameters : Tea.TeaModel {
+        public var options: [String: Any]?
+
+        public var timeoutSeconds: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.options != nil {
+                map["Options"] = self.options!
+            }
+            if self.timeoutSeconds != nil {
+                map["TimeoutSeconds"] = self.timeoutSeconds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Options"] as? [String: Any] {
+                self.options = value
+            }
+            if let value = dict["TimeoutSeconds"] as? Int32 {
+                self.timeoutSeconds = value
+            }
+        }
+    }
+    public class Progress : Tea.TeaModel {
+        public var failed: Int64?
+
+        public var remaining: Int64?
+
+        public var running: Int64?
+
+        public var succeeded: Int64?
+
+        public var total: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.failed != nil {
+                map["Failed"] = self.failed!
+            }
+            if self.remaining != nil {
+                map["Remaining"] = self.remaining!
+            }
+            if self.running != nil {
+                map["Running"] = self.running!
+            }
+            if self.succeeded != nil {
+                map["Succeeded"] = self.succeeded!
+            }
+            if self.total != nil {
+                map["Total"] = self.total!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Failed"] as? Int64 {
+                self.failed = value
+            }
+            if let value = dict["Remaining"] as? Int64 {
+                self.remaining = value
+            }
+            if let value = dict["Running"] as? Int64 {
+                self.running = value
+            }
+            if let value = dict["Succeeded"] as? Int64 {
+                self.succeeded = value
+            }
+            if let value = dict["Total"] as? Int64 {
+                self.total = value
+            }
+        }
+    }
+    public var cancelRequested: Bool?
+
+    public var createdAt: Int64?
+
+    public var errorCode: String?
+
+    public var errorMessage: String?
+
+    public var input: GetEmbodiedOperatorTaskResponseBody.Input?
+
+    public var name: String?
+
+    public var operatorId: String?
+
+    public var outputUri: String?
+
+    public var parameters: GetEmbodiedOperatorTaskResponseBody.Parameters?
+
+    public var progress: GetEmbodiedOperatorTaskResponseBody.Progress?
+
+    public var requestId: String?
+
+    public var resolvedVersion: String?
+
+    public var resultErrorCode: String?
+
+    public var resultStatus: String?
+
+    public var state: String?
+
+    public var success: Bool?
+
+    public var taskId: String?
+
+    public var updatedAt: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.input?.validate()
+        try self.parameters?.validate()
+        try self.progress?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cancelRequested != nil {
+            map["CancelRequested"] = self.cancelRequested!
+        }
+        if self.createdAt != nil {
+            map["CreatedAt"] = self.createdAt!
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
+        }
+        if self.errorMessage != nil {
+            map["ErrorMessage"] = self.errorMessage!
+        }
+        if self.input != nil {
+            map["Input"] = self.input?.toMap()
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.operatorId != nil {
+            map["OperatorId"] = self.operatorId!
+        }
+        if self.outputUri != nil {
+            map["OutputUri"] = self.outputUri!
+        }
+        if self.parameters != nil {
+            map["Parameters"] = self.parameters?.toMap()
+        }
+        if self.progress != nil {
+            map["Progress"] = self.progress?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.resolvedVersion != nil {
+            map["ResolvedVersion"] = self.resolvedVersion!
+        }
+        if self.resultErrorCode != nil {
+            map["ResultErrorCode"] = self.resultErrorCode!
+        }
+        if self.resultStatus != nil {
+            map["ResultStatus"] = self.resultStatus!
+        }
+        if self.state != nil {
+            map["State"] = self.state!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        if self.updatedAt != nil {
+            map["UpdatedAt"] = self.updatedAt!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CancelRequested"] as? Bool {
+            self.cancelRequested = value
+        }
+        if let value = dict["CreatedAt"] as? Int64 {
+            self.createdAt = value
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
+        }
+        if let value = dict["ErrorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["Input"] as? [String: Any?] {
+            var model = GetEmbodiedOperatorTaskResponseBody.Input()
+            model.fromMap(value)
+            self.input = model
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["OperatorId"] as? String {
+            self.operatorId = value
+        }
+        if let value = dict["OutputUri"] as? String {
+            self.outputUri = value
+        }
+        if let value = dict["Parameters"] as? [String: Any?] {
+            var model = GetEmbodiedOperatorTaskResponseBody.Parameters()
+            model.fromMap(value)
+            self.parameters = model
+        }
+        if let value = dict["Progress"] as? [String: Any?] {
+            var model = GetEmbodiedOperatorTaskResponseBody.Progress()
+            model.fromMap(value)
+            self.progress = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["ResolvedVersion"] as? String {
+            self.resolvedVersion = value
+        }
+        if let value = dict["ResultErrorCode"] as? String {
+            self.resultErrorCode = value
+        }
+        if let value = dict["ResultStatus"] as? String {
+            self.resultStatus = value
+        }
+        if let value = dict["State"] as? String {
+            self.state = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+        if let value = dict["UpdatedAt"] as? Int64 {
+            self.updatedAt = value
+        }
+    }
+}
+
+public class GetEmbodiedOperatorTaskResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetEmbodiedOperatorTaskResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetEmbodiedOperatorTaskResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetSkillRequest : Tea.TeaModel {
     public var name: String?
 
@@ -5669,6 +6240,298 @@ public class ListDashboardsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListDashboardsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListEmbodiedOperatorTasksRequest : Tea.TeaModel {
+    public var keyword: String?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var operatorId: String?
+
+    public var statuses: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.keyword != nil {
+            map["Keyword"] = self.keyword!
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.operatorId != nil {
+            map["OperatorId"] = self.operatorId!
+        }
+        if self.statuses != nil {
+            map["Statuses"] = self.statuses!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Keyword"] as? String {
+            self.keyword = value
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["OperatorId"] as? String {
+            self.operatorId = value
+        }
+        if let value = dict["Statuses"] as? String {
+            self.statuses = value
+        }
+    }
+}
+
+public class ListEmbodiedOperatorTasksResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public var cancelRequested: Bool?
+
+        public var createdAt: Int64?
+
+        public var errorCode: String?
+
+        public var name: String?
+
+        public var operatorId: String?
+
+        public var resolvedVersion: String?
+
+        public var resultStatus: String?
+
+        public var state: String?
+
+        public var taskId: String?
+
+        public var updatedAt: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cancelRequested != nil {
+                map["CancelRequested"] = self.cancelRequested!
+            }
+            if self.createdAt != nil {
+                map["CreatedAt"] = self.createdAt!
+            }
+            if self.errorCode != nil {
+                map["ErrorCode"] = self.errorCode!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.operatorId != nil {
+                map["OperatorId"] = self.operatorId!
+            }
+            if self.resolvedVersion != nil {
+                map["ResolvedVersion"] = self.resolvedVersion!
+            }
+            if self.resultStatus != nil {
+                map["ResultStatus"] = self.resultStatus!
+            }
+            if self.state != nil {
+                map["State"] = self.state!
+            }
+            if self.taskId != nil {
+                map["TaskId"] = self.taskId!
+            }
+            if self.updatedAt != nil {
+                map["UpdatedAt"] = self.updatedAt!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CancelRequested"] as? Bool {
+                self.cancelRequested = value
+            }
+            if let value = dict["CreatedAt"] as? Int64 {
+                self.createdAt = value
+            }
+            if let value = dict["ErrorCode"] as? String {
+                self.errorCode = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["OperatorId"] as? String {
+                self.operatorId = value
+            }
+            if let value = dict["ResolvedVersion"] as? String {
+                self.resolvedVersion = value
+            }
+            if let value = dict["ResultStatus"] as? String {
+                self.resultStatus = value
+            }
+            if let value = dict["State"] as? String {
+                self.state = value
+            }
+            if let value = dict["TaskId"] as? String {
+                self.taskId = value
+            }
+            if let value = dict["UpdatedAt"] as? Int64 {
+                self.updatedAt = value
+            }
+        }
+    }
+    public var items: [ListEmbodiedOperatorTasksResponseBody.Items]?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["Items"] = tmp
+        }
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Items"] as? [Any?] {
+            var tmp : [ListEmbodiedOperatorTasksResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = ListEmbodiedOperatorTasksResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListEmbodiedOperatorTasksResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListEmbodiedOperatorTasksResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListEmbodiedOperatorTasksResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -7470,6 +8333,423 @@ public class SetAgentSessionModelResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SetAgentSessionModelResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SubmitEmbodiedOperatorTaskRequest : Tea.TeaModel {
+    public class Input : Tea.TeaModel {
+        public var datasetId: String?
+
+        public var datasetUris: [String]?
+
+        public var sourceId: String?
+
+        public var type: String?
+
+        public var versionId: String?
+
+        public var videoUri: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.datasetId != nil {
+                map["DatasetId"] = self.datasetId!
+            }
+            if self.datasetUris != nil {
+                map["DatasetUris"] = self.datasetUris!
+            }
+            if self.sourceId != nil {
+                map["SourceId"] = self.sourceId!
+            }
+            if self.type != nil {
+                map["Type"] = self.type!
+            }
+            if self.versionId != nil {
+                map["VersionId"] = self.versionId!
+            }
+            if self.videoUri != nil {
+                map["VideoUri"] = self.videoUri!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DatasetId"] as? String {
+                self.datasetId = value
+            }
+            if let value = dict["DatasetUris"] as? [String] {
+                self.datasetUris = value
+            }
+            if let value = dict["SourceId"] as? String {
+                self.sourceId = value
+            }
+            if let value = dict["Type"] as? String {
+                self.type = value
+            }
+            if let value = dict["VersionId"] as? String {
+                self.versionId = value
+            }
+            if let value = dict["VideoUri"] as? String {
+                self.videoUri = value
+            }
+        }
+    }
+    public class Parameters : Tea.TeaModel {
+        public var options: [String: Any]?
+
+        public var timeoutSeconds: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.options != nil {
+                map["Options"] = self.options!
+            }
+            if self.timeoutSeconds != nil {
+                map["TimeoutSeconds"] = self.timeoutSeconds!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Options"] as? [String: Any] {
+                self.options = value
+            }
+            if let value = dict["TimeoutSeconds"] as? Int32 {
+                self.timeoutSeconds = value
+            }
+        }
+    }
+    public var clientToken: String?
+
+    public var input: SubmitEmbodiedOperatorTaskRequest.Input?
+
+    public var name: String?
+
+    public var operatorId: String?
+
+    public var operatorVersion: String?
+
+    public var outputUri: String?
+
+    public var parameters: SubmitEmbodiedOperatorTaskRequest.Parameters?
+
+    public var targetSourceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.input?.validate()
+        try self.parameters?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.input != nil {
+            map["Input"] = self.input?.toMap()
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.operatorId != nil {
+            map["OperatorId"] = self.operatorId!
+        }
+        if self.operatorVersion != nil {
+            map["OperatorVersion"] = self.operatorVersion!
+        }
+        if self.outputUri != nil {
+            map["OutputUri"] = self.outputUri!
+        }
+        if self.parameters != nil {
+            map["Parameters"] = self.parameters?.toMap()
+        }
+        if self.targetSourceId != nil {
+            map["TargetSourceId"] = self.targetSourceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Input"] as? [String: Any?] {
+            var model = SubmitEmbodiedOperatorTaskRequest.Input()
+            model.fromMap(value)
+            self.input = model
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["OperatorId"] as? String {
+            self.operatorId = value
+        }
+        if let value = dict["OperatorVersion"] as? String {
+            self.operatorVersion = value
+        }
+        if let value = dict["OutputUri"] as? String {
+            self.outputUri = value
+        }
+        if let value = dict["Parameters"] as? [String: Any?] {
+            var model = SubmitEmbodiedOperatorTaskRequest.Parameters()
+            model.fromMap(value)
+            self.parameters = model
+        }
+        if let value = dict["TargetSourceId"] as? String {
+            self.targetSourceId = value
+        }
+    }
+}
+
+public class SubmitEmbodiedOperatorTaskShrinkRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var inputShrink: String?
+
+    public var name: String?
+
+    public var operatorId: String?
+
+    public var operatorVersion: String?
+
+    public var outputUri: String?
+
+    public var parametersShrink: String?
+
+    public var targetSourceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.inputShrink != nil {
+            map["Input"] = self.inputShrink!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.operatorId != nil {
+            map["OperatorId"] = self.operatorId!
+        }
+        if self.operatorVersion != nil {
+            map["OperatorVersion"] = self.operatorVersion!
+        }
+        if self.outputUri != nil {
+            map["OutputUri"] = self.outputUri!
+        }
+        if self.parametersShrink != nil {
+            map["Parameters"] = self.parametersShrink!
+        }
+        if self.targetSourceId != nil {
+            map["TargetSourceId"] = self.targetSourceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["Input"] as? String {
+            self.inputShrink = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["OperatorId"] as? String {
+            self.operatorId = value
+        }
+        if let value = dict["OperatorVersion"] as? String {
+            self.operatorVersion = value
+        }
+        if let value = dict["OutputUri"] as? String {
+            self.outputUri = value
+        }
+        if let value = dict["Parameters"] as? String {
+            self.parametersShrink = value
+        }
+        if let value = dict["TargetSourceId"] as? String {
+            self.targetSourceId = value
+        }
+    }
+}
+
+public class SubmitEmbodiedOperatorTaskResponseBody : Tea.TeaModel {
+    public var createdAt: Int64?
+
+    public var operatorId: String?
+
+    public var requestId: String?
+
+    public var resolvedVersion: String?
+
+    public var state: String?
+
+    public var success: Bool?
+
+    public var taskId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.createdAt != nil {
+            map["CreatedAt"] = self.createdAt!
+        }
+        if self.operatorId != nil {
+            map["OperatorId"] = self.operatorId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.resolvedVersion != nil {
+            map["ResolvedVersion"] = self.resolvedVersion!
+        }
+        if self.state != nil {
+            map["State"] = self.state!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        if self.taskId != nil {
+            map["TaskId"] = self.taskId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["CreatedAt"] as? Int64 {
+            self.createdAt = value
+        }
+        if let value = dict["OperatorId"] as? String {
+            self.operatorId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["ResolvedVersion"] as? String {
+            self.resolvedVersion = value
+        }
+        if let value = dict["State"] as? String {
+            self.state = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+        if let value = dict["TaskId"] as? String {
+            self.taskId = value
+        }
+    }
+}
+
+public class SubmitEmbodiedOperatorTaskResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SubmitEmbodiedOperatorTaskResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SubmitEmbodiedOperatorTaskResponseBody()
             model.fromMap(value)
             self.body = model
         }
