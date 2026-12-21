@@ -2765,6 +2765,8 @@ public class EmbedMultiChannelTextWatermarkRequest : Tea.TeaModel {
 
     public var reasoningContent: String?
 
+    public var subkey: String?
+
     public override init() {
         super.init()
     }
@@ -2788,6 +2790,9 @@ public class EmbedMultiChannelTextWatermarkRequest : Tea.TeaModel {
         if self.reasoningContent != nil {
             map["ReasoningContent"] = self.reasoningContent!
         }
+        if self.subkey != nil {
+            map["Subkey"] = self.subkey!
+        }
         return map
     }
 
@@ -2801,6 +2806,9 @@ public class EmbedMultiChannelTextWatermarkRequest : Tea.TeaModel {
         }
         if let value = dict["ReasoningContent"] as? String {
             self.reasoningContent = value
+        }
+        if let value = dict["Subkey"] as? String {
+            self.subkey = value
         }
     }
 }
@@ -2981,6 +2989,8 @@ public class EmbedStreamingTextWatermarkRequest : Tea.TeaModel {
 
     public var reasoningContent: String?
 
+    public var subkey: String?
+
     public var watermarkedContent: String?
 
     public var watermarkedReasoningContent: String?
@@ -3020,6 +3030,9 @@ public class EmbedStreamingTextWatermarkRequest : Tea.TeaModel {
         if self.reasoningContent != nil {
             map["ReasoningContent"] = self.reasoningContent!
         }
+        if self.subkey != nil {
+            map["Subkey"] = self.subkey!
+        }
         if self.watermarkedContent != nil {
             map["WatermarkedContent"] = self.watermarkedContent!
         }
@@ -3051,6 +3064,9 @@ public class EmbedStreamingTextWatermarkRequest : Tea.TeaModel {
         }
         if let value = dict["ReasoningContent"] as? String {
             self.reasoningContent = value
+        }
+        if let value = dict["Subkey"] as? String {
+            self.subkey = value
         }
         if let value = dict["WatermarkedContent"] as? String {
             self.watermarkedContent = value
@@ -3217,6 +3233,8 @@ public class EmbedStreamingTextWatermarkResponse : Tea.TeaModel {
 public class EmbedTextWatermarkRequest : Tea.TeaModel {
     public var content: String?
 
+    public var subkey: String?
+
     public override init() {
         super.init()
     }
@@ -3234,6 +3252,9 @@ public class EmbedTextWatermarkRequest : Tea.TeaModel {
         if self.content != nil {
             map["Content"] = self.content!
         }
+        if self.subkey != nil {
+            map["Subkey"] = self.subkey!
+        }
         return map
     }
 
@@ -3241,6 +3262,9 @@ public class EmbedTextWatermarkRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Content"] as? String {
             self.content = value
+        }
+        if let value = dict["Subkey"] as? String {
+            self.subkey = value
         }
     }
 }
@@ -3385,6 +3409,8 @@ public class EmbedTextWatermarkResponse : Tea.TeaModel {
 public class ExtractTextWatermarkRequest : Tea.TeaModel {
     public var fromStart: Bool?
 
+    public var subkey: String?
+
     public var text: String?
 
     public override init() {
@@ -3404,6 +3430,9 @@ public class ExtractTextWatermarkRequest : Tea.TeaModel {
         if self.fromStart != nil {
             map["FromStart"] = self.fromStart!
         }
+        if self.subkey != nil {
+            map["Subkey"] = self.subkey!
+        }
         if self.text != nil {
             map["Text"] = self.text!
         }
@@ -3414,6 +3443,9 @@ public class ExtractTextWatermarkRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["FromStart"] as? Bool {
             self.fromStart = value
+        }
+        if let value = dict["Subkey"] as? String {
+            self.subkey = value
         }
         if let value = dict["Text"] as? String {
             self.text = value

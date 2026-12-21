@@ -657,6 +657,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.reasoningContent)) {
             query["ReasoningContent"] = request.reasoningContent ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.subkey)) {
+            query["Subkey"] = request.subkey ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -706,6 +709,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.reasoningContent)) {
             query["ReasoningContent"] = request.reasoningContent ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.subkey)) {
+            query["Subkey"] = request.subkey ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.watermarkedContent)) {
             query["WatermarkedContent"] = request.watermarkedContent ?? "";
         }
@@ -743,6 +749,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.content)) {
             query["Content"] = request.content ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.subkey)) {
+            query["Subkey"] = request.subkey ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -773,6 +782,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.fromStart)) {
             query["FromStart"] = request.fromStart!;
+        }
+        if (!TeaUtils.Client.isUnset(request.subkey)) {
+            query["Subkey"] = request.subkey ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.text)) {
             query["Text"] = request.text ?? "";
