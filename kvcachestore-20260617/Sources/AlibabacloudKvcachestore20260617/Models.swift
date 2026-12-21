@@ -1724,6 +1724,8 @@ public class GetKVCacheStoreResponse : Tea.TeaModel {
 }
 
 public class ListKVCacheStoreAttachInfoRequest : Tea.TeaModel {
+    public var instanceId: String?
+
     public var kvcsIds: [String]?
 
     public var maxResults: Int64?
@@ -1752,6 +1754,9 @@ public class ListKVCacheStoreAttachInfoRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
         if self.kvcsIds != nil {
             map["KvcsIds"] = self.kvcsIds!
         }
@@ -1778,6 +1783,9 @@ public class ListKVCacheStoreAttachInfoRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
         if let value = dict["KvcsIds"] as? [String] {
             self.kvcsIds = value
         }

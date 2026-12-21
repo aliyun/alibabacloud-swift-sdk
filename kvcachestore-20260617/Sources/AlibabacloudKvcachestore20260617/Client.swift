@@ -305,6 +305,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listKVCacheStoreAttachInfoWithOptions(_ request: ListKVCacheStoreAttachInfoRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListKVCacheStoreAttachInfoResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.kvcsIds)) {
             query["KvcsIds"] = request.kvcsIds ?? [];
         }
