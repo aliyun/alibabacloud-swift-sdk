@@ -28317,6 +28317,137 @@ public class CreateAlertActionResponse : Tea.TeaModel {
     }
 }
 
+public class CreateAlertEventIntegrationPolicyRequest : Tea.TeaModel {
+    public var body: AlertEventIntegrationPolicyForModify?
+
+    public var workspace: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        if self.workspace != nil {
+            map["workspace"] = self.workspace!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = AlertEventIntegrationPolicyForModify()
+            model.fromMap(value)
+            self.body = model
+        }
+        if let value = dict["workspace"] as? String {
+            self.workspace = value
+        }
+    }
+}
+
+public class CreateAlertEventIntegrationPolicyResponseBody : Tea.TeaModel {
+    public var alertEventIntegrationPolicyId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.alertEventIntegrationPolicyId != nil {
+            map["alertEventIntegrationPolicyId"] = self.alertEventIntegrationPolicyId!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["alertEventIntegrationPolicyId"] as? String {
+            self.alertEventIntegrationPolicyId = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateAlertEventIntegrationPolicyResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateAlertEventIntegrationPolicyResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateAlertEventIntegrationPolicyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateAlertNotifyTemplateRequest : Tea.TeaModel {
     public var alertNotifyTemplateId: String?
 
@@ -78102,6 +78233,322 @@ public class ListIntegrationPolicyPodMonitorsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListIntegrationPolicyPodMonitorsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListIntegrationPolicyResourcesRequest : Tea.TeaModel {
+    public var kind: String?
+
+    public var labelSelectors: [String: String]?
+
+    public var namespace: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.kind != nil {
+            map["kind"] = self.kind!
+        }
+        if self.labelSelectors != nil {
+            map["labelSelectors"] = self.labelSelectors!
+        }
+        if self.namespace != nil {
+            map["namespace"] = self.namespace!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["kind"] as? String {
+            self.kind = value
+        }
+        if let value = dict["labelSelectors"] as? [String: String] {
+            self.labelSelectors = value
+        }
+        if let value = dict["namespace"] as? String {
+            self.namespace = value
+        }
+    }
+}
+
+public class ListIntegrationPolicyResourcesShrinkRequest : Tea.TeaModel {
+    public var kind: String?
+
+    public var labelSelectorsShrink: String?
+
+    public var namespace: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.kind != nil {
+            map["kind"] = self.kind!
+        }
+        if self.labelSelectorsShrink != nil {
+            map["labelSelectors"] = self.labelSelectorsShrink!
+        }
+        if self.namespace != nil {
+            map["namespace"] = self.namespace!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["kind"] as? String {
+            self.kind = value
+        }
+        if let value = dict["labelSelectors"] as? String {
+            self.labelSelectorsShrink = value
+        }
+        if let value = dict["namespace"] as? String {
+            self.namespace = value
+        }
+    }
+}
+
+public class ListIntegrationPolicyResourcesResponseBody : Tea.TeaModel {
+    public class Resources : Tea.TeaModel {
+        public class Metadata : Tea.TeaModel {
+            public var annotations: [String: String]?
+
+            public var labels: [String: String]?
+
+            public var name: String?
+
+            public var namespace: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.annotations != nil {
+                    map["annotations"] = self.annotations!
+                }
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.name != nil {
+                    map["name"] = self.name!
+                }
+                if self.namespace != nil {
+                    map["namespace"] = self.namespace!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["annotations"] as? [String: String] {
+                    self.annotations = value
+                }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["namespace"] as? String {
+                    self.namespace = value
+                }
+            }
+        }
+        public var apiVersion: String?
+
+        public var kind: String?
+
+        public var metadata: ListIntegrationPolicyResourcesResponseBody.Resources.Metadata?
+
+        public var spec: Any?
+
+        public var status: Any?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.metadata?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.apiVersion != nil {
+                map["apiVersion"] = self.apiVersion!
+            }
+            if self.kind != nil {
+                map["kind"] = self.kind!
+            }
+            if self.metadata != nil {
+                map["metadata"] = self.metadata?.toMap()
+            }
+            if self.spec != nil {
+                map["spec"] = self.spec!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["apiVersion"] as? String {
+                self.apiVersion = value
+            }
+            if let value = dict["kind"] as? String {
+                self.kind = value
+            }
+            if let value = dict["metadata"] as? [String: Any?] {
+                var model = ListIntegrationPolicyResourcesResponseBody.Resources.Metadata()
+                model.fromMap(value)
+                self.metadata = model
+            }
+            if let value = dict["spec"] as? Any {
+                self.spec = value
+            }
+            if let value = dict["status"] as? Any {
+                self.status = value
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var resources: [ListIntegrationPolicyResourcesResponseBody.Resources]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.resources != nil {
+            var tmp : [Any] = []
+            for k in self.resources! {
+                tmp.append(k.toMap())
+            }
+            map["resources"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["resources"] as? [Any?] {
+            var tmp : [ListIntegrationPolicyResourcesResponseBody.Resources] = []
+            for v in value {
+                if v != nil {
+                    var model = ListIntegrationPolicyResourcesResponseBody.Resources()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.resources = tmp
+        }
+    }
+}
+
+public class ListIntegrationPolicyResourcesResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListIntegrationPolicyResourcesResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListIntegrationPolicyResourcesResponseBody()
             model.fromMap(value)
             self.body = model
         }
