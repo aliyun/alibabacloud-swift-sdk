@@ -31,23 +31,14 @@ open class Client : AlibabacloudOpenApi.Client {
     public func medicalAgentChatWithOptions(_ request: MedicalAgentChatRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> MedicalAgentChatResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.appId)) {
-            body["appId"] = request.appId ?? "";
+        if (!TeaUtils.Client.isUnset(request.communication)) {
+            body["communication"] = request.communication!;
         }
-        if (!TeaUtils.Client.isUnset(request.appScene)) {
-            body["appScene"] = request.appScene ?? "";
+        if (!TeaUtils.Client.isUnset(request.data)) {
+            body["data"] = request.data!;
         }
-        if (!TeaUtils.Client.isUnset(request.historyOwner)) {
-            body["historyOwner"] = request.historyOwner ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.requestId)) {
-            body["requestId"] = request.requestId ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.sessionId)) {
-            body["sessionId"] = request.sessionId ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.userInfo)) {
-            body["userInfo"] = request.userInfo!;
+        if (!TeaUtils.Client.isUnset(request.params)) {
+            body["params"] = request.params!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
@@ -79,23 +70,14 @@ open class Client : AlibabacloudOpenApi.Client {
     public func medicalModelInferenceWithOptions(_ request: MedicalModelInferenceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> MedicalModelInferenceResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
-        if (!TeaUtils.Client.isUnset(request.appId)) {
-            body["appId"] = request.appId ?? "";
+        if (!TeaUtils.Client.isUnset(request.communication)) {
+            body["communication"] = request.communication!;
         }
-        if (!TeaUtils.Client.isUnset(request.appScene)) {
-            body["appScene"] = request.appScene ?? "";
+        if (!TeaUtils.Client.isUnset(request.data)) {
+            body["data"] = request.data!;
         }
-        if (!TeaUtils.Client.isUnset(request.historyOwner)) {
-            body["historyOwner"] = request.historyOwner ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.requestId)) {
-            body["requestId"] = request.requestId ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.sessionId)) {
-            body["sessionId"] = request.sessionId ?? "";
-        }
-        if (!TeaUtils.Client.isUnset(request.userInfo)) {
-            body["userInfo"] = request.userInfo!;
+        if (!TeaUtils.Client.isUnset(request.params)) {
+            body["params"] = request.params!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "headers": headers as! [String: String],
