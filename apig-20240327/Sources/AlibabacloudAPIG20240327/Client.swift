@@ -3996,6 +3996,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.gatewayId)) {
             query["gatewayId"] = request.gatewayId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.includeModelConcurrency)) {
+            query["includeModelConcurrency"] = request.includeModelConcurrency!;
+        }
         if (!TeaUtils.Client.isUnset(request.includeModelRpm)) {
             query["includeModelRpm"] = request.includeModelRpm!;
         }
@@ -4837,6 +4840,34 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await getModelApiWithOptions(httpApiId as! String, request as! GetModelApiRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getModelConcurrencyLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: GetModelConcurrencyLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> GetModelConcurrencyLimitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String]
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetModelConcurrencyLimit",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/model-concurrency/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(modelId)),
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetModelConcurrencyLimitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getModelConcurrencyLimit(_ gatewayId: String, _ modelId: String, _ request: GetModelConcurrencyLimitRequest) async throws -> GetModelConcurrencyLimitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await getModelConcurrencyLimitWithOptions(gatewayId as! String, modelId as! String, request as! GetModelConcurrencyLimitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -10735,6 +10766,48 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await updateModelApiWithOptions(httpApiId as! String, request as! UpdateModelApiRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateModelConcurrencyLimitWithOptions(_ gatewayId: String, _ modelId: String, _ request: UpdateModelConcurrencyLimitRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateModelConcurrencyLimitResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.consumerGroups)) {
+            body["consumerGroups"] = request.consumerGroups ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.consumers)) {
+            body["consumers"] = request.consumers ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedRevision)) {
+            body["expectedRevision"] = request.expectedRevision!;
+        }
+        if (!TeaUtils.Client.isUnset(request.globalConcurrency)) {
+            body["globalConcurrency"] = request.globalConcurrency!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateModelConcurrencyLimit",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/model-concurrency/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(modelId)),
+            "method": "PUT",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateModelConcurrencyLimitResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateModelConcurrencyLimit(_ gatewayId: String, _ modelId: String, _ request: UpdateModelConcurrencyLimitRequest) async throws -> UpdateModelConcurrencyLimitResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await updateModelConcurrencyLimitWithOptions(gatewayId as! String, modelId as! String, request as! UpdateModelConcurrencyLimitRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)

@@ -17580,6 +17580,53 @@ public class DataFieldPathsValue : Tea.TeaModel {
     }
 }
 
+public class DataPricingPerMillionTokensValue : Tea.TeaModel {
+    public var input: Double?
+
+    public var output: Double?
+
+    public var cachedInput: Double?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.input != nil {
+            map["input"] = self.input!
+        }
+        if self.output != nil {
+            map["output"] = self.output!
+        }
+        if self.cachedInput != nil {
+            map["cachedInput"] = self.cachedInput!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["input"] as? Double {
+            self.input = value
+        }
+        if let value = dict["output"] as? Double {
+            self.output = value
+        }
+        if let value = dict["cachedInput"] as? Double {
+            self.cachedInput = value
+        }
+    }
+}
+
 public class AddGatewayQuotaRuleRequest : Tea.TeaModel {
     public var conflictHash: String?
 
@@ -42950,6 +42997,8 @@ public class GetConsumerResponse : Tea.TeaModel {
 public class GetConsumerAccessOverviewRequest : Tea.TeaModel {
     public var gatewayId: String?
 
+    public var includeModelConcurrency: Bool?
+
     public var includeModelRpm: Bool?
 
     public var includeModelTpm: Bool?
@@ -42971,6 +43020,9 @@ public class GetConsumerAccessOverviewRequest : Tea.TeaModel {
         if self.gatewayId != nil {
             map["gatewayId"] = self.gatewayId!
         }
+        if self.includeModelConcurrency != nil {
+            map["includeModelConcurrency"] = self.includeModelConcurrency!
+        }
         if self.includeModelRpm != nil {
             map["includeModelRpm"] = self.includeModelRpm!
         }
@@ -42984,6 +43036,9 @@ public class GetConsumerAccessOverviewRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["gatewayId"] as? String {
             self.gatewayId = value
+        }
+        if let value = dict["includeModelConcurrency"] as? Bool {
+            self.includeModelConcurrency = value
         }
         if let value = dict["includeModelRpm"] as? Bool {
             self.includeModelRpm = value
@@ -43167,6 +43222,136 @@ public class GetConsumerAccessOverviewResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["resources"] as? [String] {
                     self.resources = value
+                }
+            }
+        }
+        public class ModelConcurrencyLimits : Tea.TeaModel {
+            public class ConsumerGroups : Tea.TeaModel {
+                public var concurrency: Int64?
+
+                public var consumerGroupId: String?
+
+                public var name: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.concurrency != nil {
+                        map["concurrency"] = self.concurrency!
+                    }
+                    if self.consumerGroupId != nil {
+                        map["consumerGroupId"] = self.consumerGroupId!
+                    }
+                    if self.name != nil {
+                        map["name"] = self.name!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["concurrency"] as? Int64 {
+                        self.concurrency = value
+                    }
+                    if let value = dict["consumerGroupId"] as? String {
+                        self.consumerGroupId = value
+                    }
+                    if let value = dict["name"] as? String {
+                        self.name = value
+                    }
+                }
+            }
+            public var consumerConcurrency: Int64?
+
+            public var consumerGroups: [GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits.ConsumerGroups]?
+
+            public var effectiveConcurrency: Int64?
+
+            public var globalConcurrency: Int64?
+
+            public var modelId: String?
+
+            public var pending: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.consumerConcurrency != nil {
+                    map["consumerConcurrency"] = self.consumerConcurrency!
+                }
+                if self.consumerGroups != nil {
+                    var tmp : [Any] = []
+                    for k in self.consumerGroups! {
+                        tmp.append(k.toMap())
+                    }
+                    map["consumerGroups"] = tmp
+                }
+                if self.effectiveConcurrency != nil {
+                    map["effectiveConcurrency"] = self.effectiveConcurrency!
+                }
+                if self.globalConcurrency != nil {
+                    map["globalConcurrency"] = self.globalConcurrency!
+                }
+                if self.modelId != nil {
+                    map["modelId"] = self.modelId!
+                }
+                if self.pending != nil {
+                    map["pending"] = self.pending!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["consumerConcurrency"] as? Int64 {
+                    self.consumerConcurrency = value
+                }
+                if let value = dict["consumerGroups"] as? [Any?] {
+                    var tmp : [GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits.ConsumerGroups] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits.ConsumerGroups()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.consumerGroups = tmp
+                }
+                if let value = dict["effectiveConcurrency"] as? Int64 {
+                    self.effectiveConcurrency = value
+                }
+                if let value = dict["globalConcurrency"] as? Int64 {
+                    self.globalConcurrency = value
+                }
+                if let value = dict["modelId"] as? String {
+                    self.modelId = value
+                }
+                if let value = dict["pending"] as? Bool {
+                    self.pending = value
                 }
             }
         }
@@ -43935,6 +44120,8 @@ public class GetConsumerAccessOverviewResponseBody : Tea.TeaModel {
 
         public var impacts: [GetConsumerAccessOverviewResponseBody.Data.Impacts]?
 
+        public var modelConcurrencyLimits: [GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits]?
+
         public var modelRpmLimits: [GetConsumerAccessOverviewResponseBody.Data.ModelRpmLimits]?
 
         public var modelTpmLimits: [GetConsumerAccessOverviewResponseBody.Data.ModelTpmLimits]?
@@ -43973,6 +44160,13 @@ public class GetConsumerAccessOverviewResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["impacts"] = tmp
+            }
+            if self.modelConcurrencyLimits != nil {
+                var tmp : [Any] = []
+                for k in self.modelConcurrencyLimits! {
+                    tmp.append(k.toMap())
+                }
+                map["modelConcurrencyLimits"] = tmp
             }
             if self.modelRpmLimits != nil {
                 var tmp : [Any] = []
@@ -44030,6 +44224,19 @@ public class GetConsumerAccessOverviewResponseBody : Tea.TeaModel {
                     }
                 }
                 self.impacts = tmp
+            }
+            if let value = dict["modelConcurrencyLimits"] as? [Any?] {
+                var tmp : [GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetConsumerAccessOverviewResponseBody.Data.ModelConcurrencyLimits()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.modelConcurrencyLimits = tmp
             }
             if let value = dict["modelRpmLimits"] as? [Any?] {
                 var tmp : [GetConsumerAccessOverviewResponseBody.Data.ModelRpmLimits] = []
@@ -47506,6 +47713,10 @@ public class GetGatewayResponseBody : Tea.TeaModel {
 
         public var maintenancePeriod: GetGatewayResponseBody.Data.MaintenancePeriod?
 
+        public var modelCardDefaultCurrency: String?
+
+        public var modelCardDualCurrencyPricingEnabled: Bool?
+
         public var name: String?
 
         public var networkAccessConfig: GetGatewayResponseBody.Data.NetworkAccessConfig?
@@ -47611,6 +47822,12 @@ public class GetGatewayResponseBody : Tea.TeaModel {
             }
             if self.maintenancePeriod != nil {
                 map["maintenancePeriod"] = self.maintenancePeriod?.toMap()
+            }
+            if self.modelCardDefaultCurrency != nil {
+                map["modelCardDefaultCurrency"] = self.modelCardDefaultCurrency!
+            }
+            if self.modelCardDualCurrencyPricingEnabled != nil {
+                map["modelCardDualCurrencyPricingEnabled"] = self.modelCardDualCurrencyPricingEnabled!
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -47746,6 +47963,12 @@ public class GetGatewayResponseBody : Tea.TeaModel {
                 var model = GetGatewayResponseBody.Data.MaintenancePeriod()
                 model.fromMap(value)
                 self.maintenancePeriod = model
+            }
+            if let value = dict["modelCardDefaultCurrency"] as? String {
+                self.modelCardDefaultCurrency = value
+            }
+            if let value = dict["modelCardDualCurrencyPricingEnabled"] as? Bool {
+                self.modelCardDualCurrencyPricingEnabled = value
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -53522,6 +53745,344 @@ public class GetModelApiResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetModelApiResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetModelConcurrencyLimitRequest : Tea.TeaModel {
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+    }
+}
+
+public class GetModelConcurrencyLimitResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class ConsumerGroups : Tea.TeaModel {
+            public var concurrency: Int64?
+
+            public var consumerGroupId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.concurrency != nil {
+                    map["concurrency"] = self.concurrency!
+                }
+                if self.consumerGroupId != nil {
+                    map["consumerGroupId"] = self.consumerGroupId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["concurrency"] as? Int64 {
+                    self.concurrency = value
+                }
+                if let value = dict["consumerGroupId"] as? String {
+                    self.consumerGroupId = value
+                }
+            }
+        }
+        public class Consumers : Tea.TeaModel {
+            public var concurrency: Int64?
+
+            public var consumerId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.concurrency != nil {
+                    map["concurrency"] = self.concurrency!
+                }
+                if self.consumerId != nil {
+                    map["consumerId"] = self.consumerId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["concurrency"] as? Int64 {
+                    self.concurrency = value
+                }
+                if let value = dict["consumerId"] as? String {
+                    self.consumerId = value
+                }
+            }
+        }
+        public var appliedRevision: Int64?
+
+        public var consumerGroupRuleIds: [String: String]?
+
+        public var consumerGroups: [GetModelConcurrencyLimitResponseBody.Data.ConsumerGroups]?
+
+        public var consumerRuleIds: [String: String]?
+
+        public var consumers: [GetModelConcurrencyLimitResponseBody.Data.Consumers]?
+
+        public var gatewayId: String?
+
+        public var globalConcurrency: Int64?
+
+        public var globalRuleId: String?
+
+        public var modelId: String?
+
+        public var revision: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appliedRevision != nil {
+                map["appliedRevision"] = self.appliedRevision!
+            }
+            if self.consumerGroupRuleIds != nil {
+                map["consumerGroupRuleIds"] = self.consumerGroupRuleIds!
+            }
+            if self.consumerGroups != nil {
+                var tmp : [Any] = []
+                for k in self.consumerGroups! {
+                    tmp.append(k.toMap())
+                }
+                map["consumerGroups"] = tmp
+            }
+            if self.consumerRuleIds != nil {
+                map["consumerRuleIds"] = self.consumerRuleIds!
+            }
+            if self.consumers != nil {
+                var tmp : [Any] = []
+                for k in self.consumers! {
+                    tmp.append(k.toMap())
+                }
+                map["consumers"] = tmp
+            }
+            if self.gatewayId != nil {
+                map["gatewayId"] = self.gatewayId!
+            }
+            if self.globalConcurrency != nil {
+                map["globalConcurrency"] = self.globalConcurrency!
+            }
+            if self.globalRuleId != nil {
+                map["globalRuleId"] = self.globalRuleId!
+            }
+            if self.modelId != nil {
+                map["modelId"] = self.modelId!
+            }
+            if self.revision != nil {
+                map["revision"] = self.revision!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["appliedRevision"] as? Int64 {
+                self.appliedRevision = value
+            }
+            if let value = dict["consumerGroupRuleIds"] as? [String: String] {
+                self.consumerGroupRuleIds = value
+            }
+            if let value = dict["consumerGroups"] as? [Any?] {
+                var tmp : [GetModelConcurrencyLimitResponseBody.Data.ConsumerGroups] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetModelConcurrencyLimitResponseBody.Data.ConsumerGroups()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.consumerGroups = tmp
+            }
+            if let value = dict["consumerRuleIds"] as? [String: String] {
+                self.consumerRuleIds = value
+            }
+            if let value = dict["consumers"] as? [Any?] {
+                var tmp : [GetModelConcurrencyLimitResponseBody.Data.Consumers] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetModelConcurrencyLimitResponseBody.Data.Consumers()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.consumers = tmp
+            }
+            if let value = dict["gatewayId"] as? String {
+                self.gatewayId = value
+            }
+            if let value = dict["globalConcurrency"] as? Int64 {
+                self.globalConcurrency = value
+            }
+            if let value = dict["globalRuleId"] as? String {
+                self.globalRuleId = value
+            }
+            if let value = dict["modelId"] as? String {
+                self.modelId = value
+            }
+            if let value = dict["revision"] as? Int64 {
+                self.revision = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetModelConcurrencyLimitResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = GetModelConcurrencyLimitResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetModelConcurrencyLimitResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetModelConcurrencyLimitResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetModelConcurrencyLimitResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -70590,6 +71151,10 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
 
             public var loadBalancers: [ListGatewaysResponseBody.Data.Items.LoadBalancers]?
 
+            public var modelCardDefaultCurrency: String?
+
+            public var modelCardDualCurrencyPricingEnabled: Bool?
+
             public var name: String?
 
             public var networkAccessConfig: ListGatewaysResponseBody.Data.Items.NetworkAccessConfig?
@@ -70682,6 +71247,12 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
                         tmp.append(k.toMap())
                     }
                     map["loadBalancers"] = tmp
+                }
+                if self.modelCardDefaultCurrency != nil {
+                    map["modelCardDefaultCurrency"] = self.modelCardDefaultCurrency!
+                }
+                if self.modelCardDualCurrencyPricingEnabled != nil {
+                    map["modelCardDualCurrencyPricingEnabled"] = self.modelCardDualCurrencyPricingEnabled!
                 }
                 if self.name != nil {
                     map["name"] = self.name!
@@ -70796,6 +71367,12 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
                         }
                     }
                     self.loadBalancers = tmp
+                }
+                if let value = dict["modelCardDefaultCurrency"] as? String {
+                    self.modelCardDefaultCurrency = value
+                }
+                if let value = dict["modelCardDualCurrencyPricingEnabled"] as? Bool {
+                    self.modelCardDualCurrencyPricingEnabled = value
                 }
                 if let value = dict["name"] as? String {
                     self.name = value
@@ -76125,6 +76702,8 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
 
         public var pricing: [String: Any]?
 
+        public var pricingPerMillionTokens: [String: DataPricingPerMillionTokensValue]?
+
         public var provider: String?
 
         public var snapshots: [[String: Any]]?
@@ -76164,6 +76743,13 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
             }
             if self.pricing != nil {
                 map["pricing"] = self.pricing!
+            }
+            if self.pricingPerMillionTokens != nil {
+                var tmp : [String: Any] = [:]
+                for (k, v) in self.pricingPerMillionTokens! {
+                    tmp[k] = v.toMap()
+                }
+                map["pricingPerMillionTokens"] = tmp
             }
             if self.provider != nil {
                 map["provider"] = self.provider!
@@ -76205,6 +76791,17 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
             }
             if let value = dict["pricing"] as? [String: Any] {
                 self.pricing = value
+            }
+            if let value = dict["pricingPerMillionTokens"] as? [String: Any?] {
+                var tmp : [String: DataPricingPerMillionTokensValue] = [:]
+                for (k, v) in value {
+                    if v != nil {
+                        var model = DataPricingPerMillionTokensValue()
+                        model.fromMap(v as? [String: Any?])
+                        tmp[k] = model
+                    }
+                }
+                self.pricingPerMillionTokens = tmp
             }
             if let value = dict["provider"] as? String {
                 self.provider = value
@@ -97671,6 +98268,479 @@ public class UpdateModelApiResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateModelApiResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateModelConcurrencyLimitRequest : Tea.TeaModel {
+    public class ConsumerGroups : Tea.TeaModel {
+        public var concurrency: Int64?
+
+        public var consumerGroupId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.concurrency != nil {
+                map["concurrency"] = self.concurrency!
+            }
+            if self.consumerGroupId != nil {
+                map["consumerGroupId"] = self.consumerGroupId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["concurrency"] as? Int64 {
+                self.concurrency = value
+            }
+            if let value = dict["consumerGroupId"] as? String {
+                self.consumerGroupId = value
+            }
+        }
+    }
+    public class Consumers : Tea.TeaModel {
+        public var concurrency: Int64?
+
+        public var consumerId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.concurrency != nil {
+                map["concurrency"] = self.concurrency!
+            }
+            if self.consumerId != nil {
+                map["consumerId"] = self.consumerId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["concurrency"] as? Int64 {
+                self.concurrency = value
+            }
+            if let value = dict["consumerId"] as? String {
+                self.consumerId = value
+            }
+        }
+    }
+    public var consumerGroups: [UpdateModelConcurrencyLimitRequest.ConsumerGroups]?
+
+    public var consumers: [UpdateModelConcurrencyLimitRequest.Consumers]?
+
+    public var expectedRevision: Int64?
+
+    public var globalConcurrency: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.consumerGroups != nil {
+            var tmp : [Any] = []
+            for k in self.consumerGroups! {
+                tmp.append(k.toMap())
+            }
+            map["consumerGroups"] = tmp
+        }
+        if self.consumers != nil {
+            var tmp : [Any] = []
+            for k in self.consumers! {
+                tmp.append(k.toMap())
+            }
+            map["consumers"] = tmp
+        }
+        if self.expectedRevision != nil {
+            map["expectedRevision"] = self.expectedRevision!
+        }
+        if self.globalConcurrency != nil {
+            map["globalConcurrency"] = self.globalConcurrency!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["consumerGroups"] as? [Any?] {
+            var tmp : [UpdateModelConcurrencyLimitRequest.ConsumerGroups] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateModelConcurrencyLimitRequest.ConsumerGroups()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.consumerGroups = tmp
+        }
+        if let value = dict["consumers"] as? [Any?] {
+            var tmp : [UpdateModelConcurrencyLimitRequest.Consumers] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateModelConcurrencyLimitRequest.Consumers()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.consumers = tmp
+        }
+        if let value = dict["expectedRevision"] as? Int64 {
+            self.expectedRevision = value
+        }
+        if let value = dict["globalConcurrency"] as? Int64 {
+            self.globalConcurrency = value
+        }
+    }
+}
+
+public class UpdateModelConcurrencyLimitResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class ConsumerGroups : Tea.TeaModel {
+            public var concurrency: Int64?
+
+            public var consumerGroupId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.concurrency != nil {
+                    map["concurrency"] = self.concurrency!
+                }
+                if self.consumerGroupId != nil {
+                    map["consumerGroupId"] = self.consumerGroupId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["concurrency"] as? Int64 {
+                    self.concurrency = value
+                }
+                if let value = dict["consumerGroupId"] as? String {
+                    self.consumerGroupId = value
+                }
+            }
+        }
+        public class Consumers : Tea.TeaModel {
+            public var concurrency: Int64?
+
+            public var consumerId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.concurrency != nil {
+                    map["concurrency"] = self.concurrency!
+                }
+                if self.consumerId != nil {
+                    map["consumerId"] = self.consumerId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["concurrency"] as? Int64 {
+                    self.concurrency = value
+                }
+                if let value = dict["consumerId"] as? String {
+                    self.consumerId = value
+                }
+            }
+        }
+        public var appliedRevision: Int64?
+
+        public var consumerGroupRuleIds: [String: String]?
+
+        public var consumerGroups: [UpdateModelConcurrencyLimitResponseBody.Data.ConsumerGroups]?
+
+        public var consumerRuleIds: [String: String]?
+
+        public var consumers: [UpdateModelConcurrencyLimitResponseBody.Data.Consumers]?
+
+        public var gatewayId: String?
+
+        public var globalConcurrency: Int64?
+
+        public var globalRuleId: String?
+
+        public var modelId: String?
+
+        public var revision: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.appliedRevision != nil {
+                map["appliedRevision"] = self.appliedRevision!
+            }
+            if self.consumerGroupRuleIds != nil {
+                map["consumerGroupRuleIds"] = self.consumerGroupRuleIds!
+            }
+            if self.consumerGroups != nil {
+                var tmp : [Any] = []
+                for k in self.consumerGroups! {
+                    tmp.append(k.toMap())
+                }
+                map["consumerGroups"] = tmp
+            }
+            if self.consumerRuleIds != nil {
+                map["consumerRuleIds"] = self.consumerRuleIds!
+            }
+            if self.consumers != nil {
+                var tmp : [Any] = []
+                for k in self.consumers! {
+                    tmp.append(k.toMap())
+                }
+                map["consumers"] = tmp
+            }
+            if self.gatewayId != nil {
+                map["gatewayId"] = self.gatewayId!
+            }
+            if self.globalConcurrency != nil {
+                map["globalConcurrency"] = self.globalConcurrency!
+            }
+            if self.globalRuleId != nil {
+                map["globalRuleId"] = self.globalRuleId!
+            }
+            if self.modelId != nil {
+                map["modelId"] = self.modelId!
+            }
+            if self.revision != nil {
+                map["revision"] = self.revision!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["appliedRevision"] as? Int64 {
+                self.appliedRevision = value
+            }
+            if let value = dict["consumerGroupRuleIds"] as? [String: String] {
+                self.consumerGroupRuleIds = value
+            }
+            if let value = dict["consumerGroups"] as? [Any?] {
+                var tmp : [UpdateModelConcurrencyLimitResponseBody.Data.ConsumerGroups] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateModelConcurrencyLimitResponseBody.Data.ConsumerGroups()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.consumerGroups = tmp
+            }
+            if let value = dict["consumerRuleIds"] as? [String: String] {
+                self.consumerRuleIds = value
+            }
+            if let value = dict["consumers"] as? [Any?] {
+                var tmp : [UpdateModelConcurrencyLimitResponseBody.Data.Consumers] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateModelConcurrencyLimitResponseBody.Data.Consumers()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.consumers = tmp
+            }
+            if let value = dict["gatewayId"] as? String {
+                self.gatewayId = value
+            }
+            if let value = dict["globalConcurrency"] as? Int64 {
+                self.globalConcurrency = value
+            }
+            if let value = dict["globalRuleId"] as? String {
+                self.globalRuleId = value
+            }
+            if let value = dict["modelId"] as? String {
+                self.modelId = value
+            }
+            if let value = dict["revision"] as? Int64 {
+                self.revision = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: UpdateModelConcurrencyLimitResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = UpdateModelConcurrencyLimitResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateModelConcurrencyLimitResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateModelConcurrencyLimitResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateModelConcurrencyLimitResponseBody()
             model.fromMap(value)
             self.body = model
         }
