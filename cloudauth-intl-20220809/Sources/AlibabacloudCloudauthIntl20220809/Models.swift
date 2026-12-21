@@ -6850,6 +6850,502 @@ public class DownloadVerifyRecordIntlResponse : Tea.TeaModel {
     }
 }
 
+public class EkycMinVerifyRequest : Tea.TeaModel {
+    public var authorizationTime: String?
+
+    public var authorize: String?
+
+    public var docType: String?
+
+    public var email: String?
+
+    public var faceAttributeCheck: String?
+
+    public var facePicture: String?
+
+    public var facePictureFile: String?
+
+    public var facePictureUrl: String?
+
+    public var faceQualityCheck: String?
+
+    public var idOcrPicture: String?
+
+    public var idOcrPictureFile: String?
+
+    public var idOcrPictureUrl: String?
+
+    public var idSpoof: String?
+
+    public var idThreshold: String?
+
+    public var merchantUserId: String?
+
+    public var mobile: String?
+
+    public var ocrValueStandard: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authorizationTime != nil {
+            map["AuthorizationTime"] = self.authorizationTime!
+        }
+        if self.authorize != nil {
+            map["Authorize"] = self.authorize!
+        }
+        if self.docType != nil {
+            map["DocType"] = self.docType!
+        }
+        if self.email != nil {
+            map["Email"] = self.email!
+        }
+        if self.faceAttributeCheck != nil {
+            map["FaceAttributeCheck"] = self.faceAttributeCheck!
+        }
+        if self.facePicture != nil {
+            map["FacePicture"] = self.facePicture!
+        }
+        if self.facePictureFile != nil {
+            map["FacePictureFile"] = self.facePictureFile!
+        }
+        if self.facePictureUrl != nil {
+            map["FacePictureUrl"] = self.facePictureUrl!
+        }
+        if self.faceQualityCheck != nil {
+            map["FaceQualityCheck"] = self.faceQualityCheck!
+        }
+        if self.idOcrPicture != nil {
+            map["IdOcrPicture"] = self.idOcrPicture!
+        }
+        if self.idOcrPictureFile != nil {
+            map["IdOcrPictureFile"] = self.idOcrPictureFile!
+        }
+        if self.idOcrPictureUrl != nil {
+            map["IdOcrPictureUrl"] = self.idOcrPictureUrl!
+        }
+        if self.idSpoof != nil {
+            map["IdSpoof"] = self.idSpoof!
+        }
+        if self.idThreshold != nil {
+            map["IdThreshold"] = self.idThreshold!
+        }
+        if self.merchantUserId != nil {
+            map["MerchantUserId"] = self.merchantUserId!
+        }
+        if self.mobile != nil {
+            map["Mobile"] = self.mobile!
+        }
+        if self.ocrValueStandard != nil {
+            map["OcrValueStandard"] = self.ocrValueStandard!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AuthorizationTime"] as? String {
+            self.authorizationTime = value
+        }
+        if let value = dict["Authorize"] as? String {
+            self.authorize = value
+        }
+        if let value = dict["DocType"] as? String {
+            self.docType = value
+        }
+        if let value = dict["Email"] as? String {
+            self.email = value
+        }
+        if let value = dict["FaceAttributeCheck"] as? String {
+            self.faceAttributeCheck = value
+        }
+        if let value = dict["FacePicture"] as? String {
+            self.facePicture = value
+        }
+        if let value = dict["FacePictureFile"] as? String {
+            self.facePictureFile = value
+        }
+        if let value = dict["FacePictureUrl"] as? String {
+            self.facePictureUrl = value
+        }
+        if let value = dict["FaceQualityCheck"] as? String {
+            self.faceQualityCheck = value
+        }
+        if let value = dict["IdOcrPicture"] as? String {
+            self.idOcrPicture = value
+        }
+        if let value = dict["IdOcrPictureFile"] as? String {
+            self.idOcrPictureFile = value
+        }
+        if let value = dict["IdOcrPictureUrl"] as? String {
+            self.idOcrPictureUrl = value
+        }
+        if let value = dict["IdSpoof"] as? String {
+            self.idSpoof = value
+        }
+        if let value = dict["IdThreshold"] as? String {
+            self.idThreshold = value
+        }
+        if let value = dict["MerchantUserId"] as? String {
+            self.merchantUserId = value
+        }
+        if let value = dict["Mobile"] as? String {
+            self.mobile = value
+        }
+        if let value = dict["OcrValueStandard"] as? String {
+            self.ocrValueStandard = value
+        }
+    }
+}
+
+public class EkycMinVerifyAdvanceRequest : Tea.TeaModel {
+    public var authorizationTime: String?
+
+    public var authorize: String?
+
+    public var docType: String?
+
+    public var email: String?
+
+    public var faceAttributeCheck: String?
+
+    public var facePicture: String?
+
+    public var facePictureFileObject: InputStream?
+
+    public var facePictureUrl: String?
+
+    public var faceQualityCheck: String?
+
+    public var idOcrPicture: String?
+
+    public var idOcrPictureFileObject: InputStream?
+
+    public var idOcrPictureUrl: String?
+
+    public var idSpoof: String?
+
+    public var idThreshold: String?
+
+    public var merchantUserId: String?
+
+    public var mobile: String?
+
+    public var ocrValueStandard: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authorizationTime != nil {
+            map["AuthorizationTime"] = self.authorizationTime!
+        }
+        if self.authorize != nil {
+            map["Authorize"] = self.authorize!
+        }
+        if self.docType != nil {
+            map["DocType"] = self.docType!
+        }
+        if self.email != nil {
+            map["Email"] = self.email!
+        }
+        if self.faceAttributeCheck != nil {
+            map["FaceAttributeCheck"] = self.faceAttributeCheck!
+        }
+        if self.facePicture != nil {
+            map["FacePicture"] = self.facePicture!
+        }
+        if self.facePictureFileObject != nil {
+            map["FacePictureFile"] = self.facePictureFileObject!
+        }
+        if self.facePictureUrl != nil {
+            map["FacePictureUrl"] = self.facePictureUrl!
+        }
+        if self.faceQualityCheck != nil {
+            map["FaceQualityCheck"] = self.faceQualityCheck!
+        }
+        if self.idOcrPicture != nil {
+            map["IdOcrPicture"] = self.idOcrPicture!
+        }
+        if self.idOcrPictureFileObject != nil {
+            map["IdOcrPictureFile"] = self.idOcrPictureFileObject!
+        }
+        if self.idOcrPictureUrl != nil {
+            map["IdOcrPictureUrl"] = self.idOcrPictureUrl!
+        }
+        if self.idSpoof != nil {
+            map["IdSpoof"] = self.idSpoof!
+        }
+        if self.idThreshold != nil {
+            map["IdThreshold"] = self.idThreshold!
+        }
+        if self.merchantUserId != nil {
+            map["MerchantUserId"] = self.merchantUserId!
+        }
+        if self.mobile != nil {
+            map["Mobile"] = self.mobile!
+        }
+        if self.ocrValueStandard != nil {
+            map["OcrValueStandard"] = self.ocrValueStandard!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AuthorizationTime"] as? String {
+            self.authorizationTime = value
+        }
+        if let value = dict["Authorize"] as? String {
+            self.authorize = value
+        }
+        if let value = dict["DocType"] as? String {
+            self.docType = value
+        }
+        if let value = dict["Email"] as? String {
+            self.email = value
+        }
+        if let value = dict["FaceAttributeCheck"] as? String {
+            self.faceAttributeCheck = value
+        }
+        if let value = dict["FacePicture"] as? String {
+            self.facePicture = value
+        }
+        if let value = dict["FacePictureFile"] as? InputStream {
+            self.facePictureFileObject = value
+        }
+        if let value = dict["FacePictureUrl"] as? String {
+            self.facePictureUrl = value
+        }
+        if let value = dict["FaceQualityCheck"] as? String {
+            self.faceQualityCheck = value
+        }
+        if let value = dict["IdOcrPicture"] as? String {
+            self.idOcrPicture = value
+        }
+        if let value = dict["IdOcrPictureFile"] as? InputStream {
+            self.idOcrPictureFileObject = value
+        }
+        if let value = dict["IdOcrPictureUrl"] as? String {
+            self.idOcrPictureUrl = value
+        }
+        if let value = dict["IdSpoof"] as? String {
+            self.idSpoof = value
+        }
+        if let value = dict["IdThreshold"] as? String {
+            self.idThreshold = value
+        }
+        if let value = dict["MerchantUserId"] as? String {
+            self.merchantUserId = value
+        }
+        if let value = dict["Mobile"] as? String {
+            self.mobile = value
+        }
+        if let value = dict["OcrValueStandard"] as? String {
+            self.ocrValueStandard = value
+        }
+    }
+}
+
+public class EkycMinVerifyResponseBody : Tea.TeaModel {
+    public class Result : Tea.TeaModel {
+        public var extFaceInfo: String?
+
+        public var extIdInfo: String?
+
+        public var extSourceInfo: String?
+
+        public var passed: String?
+
+        public var subCode: String?
+
+        public var transactionId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.extFaceInfo != nil {
+                map["ExtFaceInfo"] = self.extFaceInfo!
+            }
+            if self.extIdInfo != nil {
+                map["ExtIdInfo"] = self.extIdInfo!
+            }
+            if self.extSourceInfo != nil {
+                map["ExtSourceInfo"] = self.extSourceInfo!
+            }
+            if self.passed != nil {
+                map["Passed"] = self.passed!
+            }
+            if self.subCode != nil {
+                map["SubCode"] = self.subCode!
+            }
+            if self.transactionId != nil {
+                map["TransactionId"] = self.transactionId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ExtFaceInfo"] as? String {
+                self.extFaceInfo = value
+            }
+            if let value = dict["ExtIdInfo"] as? String {
+                self.extIdInfo = value
+            }
+            if let value = dict["ExtSourceInfo"] as? String {
+                self.extSourceInfo = value
+            }
+            if let value = dict["Passed"] as? String {
+                self.passed = value
+            }
+            if let value = dict["SubCode"] as? String {
+                self.subCode = value
+            }
+            if let value = dict["TransactionId"] as? String {
+                self.transactionId = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var result: EkycMinVerifyResponseBody.Result?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.result?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? [String: Any?] {
+            var model = EkycMinVerifyResponseBody.Result()
+            model.fromMap(value)
+            self.result = model
+        }
+    }
+}
+
+public class EkycMinVerifyResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EkycMinVerifyResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EkycMinVerifyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class EkycVerifyRequest : Tea.TeaModel {
     public var authorize: String?
 
