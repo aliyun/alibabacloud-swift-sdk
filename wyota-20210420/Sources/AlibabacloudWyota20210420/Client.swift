@@ -427,6 +427,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createUserInvitationCodeWithOptions(_ request: CreateUserInvitationCodeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateUserInvitationCodeResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.adDomain)) {
+            body["AdDomain"] = request.adDomain ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.endUserId)) {
             body["EndUserId"] = request.endUserId ?? "";
         }
@@ -435,6 +438,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.terminalGroupId)) {
             body["TerminalGroupId"] = request.terminalGroupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userType)) {
+            body["UserType"] = request.userType ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.validityMinutes)) {
             body["ValidityMinutes"] = request.validityMinutes!;
@@ -1200,6 +1206,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listUserInvitationCodesWithOptions(_ request: ListUserInvitationCodesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListUserInvitationCodesResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.adDomain)) {
+            body["AdDomain"] = request.adDomain ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.endUserId)) {
             body["EndUserId"] = request.endUserId ?? "";
         }
@@ -1223,6 +1232,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.userName)) {
             body["UserName"] = request.userName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userType)) {
+            body["UserType"] = request.userType ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)

@@ -2005,11 +2005,15 @@ public class CloseFeedbackIssueResponse : Tea.TeaModel {
 }
 
 public class CreateUserInvitationCodeRequest : Tea.TeaModel {
+    public var adDomain: String?
+
     public var endUserId: String?
 
     public var endUserIds: [String]?
 
     public var terminalGroupId: String?
+
+    public var userType: String?
 
     public var validityMinutes: Int32?
 
@@ -2027,6 +2031,9 @@ public class CreateUserInvitationCodeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.adDomain != nil {
+            map["AdDomain"] = self.adDomain!
+        }
         if self.endUserId != nil {
             map["EndUserId"] = self.endUserId!
         }
@@ -2036,6 +2043,9 @@ public class CreateUserInvitationCodeRequest : Tea.TeaModel {
         if self.terminalGroupId != nil {
             map["TerminalGroupId"] = self.terminalGroupId!
         }
+        if self.userType != nil {
+            map["UserType"] = self.userType!
+        }
         if self.validityMinutes != nil {
             map["ValidityMinutes"] = self.validityMinutes!
         }
@@ -2044,6 +2054,9 @@ public class CreateUserInvitationCodeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AdDomain"] as? String {
+            self.adDomain = value
+        }
         if let value = dict["EndUserId"] as? String {
             self.endUserId = value
         }
@@ -2053,6 +2066,9 @@ public class CreateUserInvitationCodeRequest : Tea.TeaModel {
         if let value = dict["TerminalGroupId"] as? String {
             self.terminalGroupId = value
         }
+        if let value = dict["UserType"] as? String {
+            self.userType = value
+        }
         if let value = dict["ValidityMinutes"] as? Int32 {
             self.validityMinutes = value
         }
@@ -2061,6 +2077,8 @@ public class CreateUserInvitationCodeRequest : Tea.TeaModel {
 
 public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var adDomain: String?
+
         public var bindTime: String?
 
         public var endUserId: String?
@@ -2083,6 +2101,8 @@ public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
 
         public var userName: String?
 
+        public var userType: String?
+
         public var uuid: String?
 
         public var validityMinutes: Int32?
@@ -2101,6 +2121,9 @@ public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adDomain != nil {
+                map["AdDomain"] = self.adDomain!
+            }
             if self.bindTime != nil {
                 map["BindTime"] = self.bindTime!
             }
@@ -2134,6 +2157,9 @@ public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
             if self.userName != nil {
                 map["UserName"] = self.userName!
             }
+            if self.userType != nil {
+                map["UserType"] = self.userType!
+            }
             if self.uuid != nil {
                 map["Uuid"] = self.uuid!
             }
@@ -2145,6 +2171,9 @@ public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AdDomain"] as? String {
+                self.adDomain = value
+            }
             if let value = dict["BindTime"] as? String {
                 self.bindTime = value
             }
@@ -2177,6 +2206,9 @@ public class CreateUserInvitationCodeResponseBody : Tea.TeaModel {
             }
             if let value = dict["UserName"] as? String {
                 self.userName = value
+            }
+            if let value = dict["UserType"] as? String {
+                self.userType = value
             }
             if let value = dict["Uuid"] as? String {
                 self.uuid = value
@@ -6996,6 +7028,8 @@ public class ListUserBindInfosResponse : Tea.TeaModel {
 }
 
 public class ListUserInvitationCodesRequest : Tea.TeaModel {
+    public var adDomain: String?
+
     public var endUserId: String?
 
     public var invitationCode: String?
@@ -7012,6 +7046,8 @@ public class ListUserInvitationCodesRequest : Tea.TeaModel {
 
     public var userName: String?
 
+    public var userType: String?
+
     public override init() {
         super.init()
     }
@@ -7026,6 +7062,9 @@ public class ListUserInvitationCodesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.adDomain != nil {
+            map["AdDomain"] = self.adDomain!
+        }
         if self.endUserId != nil {
             map["EndUserId"] = self.endUserId!
         }
@@ -7050,11 +7089,17 @@ public class ListUserInvitationCodesRequest : Tea.TeaModel {
         if self.userName != nil {
             map["UserName"] = self.userName!
         }
+        if self.userType != nil {
+            map["UserType"] = self.userType!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AdDomain"] as? String {
+            self.adDomain = value
+        }
         if let value = dict["EndUserId"] as? String {
             self.endUserId = value
         }
@@ -7079,11 +7124,16 @@ public class ListUserInvitationCodesRequest : Tea.TeaModel {
         if let value = dict["UserName"] as? String {
             self.userName = value
         }
+        if let value = dict["UserType"] as? String {
+            self.userType = value
+        }
     }
 }
 
 public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var adDomain: String?
+
         public var bindTime: String?
 
         public var endUserId: String?
@@ -7106,6 +7156,8 @@ public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
 
         public var userName: String?
 
+        public var userType: String?
+
         public var uuid: String?
 
         public var validityMinutes: Int32?
@@ -7124,6 +7176,9 @@ public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.adDomain != nil {
+                map["AdDomain"] = self.adDomain!
+            }
             if self.bindTime != nil {
                 map["BindTime"] = self.bindTime!
             }
@@ -7157,6 +7212,9 @@ public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
             if self.userName != nil {
                 map["UserName"] = self.userName!
             }
+            if self.userType != nil {
+                map["UserType"] = self.userType!
+            }
             if self.uuid != nil {
                 map["Uuid"] = self.uuid!
             }
@@ -7168,6 +7226,9 @@ public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AdDomain"] as? String {
+                self.adDomain = value
+            }
             if let value = dict["BindTime"] as? String {
                 self.bindTime = value
             }
@@ -7200,6 +7261,9 @@ public class ListUserInvitationCodesResponseBody : Tea.TeaModel {
             }
             if let value = dict["UserName"] as? String {
                 self.userName = value
+            }
+            if let value = dict["UserType"] as? String {
+                self.userType = value
             }
             if let value = dict["Uuid"] as? String {
                 self.uuid = value
