@@ -74,6 +74,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createAuditRuleWithOptions(_ request: CreateAuditRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAuditRuleResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aggConfig)) {
+            query["AggConfig"] = request.aggConfig ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.category)) {
             query["Category"] = request.category!;
         }
@@ -153,6 +156,45 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createAuditRule(_ request: CreateAuditRuleRequest) async throws -> CreateAuditRuleResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await createAuditRuleWithOptions(request as! CreateAuditRuleRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createDataAssetWithOptions(_ tmpReq: CreateDataAssetRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateDataAssetResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateDataAssetShrinkRequest = CreateDataAssetShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.dataAssetList)) {
+            request.dataAssetListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.dataAssetList, "DataAssetList", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dataAssetListShrink)) {
+            query["DataAssetList"] = request.dataAssetListShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lang)) {
+            query["Lang"] = request.lang ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateDataAsset",
+            "version": "2026-01-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateDataAssetResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createDataAsset(_ request: CreateDataAssetRequest) async throws -> CreateDataAssetResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createDataAssetWithOptions(request as! CreateDataAssetRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -764,6 +806,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.lang)) {
             query["Lang"] = request.lang ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.managedAccount)) {
+            query["ManagedAccount"] = request.managedAccount!;
         }
         if (!TeaUtils.Client.isUnset(request.maskingStatus)) {
             query["MaskingStatus"] = request.maskingStatus ?? "";
