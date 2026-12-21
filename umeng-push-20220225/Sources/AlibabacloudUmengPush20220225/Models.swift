@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -501,6 +502,8 @@ public class ChannelProperties : Tea.TeaModel {
 
     public var oppoChannelId: String?
 
+    public var oppoMsgTemplate: [String: Any]?
+
     public var oppoNotifyLevel: String?
 
     public var useHuaweiMessage: String?
@@ -518,6 +521,8 @@ public class ChannelProperties : Tea.TeaModel {
     public var vivoTemplateParams: [String: Any]?
 
     public var xiaomiChannelId: String?
+
+    public var xiaomiExtraProperties: [String: Any]?
 
     public override init() {
         super.init()
@@ -560,6 +565,9 @@ public class ChannelProperties : Tea.TeaModel {
         if self.oppoChannelId != nil {
             map["oppoChannelId"] = self.oppoChannelId!
         }
+        if self.oppoMsgTemplate != nil {
+            map["oppoMsgTemplate"] = self.oppoMsgTemplate!
+        }
         if self.oppoNotifyLevel != nil {
             map["oppoNotifyLevel"] = self.oppoNotifyLevel!
         }
@@ -586,6 +594,9 @@ public class ChannelProperties : Tea.TeaModel {
         }
         if self.xiaomiChannelId != nil {
             map["xiaomiChannelId"] = self.xiaomiChannelId!
+        }
+        if self.xiaomiExtraProperties != nil {
+            map["xiaomiExtraProperties"] = self.xiaomiExtraProperties!
         }
         return map
     }
@@ -619,6 +630,9 @@ public class ChannelProperties : Tea.TeaModel {
         if let value = dict["oppoChannelId"] as? String {
             self.oppoChannelId = value
         }
+        if let value = dict["oppoMsgTemplate"] as? [String: Any] {
+            self.oppoMsgTemplate = value
+        }
         if let value = dict["oppoNotifyLevel"] as? String {
             self.oppoNotifyLevel = value
         }
@@ -645,6 +659,9 @@ public class ChannelProperties : Tea.TeaModel {
         }
         if let value = dict["xiaomiChannelId"] as? String {
             self.xiaomiChannelId = value
+        }
+        if let value = dict["xiaomiExtraProperties"] as? [String: Any] {
+            self.xiaomiExtraProperties = value
         }
     }
 }
