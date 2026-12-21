@@ -1080,6 +1080,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.responseExecutionCondition)) {
             body["ResponseExecutionCondition"] = request.responseExecutionCondition ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.responseExecutionMode)) {
+            body["ResponseExecutionMode"] = request.responseExecutionMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.responseRuleName)) {
             body["ResponseRuleName"] = request.responseRuleName ?? "";
         }
@@ -4347,11 +4350,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.pageSize)) {
             body["PageSize"] = request.pageSize!;
         }
+        if (!TeaUtils.Client.isUnset(request.readOnly)) {
+            body["ReadOnly"] = request.readOnly!;
+        }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             body["RegionId"] = request.regionId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.responseActionType)) {
             body["ResponseActionType"] = request.responseActionType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseExecutionMode)) {
+            body["ResponseExecutionMode"] = request.responseExecutionMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseRuleId)) {
+            body["ResponseRuleId"] = request.responseRuleId!;
         }
         if (!TeaUtils.Client.isUnset(request.responseRuleName)) {
             body["ResponseRuleName"] = request.responseRuleName ?? "";
@@ -5881,6 +5893,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.responseExecutionCondition)) {
             body["ResponseExecutionCondition"] = request.responseExecutionCondition ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseExecutionMode)) {
+            body["ResponseExecutionMode"] = request.responseExecutionMode ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.responseRuleId)) {
             body["ResponseRuleId"] = request.responseRuleId ?? "";

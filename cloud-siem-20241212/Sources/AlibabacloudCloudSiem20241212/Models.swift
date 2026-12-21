@@ -4621,6 +4621,8 @@ public class CreateResponseRuleRequest : Tea.TeaModel {
 
     public var responseExecutionCondition: String?
 
+    public var responseExecutionMode: String?
+
     public var responseRuleName: String?
 
     public var responseRulePriority: String?
@@ -4668,6 +4670,9 @@ public class CreateResponseRuleRequest : Tea.TeaModel {
         if self.responseExecutionCondition != nil {
             map["ResponseExecutionCondition"] = self.responseExecutionCondition!
         }
+        if self.responseExecutionMode != nil {
+            map["ResponseExecutionMode"] = self.responseExecutionMode!
+        }
         if self.responseRuleName != nil {
             map["ResponseRuleName"] = self.responseRuleName!
         }
@@ -4711,6 +4716,9 @@ public class CreateResponseRuleRequest : Tea.TeaModel {
         }
         if let value = dict["ResponseExecutionCondition"] as? String {
             self.responseExecutionCondition = value
+        }
+        if let value = dict["ResponseExecutionMode"] as? String {
+            self.responseExecutionMode = value
         }
         if let value = dict["ResponseRuleName"] as? String {
             self.responseRuleName = value
@@ -25009,9 +25017,15 @@ public class ListResponseRulesRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var readOnly: Bool?
+
     public var regionId: String?
 
     public var responseActionType: String?
+
+    public var responseExecutionMode: String?
+
+    public var responseRuleId: Int64?
 
     public var responseRuleName: String?
 
@@ -25054,11 +25068,20 @@ public class ListResponseRulesRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.readOnly != nil {
+            map["ReadOnly"] = self.readOnly!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
         if self.responseActionType != nil {
             map["ResponseActionType"] = self.responseActionType!
+        }
+        if self.responseExecutionMode != nil {
+            map["ResponseExecutionMode"] = self.responseExecutionMode!
+        }
+        if self.responseRuleId != nil {
+            map["ResponseRuleId"] = self.responseRuleId!
         }
         if self.responseRuleName != nil {
             map["ResponseRuleName"] = self.responseRuleName!
@@ -25098,11 +25121,20 @@ public class ListResponseRulesRequest : Tea.TeaModel {
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
         }
+        if let value = dict["ReadOnly"] as? Bool {
+            self.readOnly = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
         if let value = dict["ResponseActionType"] as? String {
             self.responseActionType = value
+        }
+        if let value = dict["ResponseExecutionMode"] as? String {
+            self.responseExecutionMode = value
+        }
+        if let value = dict["ResponseRuleId"] as? Int64 {
+            self.responseRuleId = value
         }
         if let value = dict["ResponseRuleName"] as? String {
             self.responseRuleName = value
@@ -25127,6 +25159,8 @@ public class ListResponseRulesRequest : Tea.TeaModel {
 
 public class ListResponseRulesResponseBody : Tea.TeaModel {
     public class ResponseRules : Tea.TeaModel {
+        public var contentHash: String?
+
         public var createTime: Int64?
 
         public var responseActionConfig: String?
@@ -25134,6 +25168,8 @@ public class ListResponseRulesResponseBody : Tea.TeaModel {
         public var responseActionType: String?
 
         public var responseExecutionCondition: String?
+
+        public var responseExecutionMode: String?
 
         public var responseRuleId: String?
 
@@ -25165,6 +25201,9 @@ public class ListResponseRulesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.contentHash != nil {
+                map["ContentHash"] = self.contentHash!
+            }
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
             }
@@ -25176,6 +25215,9 @@ public class ListResponseRulesResponseBody : Tea.TeaModel {
             }
             if self.responseExecutionCondition != nil {
                 map["ResponseExecutionCondition"] = self.responseExecutionCondition!
+            }
+            if self.responseExecutionMode != nil {
+                map["ResponseExecutionMode"] = self.responseExecutionMode!
             }
             if self.responseRuleId != nil {
                 map["ResponseRuleId"] = self.responseRuleId!
@@ -25206,6 +25248,9 @@ public class ListResponseRulesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["ContentHash"] as? String {
+                self.contentHash = value
+            }
             if let value = dict["CreateTime"] as? Int64 {
                 self.createTime = value
             }
@@ -25217,6 +25262,9 @@ public class ListResponseRulesResponseBody : Tea.TeaModel {
             }
             if let value = dict["ResponseExecutionCondition"] as? String {
                 self.responseExecutionCondition = value
+            }
+            if let value = dict["ResponseExecutionMode"] as? String {
+                self.responseExecutionMode = value
             }
             if let value = dict["ResponseRuleId"] as? String {
                 self.responseRuleId = value
@@ -31558,6 +31606,8 @@ public class UpdateResponseRuleRequest : Tea.TeaModel {
 
     public var responseExecutionCondition: String?
 
+    public var responseExecutionMode: String?
+
     public var responseRuleId: String?
 
     public var responseRuleName: String?
@@ -31605,6 +31655,9 @@ public class UpdateResponseRuleRequest : Tea.TeaModel {
         if self.responseExecutionCondition != nil {
             map["ResponseExecutionCondition"] = self.responseExecutionCondition!
         }
+        if self.responseExecutionMode != nil {
+            map["ResponseExecutionMode"] = self.responseExecutionMode!
+        }
         if self.responseRuleId != nil {
             map["ResponseRuleId"] = self.responseRuleId!
         }
@@ -31648,6 +31701,9 @@ public class UpdateResponseRuleRequest : Tea.TeaModel {
         }
         if let value = dict["ResponseExecutionCondition"] as? String {
             self.responseExecutionCondition = value
+        }
+        if let value = dict["ResponseExecutionMode"] as? String {
+            self.responseExecutionMode = value
         }
         if let value = dict["ResponseRuleId"] as? String {
             self.responseRuleId = value
