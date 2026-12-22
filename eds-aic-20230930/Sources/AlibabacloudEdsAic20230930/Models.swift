@@ -9972,7 +9972,11 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
 
             public var size: Int64?
 
+            public var storageType: String?
+
             public var updatedTime: String?
+
+            public var uri: String?
 
             public override init() {
                 super.init()
@@ -10000,8 +10004,14 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
                 if self.size != nil {
                     map["Size"] = self.size!
                 }
+                if self.storageType != nil {
+                    map["StorageType"] = self.storageType!
+                }
                 if self.updatedTime != nil {
                     map["UpdatedTime"] = self.updatedTime!
+                }
+                if self.uri != nil {
+                    map["Uri"] = self.uri!
                 }
                 return map
             }
@@ -10020,8 +10030,92 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
                 if let value = dict["Size"] as? Int64 {
                     self.size = value
                 }
+                if let value = dict["StorageType"] as? String {
+                    self.storageType = value
+                }
                 if let value = dict["UpdatedTime"] as? String {
                     self.updatedTime = value
+                }
+                if let value = dict["Uri"] as? String {
+                    self.uri = value
+                }
+            }
+        }
+        public class InputFiles : Tea.TeaModel {
+            public var bucket: String?
+
+            public var downloadUrl: String?
+
+            public var name: String?
+
+            public var objectKey: String?
+
+            public var sourceType: String?
+
+            public var type: String?
+
+            public var uri: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bucket != nil {
+                    map["Bucket"] = self.bucket!
+                }
+                if self.downloadUrl != nil {
+                    map["DownloadUrl"] = self.downloadUrl!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.objectKey != nil {
+                    map["ObjectKey"] = self.objectKey!
+                }
+                if self.sourceType != nil {
+                    map["SourceType"] = self.sourceType!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                if self.uri != nil {
+                    map["Uri"] = self.uri!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Bucket"] as? String {
+                    self.bucket = value
+                }
+                if let value = dict["DownloadUrl"] as? String {
+                    self.downloadUrl = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["ObjectKey"] as? String {
+                    self.objectKey = value
+                }
+                if let value = dict["SourceType"] as? String {
+                    self.sourceType = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+                if let value = dict["Uri"] as? String {
+                    self.uri = value
                 }
             }
         }
@@ -10034,6 +10128,10 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
         public var currentStatus: String?
 
         public var digestSource: String?
+
+        public var failedReason: String?
+
+        public var inputFiles: [DescribeAgentTaskResponseBody.Tasks.InputFiles]?
 
         public var instanceId: String?
 
@@ -10085,6 +10183,16 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
             }
             if self.digestSource != nil {
                 map["DigestSource"] = self.digestSource!
+            }
+            if self.failedReason != nil {
+                map["FailedReason"] = self.failedReason!
+            }
+            if self.inputFiles != nil {
+                var tmp : [Any] = []
+                for k in self.inputFiles! {
+                    tmp.append(k.toMap())
+                }
+                map["InputFiles"] = tmp
             }
             if self.instanceId != nil {
                 map["InstanceId"] = self.instanceId!
@@ -10142,6 +10250,22 @@ public class DescribeAgentTaskResponseBody : Tea.TeaModel {
             }
             if let value = dict["DigestSource"] as? String {
                 self.digestSource = value
+            }
+            if let value = dict["FailedReason"] as? String {
+                self.failedReason = value
+            }
+            if let value = dict["InputFiles"] as? [Any?] {
+                var tmp : [DescribeAgentTaskResponseBody.Tasks.InputFiles] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeAgentTaskResponseBody.Tasks.InputFiles()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.inputFiles = tmp
             }
             if let value = dict["InstanceId"] as? String {
                 self.instanceId = value
@@ -34919,7 +35043,87 @@ public class ResumeAgentTaskResponse : Tea.TeaModel {
 
 public class RunAgentTaskRequest : Tea.TeaModel {
     public class RunConfig : Tea.TeaModel {
+        public class Artifact : Tea.TeaModel {
+            public var type: String?
+
+            public var uri: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                if self.uri != nil {
+                    map["Uri"] = self.uri!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+                if let value = dict["Uri"] as? String {
+                    self.uri = value
+                }
+            }
+        }
+        public class InputFiles : Tea.TeaModel {
+            public var sourceType: String?
+
+            public var uri: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.sourceType != nil {
+                    map["SourceType"] = self.sourceType!
+                }
+                if self.uri != nil {
+                    map["Uri"] = self.uri!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["SourceType"] as? String {
+                    self.sourceType = value
+                }
+                if let value = dict["Uri"] as? String {
+                    self.uri = value
+                }
+            }
+        }
         public var agentId: String?
+
+        public var artifact: RunAgentTaskRequest.RunConfig.Artifact?
+
+        public var inputFiles: [RunAgentTaskRequest.RunConfig.InputFiles]?
 
         public var modelId: String?
 
@@ -34935,12 +35139,23 @@ public class RunAgentTaskRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.artifact?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
             if self.agentId != nil {
                 map["AgentId"] = self.agentId!
+            }
+            if self.artifact != nil {
+                map["Artifact"] = self.artifact?.toMap()
+            }
+            if self.inputFiles != nil {
+                var tmp : [Any] = []
+                for k in self.inputFiles! {
+                    tmp.append(k.toMap())
+                }
+                map["InputFiles"] = tmp
             }
             if self.modelId != nil {
                 map["ModelId"] = self.modelId!
@@ -34955,6 +35170,24 @@ public class RunAgentTaskRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["AgentId"] as? String {
                 self.agentId = value
+            }
+            if let value = dict["Artifact"] as? [String: Any?] {
+                var model = RunAgentTaskRequest.RunConfig.Artifact()
+                model.fromMap(value)
+                self.artifact = model
+            }
+            if let value = dict["InputFiles"] as? [Any?] {
+                var tmp : [RunAgentTaskRequest.RunConfig.InputFiles] = []
+                for v in value {
+                    if v != nil {
+                        var model = RunAgentTaskRequest.RunConfig.InputFiles()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.inputFiles = tmp
             }
             if let value = dict["ModelId"] as? String {
                 self.modelId = value
