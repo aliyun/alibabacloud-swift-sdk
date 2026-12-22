@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudQwenCreate20261120"
-  spec.version      = "1.0.1"
+  spec.version      = "1.0.2"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud QwenCreate (20261120) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/qwencreate-20261120" 

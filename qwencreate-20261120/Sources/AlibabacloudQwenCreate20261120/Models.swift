@@ -1227,6 +1227,76 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Usage : Tea.TeaModel {
+            public var duration: Double?
+
+            public var inputVideoDuration: Double?
+
+            public var outputVideoDuration: Double?
+
+            public var ratio: String?
+
+            public var sr: Int32?
+
+            public var videoCount: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.duration != nil {
+                    map["duration"] = self.duration!
+                }
+                if self.inputVideoDuration != nil {
+                    map["inputVideoDuration"] = self.inputVideoDuration!
+                }
+                if self.outputVideoDuration != nil {
+                    map["outputVideoDuration"] = self.outputVideoDuration!
+                }
+                if self.ratio != nil {
+                    map["ratio"] = self.ratio!
+                }
+                if self.sr != nil {
+                    map["sr"] = self.sr!
+                }
+                if self.videoCount != nil {
+                    map["videoCount"] = self.videoCount!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["duration"] as? Double {
+                    self.duration = value
+                }
+                if let value = dict["inputVideoDuration"] as? Double {
+                    self.inputVideoDuration = value
+                }
+                if let value = dict["outputVideoDuration"] as? Double {
+                    self.outputVideoDuration = value
+                }
+                if let value = dict["ratio"] as? String {
+                    self.ratio = value
+                }
+                if let value = dict["sr"] as? Int32 {
+                    self.sr = value
+                }
+                if let value = dict["videoCount"] as? Int32 {
+                    self.videoCount = value
+                }
+            }
+        }
         public var code: String?
 
         public var endTime: String?
@@ -1243,6 +1313,8 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
 
         public var taskType: String?
 
+        public var usage: GetGenerationTaskResponseBody.Data.Usage?
+
         public override init() {
             super.init()
         }
@@ -1253,6 +1325,7 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.usage?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -1284,6 +1357,9 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
             }
             if self.taskType != nil {
                 map["taskType"] = self.taskType!
+            }
+            if self.usage != nil {
+                map["usage"] = self.usage?.toMap()
             }
             return map
         }
@@ -1323,6 +1399,11 @@ public class GetGenerationTaskResponseBody : Tea.TeaModel {
             }
             if let value = dict["taskType"] as? String {
                 self.taskType = value
+            }
+            if let value = dict["usage"] as? [String: Any?] {
+                var model = GetGenerationTaskResponseBody.Data.Usage()
+                model.fromMap(value)
+                self.usage = model
             }
         }
     }
