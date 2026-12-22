@@ -45248,6 +45248,12 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
         public class Consumer : Tea.TeaModel {
             public var apiKey: String?
 
+            public var budgetLimit: Int64?
+
+            public var budgetRemaining: Int64?
+
+            public var budgetUsed: Int64?
+
             public var consumerGroupId: String?
 
             public var consumerId: String?
@@ -45255,6 +45261,8 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
             public var consumerTag: String?
 
             public var createTime: String?
+
+            public var expireTime: String?
 
             public var gwClusterId: String?
 
@@ -45281,6 +45289,15 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
                 if self.apiKey != nil {
                     map["ApiKey"] = self.apiKey!
                 }
+                if self.budgetLimit != nil {
+                    map["BudgetLimit"] = self.budgetLimit!
+                }
+                if self.budgetRemaining != nil {
+                    map["BudgetRemaining"] = self.budgetRemaining!
+                }
+                if self.budgetUsed != nil {
+                    map["BudgetUsed"] = self.budgetUsed!
+                }
                 if self.consumerGroupId != nil {
                     map["ConsumerGroupId"] = self.consumerGroupId!
                 }
@@ -45292,6 +45309,9 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
                 }
                 if self.createTime != nil {
                     map["CreateTime"] = self.createTime!
+                }
+                if self.expireTime != nil {
+                    map["ExpireTime"] = self.expireTime!
                 }
                 if self.gwClusterId != nil {
                     map["GwClusterId"] = self.gwClusterId!
@@ -45313,6 +45333,15 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
                 if let value = dict["ApiKey"] as? String {
                     self.apiKey = value
                 }
+                if let value = dict["BudgetLimit"] as? Int64 {
+                    self.budgetLimit = value
+                }
+                if let value = dict["BudgetRemaining"] as? Int64 {
+                    self.budgetRemaining = value
+                }
+                if let value = dict["BudgetUsed"] as? Int64 {
+                    self.budgetUsed = value
+                }
                 if let value = dict["ConsumerGroupId"] as? String {
                     self.consumerGroupId = value
                 }
@@ -45324,6 +45353,9 @@ public class DescribeApikeyAttributeResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["CreateTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["ExpireTime"] as? String {
+                    self.expireTime = value
                 }
                 if let value = dict["GwClusterId"] as? String {
                     self.gwClusterId = value
