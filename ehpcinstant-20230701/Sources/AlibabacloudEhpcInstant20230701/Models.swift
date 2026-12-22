@@ -2107,6 +2107,8 @@ public class CreateJobRequest : Tea.TeaModel {
                     }
                 }
             }
+            public var datasetIds: [String]?
+
             public var resource: CreateJobRequest.Tasks.TaskSpec.Resource?
 
             public var retryPolicy: CreateJobRequest.Tasks.TaskSpec.RetryPolicy?
@@ -2131,6 +2133,9 @@ public class CreateJobRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.datasetIds != nil {
+                    map["DatasetIds"] = self.datasetIds!
+                }
                 if self.resource != nil {
                     map["Resource"] = self.resource?.toMap()
                 }
@@ -2156,6 +2161,9 @@ public class CreateJobRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["DatasetIds"] as? [String] {
+                    self.datasetIds = value
+                }
                 if let value = dict["Resource"] as? [String: Any?] {
                     var model = CreateJobRequest.Tasks.TaskSpec.Resource()
                     model.fromMap(value)
@@ -3482,6 +3490,8 @@ public class CreateJobTemplateRequest : Tea.TeaModel {
                         }
                     }
                 }
+                public var datasetIds: [String]?
+
                 public var resource: CreateJobTemplateRequest.JobTemplateConfig.Tasks.TaskSpec.Resource?
 
                 public var retryPolicy: CreateJobTemplateRequest.JobTemplateConfig.Tasks.TaskSpec.RetryPolicy?
@@ -3506,6 +3516,9 @@ public class CreateJobTemplateRequest : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.datasetIds != nil {
+                        map["DatasetIds"] = self.datasetIds!
+                    }
                     if self.resource != nil {
                         map["Resource"] = self.resource?.toMap()
                     }
@@ -3531,6 +3544,9 @@ public class CreateJobTemplateRequest : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["DatasetIds"] as? [String] {
+                        self.datasetIds = value
+                    }
                     if let value = dict["Resource"] as? [String: Any?] {
                         var model = CreateJobTemplateRequest.JobTemplateConfig.Tasks.TaskSpec.Resource()
                         model.fromMap(value)
@@ -8680,6 +8696,8 @@ public class GetJobResponseBody : Tea.TeaModel {
                         }
                     }
                 }
+                public var datasetIds: [String]?
+
                 public var resource: GetJobResponseBody.JobInfo.Tasks.TaskSpec.Resource?
 
                 public var retryPolicy: GetJobResponseBody.JobInfo.Tasks.TaskSpec.RetryPolicy?
@@ -8704,6 +8722,9 @@ public class GetJobResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.datasetIds != nil {
+                        map["DatasetIds"] = self.datasetIds!
+                    }
                     if self.resource != nil {
                         map["Resource"] = self.resource?.toMap()
                     }
@@ -8729,6 +8750,9 @@ public class GetJobResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["DatasetIds"] as? [String] {
+                        self.datasetIds = value
+                    }
                     if let value = dict["Resource"] as? [String: Any?] {
                         var model = GetJobResponseBody.JobInfo.Tasks.TaskSpec.Resource()
                         model.fromMap(value)
@@ -10115,6 +10139,8 @@ public class GetJobTemplateResponseBody : Tea.TeaModel {
                         }
                     }
                 }
+                public var datasetIds: [String]?
+
                 public var resource: GetJobTemplateResponseBody.JobTemplateConfig.Tasks.TaskSpec.Resource?
 
                 public var retryPolicy: GetJobTemplateResponseBody.JobTemplateConfig.Tasks.TaskSpec.RetryPolicy?
@@ -10139,6 +10165,9 @@ public class GetJobTemplateResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.datasetIds != nil {
+                        map["DatasetIds"] = self.datasetIds!
+                    }
                     if self.resource != nil {
                         map["Resource"] = self.resource?.toMap()
                     }
@@ -10164,6 +10193,9 @@ public class GetJobTemplateResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["DatasetIds"] as? [String] {
+                        self.datasetIds = value
+                    }
                     if let value = dict["Resource"] as? [String: Any?] {
                         var model = GetJobTemplateResponseBody.JobTemplateConfig.Tasks.TaskSpec.Resource()
                         model.fromMap(value)
