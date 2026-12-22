@@ -521,8 +521,6 @@ public class AgenticDatabaseObject : Tea.TeaModel {
 
     public var databaseUuid: String?
 
-    public var ddlSql: String?
-
     public var objectName: String?
 
     public var objectQualifiedName: String?
@@ -549,9 +547,6 @@ public class AgenticDatabaseObject : Tea.TeaModel {
         if self.databaseUuid != nil {
             map["DatabaseUuid"] = self.databaseUuid!
         }
-        if self.ddlSql != nil {
-            map["DdlSql"] = self.ddlSql!
-        }
         if self.objectName != nil {
             map["ObjectName"] = self.objectName!
         }
@@ -571,9 +566,6 @@ public class AgenticDatabaseObject : Tea.TeaModel {
         }
         if let value = dict["DatabaseUuid"] as? String {
             self.databaseUuid = value
-        }
-        if let value = dict["DdlSql"] as? String {
-            self.ddlSql = value
         }
         if let value = dict["ObjectName"] as? String {
             self.objectName = value
@@ -3281,11 +3273,17 @@ public class DataAgentApplication : Tea.TeaModel {
 
     public var mainUid: String?
 
+    public var networkMode: String?
+
     public var observationStale: Bool?
+
+    public var publicAccessEnabled: Bool?
 
     public var ready: Bool?
 
     public var region: String?
+
+    public var securityGroupId: String?
 
     public var sessionId: String?
 
@@ -3357,14 +3355,23 @@ public class DataAgentApplication : Tea.TeaModel {
         if self.mainUid != nil {
             map["MainUid"] = self.mainUid!
         }
+        if self.networkMode != nil {
+            map["NetworkMode"] = self.networkMode!
+        }
         if self.observationStale != nil {
             map["ObservationStale"] = self.observationStale!
+        }
+        if self.publicAccessEnabled != nil {
+            map["PublicAccessEnabled"] = self.publicAccessEnabled!
         }
         if self.ready != nil {
             map["Ready"] = self.ready!
         }
         if self.region != nil {
             map["Region"] = self.region!
+        }
+        if self.securityGroupId != nil {
+            map["SecurityGroupId"] = self.securityGroupId!
         }
         if self.sessionId != nil {
             map["SessionId"] = self.sessionId!
@@ -3433,14 +3440,23 @@ public class DataAgentApplication : Tea.TeaModel {
         if let value = dict["MainUid"] as? String {
             self.mainUid = value
         }
+        if let value = dict["NetworkMode"] as? String {
+            self.networkMode = value
+        }
         if let value = dict["ObservationStale"] as? Bool {
             self.observationStale = value
+        }
+        if let value = dict["PublicAccessEnabled"] as? Bool {
+            self.publicAccessEnabled = value
         }
         if let value = dict["Ready"] as? Bool {
             self.ready = value
         }
         if let value = dict["Region"] as? String {
             self.region = value
+        }
+        if let value = dict["SecurityGroupId"] as? String {
+            self.securityGroupId = value
         }
         if let value = dict["SessionId"] as? String {
             self.sessionId = value
@@ -20175,6 +20191,450 @@ public class DescribeDataAgentThemeResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DescribeDataAgentThemeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeDataAgentUserPermissionsRequest : Tea.TeaModel {
+    public class DatabaseScopes : Tea.TeaModel {
+        public var databaseKey: String?
+
+        public var tableNames: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.databaseKey != nil {
+                map["DatabaseKey"] = self.databaseKey!
+            }
+            if self.tableNames != nil {
+                map["TableNames"] = self.tableNames!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DatabaseKey"] as? String {
+                self.databaseKey = value
+            }
+            if let value = dict["TableNames"] as? [String] {
+                self.tableNames = value
+            }
+        }
+    }
+    public var databaseScopes: [DescribeDataAgentUserPermissionsRequest.DatabaseScopes]?
+
+    public var userKey: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.databaseScopes != nil {
+            var tmp : [Any] = []
+            for k in self.databaseScopes! {
+                tmp.append(k.toMap())
+            }
+            map["DatabaseScopes"] = tmp
+        }
+        if self.userKey != nil {
+            map["UserKey"] = self.userKey!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DatabaseScopes"] as? [Any?] {
+            var tmp : [DescribeDataAgentUserPermissionsRequest.DatabaseScopes] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeDataAgentUserPermissionsRequest.DatabaseScopes()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.databaseScopes = tmp
+        }
+        if let value = dict["UserKey"] as? String {
+            self.userKey = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class DescribeDataAgentUserPermissionsShrinkRequest : Tea.TeaModel {
+    public var databaseScopesShrink: String?
+
+    public var userKey: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.databaseScopesShrink != nil {
+            map["DatabaseScopes"] = self.databaseScopesShrink!
+        }
+        if self.userKey != nil {
+            map["UserKey"] = self.userKey!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DatabaseScopes"] as? String {
+            self.databaseScopesShrink = value
+        }
+        if let value = dict["UserKey"] as? String {
+            self.userKey = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class DescribeDataAgentUserPermissionsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class RowColumnPermissions : Tea.TeaModel {
+            public var allowedColumns: [String]?
+
+            public var databaseKey: String?
+
+            public var deniedColumns: [String]?
+
+            public var rowFilter: String?
+
+            public var tableName: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedColumns != nil {
+                    map["AllowedColumns"] = self.allowedColumns!
+                }
+                if self.databaseKey != nil {
+                    map["DatabaseKey"] = self.databaseKey!
+                }
+                if self.deniedColumns != nil {
+                    map["DeniedColumns"] = self.deniedColumns!
+                }
+                if self.rowFilter != nil {
+                    map["RowFilter"] = self.rowFilter!
+                }
+                if self.tableName != nil {
+                    map["TableName"] = self.tableName!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedColumns"] as? [String] {
+                    self.allowedColumns = value
+                }
+                if let value = dict["DatabaseKey"] as? String {
+                    self.databaseKey = value
+                }
+                if let value = dict["DeniedColumns"] as? [String] {
+                    self.deniedColumns = value
+                }
+                if let value = dict["RowFilter"] as? String {
+                    self.rowFilter = value
+                }
+                if let value = dict["TableName"] as? String {
+                    self.tableName = value
+                }
+            }
+        }
+        public class TablePermissions : Tea.TeaModel {
+            public var allowedTables: [String]?
+
+            public var databaseKey: String?
+
+            public var deniedTables: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedTables != nil {
+                    map["AllowedTables"] = self.allowedTables!
+                }
+                if self.databaseKey != nil {
+                    map["DatabaseKey"] = self.databaseKey!
+                }
+                if self.deniedTables != nil {
+                    map["DeniedTables"] = self.deniedTables!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedTables"] as? [String] {
+                    self.allowedTables = value
+                }
+                if let value = dict["DatabaseKey"] as? String {
+                    self.databaseKey = value
+                }
+                if let value = dict["DeniedTables"] as? [String] {
+                    self.deniedTables = value
+                }
+            }
+        }
+        public var dataPermissionDefaultPolicy: String?
+
+        public var rowColumnPermissions: [DescribeDataAgentUserPermissionsResponseBody.Data.RowColumnPermissions]?
+
+        public var tablePermissions: [DescribeDataAgentUserPermissionsResponseBody.Data.TablePermissions]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.dataPermissionDefaultPolicy != nil {
+                map["DataPermissionDefaultPolicy"] = self.dataPermissionDefaultPolicy!
+            }
+            if self.rowColumnPermissions != nil {
+                var tmp : [Any] = []
+                for k in self.rowColumnPermissions! {
+                    tmp.append(k.toMap())
+                }
+                map["RowColumnPermissions"] = tmp
+            }
+            if self.tablePermissions != nil {
+                var tmp : [Any] = []
+                for k in self.tablePermissions! {
+                    tmp.append(k.toMap())
+                }
+                map["TablePermissions"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DataPermissionDefaultPolicy"] as? String {
+                self.dataPermissionDefaultPolicy = value
+            }
+            if let value = dict["RowColumnPermissions"] as? [Any?] {
+                var tmp : [DescribeDataAgentUserPermissionsResponseBody.Data.RowColumnPermissions] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeDataAgentUserPermissionsResponseBody.Data.RowColumnPermissions()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.rowColumnPermissions = tmp
+            }
+            if let value = dict["TablePermissions"] as? [Any?] {
+                var tmp : [DescribeDataAgentUserPermissionsResponseBody.Data.TablePermissions] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeDataAgentUserPermissionsResponseBody.Data.TablePermissions()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.tablePermissions = tmp
+            }
+        }
+    }
+    public var data: DescribeDataAgentUserPermissionsResponseBody.Data?
+
+    public var errorCode: String?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
+        }
+        if self.errorMessage != nil {
+            map["ErrorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = DescribeDataAgentUserPermissionsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
+        }
+        if let value = dict["ErrorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class DescribeDataAgentUserPermissionsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeDataAgentUserPermissionsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeDataAgentUserPermissionsResponseBody()
             model.fromMap(value)
             self.body = model
         }

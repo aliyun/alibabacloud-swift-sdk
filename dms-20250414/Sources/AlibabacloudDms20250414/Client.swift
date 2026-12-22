@@ -1873,6 +1873,48 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeDataAgentUserPermissionsWithOptions(_ tmpReq: DescribeDataAgentUserPermissionsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeDataAgentUserPermissionsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: DescribeDataAgentUserPermissionsShrinkRequest = DescribeDataAgentUserPermissionsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.databaseScopes)) {
+            request.databaseScopesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.databaseScopes, "DatabaseScopes", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.databaseScopesShrink)) {
+            query["DatabaseScopes"] = request.databaseScopesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userKey)) {
+            query["UserKey"] = request.userKey ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.workspaceId)) {
+            query["WorkspaceId"] = request.workspaceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeDataAgentUserPermissions",
+            "version": "2025-04-14",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeDataAgentUserPermissionsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeDataAgentUserPermissions(_ request: DescribeDataAgentUserPermissionsRequest) async throws -> DescribeDataAgentUserPermissionsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeDataAgentUserPermissionsWithOptions(request as! DescribeDataAgentUserPermissionsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func describeDocumentWithOptions(_ request: DescribeDocumentRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeDocumentResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
