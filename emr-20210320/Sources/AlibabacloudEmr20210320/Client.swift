@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "Emr"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
         self._endpointMap = [
             "cn-beijing": "emr.aliyuncs.com",
@@ -51,22 +55,7 @@ open class Client : AlibabacloudOpenApi.Client {
             "cn-zhangjiakou-na62-a01": "emr.aliyuncs.com",
             "cn-zhengzhou-nebula-1": "emr.aliyuncs.com",
             "eu-west-1-oxs": "emr.aliyuncs.com",
-            "rus-west-1-pop": "emr.aliyuncs.com",
-            "us-east-1": "emr.us-east-1.aliyuncs.com",
-            "me-east-1": "emr.me-east-1.aliyuncs.com",
-            "me-central-1": "emr.me-central-1.aliyuncs.com",
-            "eu-west-1": "emr.eu-west-1.aliyuncs.com",
-            "eu-central-1": "emr.eu-central-1.aliyuncs.com",
-            "cn-zhangjiakou": "emr.cn-zhangjiakou.aliyuncs.com",
-            "cn-wulanchabu": "emr.cn-wulanchabu.aliyuncs.com",
-            "cn-qingdao": "emr.cn-qingdao.aliyuncs.com",
-            "cn-huhehaote": "emr.cn-huhehaote.aliyuncs.com",
-            "cn-hongkong": "emr.cn-hongkong.aliyuncs.com",
-            "cn-heyuan-acdr-1": "emr.cn-heyuan-acdr-1.aliyuncs.com",
-            "cn-chengdu": "emr.cn-chengdu.aliyuncs.com",
-            "ap-southeast-5": "emr.ap-southeast-5.aliyuncs.com",
-            "ap-southeast-3": "emr.ap-southeast-3.aliyuncs.com",
-            "ap-northeast-1": "emr.ap-northeast-1.aliyuncs.com"
+            "rus-west-1-pop": "emr.aliyuncs.com"
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("emr", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
@@ -2694,6 +2683,79 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listNodes(_ request: ListNodesRequest) async throws -> ListNodesResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await listNodesWithOptions(request as! ListNodesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listOperationsWithOptions(_ request: ListOperationsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListOperationsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clusterId)) {
+            query["ClusterId"] = request.clusterId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            query["EndTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.operateUserId)) {
+            query["OperateUserId"] = request.operateUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.operationIds)) {
+            query["OperationIds"] = request.operationIds ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.operationState)) {
+            query["OperationState"] = request.operationState ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.operationStates)) {
+            query["OperationStates"] = request.operationStates ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.operationType)) {
+            query["OperationType"] = request.operationType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.parentActivityId)) {
+            query["ParentActivityId"] = request.parentActivityId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            query["StartTime"] = request.startTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.statusSummary)) {
+            query["StatusSummary"] = request.statusSummary ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.tags)) {
+            query["Tags"] = request.tags ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.targetResourceType)) {
+            query["TargetResourceType"] = request.targetResourceType ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListOperations",
+            "version": "2021-03-20",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListOperationsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listOperations(_ request: ListOperationsRequest) async throws -> ListOperationsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listOperationsWithOptions(request as! ListOperationsRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
