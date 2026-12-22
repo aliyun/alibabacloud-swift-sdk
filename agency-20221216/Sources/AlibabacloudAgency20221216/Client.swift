@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -8,6 +9,9 @@ import AlibabacloudEndpointUtil
 open class Client : AlibabacloudOpenApi.Client {
     public override init(_ config: AlibabacloudOpenApi.Config) throws {
         try super.init(config)
+        self._productId = "Agency"
+        var gatewayClient: AlibabacloudGatewayPOP.Client = try AlibabacloudGatewayPOP.Client()
+        self._spi = gatewayClient
         self._endpointRule = "regional"
         self._endpointMap = [
             "ap-northeast-1": "agency.aliyuncs.com",
@@ -851,6 +855,55 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getDailyBill(_ request: GetDailyBillRequest) async throws -> GetDailyBillResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getDailyBillWithOptions(request as! GetDailyBillRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getIntlCommissionDetailFileListWithOptions(_ request: GetIntlCommissionDetailFileListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetIntlCommissionDetailFileListResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.billMonth)) {
+            query["BillMonth"] = request.billMonth ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossAccessKeyId)) {
+            query["OssAccessKeyId"] = request.ossAccessKeyId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossAccessKeySecret)) {
+            query["OssAccessKeySecret"] = request.ossAccessKeySecret ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossBucketName)) {
+            query["OssBucketName"] = request.ossBucketName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossEndpoint)) {
+            query["OssEndpoint"] = request.ossEndpoint ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossRegion)) {
+            query["OssRegion"] = request.ossRegion ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ossSecurityToken)) {
+            query["OssSecurityToken"] = request.ossSecurityToken ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetIntlCommissionDetailFileList",
+            "version": "2022-12-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetIntlCommissionDetailFileListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getIntlCommissionDetailFileList(_ request: GetIntlCommissionDetailFileListRequest) async throws -> GetIntlCommissionDetailFileListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getIntlCommissionDetailFileListWithOptions(request as! GetIntlCommissionDetailFileListRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
