@@ -11774,6 +11774,276 @@ public class GetStackExecutionResultResponse : Tea.TeaModel {
     }
 }
 
+public class GetStackTriggerResultRequest : Tea.TeaModel {
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+    }
+}
+
+public class GetStackTriggerResultResponseBody : Tea.TeaModel {
+    public class StackResult : Tea.TeaModel {
+        public class Deployments : Tea.TeaModel {
+            public var deploymentName: String?
+
+            public var jobResult: String?
+
+            public var status: String?
+
+            public var url: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.deploymentName != nil {
+                    map["deploymentName"] = self.deploymentName!
+                }
+                if self.jobResult != nil {
+                    map["jobResult"] = self.jobResult!
+                }
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                if self.url != nil {
+                    map["url"] = self.url!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["deploymentName"] as? String {
+                    self.deploymentName = value
+                }
+                if let value = dict["jobResult"] as? String {
+                    self.jobResult = value
+                }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["url"] as? String {
+                    self.url = value
+                }
+            }
+        }
+        public var deployments: [GetStackTriggerResultResponseBody.StackResult.Deployments]?
+
+        public var errorCode: String?
+
+        public var message: String?
+
+        public var stackId: String?
+
+        public var stackName: String?
+
+        public var stackStatus: String?
+
+        public var triggeredStatus: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.deployments != nil {
+                var tmp : [Any] = []
+                for k in self.deployments! {
+                    tmp.append(k.toMap())
+                }
+                map["deployments"] = tmp
+            }
+            if self.errorCode != nil {
+                map["errorCode"] = self.errorCode!
+            }
+            if self.message != nil {
+                map["message"] = self.message!
+            }
+            if self.stackId != nil {
+                map["stackId"] = self.stackId!
+            }
+            if self.stackName != nil {
+                map["stackName"] = self.stackName!
+            }
+            if self.stackStatus != nil {
+                map["stackStatus"] = self.stackStatus!
+            }
+            if self.triggeredStatus != nil {
+                map["triggeredStatus"] = self.triggeredStatus!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["deployments"] as? [Any?] {
+                var tmp : [GetStackTriggerResultResponseBody.StackResult.Deployments] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetStackTriggerResultResponseBody.StackResult.Deployments()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.deployments = tmp
+            }
+            if let value = dict["errorCode"] as? String {
+                self.errorCode = value
+            }
+            if let value = dict["message"] as? String {
+                self.message = value
+            }
+            if let value = dict["stackId"] as? String {
+                self.stackId = value
+            }
+            if let value = dict["stackName"] as? String {
+                self.stackName = value
+            }
+            if let value = dict["stackStatus"] as? String {
+                self.stackStatus = value
+            }
+            if let value = dict["triggeredStatus"] as? String {
+                self.triggeredStatus = value
+            }
+        }
+    }
+    public var requestId: String?
+
+    public var stackResult: GetStackTriggerResultResponseBody.StackResult?
+
+    public var triggerId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.stackResult?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.stackResult != nil {
+            map["stackResult"] = self.stackResult?.toMap()
+        }
+        if self.triggerId != nil {
+            map["triggerId"] = self.triggerId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["stackResult"] as? [String: Any?] {
+            var model = GetStackTriggerResultResponseBody.StackResult()
+            model.fromMap(value)
+            self.stackResult = model
+        }
+        if let value = dict["triggerId"] as? String {
+            self.triggerId = value
+        }
+    }
+}
+
+public class GetStackTriggerResultResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetStackTriggerResultResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetStackTriggerResultResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetTaskRequest : Tea.TeaModel {
 
     public override init() {
@@ -22471,6 +22741,150 @@ public class SetEncryptionConfigResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SetEncryptionConfigResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class TriggerStackRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var codeVersionId: String?
+
+    public var command: String?
+
+    public var sourceTriggerId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["clientToken"] = self.clientToken!
+        }
+        if self.codeVersionId != nil {
+            map["codeVersionId"] = self.codeVersionId!
+        }
+        if self.command != nil {
+            map["command"] = self.command!
+        }
+        if self.sourceTriggerId != nil {
+            map["sourceTriggerId"] = self.sourceTriggerId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["clientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["codeVersionId"] as? String {
+            self.codeVersionId = value
+        }
+        if let value = dict["command"] as? String {
+            self.command = value
+        }
+        if let value = dict["sourceTriggerId"] as? String {
+            self.sourceTriggerId = value
+        }
+    }
+}
+
+public class TriggerStackResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var triggerId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.triggerId != nil {
+            map["triggerId"] = self.triggerId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["triggerId"] as? String {
+            self.triggerId = value
+        }
+    }
+}
+
+public class TriggerStackResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: TriggerStackResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = TriggerStackResponseBody()
             model.fromMap(value)
             self.body = model
         }
