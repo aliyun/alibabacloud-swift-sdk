@@ -872,6 +872,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.callableAgents)) {
             request.callableAgentsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.callableAgents, "CallableAgents", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.envVars)) {
+            request.envVarsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.envVars, "EnvVars", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.expertSuites)) {
             request.expertSuitesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.expertSuites, "ExpertSuites", "json")
         }
@@ -902,6 +905,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.displayName)) {
             body["DisplayName"] = request.displayName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.envVarsShrink)) {
+            body["EnvVars"] = request.envVarsShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.expertSuitesShrink)) {
             body["ExpertSuites"] = request.expertSuitesShrink ?? "";
@@ -17507,6 +17513,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.callableAgents)) {
             request.callableAgentsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.callableAgents, "CallableAgents", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.envVars)) {
+            request.envVarsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.envVars, "EnvVars", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.expertSuites)) {
             request.expertSuitesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.expertSuites, "ExpertSuites", "json")
         }
@@ -17537,6 +17546,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.displayName)) {
             body["DisplayName"] = request.displayName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.envVarsShrink)) {
+            body["EnvVars"] = request.envVarsShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.expectedVersion)) {
             body["ExpectedVersion"] = request.expectedVersion!;

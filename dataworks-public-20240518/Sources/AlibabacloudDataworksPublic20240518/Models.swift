@@ -9070,6 +9070,8 @@ public class CreateAgentRequest : Tea.TeaModel {
 
     public var displayName: String?
 
+    public var envVars: [String: String]?
+
     public var expertSuites: [CreateAgentRequest.ExpertSuites]?
 
     public var initialConfigOptions: CreateAgentRequest.InitialConfigOptions?
@@ -9120,6 +9122,9 @@ public class CreateAgentRequest : Tea.TeaModel {
         }
         if self.displayName != nil {
             map["DisplayName"] = self.displayName!
+        }
+        if self.envVars != nil {
+            map["EnvVars"] = self.envVars!
         }
         if self.expertSuites != nil {
             var tmp : [Any] = []
@@ -9189,6 +9194,9 @@ public class CreateAgentRequest : Tea.TeaModel {
         }
         if let value = dict["DisplayName"] as? String {
             self.displayName = value
+        }
+        if let value = dict["EnvVars"] as? [String: String] {
+            self.envVars = value
         }
         if let value = dict["ExpertSuites"] as? [Any?] {
             var tmp : [CreateAgentRequest.ExpertSuites] = []
@@ -9267,6 +9275,8 @@ public class CreateAgentShrinkRequest : Tea.TeaModel {
 
     public var displayName: String?
 
+    public var envVarsShrink: String?
+
     public var expertSuitesShrink: String?
 
     public var initialConfigOptionsShrink: String?
@@ -9311,6 +9321,9 @@ public class CreateAgentShrinkRequest : Tea.TeaModel {
         }
         if self.displayName != nil {
             map["DisplayName"] = self.displayName!
+        }
+        if self.envVarsShrink != nil {
+            map["EnvVars"] = self.envVarsShrink!
         }
         if self.expertSuitesShrink != nil {
             map["ExpertSuites"] = self.expertSuitesShrink!
@@ -9358,6 +9371,9 @@ public class CreateAgentShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DisplayName"] as? String {
             self.displayName = value
+        }
+        if let value = dict["EnvVars"] as? String {
+            self.envVarsShrink = value
         }
         if let value = dict["ExpertSuites"] as? String {
             self.expertSuitesShrink = value
@@ -46509,6 +46525,8 @@ public class GetAgentResponseBody : Tea.TeaModel {
 
         public var displayName: String?
 
+        public var envVars: [String: String]?
+
         public var expertSuites: [GetAgentResponseBody.Agent.ExpertSuites]?
 
         public var gmtCreateTime: Int64?
@@ -46572,6 +46590,9 @@ public class GetAgentResponseBody : Tea.TeaModel {
             }
             if self.displayName != nil {
                 map["DisplayName"] = self.displayName!
+            }
+            if self.envVars != nil {
+                map["EnvVars"] = self.envVars!
             }
             if self.expertSuites != nil {
                 var tmp : [Any] = []
@@ -46656,6 +46677,9 @@ public class GetAgentResponseBody : Tea.TeaModel {
             }
             if let value = dict["DisplayName"] as? String {
                 self.displayName = value
+            }
+            if let value = dict["EnvVars"] as? [String: String] {
+                self.envVars = value
             }
             if let value = dict["ExpertSuites"] as? [Any?] {
                 var tmp : [GetAgentResponseBody.Agent.ExpertSuites] = []
@@ -68022,6 +68046,8 @@ public class GetKnowledgePointResponseBody : Tea.TeaModel {
 
                 public var nodeId: String?
 
+                public var semanticContext: [String: Any]?
+
                 public var type: String?
 
                 public override init() {
@@ -68065,6 +68091,9 @@ public class GetKnowledgePointResponseBody : Tea.TeaModel {
                     if self.nodeId != nil {
                         map["NodeId"] = self.nodeId!
                     }
+                    if self.semanticContext != nil {
+                        map["SemanticContext"] = self.semanticContext!
+                    }
                     if self.type != nil {
                         map["Type"] = self.type!
                     }
@@ -68099,6 +68128,9 @@ public class GetKnowledgePointResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["NodeId"] as? String {
                         self.nodeId = value
+                    }
+                    if let value = dict["SemanticContext"] as? [String: Any] {
+                        self.semanticContext = value
                     }
                     if let value = dict["Type"] as? String {
                         self.type = value
@@ -143934,6 +143966,8 @@ public class RetrieveKnowledgePointsResponseBody : Tea.TeaModel {
 
             public var knowledgeBaseId: String?
 
+            public var semanticContext: [String: Any]?
+
             public var sources: [RetrieveKnowledgePointsResponseBody.Data.Results.Sources]?
 
             public var summary: String?
@@ -143971,6 +144005,9 @@ public class RetrieveKnowledgePointsResponseBody : Tea.TeaModel {
                 if self.knowledgeBaseId != nil {
                     map["KnowledgeBaseId"] = self.knowledgeBaseId!
                 }
+                if self.semanticContext != nil {
+                    map["SemanticContext"] = self.semanticContext!
+                }
                 if self.sources != nil {
                     var tmp : [Any] = []
                     for k in self.sources! {
@@ -144006,6 +144043,9 @@ public class RetrieveKnowledgePointsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["KnowledgeBaseId"] as? String {
                     self.knowledgeBaseId = value
+                }
+                if let value = dict["SemanticContext"] as? [String: Any] {
+                    self.semanticContext = value
                 }
                 if let value = dict["Sources"] as? [Any?] {
                     var tmp : [RetrieveKnowledgePointsResponseBody.Data.Results.Sources] = []
@@ -150843,6 +150883,8 @@ public class UpdateAgentRequest : Tea.TeaModel {
 
     public var displayName: String?
 
+    public var envVars: [String: String]?
+
     public var expectedVersion: Int32?
 
     public var expertSuites: [UpdateAgentRequest.ExpertSuites]?
@@ -150895,6 +150937,9 @@ public class UpdateAgentRequest : Tea.TeaModel {
         }
         if self.displayName != nil {
             map["DisplayName"] = self.displayName!
+        }
+        if self.envVars != nil {
+            map["EnvVars"] = self.envVars!
         }
         if self.expectedVersion != nil {
             map["ExpectedVersion"] = self.expectedVersion!
@@ -150967,6 +151012,9 @@ public class UpdateAgentRequest : Tea.TeaModel {
         }
         if let value = dict["DisplayName"] as? String {
             self.displayName = value
+        }
+        if let value = dict["EnvVars"] as? [String: String] {
+            self.envVars = value
         }
         if let value = dict["ExpectedVersion"] as? Int32 {
             self.expectedVersion = value
@@ -151048,6 +151096,8 @@ public class UpdateAgentShrinkRequest : Tea.TeaModel {
 
     public var displayName: String?
 
+    public var envVarsShrink: String?
+
     public var expectedVersion: Int32?
 
     public var expertSuitesShrink: String?
@@ -151094,6 +151144,9 @@ public class UpdateAgentShrinkRequest : Tea.TeaModel {
         }
         if self.displayName != nil {
             map["DisplayName"] = self.displayName!
+        }
+        if self.envVarsShrink != nil {
+            map["EnvVars"] = self.envVarsShrink!
         }
         if self.expectedVersion != nil {
             map["ExpectedVersion"] = self.expectedVersion!
@@ -151144,6 +151197,9 @@ public class UpdateAgentShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DisplayName"] as? String {
             self.displayName = value
+        }
+        if let value = dict["EnvVars"] as? String {
+            self.envVarsShrink = value
         }
         if let value = dict["ExpectedVersion"] as? Int32 {
             self.expectedVersion = value
