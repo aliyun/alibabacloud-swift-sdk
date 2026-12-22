@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -26499,6 +26500,8 @@ public class DescribeDomainInfoResponseBody : Tea.TeaModel {
 
     public var inClean: Bool?
 
+    public var instanceEndTime: String?
+
     public var instanceId: String?
 
     public var lineType: String?
@@ -26576,6 +26579,9 @@ public class DescribeDomainInfoResponseBody : Tea.TeaModel {
         }
         if self.inClean != nil {
             map["InClean"] = self.inClean!
+        }
+        if self.instanceEndTime != nil {
+            map["InstanceEndTime"] = self.instanceEndTime!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -26660,6 +26666,9 @@ public class DescribeDomainInfoResponseBody : Tea.TeaModel {
         }
         if let value = dict["InClean"] as? Bool {
             self.inClean = value
+        }
+        if let value = dict["InstanceEndTime"] as? String {
+            self.instanceEndTime = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
