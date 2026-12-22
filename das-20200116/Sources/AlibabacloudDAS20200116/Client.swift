@@ -4667,8 +4667,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.imageKeys)) {
             query["ImageKeys"] = request.imageKeys ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.lastEventId)) {
+            query["LastEventId"] = request.lastEventId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.messages)) {
+            query["Messages"] = request.messages ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.protocol_)) {
+            query["Protocol"] = request.protocol_ ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.query)) {
             query["Query"] = request.query ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resume)) {
+            query["Resume"] = request.resume ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sessionId)) {
             query["SessionId"] = request.sessionId ?? "";

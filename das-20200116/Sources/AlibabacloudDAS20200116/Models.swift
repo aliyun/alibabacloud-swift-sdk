@@ -621,6 +621,8 @@ public class ChatResponseBody : Tea.TeaModel {
 
     public var delta: String?
 
+    public var id: Int64?
+
     public var kind: String?
 
     public var label: String?
@@ -689,6 +691,9 @@ public class ChatResponseBody : Tea.TeaModel {
         }
         if self.delta != nil {
             map["Delta"] = self.delta!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
         }
         if self.kind != nil {
             map["Kind"] = self.kind!
@@ -769,6 +774,9 @@ public class ChatResponseBody : Tea.TeaModel {
         }
         if let value = dict["Delta"] as? String {
             self.delta = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
         }
         if let value = dict["Kind"] as? String {
             self.kind = value
@@ -40553,7 +40561,15 @@ public class GetYaoChiAgentRequest : Tea.TeaModel {
 
     public var imageKeys: String?
 
+    public var lastEventId: Int64?
+
+    public var messages: String?
+
+    public var protocol_: String?
+
     public var query: String?
+
+    public var resume: String?
 
     public var sessionId: String?
 
@@ -40579,8 +40595,20 @@ public class GetYaoChiAgentRequest : Tea.TeaModel {
         if self.imageKeys != nil {
             map["ImageKeys"] = self.imageKeys!
         }
+        if self.lastEventId != nil {
+            map["LastEventId"] = self.lastEventId!
+        }
+        if self.messages != nil {
+            map["Messages"] = self.messages!
+        }
+        if self.protocol_ != nil {
+            map["Protocol"] = self.protocol_!
+        }
         if self.query != nil {
             map["Query"] = self.query!
+        }
+        if self.resume != nil {
+            map["Resume"] = self.resume!
         }
         if self.sessionId != nil {
             map["SessionId"] = self.sessionId!
@@ -40599,8 +40627,20 @@ public class GetYaoChiAgentRequest : Tea.TeaModel {
         if let value = dict["ImageKeys"] as? String {
             self.imageKeys = value
         }
+        if let value = dict["LastEventId"] as? Int64 {
+            self.lastEventId = value
+        }
+        if let value = dict["Messages"] as? String {
+            self.messages = value
+        }
+        if let value = dict["Protocol"] as? String {
+            self.protocol_ = value
+        }
         if let value = dict["Query"] as? String {
             self.query = value
+        }
+        if let value = dict["Resume"] as? String {
+            self.resume = value
         }
         if let value = dict["SessionId"] as? String {
             self.sessionId = value
@@ -40750,25 +40790,101 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
         }
     }
+    public var activityContent: Any?
+
+    public var activityType: String?
+
+    public var code: String?
+
     public var content: String?
+
+    public var delta: Any?
+
+    public var description_: String?
+
+    public var encryptedValue: String?
+
+    public var entityId: String?
+
+    public var event: Any?
 
     public var functionCall: [GetYaoChiAgentResponseBody.FunctionCall]?
 
+    public var input: Any?
+
+    public var message: String?
+
+    public var messageId: String?
+
+    public var messages: Any?
+
+    public var name: String?
+
+    public var outcome: Any?
+
     public var parentId: String?
+
+    public var parentMessageId: String?
+
+    public var parentRunId: String?
+
+    public var parentSubagentRunId: String?
+
+    public var parentToolCallId: String?
+
+    public var patch: Any?
 
     public var product: String?
 
     public var queryId: String?
 
+    public var rawEvent: Any?
+
     public var reasoningContent: String?
+
+    public var replace: Bool?
 
     public var requestId: String?
 
+    public var result: Any?
+
+    public var role: String?
+
+    public var runId: String?
+
+    public var sequence: Int64?
+
     public var sessionId: String?
+
+    public var snapshot: Any?
+
+    public var source: String?
+
+    public var stepName: String?
 
     public var subAgentCall: [GetYaoChiAgentResponseBody.SubAgentCall]?
 
+    public var subagentRunId: String?
+
+    public var subtype: String?
+
+    public var threadId: String?
+
+    public var timestamp: Int64?
+
+    public var title: String?
+
+    public var toolCallId: String?
+
+    public var toolCallName: String?
+
+    public var type: String?
+
     public var uiFunctionCall: [GetYaoChiAgentResponseBody.UiFunctionCall]?
+
+    public var usage: Any?
+
+    public var value: Any?
 
     public override init() {
         super.init()
@@ -40784,8 +40900,32 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.activityContent != nil {
+            map["ActivityContent"] = self.activityContent!
+        }
+        if self.activityType != nil {
+            map["ActivityType"] = self.activityType!
+        }
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
         if self.content != nil {
             map["Content"] = self.content!
+        }
+        if self.delta != nil {
+            map["Delta"] = self.delta!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.encryptedValue != nil {
+            map["EncryptedValue"] = self.encryptedValue!
+        }
+        if self.entityId != nil {
+            map["EntityId"] = self.entityId!
+        }
+        if self.event != nil {
+            map["Event"] = self.event!
         }
         if self.functionCall != nil {
             var tmp : [Any] = []
@@ -40794,8 +40934,41 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
             map["FunctionCall"] = tmp
         }
+        if self.input != nil {
+            map["Input"] = self.input!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.messageId != nil {
+            map["MessageId"] = self.messageId!
+        }
+        if self.messages != nil {
+            map["Messages"] = self.messages!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.outcome != nil {
+            map["Outcome"] = self.outcome!
+        }
         if self.parentId != nil {
             map["ParentId"] = self.parentId!
+        }
+        if self.parentMessageId != nil {
+            map["ParentMessageId"] = self.parentMessageId!
+        }
+        if self.parentRunId != nil {
+            map["ParentRunId"] = self.parentRunId!
+        }
+        if self.parentSubagentRunId != nil {
+            map["ParentSubagentRunId"] = self.parentSubagentRunId!
+        }
+        if self.parentToolCallId != nil {
+            map["ParentToolCallId"] = self.parentToolCallId!
+        }
+        if self.patch != nil {
+            map["Patch"] = self.patch!
         }
         if self.product != nil {
             map["Product"] = self.product!
@@ -40803,14 +40976,41 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
         if self.queryId != nil {
             map["QueryId"] = self.queryId!
         }
+        if self.rawEvent != nil {
+            map["RawEvent"] = self.rawEvent!
+        }
         if self.reasoningContent != nil {
             map["ReasoningContent"] = self.reasoningContent!
+        }
+        if self.replace != nil {
+            map["Replace"] = self.replace!
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.result != nil {
+            map["Result"] = self.result!
+        }
+        if self.role != nil {
+            map["Role"] = self.role!
+        }
+        if self.runId != nil {
+            map["RunId"] = self.runId!
+        }
+        if self.sequence != nil {
+            map["Sequence"] = self.sequence!
+        }
         if self.sessionId != nil {
             map["SessionId"] = self.sessionId!
+        }
+        if self.snapshot != nil {
+            map["Snapshot"] = self.snapshot!
+        }
+        if self.source != nil {
+            map["Source"] = self.source!
+        }
+        if self.stepName != nil {
+            map["StepName"] = self.stepName!
         }
         if self.subAgentCall != nil {
             var tmp : [Any] = []
@@ -40819,6 +41019,30 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
             map["SubAgentCall"] = tmp
         }
+        if self.subagentRunId != nil {
+            map["SubagentRunId"] = self.subagentRunId!
+        }
+        if self.subtype != nil {
+            map["Subtype"] = self.subtype!
+        }
+        if self.threadId != nil {
+            map["ThreadId"] = self.threadId!
+        }
+        if self.timestamp != nil {
+            map["Timestamp"] = self.timestamp!
+        }
+        if self.title != nil {
+            map["Title"] = self.title!
+        }
+        if self.toolCallId != nil {
+            map["ToolCallId"] = self.toolCallId!
+        }
+        if self.toolCallName != nil {
+            map["ToolCallName"] = self.toolCallName!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
         if self.uiFunctionCall != nil {
             var tmp : [Any] = []
             for k in self.uiFunctionCall! {
@@ -40826,13 +41050,43 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
             map["UiFunctionCall"] = tmp
         }
+        if self.usage != nil {
+            map["Usage"] = self.usage!
+        }
+        if self.value != nil {
+            map["Value"] = self.value!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ActivityContent"] as? Any {
+            self.activityContent = value
+        }
+        if let value = dict["ActivityType"] as? String {
+            self.activityType = value
+        }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
         if let value = dict["Content"] as? String {
             self.content = value
+        }
+        if let value = dict["Delta"] as? Any {
+            self.delta = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EncryptedValue"] as? String {
+            self.encryptedValue = value
+        }
+        if let value = dict["EntityId"] as? String {
+            self.entityId = value
+        }
+        if let value = dict["Event"] as? Any {
+            self.event = value
         }
         if let value = dict["FunctionCall"] as? [Any?] {
             var tmp : [GetYaoChiAgentResponseBody.FunctionCall] = []
@@ -40847,8 +41101,41 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
             self.functionCall = tmp
         }
+        if let value = dict["Input"] as? Any {
+            self.input = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["MessageId"] as? String {
+            self.messageId = value
+        }
+        if let value = dict["Messages"] as? Any {
+            self.messages = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["Outcome"] as? Any {
+            self.outcome = value
+        }
         if let value = dict["ParentId"] as? String {
             self.parentId = value
+        }
+        if let value = dict["ParentMessageId"] as? String {
+            self.parentMessageId = value
+        }
+        if let value = dict["ParentRunId"] as? String {
+            self.parentRunId = value
+        }
+        if let value = dict["ParentSubagentRunId"] as? String {
+            self.parentSubagentRunId = value
+        }
+        if let value = dict["ParentToolCallId"] as? String {
+            self.parentToolCallId = value
+        }
+        if let value = dict["Patch"] as? Any {
+            self.patch = value
         }
         if let value = dict["Product"] as? String {
             self.product = value
@@ -40856,14 +41143,41 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
         if let value = dict["QueryId"] as? String {
             self.queryId = value
         }
+        if let value = dict["RawEvent"] as? Any {
+            self.rawEvent = value
+        }
         if let value = dict["ReasoningContent"] as? String {
             self.reasoningContent = value
+        }
+        if let value = dict["Replace"] as? Bool {
+            self.replace = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
         }
+        if let value = dict["Result"] as? Any {
+            self.result = value
+        }
+        if let value = dict["Role"] as? String {
+            self.role = value
+        }
+        if let value = dict["RunId"] as? String {
+            self.runId = value
+        }
+        if let value = dict["Sequence"] as? Int64 {
+            self.sequence = value
+        }
         if let value = dict["SessionId"] as? String {
             self.sessionId = value
+        }
+        if let value = dict["Snapshot"] as? Any {
+            self.snapshot = value
+        }
+        if let value = dict["Source"] as? String {
+            self.source = value
+        }
+        if let value = dict["StepName"] as? String {
+            self.stepName = value
         }
         if let value = dict["SubAgentCall"] as? [Any?] {
             var tmp : [GetYaoChiAgentResponseBody.SubAgentCall] = []
@@ -40878,6 +41192,30 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
             }
             self.subAgentCall = tmp
         }
+        if let value = dict["SubagentRunId"] as? String {
+            self.subagentRunId = value
+        }
+        if let value = dict["Subtype"] as? String {
+            self.subtype = value
+        }
+        if let value = dict["ThreadId"] as? String {
+            self.threadId = value
+        }
+        if let value = dict["Timestamp"] as? Int64 {
+            self.timestamp = value
+        }
+        if let value = dict["Title"] as? String {
+            self.title = value
+        }
+        if let value = dict["ToolCallId"] as? String {
+            self.toolCallId = value
+        }
+        if let value = dict["ToolCallName"] as? String {
+            self.toolCallName = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
         if let value = dict["UiFunctionCall"] as? [Any?] {
             var tmp : [GetYaoChiAgentResponseBody.UiFunctionCall] = []
             for v in value {
@@ -40890,6 +41228,12 @@ public class GetYaoChiAgentResponseBody : Tea.TeaModel {
                 }
             }
             self.uiFunctionCall = tmp
+        }
+        if let value = dict["Usage"] as? Any {
+            self.usage = value
+        }
+        if let value = dict["Value"] as? Any {
+            self.value = value
         }
     }
 }
