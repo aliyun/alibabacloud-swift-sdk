@@ -1441,6 +1441,8 @@ public class AiSecurityGuardConfig : Tea.TeaModel {
 
         public var name: String?
 
+        public var subjectType: String?
+
         public var templateId: String?
 
         public override init() {
@@ -1463,6 +1465,9 @@ public class AiSecurityGuardConfig : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.subjectType != nil {
+                map["subjectType"] = self.subjectType!
+            }
             if self.templateId != nil {
                 map["templateId"] = self.templateId!
             }
@@ -1476,6 +1481,9 @@ public class AiSecurityGuardConfig : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["subjectType"] as? String {
+                self.subjectType = value
             }
             if let value = dict["templateId"] as? String {
                 self.templateId = value
@@ -64383,6 +64391,8 @@ public class ListConsumerConsoleSummariesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agentIdentityImportEnabled: Bool?
+
         public var complete: Bool?
 
         public var counts: ListConsumerConsoleSummariesResponseBody.Data.Counts?
@@ -64410,6 +64420,9 @@ public class ListConsumerConsoleSummariesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentIdentityImportEnabled != nil {
+                map["agentIdentityImportEnabled"] = self.agentIdentityImportEnabled!
+            }
             if self.complete != nil {
                 map["complete"] = self.complete!
             }
@@ -64437,6 +64450,9 @@ public class ListConsumerConsoleSummariesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["agentIdentityImportEnabled"] as? Bool {
+                self.agentIdentityImportEnabled = value
+            }
             if let value = dict["complete"] as? Bool {
                 self.complete = value
             }
