@@ -50959,6 +50959,266 @@ public class GetDocContentTakIdResponse : Tea.TeaModel {
     }
 }
 
+public class GetDwsEventSubscriptionRequest : Tea.TeaModel {
+    public var subscriptionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.subscriptionId != nil {
+            map["subscriptionId"] = self.subscriptionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["subscriptionId"] as? String {
+            self.subscriptionId = value
+        }
+    }
+}
+
+public class GetDwsEventSubscriptionResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public var cancelReason: String?
+
+        public var filterRule: String?
+
+        public var gmtCreate: Int64?
+
+        public var gmtModified: Int64?
+
+        public var state: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cancelReason != nil {
+                map["cancelReason"] = self.cancelReason!
+            }
+            if self.filterRule != nil {
+                map["filterRule"] = self.filterRule!
+            }
+            if self.gmtCreate != nil {
+                map["gmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["gmtModified"] = self.gmtModified!
+            }
+            if self.state != nil {
+                map["state"] = self.state!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cancelReason"] as? String {
+                self.cancelReason = value
+            }
+            if let value = dict["filterRule"] as? String {
+                self.filterRule = value
+            }
+            if let value = dict["gmtCreate"] as? Int64 {
+                self.gmtCreate = value
+            }
+            if let value = dict["gmtModified"] as? Int64 {
+                self.gmtModified = value
+            }
+            if let value = dict["state"] as? String {
+                self.state = value
+            }
+        }
+    }
+    public var activeItemCount: Int32?
+
+    public var eventKey: String?
+
+    public var gmtCreate: Int64?
+
+    public var gmtModified: Int64?
+
+    public var items: [GetDwsEventSubscriptionResponseBody.Items]?
+
+    public var requestId: String?
+
+    public var state: String?
+
+    public var subscriptionId: String?
+
+    public var totalItemCount: Int32?
+
+    public var userId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.activeItemCount != nil {
+            map["activeItemCount"] = self.activeItemCount!
+        }
+        if self.eventKey != nil {
+            map["eventKey"] = self.eventKey!
+        }
+        if self.gmtCreate != nil {
+            map["gmtCreate"] = self.gmtCreate!
+        }
+        if self.gmtModified != nil {
+            map["gmtModified"] = self.gmtModified!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["items"] = tmp
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.state != nil {
+            map["state"] = self.state!
+        }
+        if self.subscriptionId != nil {
+            map["subscriptionId"] = self.subscriptionId!
+        }
+        if self.totalItemCount != nil {
+            map["totalItemCount"] = self.totalItemCount!
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["activeItemCount"] as? Int32 {
+            self.activeItemCount = value
+        }
+        if let value = dict["eventKey"] as? String {
+            self.eventKey = value
+        }
+        if let value = dict["gmtCreate"] as? Int64 {
+            self.gmtCreate = value
+        }
+        if let value = dict["gmtModified"] as? Int64 {
+            self.gmtModified = value
+        }
+        if let value = dict["items"] as? [Any?] {
+            var tmp : [GetDwsEventSubscriptionResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = GetDwsEventSubscriptionResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["state"] as? String {
+            self.state = value
+        }
+        if let value = dict["subscriptionId"] as? String {
+            self.subscriptionId = value
+        }
+        if let value = dict["totalItemCount"] as? Int32 {
+            self.totalItemCount = value
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+    }
+}
+
+public class GetDwsEventSubscriptionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDwsEventSubscriptionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDwsEventSubscriptionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetEventHeaders : Tea.TeaModel {
     public class AccountContext : Tea.TeaModel {
         public var accountId: String?
@@ -89598,6 +89858,366 @@ public class ListDriveSpacesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListDriveSpacesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListDwsEventSubscriptionsRequest : Tea.TeaModel {
+    public var cursorId: Int64?
+
+    public var eventKey: String?
+
+    public var includeItems: Bool?
+
+    public var limit: Int32?
+
+    public var state: String?
+
+    public var userId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cursorId != nil {
+            map["cursorId"] = self.cursorId!
+        }
+        if self.eventKey != nil {
+            map["eventKey"] = self.eventKey!
+        }
+        if self.includeItems != nil {
+            map["includeItems"] = self.includeItems!
+        }
+        if self.limit != nil {
+            map["limit"] = self.limit!
+        }
+        if self.state != nil {
+            map["state"] = self.state!
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["cursorId"] as? Int64 {
+            self.cursorId = value
+        }
+        if let value = dict["eventKey"] as? String {
+            self.eventKey = value
+        }
+        if let value = dict["includeItems"] as? Bool {
+            self.includeItems = value
+        }
+        if let value = dict["limit"] as? Int32 {
+            self.limit = value
+        }
+        if let value = dict["state"] as? String {
+            self.state = value
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+    }
+}
+
+public class ListDwsEventSubscriptionsResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public class Items : Tea.TeaModel {
+            public var cancelReason: String?
+
+            public var filterRule: String?
+
+            public var gmtCreate: Int64?
+
+            public var gmtModified: Int64?
+
+            public var state: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cancelReason != nil {
+                    map["cancelReason"] = self.cancelReason!
+                }
+                if self.filterRule != nil {
+                    map["filterRule"] = self.filterRule!
+                }
+                if self.gmtCreate != nil {
+                    map["gmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["gmtModified"] = self.gmtModified!
+                }
+                if self.state != nil {
+                    map["state"] = self.state!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["cancelReason"] as? String {
+                    self.cancelReason = value
+                }
+                if let value = dict["filterRule"] as? String {
+                    self.filterRule = value
+                }
+                if let value = dict["gmtCreate"] as? Int64 {
+                    self.gmtCreate = value
+                }
+                if let value = dict["gmtModified"] as? Int64 {
+                    self.gmtModified = value
+                }
+                if let value = dict["state"] as? String {
+                    self.state = value
+                }
+            }
+        }
+        public var activeItemCount: Int32?
+
+        public var eventKey: String?
+
+        public var gmtCreate: Int64?
+
+        public var gmtModified: Int64?
+
+        public var items: [ListDwsEventSubscriptionsResponseBody.Items.Items]?
+
+        public var state: String?
+
+        public var subscriptionId: String?
+
+        public var totalItemCount: Int32?
+
+        public var userId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.activeItemCount != nil {
+                map["activeItemCount"] = self.activeItemCount!
+            }
+            if self.eventKey != nil {
+                map["eventKey"] = self.eventKey!
+            }
+            if self.gmtCreate != nil {
+                map["gmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["gmtModified"] = self.gmtModified!
+            }
+            if self.items != nil {
+                var tmp : [Any] = []
+                for k in self.items! {
+                    tmp.append(k.toMap())
+                }
+                map["items"] = tmp
+            }
+            if self.state != nil {
+                map["state"] = self.state!
+            }
+            if self.subscriptionId != nil {
+                map["subscriptionId"] = self.subscriptionId!
+            }
+            if self.totalItemCount != nil {
+                map["totalItemCount"] = self.totalItemCount!
+            }
+            if self.userId != nil {
+                map["userId"] = self.userId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["activeItemCount"] as? Int32 {
+                self.activeItemCount = value
+            }
+            if let value = dict["eventKey"] as? String {
+                self.eventKey = value
+            }
+            if let value = dict["gmtCreate"] as? Int64 {
+                self.gmtCreate = value
+            }
+            if let value = dict["gmtModified"] as? Int64 {
+                self.gmtModified = value
+            }
+            if let value = dict["items"] as? [Any?] {
+                var tmp : [ListDwsEventSubscriptionsResponseBody.Items.Items] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListDwsEventSubscriptionsResponseBody.Items.Items()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.items = tmp
+            }
+            if let value = dict["state"] as? String {
+                self.state = value
+            }
+            if let value = dict["subscriptionId"] as? String {
+                self.subscriptionId = value
+            }
+            if let value = dict["totalItemCount"] as? Int32 {
+                self.totalItemCount = value
+            }
+            if let value = dict["userId"] as? String {
+                self.userId = value
+            }
+        }
+    }
+    public var hasMore: Bool?
+
+    public var items: [ListDwsEventSubscriptionsResponseBody.Items]?
+
+    public var nextCursorId: Int64?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.hasMore != nil {
+            map["hasMore"] = self.hasMore!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["items"] = tmp
+        }
+        if self.nextCursorId != nil {
+            map["nextCursorId"] = self.nextCursorId!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["hasMore"] as? Bool {
+            self.hasMore = value
+        }
+        if let value = dict["items"] as? [Any?] {
+            var tmp : [ListDwsEventSubscriptionsResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = ListDwsEventSubscriptionsResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["nextCursorId"] as? Int64 {
+            self.nextCursorId = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ListDwsEventSubscriptionsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListDwsEventSubscriptionsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListDwsEventSubscriptionsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -129422,6 +130042,455 @@ public class SubscribeCalendarResponse : Tea.TeaModel {
     }
 }
 
+public class SubscribeDwsEventRequest : Tea.TeaModel {
+    public class FilterConditions : Tea.TeaModel {
+        public var calendarIds: [String]?
+
+        public var changeTypes: [String]?
+
+        public var openConversationId: String?
+
+        public var resourceId: String?
+
+        public var resourceType: String?
+
+        public var roleTypes: [String]?
+
+        public var targetUserId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.calendarIds != nil {
+                map["calendarIds"] = self.calendarIds!
+            }
+            if self.changeTypes != nil {
+                map["changeTypes"] = self.changeTypes!
+            }
+            if self.openConversationId != nil {
+                map["openConversationId"] = self.openConversationId!
+            }
+            if self.resourceId != nil {
+                map["resourceId"] = self.resourceId!
+            }
+            if self.resourceType != nil {
+                map["resourceType"] = self.resourceType!
+            }
+            if self.roleTypes != nil {
+                map["roleTypes"] = self.roleTypes!
+            }
+            if self.targetUserId != nil {
+                map["targetUserId"] = self.targetUserId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["calendarIds"] as? [String] {
+                self.calendarIds = value
+            }
+            if let value = dict["changeTypes"] as? [String] {
+                self.changeTypes = value
+            }
+            if let value = dict["openConversationId"] as? String {
+                self.openConversationId = value
+            }
+            if let value = dict["resourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["resourceType"] as? String {
+                self.resourceType = value
+            }
+            if let value = dict["roleTypes"] as? [String] {
+                self.roleTypes = value
+            }
+            if let value = dict["targetUserId"] as? String {
+                self.targetUserId = value
+            }
+        }
+    }
+    public var clientToken: String?
+
+    public var eventKey: String?
+
+    public var filterConditions: [SubscribeDwsEventRequest.FilterConditions]?
+
+    public var userId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["clientToken"] = self.clientToken!
+        }
+        if self.eventKey != nil {
+            map["eventKey"] = self.eventKey!
+        }
+        if self.filterConditions != nil {
+            var tmp : [Any] = []
+            for k in self.filterConditions! {
+                tmp.append(k.toMap())
+            }
+            map["filterConditions"] = tmp
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["clientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["eventKey"] as? String {
+            self.eventKey = value
+        }
+        if let value = dict["filterConditions"] as? [Any?] {
+            var tmp : [SubscribeDwsEventRequest.FilterConditions] = []
+            for v in value {
+                if v != nil {
+                    var model = SubscribeDwsEventRequest.FilterConditions()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.filterConditions = tmp
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+    }
+}
+
+public class SubscribeDwsEventResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public class Condition : Tea.TeaModel {
+            public var calendarIds: [String]?
+
+            public var changeTypes: [String]?
+
+            public var openConversationId: String?
+
+            public var resourceId: String?
+
+            public var resourceType: String?
+
+            public var roleTypes: [String]?
+
+            public var targetUserId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.calendarIds != nil {
+                    map["calendarIds"] = self.calendarIds!
+                }
+                if self.changeTypes != nil {
+                    map["changeTypes"] = self.changeTypes!
+                }
+                if self.openConversationId != nil {
+                    map["openConversationId"] = self.openConversationId!
+                }
+                if self.resourceId != nil {
+                    map["resourceId"] = self.resourceId!
+                }
+                if self.resourceType != nil {
+                    map["resourceType"] = self.resourceType!
+                }
+                if self.roleTypes != nil {
+                    map["roleTypes"] = self.roleTypes!
+                }
+                if self.targetUserId != nil {
+                    map["targetUserId"] = self.targetUserId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["calendarIds"] as? [String] {
+                    self.calendarIds = value
+                }
+                if let value = dict["changeTypes"] as? [String] {
+                    self.changeTypes = value
+                }
+                if let value = dict["openConversationId"] as? String {
+                    self.openConversationId = value
+                }
+                if let value = dict["resourceId"] as? String {
+                    self.resourceId = value
+                }
+                if let value = dict["resourceType"] as? String {
+                    self.resourceType = value
+                }
+                if let value = dict["roleTypes"] as? [String] {
+                    self.roleTypes = value
+                }
+                if let value = dict["targetUserId"] as? String {
+                    self.targetUserId = value
+                }
+            }
+        }
+        public var condition: SubscribeDwsEventResponseBody.Items.Condition?
+
+        public var errorCode: String?
+
+        public var errorMsg: String?
+
+        public var filterRule: String?
+
+        public var success: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.condition?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.condition != nil {
+                map["condition"] = self.condition?.toMap()
+            }
+            if self.errorCode != nil {
+                map["errorCode"] = self.errorCode!
+            }
+            if self.errorMsg != nil {
+                map["errorMsg"] = self.errorMsg!
+            }
+            if self.filterRule != nil {
+                map["filterRule"] = self.filterRule!
+            }
+            if self.success != nil {
+                map["success"] = self.success!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["condition"] as? [String: Any?] {
+                var model = SubscribeDwsEventResponseBody.Items.Condition()
+                model.fromMap(value)
+                self.condition = model
+            }
+            if let value = dict["errorCode"] as? String {
+                self.errorCode = value
+            }
+            if let value = dict["errorMsg"] as? String {
+                self.errorMsg = value
+            }
+            if let value = dict["filterRule"] as? String {
+                self.filterRule = value
+            }
+            if let value = dict["success"] as? Bool {
+                self.success = value
+            }
+        }
+    }
+    public var eventKey: String?
+
+    public var failedCount: Int32?
+
+    public var items: [SubscribeDwsEventResponseBody.Items]?
+
+    public var requestId: String?
+
+    public var state: String?
+
+    public var subscriptionId: String?
+
+    public var successCount: Int32?
+
+    public var totalCount: Int32?
+
+    public var userId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.eventKey != nil {
+            map["eventKey"] = self.eventKey!
+        }
+        if self.failedCount != nil {
+            map["failedCount"] = self.failedCount!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["items"] = tmp
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.state != nil {
+            map["state"] = self.state!
+        }
+        if self.subscriptionId != nil {
+            map["subscriptionId"] = self.subscriptionId!
+        }
+        if self.successCount != nil {
+            map["successCount"] = self.successCount!
+        }
+        if self.totalCount != nil {
+            map["totalCount"] = self.totalCount!
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["eventKey"] as? String {
+            self.eventKey = value
+        }
+        if let value = dict["failedCount"] as? Int32 {
+            self.failedCount = value
+        }
+        if let value = dict["items"] as? [Any?] {
+            var tmp : [SubscribeDwsEventResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = SubscribeDwsEventResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["state"] as? String {
+            self.state = value
+        }
+        if let value = dict["subscriptionId"] as? String {
+            self.subscriptionId = value
+        }
+        if let value = dict["successCount"] as? Int32 {
+            self.successCount = value
+        }
+        if let value = dict["totalCount"] as? Int32 {
+            self.totalCount = value
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+    }
+}
+
+public class SubscribeDwsEventResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SubscribeDwsEventResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SubscribeDwsEventResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class SubscribeEventHeaders : Tea.TeaModel {
     public class AccountContext : Tea.TeaModel {
         public var accountId: String?
@@ -131537,6 +132606,431 @@ public class UnsubscribeCalendarResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UnsubscribeCalendarResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UnsubscribeDwsEventRequest : Tea.TeaModel {
+    public class FilterConditions : Tea.TeaModel {
+        public var calendarIds: [String]?
+
+        public var changeTypes: [String]?
+
+        public var openConversationId: String?
+
+        public var resourceId: String?
+
+        public var resourceType: String?
+
+        public var roleTypes: [String]?
+
+        public var targetUserId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.calendarIds != nil {
+                map["calendarIds"] = self.calendarIds!
+            }
+            if self.changeTypes != nil {
+                map["changeTypes"] = self.changeTypes!
+            }
+            if self.openConversationId != nil {
+                map["openConversationId"] = self.openConversationId!
+            }
+            if self.resourceId != nil {
+                map["resourceId"] = self.resourceId!
+            }
+            if self.resourceType != nil {
+                map["resourceType"] = self.resourceType!
+            }
+            if self.roleTypes != nil {
+                map["roleTypes"] = self.roleTypes!
+            }
+            if self.targetUserId != nil {
+                map["targetUserId"] = self.targetUserId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["calendarIds"] as? [String] {
+                self.calendarIds = value
+            }
+            if let value = dict["changeTypes"] as? [String] {
+                self.changeTypes = value
+            }
+            if let value = dict["openConversationId"] as? String {
+                self.openConversationId = value
+            }
+            if let value = dict["resourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["resourceType"] as? String {
+                self.resourceType = value
+            }
+            if let value = dict["roleTypes"] as? [String] {
+                self.roleTypes = value
+            }
+            if let value = dict["targetUserId"] as? String {
+                self.targetUserId = value
+            }
+        }
+    }
+    public var filterConditions: [UnsubscribeDwsEventRequest.FilterConditions]?
+
+    public var subscriptionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.filterConditions != nil {
+            var tmp : [Any] = []
+            for k in self.filterConditions! {
+                tmp.append(k.toMap())
+            }
+            map["filterConditions"] = tmp
+        }
+        if self.subscriptionId != nil {
+            map["subscriptionId"] = self.subscriptionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["filterConditions"] as? [Any?] {
+            var tmp : [UnsubscribeDwsEventRequest.FilterConditions] = []
+            for v in value {
+                if v != nil {
+                    var model = UnsubscribeDwsEventRequest.FilterConditions()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.filterConditions = tmp
+        }
+        if let value = dict["subscriptionId"] as? String {
+            self.subscriptionId = value
+        }
+    }
+}
+
+public class UnsubscribeDwsEventResponseBody : Tea.TeaModel {
+    public class Items : Tea.TeaModel {
+        public class Condition : Tea.TeaModel {
+            public var calendarIds: [String]?
+
+            public var changeTypes: [String]?
+
+            public var openConversationId: String?
+
+            public var resourceId: String?
+
+            public var resourceType: String?
+
+            public var roleTypes: [String]?
+
+            public var targetUserId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.calendarIds != nil {
+                    map["calendarIds"] = self.calendarIds!
+                }
+                if self.changeTypes != nil {
+                    map["changeTypes"] = self.changeTypes!
+                }
+                if self.openConversationId != nil {
+                    map["openConversationId"] = self.openConversationId!
+                }
+                if self.resourceId != nil {
+                    map["resourceId"] = self.resourceId!
+                }
+                if self.resourceType != nil {
+                    map["resourceType"] = self.resourceType!
+                }
+                if self.roleTypes != nil {
+                    map["roleTypes"] = self.roleTypes!
+                }
+                if self.targetUserId != nil {
+                    map["targetUserId"] = self.targetUserId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["calendarIds"] as? [String] {
+                    self.calendarIds = value
+                }
+                if let value = dict["changeTypes"] as? [String] {
+                    self.changeTypes = value
+                }
+                if let value = dict["openConversationId"] as? String {
+                    self.openConversationId = value
+                }
+                if let value = dict["resourceId"] as? String {
+                    self.resourceId = value
+                }
+                if let value = dict["resourceType"] as? String {
+                    self.resourceType = value
+                }
+                if let value = dict["roleTypes"] as? [String] {
+                    self.roleTypes = value
+                }
+                if let value = dict["targetUserId"] as? String {
+                    self.targetUserId = value
+                }
+            }
+        }
+        public var condition: UnsubscribeDwsEventResponseBody.Items.Condition?
+
+        public var errorCode: String?
+
+        public var errorMsg: String?
+
+        public var filterRule: String?
+
+        public var success: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.condition?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.condition != nil {
+                map["condition"] = self.condition?.toMap()
+            }
+            if self.errorCode != nil {
+                map["errorCode"] = self.errorCode!
+            }
+            if self.errorMsg != nil {
+                map["errorMsg"] = self.errorMsg!
+            }
+            if self.filterRule != nil {
+                map["filterRule"] = self.filterRule!
+            }
+            if self.success != nil {
+                map["success"] = self.success!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["condition"] as? [String: Any?] {
+                var model = UnsubscribeDwsEventResponseBody.Items.Condition()
+                model.fromMap(value)
+                self.condition = model
+            }
+            if let value = dict["errorCode"] as? String {
+                self.errorCode = value
+            }
+            if let value = dict["errorMsg"] as? String {
+                self.errorMsg = value
+            }
+            if let value = dict["filterRule"] as? String {
+                self.filterRule = value
+            }
+            if let value = dict["success"] as? Bool {
+                self.success = value
+            }
+        }
+    }
+    public var cancelledCount: Int32?
+
+    public var failedCount: Int32?
+
+    public var items: [UnsubscribeDwsEventResponseBody.Items]?
+
+    public var remainingActiveCount: Int32?
+
+    public var requestId: String?
+
+    public var state: String?
+
+    public var subscriptionId: String?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.cancelledCount != nil {
+            map["cancelledCount"] = self.cancelledCount!
+        }
+        if self.failedCount != nil {
+            map["failedCount"] = self.failedCount!
+        }
+        if self.items != nil {
+            var tmp : [Any] = []
+            for k in self.items! {
+                tmp.append(k.toMap())
+            }
+            map["items"] = tmp
+        }
+        if self.remainingActiveCount != nil {
+            map["remainingActiveCount"] = self.remainingActiveCount!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.state != nil {
+            map["state"] = self.state!
+        }
+        if self.subscriptionId != nil {
+            map["subscriptionId"] = self.subscriptionId!
+        }
+        if self.totalCount != nil {
+            map["totalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["cancelledCount"] as? Int32 {
+            self.cancelledCount = value
+        }
+        if let value = dict["failedCount"] as? Int32 {
+            self.failedCount = value
+        }
+        if let value = dict["items"] as? [Any?] {
+            var tmp : [UnsubscribeDwsEventResponseBody.Items] = []
+            for v in value {
+                if v != nil {
+                    var model = UnsubscribeDwsEventResponseBody.Items()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.items = tmp
+        }
+        if let value = dict["remainingActiveCount"] as? Int32 {
+            self.remainingActiveCount = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["state"] as? String {
+            self.state = value
+        }
+        if let value = dict["subscriptionId"] as? String {
+            self.subscriptionId = value
+        }
+        if let value = dict["totalCount"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class UnsubscribeDwsEventResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UnsubscribeDwsEventResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UnsubscribeDwsEventResponseBody()
             model.fromMap(value)
             self.body = model
         }
