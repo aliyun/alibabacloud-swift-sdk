@@ -4286,6 +4286,78 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listResponseRuleExecutionLogsWithOptions(_ request: ListResponseRuleExecutionLogsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListResponseRuleExecutionLogsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            body["EndTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.executionMode)) {
+            body["ExecutionMode"] = request.executionMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lang)) {
+            body["Lang"] = request.lang ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.matchResult)) {
+            body["MatchResult"] = request.matchResult ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.pageNumber)) {
+            body["PageNumber"] = request.pageNumber!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            body["PageSize"] = request.pageSize!;
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            body["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseRuleId)) {
+            body["ResponseRuleId"] = request.responseRuleId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.roleFor)) {
+            body["RoleFor"] = request.roleFor!;
+        }
+        if (!TeaUtils.Client.isUnset(request.roleType)) {
+            body["RoleType"] = request.roleType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceId)) {
+            body["SourceId"] = request.sourceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            body["StartTime"] = request.startTime!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListResponseRuleExecutionLogs",
+            "version": "2024-12-12",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListResponseRuleExecutionLogsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listResponseRuleExecutionLogs(_ request: ListResponseRuleExecutionLogsRequest) async throws -> ListResponseRuleExecutionLogsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listResponseRuleExecutionLogsWithOptions(request as! ListResponseRuleExecutionLogsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listResponseRuleFieldsWithOptions(_ request: ListResponseRuleFieldsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListResponseRuleFieldsResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -6093,5 +6165,78 @@ open class Client : AlibabacloudOpenApi.Client {
     public func validateNormalizationRule(_ request: ValidateNormalizationRuleRequest) async throws -> ValidateNormalizationRuleResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await validateNormalizationRuleWithOptions(request as! ValidateNormalizationRuleRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func validateResponseRuleWithOptions(_ request: ValidateResponseRuleRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ValidateResponseRuleResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.inputMode)) {
+            body["InputMode"] = request.inputMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lang)) {
+            body["Lang"] = request.lang ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            body["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseActionConfig)) {
+            body["ResponseActionConfig"] = request.responseActionConfig ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseActionType)) {
+            body["ResponseActionType"] = request.responseActionType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseExecutionCondition)) {
+            body["ResponseExecutionCondition"] = request.responseExecutionCondition ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseExecutionMode)) {
+            body["ResponseExecutionMode"] = request.responseExecutionMode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.responseRuleId)) {
+            body["ResponseRuleId"] = request.responseRuleId!;
+        }
+        if (!TeaUtils.Client.isUnset(request.responseTriggerType)) {
+            body["ResponseTriggerType"] = request.responseTriggerType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.returnSamples)) {
+            body["ReturnSamples"] = request.returnSamples!;
+        }
+        if (!TeaUtils.Client.isUnset(request.roleFor)) {
+            body["RoleFor"] = request.roleFor!;
+        }
+        if (!TeaUtils.Client.isUnset(request.roleType)) {
+            body["RoleType"] = request.roleType!;
+        }
+        if (!TeaUtils.Client.isUnset(request.samplesJson)) {
+            body["SamplesJson"] = request.samplesJson ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceIdsJson)) {
+            body["SourceIdsJson"] = request.sourceIdsJson ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceType)) {
+            body["SourceType"] = request.sourceType ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ValidateResponseRule",
+            "version": "2024-12-12",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ValidateResponseRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func validateResponseRule(_ request: ValidateResponseRuleRequest) async throws -> ValidateResponseRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await validateResponseRuleWithOptions(request as! ValidateResponseRuleRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 }
