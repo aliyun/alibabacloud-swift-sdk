@@ -1401,6 +1401,8 @@ public class CreateCloudResourceRequest : Tea.TeaModel {
             }
         }
     }
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listen: CreateCloudResourceRequest.Listen?
@@ -1431,6 +1433,9 @@ public class CreateCloudResourceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -1461,6 +1466,9 @@ public class CreateCloudResourceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -1538,6 +1546,8 @@ public class CreateCloudResourceShrinkRequest : Tea.TeaModel {
             }
         }
     }
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listenShrink: String?
@@ -1566,6 +1576,9 @@ public class CreateCloudResourceShrinkRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -1596,6 +1609,9 @@ public class CreateCloudResourceShrinkRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -1908,6 +1924,8 @@ public class CreateDefenseResourceRequest : Tea.TeaModel {
 
     public var detail: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var ownerUserId: String?
@@ -1952,6 +1970,9 @@ public class CreateDefenseResourceRequest : Tea.TeaModel {
         }
         if self.detail != nil {
             map["Detail"] = self.detail!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -2003,6 +2024,9 @@ public class CreateDefenseResourceRequest : Tea.TeaModel {
         }
         if let value = dict["Detail"] as? String {
             self.detail = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -2095,6 +2119,8 @@ public class CreateDefenseResourceShrinkRequest : Tea.TeaModel {
 
     public var detail: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var ownerUserId: String?
@@ -2139,6 +2165,9 @@ public class CreateDefenseResourceShrinkRequest : Tea.TeaModel {
         }
         if self.detail != nil {
             map["Detail"] = self.detail!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -2190,6 +2219,9 @@ public class CreateDefenseResourceShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Detail"] as? String {
             self.detail = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -3521,6 +3553,8 @@ public class CreateDomainRequest : Tea.TeaModel {
 
     public var domain: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listen: CreateDomainRequest.Listen?
@@ -3555,6 +3589,9 @@ public class CreateDomainRequest : Tea.TeaModel {
         if self.domain != nil {
             map["Domain"] = self.domain!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -3587,6 +3624,9 @@ public class CreateDomainRequest : Tea.TeaModel {
         }
         if let value = dict["Domain"] as? String {
             self.domain = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -3666,6 +3706,8 @@ public class CreateDomainShrinkRequest : Tea.TeaModel {
 
     public var domain: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listenShrink: String?
@@ -3697,6 +3739,9 @@ public class CreateDomainShrinkRequest : Tea.TeaModel {
         }
         if self.domain != nil {
             map["Domain"] = self.domain!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -3730,6 +3775,9 @@ public class CreateDomainShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Domain"] as? String {
             self.domain = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -5943,6 +5991,8 @@ public class DeleteApisecEventsResponse : Tea.TeaModel {
 public class DeleteCloudResourceRequest : Tea.TeaModel {
     public var cloudResourceId: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var port: Int32?
@@ -5972,6 +6022,9 @@ public class DeleteCloudResourceRequest : Tea.TeaModel {
         if self.cloudResourceId != nil {
             map["CloudResourceId"] = self.cloudResourceId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -5997,6 +6050,9 @@ public class DeleteCloudResourceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CloudResourceId"] as? String {
             self.cloudResourceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -6245,6 +6301,8 @@ public class DeleteCloudResourceExtensionCertResponse : Tea.TeaModel {
 }
 
 public class DeleteDefenseResourceRequest : Tea.TeaModel {
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var regionId: String?
@@ -6267,6 +6325,9 @@ public class DeleteDefenseResourceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -6284,6 +6345,9 @@ public class DeleteDefenseResourceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -6987,6 +7051,8 @@ public class DeleteDomainRequest : Tea.TeaModel {
 
     public var domainId: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var regionId: String?
@@ -7014,6 +7080,9 @@ public class DeleteDomainRequest : Tea.TeaModel {
         if self.domainId != nil {
             map["DomainId"] = self.domainId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -7033,6 +7102,9 @@ public class DeleteDomainRequest : Tea.TeaModel {
         }
         if let value = dict["DomainId"] as? String {
             self.domainId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -55007,6 +55079,8 @@ public class ModifyCloudResourceRequest : Tea.TeaModel {
     }
     public var cloudResourceId: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listen: ModifyCloudResourceRequest.Listen?
@@ -55036,6 +55110,9 @@ public class ModifyCloudResourceRequest : Tea.TeaModel {
         if self.cloudResourceId != nil {
             map["CloudResourceId"] = self.cloudResourceId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -55058,6 +55135,9 @@ public class ModifyCloudResourceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CloudResourceId"] as? String {
             self.cloudResourceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -55083,6 +55163,8 @@ public class ModifyCloudResourceRequest : Tea.TeaModel {
 
 public class ModifyCloudResourceShrinkRequest : Tea.TeaModel {
     public var cloudResourceId: String?
+
+    public var dryRun: Bool?
 
     public var instanceId: String?
 
@@ -55111,6 +55193,9 @@ public class ModifyCloudResourceShrinkRequest : Tea.TeaModel {
         if self.cloudResourceId != nil {
             map["CloudResourceId"] = self.cloudResourceId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -55133,6 +55218,9 @@ public class ModifyCloudResourceShrinkRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CloudResourceId"] as? String {
             self.cloudResourceId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -56012,6 +56100,8 @@ public class ModifyDefenseResourceXffRequest : Tea.TeaModel {
 
     public var customHeaders: [String]?
 
+    public var description_: String?
+
     public var instanceId: String?
 
     public var regionId: String?
@@ -56053,6 +56143,9 @@ public class ModifyDefenseResourceXffRequest : Tea.TeaModel {
         }
         if self.customHeaders != nil {
             map["CustomHeaders"] = self.customHeaders!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -56097,6 +56190,9 @@ public class ModifyDefenseResourceXffRequest : Tea.TeaModel {
         }
         if let value = dict["CustomHeaders"] as? [String] {
             self.customHeaders = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -56178,6 +56274,8 @@ public class ModifyDefenseResourceXffShrinkRequest : Tea.TeaModel {
 
     public var customHeaders: [String]?
 
+    public var description_: String?
+
     public var instanceId: String?
 
     public var regionId: String?
@@ -56218,6 +56316,9 @@ public class ModifyDefenseResourceXffShrinkRequest : Tea.TeaModel {
         }
         if self.customHeaders != nil {
             map["CustomHeaders"] = self.customHeaders!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
         }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
@@ -56260,6 +56361,9 @@ public class ModifyDefenseResourceXffShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["CustomHeaders"] as? [String] {
             self.customHeaders = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -57948,6 +58052,8 @@ public class ModifyDomainRequest : Tea.TeaModel {
 
     public var domainId: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public var listen: ModifyDomainRequest.Listen?
@@ -57981,6 +58087,9 @@ public class ModifyDomainRequest : Tea.TeaModel {
         if self.domainId != nil {
             map["DomainId"] = self.domainId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -58007,6 +58116,9 @@ public class ModifyDomainRequest : Tea.TeaModel {
         if let value = dict["DomainId"] as? String {
             self.domainId = value
         }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -58032,6 +58144,8 @@ public class ModifyDomainShrinkRequest : Tea.TeaModel {
     public var domain: String?
 
     public var domainId: String?
+
+    public var dryRun: Bool?
 
     public var instanceId: String?
 
@@ -58064,6 +58178,9 @@ public class ModifyDomainShrinkRequest : Tea.TeaModel {
         if self.domainId != nil {
             map["DomainId"] = self.domainId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -58089,6 +58206,9 @@ public class ModifyDomainShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["DomainId"] as? String {
             self.domainId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
