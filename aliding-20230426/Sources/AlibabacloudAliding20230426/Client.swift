@@ -14283,6 +14283,62 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryUserMinutesPermissionWithOptions(_ tmpReq: QueryUserMinutesPermissionRequest, _ tmpHeader: QueryUserMinutesPermissionHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryUserMinutesPermissionResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: QueryUserMinutesPermissionShrinkRequest = QueryUserMinutesPermissionShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        var headers: QueryUserMinutesPermissionShrinkHeaders = QueryUserMinutesPermissionShrinkHeaders([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpHeader, headers)
+        if (!TeaUtils.Client.isUnset(tmpHeader.accountContext)) {
+            headers.accountContextShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpHeader.accountContext, "AccountContext", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.tenantContext)) {
+            request.tenantContextShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tenantContext, "TenantContext", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.tenantContextShrink)) {
+            body["TenantContext"] = request.tenantContextShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.staffId)) {
+            body["staffId"] = request.staffId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.taskUuid)) {
+            body["taskUuid"] = request.taskUuid ?? "";
+        }
+        var realHeaders: [String: String] = [:]
+        if (!TeaUtils.Client.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders ?? [:]
+        }
+        if (!TeaUtils.Client.isUnset(headers.accountContextShrink)) {
+            realHeaders["AccountContext"] = TeaUtils.Client.toJSONString(headers.accountContextShrink);
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": realHeaders as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryUserMinutesPermission",
+            "version": "2023-04-26",
+            "protocol": "HTTPS",
+            "pathname": "/dingtalk/v1/minutes/queryUserMinutesPermission",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryUserMinutesPermissionResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryUserMinutesPermission(_ request: QueryUserMinutesPermissionRequest) async throws -> QueryUserMinutesPermissionResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: QueryUserMinutesPermissionHeaders = QueryUserMinutesPermissionHeaders([:])
+        return try await queryUserMinutesPermissionWithOptions(request as! QueryUserMinutesPermissionRequest, headers as! QueryUserMinutesPermissionHeaders, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func recallHonorWithOptions(_ tmpReq: RecallHonorRequest, _ tmpHeader: RecallHonorHeaders, _ runtime: TeaUtils.RuntimeOptions) async throws -> RecallHonorResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: RecallHonorShrinkRequest = RecallHonorShrinkRequest([:])
