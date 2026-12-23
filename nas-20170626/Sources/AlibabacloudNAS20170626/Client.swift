@@ -1533,6 +1533,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.fsetId)) {
             query["FsetId"] = request.fsetId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.mountTargetType)) {
+            query["MountTargetType"] = request.mountTargetType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.path)) {
             query["Path"] = request.path ?? "";
         }

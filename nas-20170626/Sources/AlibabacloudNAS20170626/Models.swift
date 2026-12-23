@@ -5681,6 +5681,8 @@ public class CreateProtocolMountTargetRequest : Tea.TeaModel {
 
     public var fsetId: String?
 
+    public var mountTargetType: String?
+
     public var path: String?
 
     public var protocolServiceId: String?
@@ -5723,6 +5725,9 @@ public class CreateProtocolMountTargetRequest : Tea.TeaModel {
         if self.fsetId != nil {
             map["FsetId"] = self.fsetId!
         }
+        if self.mountTargetType != nil {
+            map["MountTargetType"] = self.mountTargetType!
+        }
         if self.path != nil {
             map["Path"] = self.path!
         }
@@ -5760,6 +5765,9 @@ public class CreateProtocolMountTargetRequest : Tea.TeaModel {
         }
         if let value = dict["FsetId"] as? String {
             self.fsetId = value
+        }
+        if let value = dict["MountTargetType"] as? String {
+            self.mountTargetType = value
         }
         if let value = dict["Path"] as? String {
             self.path = value
@@ -20041,6 +20049,8 @@ public class DescribeProtocolMountTargetResponseBody : Tea.TeaModel {
 
         public var fsetId: String?
 
+        public var mountTargetType: String?
+
         public var path: String?
 
         public var protocolMountTargetDomain: String?
@@ -20086,6 +20096,9 @@ public class DescribeProtocolMountTargetResponseBody : Tea.TeaModel {
             if self.fsetId != nil {
                 map["FsetId"] = self.fsetId!
             }
+            if self.mountTargetType != nil {
+                map["MountTargetType"] = self.mountTargetType!
+            }
             if self.path != nil {
                 map["Path"] = self.path!
             }
@@ -20129,6 +20142,9 @@ public class DescribeProtocolMountTargetResponseBody : Tea.TeaModel {
             }
             if let value = dict["FsetId"] as? String {
                 self.fsetId = value
+            }
+            if let value = dict["MountTargetType"] as? String {
+                self.mountTargetType = value
             }
             if let value = dict["Path"] as? String {
                 self.path = value
@@ -25366,6 +25382,8 @@ public class GetProtocolMountTargetResponseBody : Tea.TeaModel {
 
         public var fsetId: String?
 
+        public var mountTargetType: String?
+
         public var path: String?
 
         public var protocolMountTargetDomain: String?
@@ -25409,6 +25427,9 @@ public class GetProtocolMountTargetResponseBody : Tea.TeaModel {
             if self.fsetId != nil {
                 map["FsetId"] = self.fsetId!
             }
+            if self.mountTargetType != nil {
+                map["MountTargetType"] = self.mountTargetType!
+            }
             if self.path != nil {
                 map["Path"] = self.path!
             }
@@ -25449,6 +25470,9 @@ public class GetProtocolMountTargetResponseBody : Tea.TeaModel {
             }
             if let value = dict["FsetId"] as? String {
                 self.fsetId = value
+            }
+            if let value = dict["MountTargetType"] as? String {
+                self.mountTargetType = value
             }
             if let value = dict["Path"] as? String {
                 self.path = value
