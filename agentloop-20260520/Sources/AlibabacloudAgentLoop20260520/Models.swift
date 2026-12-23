@@ -13730,7 +13730,111 @@ public class GetDatasetRequest : Tea.TeaModel {
 }
 
 public class GetDatasetResponseBody : Tea.TeaModel {
+    public class Attribution : Tea.TeaModel {
+        public var author: String?
+
+        public var catalogId: String?
+
+        public var license: String?
+
+        public var licenseText: String?
+
+        public var name: String?
+
+        public var notice: String?
+
+        public var releaseId: String?
+
+        public var sha256: String?
+
+        public var sourceUrl: String?
+
+        public var variantId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.author != nil {
+                map["author"] = self.author!
+            }
+            if self.catalogId != nil {
+                map["catalogId"] = self.catalogId!
+            }
+            if self.license != nil {
+                map["license"] = self.license!
+            }
+            if self.licenseText != nil {
+                map["licenseText"] = self.licenseText!
+            }
+            if self.name != nil {
+                map["name"] = self.name!
+            }
+            if self.notice != nil {
+                map["notice"] = self.notice!
+            }
+            if self.releaseId != nil {
+                map["releaseId"] = self.releaseId!
+            }
+            if self.sha256 != nil {
+                map["sha256"] = self.sha256!
+            }
+            if self.sourceUrl != nil {
+                map["sourceUrl"] = self.sourceUrl!
+            }
+            if self.variantId != nil {
+                map["variantId"] = self.variantId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["author"] as? String {
+                self.author = value
+            }
+            if let value = dict["catalogId"] as? String {
+                self.catalogId = value
+            }
+            if let value = dict["license"] as? String {
+                self.license = value
+            }
+            if let value = dict["licenseText"] as? String {
+                self.licenseText = value
+            }
+            if let value = dict["name"] as? String {
+                self.name = value
+            }
+            if let value = dict["notice"] as? String {
+                self.notice = value
+            }
+            if let value = dict["releaseId"] as? String {
+                self.releaseId = value
+            }
+            if let value = dict["sha256"] as? String {
+                self.sha256 = value
+            }
+            if let value = dict["sourceUrl"] as? String {
+                self.sourceUrl = value
+            }
+            if let value = dict["variantId"] as? String {
+                self.variantId = value
+            }
+        }
+    }
     public var agentSpace: String?
+
+    public var attribution: GetDatasetResponseBody.Attribution?
 
     public var createTime: String?
 
@@ -13762,12 +13866,16 @@ public class GetDatasetResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.attribution?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
         if self.agentSpace != nil {
             map["agentSpace"] = self.agentSpace!
+        }
+        if self.attribution != nil {
+            map["attribution"] = self.attribution?.toMap()
         }
         if self.createTime != nil {
             map["createTime"] = self.createTime!
@@ -13810,6 +13918,11 @@ public class GetDatasetResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["agentSpace"] as? String {
             self.agentSpace = value
+        }
+        if let value = dict["attribution"] as? [String: Any?] {
+            var model = GetDatasetResponseBody.Attribution()
+            model.fromMap(value)
+            self.attribution = model
         }
         if let value = dict["createTime"] as? String {
             self.createTime = value
