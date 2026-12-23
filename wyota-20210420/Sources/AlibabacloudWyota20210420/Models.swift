@@ -8392,6 +8392,8 @@ public class SetLocationInfoResponse : Tea.TeaModel {
 }
 
 public class SetLoginConfigRequest : Tea.TeaModel {
+    public var hideOrgIdPage: Bool?
+
     public var mainBizType: String?
 
     public var officeSiteId: String?
@@ -8412,6 +8414,9 @@ public class SetLoginConfigRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.hideOrgIdPage != nil {
+            map["HideOrgIdPage"] = self.hideOrgIdPage!
+        }
         if self.mainBizType != nil {
             map["MainBizType"] = self.mainBizType!
         }
@@ -8426,6 +8431,9 @@ public class SetLoginConfigRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["HideOrgIdPage"] as? Bool {
+            self.hideOrgIdPage = value
+        }
         if let value = dict["MainBizType"] as? String {
             self.mainBizType = value
         }

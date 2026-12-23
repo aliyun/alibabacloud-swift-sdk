@@ -1468,6 +1468,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func setLoginConfigWithOptions(_ request: SetLoginConfigRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoginConfigResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.hideOrgIdPage)) {
+            body["HideOrgIdPage"] = request.hideOrgIdPage!;
+        }
         if (!TeaUtils.Client.isUnset(request.mainBizType)) {
             body["MainBizType"] = request.mainBizType ?? "";
         }
