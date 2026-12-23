@@ -2086,11 +2086,51 @@ public class CreateEndpointResponse : Tea.TeaModel {
 }
 
 public class CreateLangfuseInstanceRequest : Tea.TeaModel {
+    public class MultiZone : Tea.TeaModel {
+        public var vSwitchIds: [String]?
+
+        public var zoneId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.vSwitchIds != nil {
+                map["VSwitchIds"] = self.vSwitchIds!
+            }
+            if self.zoneId != nil {
+                map["ZoneId"] = self.zoneId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["VSwitchIds"] as? [String] {
+                self.vSwitchIds = value
+            }
+            if let value = dict["ZoneId"] as? String {
+                self.zoneId = value
+            }
+        }
+    }
     public var clickHouseInstanceId: String?
 
     public var clickHouseInstanceType: String?
 
     public var clientToken: String?
+
+    public var multiZone: [CreateLangfuseInstanceRequest.MultiZone]?
 
     public var regionId: String?
 
@@ -2117,6 +2157,13 @@ public class CreateLangfuseInstanceRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.multiZone != nil {
+            var tmp : [Any] = []
+            for k in self.multiZone! {
+                tmp.append(k.toMap())
+            }
+            map["MultiZone"] = tmp
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -2133,6 +2180,82 @@ public class CreateLangfuseInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["MultiZone"] as? [Any?] {
+            var tmp : [CreateLangfuseInstanceRequest.MultiZone] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateLangfuseInstanceRequest.MultiZone()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.multiZone = tmp
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class CreateLangfuseInstanceShrinkRequest : Tea.TeaModel {
+    public var clickHouseInstanceId: String?
+
+    public var clickHouseInstanceType: String?
+
+    public var clientToken: String?
+
+    public var multiZoneShrink: String?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clickHouseInstanceId != nil {
+            map["ClickHouseInstanceId"] = self.clickHouseInstanceId!
+        }
+        if self.clickHouseInstanceType != nil {
+            map["ClickHouseInstanceType"] = self.clickHouseInstanceType!
+        }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.multiZoneShrink != nil {
+            map["MultiZone"] = self.multiZoneShrink!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClickHouseInstanceId"] as? String {
+            self.clickHouseInstanceId = value
+        }
+        if let value = dict["ClickHouseInstanceType"] as? String {
+            self.clickHouseInstanceType = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["MultiZone"] as? String {
+            self.multiZoneShrink = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value

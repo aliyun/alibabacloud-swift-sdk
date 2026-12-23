@@ -438,8 +438,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createLangfuseInstanceWithOptions(_ request: CreateLangfuseInstanceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLangfuseInstanceResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createLangfuseInstanceWithOptions(_ tmpReq: CreateLangfuseInstanceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLangfuseInstanceResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateLangfuseInstanceShrinkRequest = CreateLangfuseInstanceShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.multiZone)) {
+            request.multiZoneShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.multiZone, "MultiZone", "json")
+        }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clickHouseInstanceId)) {
             query["ClickHouseInstanceId"] = request.clickHouseInstanceId ?? "";
@@ -449,6 +454,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.multiZoneShrink)) {
+            query["MultiZone"] = request.multiZoneShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
