@@ -32,6 +32,55 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addNisTrafficAnalyzerDataMappingWithOptions(_ request: AddNisTrafficAnalyzerDataMappingRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> AddNisTrafficAnalyzerDataMappingResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dataSourceId)) {
+            query["DataSourceId"] = request.dataSourceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSourceOwnerId)) {
+            query["DataSourceOwnerId"] = request.dataSourceOwnerId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSourceRegionId)) {
+            query["DataSourceRegionId"] = request.dataSourceRegionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSourceType)) {
+            query["DataSourceType"] = request.dataSourceType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingName)) {
+            query["MappingName"] = request.mappingName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.trafficAnalyzerId)) {
+            query["TrafficAnalyzerId"] = request.trafficAnalyzerId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AddNisTrafficAnalyzerDataMapping",
+            "version": "2021-12-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AddNisTrafficAnalyzerDataMappingResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func addNisTrafficAnalyzerDataMapping(_ request: AddNisTrafficAnalyzerDataMappingRequest) async throws -> AddNisTrafficAnalyzerDataMappingResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await addNisTrafficAnalyzerDataMappingWithOptions(request as! AddNisTrafficAnalyzerDataMappingRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func createAndAnalyzeNetworkPathWithOptions(_ request: CreateAndAnalyzeNetworkPathRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAndAnalyzeNetworkPathResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: String] = AlibabaCloudOpenApiUtil.Client.query(TeaUtils.Client.toMap(request))
@@ -1216,6 +1265,129 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listNisInspectionTasks(_ request: ListNisInspectionTasksRequest) async throws -> ListNisInspectionTasksResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await listNisInspectionTasksWithOptions(request as! ListNisInspectionTasksRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listNisTrafficAnalyzerDataMappingsWithOptions(_ request: ListNisTrafficAnalyzerDataMappingsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListNisTrafficAnalyzerDataMappingsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dataSourceId)) {
+            query["DataSourceId"] = request.dataSourceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSourceRegionId)) {
+            query["DataSourceRegionId"] = request.dataSourceRegionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.dataSourceType)) {
+            query["DataSourceType"] = request.dataSourceType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingId)) {
+            query["MappingId"] = request.mappingId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingName)) {
+            query["MappingName"] = request.mappingName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["Status"] = request.status ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.trafficAnalyzerId)) {
+            query["TrafficAnalyzerId"] = request.trafficAnalyzerId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListNisTrafficAnalyzerDataMappings",
+            "version": "2021-12-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListNisTrafficAnalyzerDataMappingsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listNisTrafficAnalyzerDataMappings(_ request: ListNisTrafficAnalyzerDataMappingsRequest) async throws -> ListNisTrafficAnalyzerDataMappingsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listNisTrafficAnalyzerDataMappingsWithOptions(request as! ListNisTrafficAnalyzerDataMappingsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyNisTrafficAnalyzerDataMappingWithOptions(_ request: ModifyNisTrafficAnalyzerDataMappingRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyNisTrafficAnalyzerDataMappingResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.mappingId)) {
+            query["MappingId"] = request.mappingId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingName)) {
+            query["MappingName"] = request.mappingName ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ModifyNisTrafficAnalyzerDataMapping",
+            "version": "2021-12-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ModifyNisTrafficAnalyzerDataMappingResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyNisTrafficAnalyzerDataMapping(_ request: ModifyNisTrafficAnalyzerDataMappingRequest) async throws -> ModifyNisTrafficAnalyzerDataMappingResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await modifyNisTrafficAnalyzerDataMappingWithOptions(request as! ModifyNisTrafficAnalyzerDataMappingRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeNisTrafficAnalyzerDataMappingWithOptions(_ request: RemoveNisTrafficAnalyzerDataMappingRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveNisTrafficAnalyzerDataMappingResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.dryRun)) {
+            query["DryRun"] = request.dryRun!;
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingId)) {
+            query["MappingId"] = request.mappingId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RemoveNisTrafficAnalyzerDataMapping",
+            "version": "2021-12-16",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RemoveNisTrafficAnalyzerDataMappingResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func removeNisTrafficAnalyzerDataMapping(_ request: RemoveNisTrafficAnalyzerDataMappingRequest) async throws -> RemoveNisTrafficAnalyzerDataMappingResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await removeNisTrafficAnalyzerDataMappingWithOptions(request as! RemoveNisTrafficAnalyzerDataMappingRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
