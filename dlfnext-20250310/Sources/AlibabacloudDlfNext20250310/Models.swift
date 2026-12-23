@@ -8161,6 +8161,100 @@ public class AlterDatabaseResponse : Tea.TeaModel {
     }
 }
 
+public class AlterPartitionStorageRequest : Tea.TeaModel {
+    public var partitionName: String?
+
+    public var storageAction: String?
+
+    public var storageActionParams: [String: String]?
+
+    public var storageClass: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.partitionName != nil {
+            map["partitionName"] = self.partitionName!
+        }
+        if self.storageAction != nil {
+            map["storageAction"] = self.storageAction!
+        }
+        if self.storageActionParams != nil {
+            map["storageActionParams"] = self.storageActionParams!
+        }
+        if self.storageClass != nil {
+            map["storageClass"] = self.storageClass!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["partitionName"] as? String {
+            self.partitionName = value
+        }
+        if let value = dict["storageAction"] as? String {
+            self.storageAction = value
+        }
+        if let value = dict["storageActionParams"] as? [String: String] {
+            self.storageActionParams = value
+        }
+        if let value = dict["storageClass"] as? String {
+            self.storageClass = value
+        }
+    }
+}
+
+public class AlterPartitionStorageResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+    }
+}
+
 public class AlterReceiverRequest : Tea.TeaModel {
     public var comment: String?
 
@@ -8614,6 +8708,92 @@ public class AlterTableSchemaRequest : Tea.TeaModel {
 }
 
 public class AlterTableSchemaResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+    }
+}
+
+public class AlterTableStorageRequest : Tea.TeaModel {
+    public var storageAction: String?
+
+    public var storageActionParams: [String: String]?
+
+    public var storageClass: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.storageAction != nil {
+            map["storageAction"] = self.storageAction!
+        }
+        if self.storageActionParams != nil {
+            map["storageActionParams"] = self.storageActionParams!
+        }
+        if self.storageClass != nil {
+            map["storageClass"] = self.storageClass!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["storageAction"] as? String {
+            self.storageAction = value
+        }
+        if let value = dict["storageActionParams"] as? [String: String] {
+            self.storageActionParams = value
+        }
+        if let value = dict["storageClass"] as? String {
+            self.storageClass = value
+        }
+    }
+}
+
+public class AlterTableStorageResponse : Tea.TeaModel {
     public var headers: [String: String]?
 
     public var statusCode: Int32?

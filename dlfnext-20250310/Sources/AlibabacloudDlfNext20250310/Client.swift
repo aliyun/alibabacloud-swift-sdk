@@ -100,6 +100,48 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func alterPartitionStorageWithOptions(_ catalogId: String, _ database: String, _ table: String, _ request: AlterPartitionStorageRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> AlterPartitionStorageResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.partitionName)) {
+            body["partitionName"] = request.partitionName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storageAction)) {
+            body["storageAction"] = request.storageAction ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storageActionParams)) {
+            body["storageActionParams"] = request.storageActionParams ?? [:];
+        }
+        if (!TeaUtils.Client.isUnset(request.storageClass)) {
+            body["storageClass"] = request.storageClass ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AlterPartitionStorage",
+            "version": "2025-03-10",
+            "protocol": "HTTPS",
+            "pathname": "/dlf/v1/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(catalogId)) + "/databases/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(database)) + "/tables/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(table)) + "/partitions/storage",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "none"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AlterPartitionStorageResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func alterPartitionStorage(_ catalogId: String, _ database: String, _ table: String, _ request: AlterPartitionStorageRequest) async throws -> AlterPartitionStorageResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await alterPartitionStorageWithOptions(catalogId as! String, database as! String, table as! String, request as! AlterPartitionStorageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func alterReceiverWithOptions(_ receiver: String, _ request: AlterReceiverRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> AlterReceiverResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -310,6 +352,45 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await alterTableSchemaWithOptions(catalogId as! String, database as! String, table as! String, request as! AlterTableSchemaRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func alterTableStorageWithOptions(_ catalogId: String, _ database: String, _ table: String, _ request: AlterTableStorageRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> AlterTableStorageResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.storageAction)) {
+            body["storageAction"] = request.storageAction ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.storageActionParams)) {
+            body["storageActionParams"] = request.storageActionParams ?? [:];
+        }
+        if (!TeaUtils.Client.isUnset(request.storageClass)) {
+            body["storageClass"] = request.storageClass ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "AlterTableStorage",
+            "version": "2025-03-10",
+            "protocol": "HTTPS",
+            "pathname": "/dlf/v1/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(catalogId)) + "/databases/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(database)) + "/tables/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(table)) + "/storage",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "none"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(AlterTableStorageResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func alterTableStorage(_ catalogId: String, _ database: String, _ table: String, _ request: AlterTableStorageRequest) async throws -> AlterTableStorageResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await alterTableStorageWithOptions(catalogId as! String, database as! String, table as! String, request as! AlterTableStorageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
