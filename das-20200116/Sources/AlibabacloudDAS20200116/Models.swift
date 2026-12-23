@@ -14088,6 +14088,8 @@ public class DescribeSlowLogStatisticResponseBody : Tea.TeaModel {
                 }
                 public var accountName: String?
 
+                public var app: String?
+
                 public var avgCPUTime: Double?
 
                 public var avgCPUTimeSeconds: Double?
@@ -14306,6 +14308,9 @@ public class DescribeSlowLogStatisticResponseBody : Tea.TeaModel {
                     var map = super.toMap()
                     if self.accountName != nil {
                         map["AccountName"] = self.accountName!
+                    }
+                    if self.app != nil {
+                        map["App"] = self.app!
                     }
                     if self.avgCPUTime != nil {
                         map["AvgCPUTime"] = self.avgCPUTime!
@@ -14618,6 +14623,9 @@ public class DescribeSlowLogStatisticResponseBody : Tea.TeaModel {
                     guard let dict else { return }
                     if let value = dict["AccountName"] as? String {
                         self.accountName = value
+                    }
+                    if let value = dict["App"] as? String {
+                        self.app = value
                     }
                     if let value = dict["AvgCPUTime"] as? Double {
                         self.avgCPUTime = value
