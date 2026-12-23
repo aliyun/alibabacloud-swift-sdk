@@ -79803,6 +79803,8 @@ public class RunInstancesRequest : Tea.TeaModel {
 
     public var autoInstallCloudAssistant: Bool?
 
+    public var autoInstallSAS: Bool?
+
     public var autoReleaseTime: String?
 
     public var autoRenew: Bool?
@@ -79913,6 +79915,9 @@ public class RunInstancesRequest : Tea.TeaModel {
         }
         if self.autoInstallCloudAssistant != nil {
             map["AutoInstallCloudAssistant"] = self.autoInstallCloudAssistant!
+        }
+        if self.autoInstallSAS != nil {
+            map["AutoInstallSAS"] = self.autoInstallSAS!
         }
         if self.autoReleaseTime != nil {
             map["AutoReleaseTime"] = self.autoReleaseTime!
@@ -80067,6 +80072,9 @@ public class RunInstancesRequest : Tea.TeaModel {
         }
         if let value = dict["AutoInstallCloudAssistant"] as? Bool {
             self.autoInstallCloudAssistant = value
+        }
+        if let value = dict["AutoInstallSAS"] as? Bool {
+            self.autoInstallSAS = value
         }
         if let value = dict["AutoReleaseTime"] as? String {
             self.autoReleaseTime = value
@@ -80271,6 +80279,8 @@ public class RunInstancesShrinkRequest : Tea.TeaModel {
 
     public var autoInstallCloudAssistant: Bool?
 
+    public var autoInstallSAS: Bool?
+
     public var autoReleaseTime: String?
 
     public var autoRenew: Bool?
@@ -80380,6 +80390,9 @@ public class RunInstancesShrinkRequest : Tea.TeaModel {
         }
         if self.autoInstallCloudAssistant != nil {
             map["AutoInstallCloudAssistant"] = self.autoInstallCloudAssistant!
+        }
+        if self.autoInstallSAS != nil {
+            map["AutoInstallSAS"] = self.autoInstallSAS!
         }
         if self.autoReleaseTime != nil {
             map["AutoReleaseTime"] = self.autoReleaseTime!
@@ -80530,6 +80543,9 @@ public class RunInstancesShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["AutoInstallCloudAssistant"] as? Bool {
             self.autoInstallCloudAssistant = value
+        }
+        if let value = dict["AutoInstallSAS"] as? Bool {
+            self.autoInstallSAS = value
         }
         if let value = dict["AutoReleaseTime"] as? String {
             self.autoReleaseTime = value

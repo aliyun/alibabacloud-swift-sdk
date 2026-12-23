@@ -12080,6 +12080,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.autoInstallCloudAssistant)) {
             query["AutoInstallCloudAssistant"] = request.autoInstallCloudAssistant!;
         }
+        if (!TeaUtils.Client.isUnset(request.autoInstallSAS)) {
+            query["AutoInstallSAS"] = request.autoInstallSAS!;
+        }
         if (!TeaUtils.Client.isUnset(request.autoReleaseTime)) {
             query["AutoReleaseTime"] = request.autoReleaseTime ?? "";
         }
