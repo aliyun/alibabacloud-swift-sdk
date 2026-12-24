@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -7731,6 +7732,8 @@ public class SmartCluster : Tea.TeaModel {
 
     public var description_: String?
 
+    public var metaLockVersion: Int64?
+
     public var name: String?
 
     public var objectId: String?
@@ -7777,6 +7780,9 @@ public class SmartCluster : Tea.TeaModel {
         }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.metaLockVersion != nil {
+            map["MetaLockVersion"] = self.metaLockVersion!
         }
         if self.name != nil {
             map["Name"] = self.name!
@@ -7828,6 +7834,9 @@ public class SmartCluster : Tea.TeaModel {
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["MetaLockVersion"] as? Int64 {
+            self.metaLockVersion = value
         }
         if let value = dict["Name"] as? String {
             self.name = value
@@ -9400,6 +9409,44 @@ public class TargetVideo : Tea.TeaModel {
                 }
             }
         }
+        public class SuperResolution : Tea.TeaModel {
+            public var strength: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.strength != nil {
+                    map["Strength"] = self.strength!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Strength"] as? String {
+                    self.strength = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public class Watermarks : Tea.TeaModel {
             public var borderColor: String?
 
@@ -9556,6 +9603,8 @@ public class TargetVideo : Tea.TeaModel {
 
         public var speed: Double?
 
+        public var superResolution: TargetVideo.FilterVideo.SuperResolution?
+
         public var watermarks: [TargetVideo.FilterVideo.Watermarks]?
 
         public override init() {
@@ -9569,6 +9618,7 @@ public class TargetVideo : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.desensitization?.validate()
+            try self.superResolution?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -9585,6 +9635,9 @@ public class TargetVideo : Tea.TeaModel {
             }
             if self.speed != nil {
                 map["Speed"] = self.speed!
+            }
+            if self.superResolution != nil {
+                map["SuperResolution"] = self.superResolution?.toMap()
             }
             if self.watermarks != nil {
                 var tmp : [Any] = []
@@ -9618,6 +9671,11 @@ public class TargetVideo : Tea.TeaModel {
             }
             if let value = dict["Speed"] as? Double {
                 self.speed = value
+            }
+            if let value = dict["SuperResolution"] as? [String: Any?] {
+                var model = TargetVideo.FilterVideo.SuperResolution()
+                model.fromMap(value)
+                self.superResolution = model
             }
             if let value = dict["Watermarks"] as? [Any?] {
                 var tmp : [TargetVideo.FilterVideo.Watermarks] = []
