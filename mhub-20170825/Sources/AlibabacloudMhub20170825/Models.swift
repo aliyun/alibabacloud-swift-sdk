@@ -1,12 +1,17 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
 
 public class CreateAppRequest : Tea.TeaModel {
     public var bundleId: String?
+
+    public var complianceConfirmed: Bool?
+
+    public var dataRegion: String?
 
     public var encodedIcon: String?
 
@@ -37,6 +42,12 @@ public class CreateAppRequest : Tea.TeaModel {
         if self.bundleId != nil {
             map["BundleId"] = self.bundleId!
         }
+        if self.complianceConfirmed != nil {
+            map["ComplianceConfirmed"] = self.complianceConfirmed!
+        }
+        if self.dataRegion != nil {
+            map["DataRegion"] = self.dataRegion!
+        }
         if self.encodedIcon != nil {
             map["EncodedIcon"] = self.encodedIcon!
         }
@@ -62,6 +73,12 @@ public class CreateAppRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["BundleId"] as? String {
             self.bundleId = value
+        }
+        if let value = dict["ComplianceConfirmed"] as? Bool {
+            self.complianceConfirmed = value
+        }
+        if let value = dict["DataRegion"] as? String {
+            self.dataRegion = value
         }
         if let value = dict["EncodedIcon"] as? String {
             self.encodedIcon = value
@@ -91,6 +108,8 @@ public class CreateAppResponseBody : Tea.TeaModel {
         public var bundleId: String?
 
         public var createTime: String?
+
+        public var dataRegion: String?
 
         public var description_: String?
 
@@ -127,6 +146,9 @@ public class CreateAppResponseBody : Tea.TeaModel {
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
             }
+            if self.dataRegion != nil {
+                map["DataRegion"] = self.dataRegion!
+            }
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
@@ -158,6 +180,9 @@ public class CreateAppResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["DataRegion"] as? String {
+                self.dataRegion = value
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
@@ -870,6 +895,8 @@ public class ListAppsResponseBody : Tea.TeaModel {
 
             public var bundleId: String?
 
+            public var dataRegion: String?
+
             public var encodedIcon: String?
 
             public var industryId: Int32?
@@ -905,6 +932,9 @@ public class ListAppsResponseBody : Tea.TeaModel {
                 if self.bundleId != nil {
                     map["BundleId"] = self.bundleId!
                 }
+                if self.dataRegion != nil {
+                    map["DataRegion"] = self.dataRegion!
+                }
                 if self.encodedIcon != nil {
                     map["EncodedIcon"] = self.encodedIcon!
                 }
@@ -936,6 +966,9 @@ public class ListAppsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["BundleId"] as? String {
                     self.bundleId = value
+                }
+                if let value = dict["DataRegion"] as? String {
+                    self.dataRegion = value
                 }
                 if let value = dict["EncodedIcon"] as? String {
                     self.encodedIcon = value
@@ -1873,6 +1906,8 @@ public class QueryAppInfoResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var dataRegion: String?
+
         public var encodedIcon: String?
 
         public var industryId: Int32?
@@ -1925,6 +1960,9 @@ public class QueryAppInfoResponseBody : Tea.TeaModel {
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
             }
+            if self.dataRegion != nil {
+                map["DataRegion"] = self.dataRegion!
+            }
             if self.encodedIcon != nil {
                 map["EncodedIcon"] = self.encodedIcon!
             }
@@ -1974,6 +2012,9 @@ public class QueryAppInfoResponseBody : Tea.TeaModel {
             }
             if let value = dict["CreateTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["DataRegion"] as? String {
+                self.dataRegion = value
             }
             if let value = dict["EncodedIcon"] as? String {
                 self.encodedIcon = value
