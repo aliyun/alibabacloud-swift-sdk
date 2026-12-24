@@ -21297,6 +21297,8 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
 
     public var month: String?
 
+    public var pageNumber: Int32?
+
     public var sources: String?
 
     public override init() {
@@ -21328,6 +21330,9 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
         if self.month != nil {
             map["Month"] = self.month!
         }
+        if self.pageNumber != nil {
+            map["PageNumber"] = self.pageNumber!
+        }
         if self.sources != nil {
             map["Sources"] = self.sources!
         }
@@ -21350,6 +21355,9 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
         }
         if let value = dict["Month"] as? String {
             self.month = value
+        }
+        if let value = dict["PageNumber"] as? Int32 {
+            self.pageNumber = value
         }
         if let value = dict["Sources"] as? String {
             self.sources = value

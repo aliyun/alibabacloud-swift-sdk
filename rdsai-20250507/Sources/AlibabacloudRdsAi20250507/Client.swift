@@ -3120,6 +3120,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.month)) {
             query["Month"] = request.month ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.pageNumber)) {
+            query["PageNumber"] = request.pageNumber!;
+        }
         if (!TeaUtils.Client.isUnset(request.sources)) {
             query["Sources"] = request.sources ?? "";
         }
