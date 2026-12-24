@@ -1091,6 +1091,8 @@ public class CreateTokenPlanKeyRequest : Tea.TeaModel {
 
     public var description_: String?
 
+    public var name: String?
+
     public override init() {
         super.init()
     }
@@ -1111,6 +1113,9 @@ public class CreateTokenPlanKeyRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
         return map
     }
 
@@ -1121,6 +1126,9 @@ public class CreateTokenPlanKeyRequest : Tea.TeaModel {
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
         }
     }
 }
@@ -1133,7 +1141,13 @@ public class CreateTokenPlanKeyResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var keyType: String?
+
         public var maskedApiKey: String?
+
+        public var name: String?
+
+        public var parentApiKeyId: String?
 
         public var plainApiKey: String?
 
@@ -1162,8 +1176,17 @@ public class CreateTokenPlanKeyResponseBody : Tea.TeaModel {
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
+            if self.keyType != nil {
+                map["KeyType"] = self.keyType!
+            }
             if self.maskedApiKey != nil {
                 map["MaskedApiKey"] = self.maskedApiKey!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.parentApiKeyId != nil {
+                map["ParentApiKeyId"] = self.parentApiKeyId!
             }
             if self.plainApiKey != nil {
                 map["PlainApiKey"] = self.plainApiKey!
@@ -1185,8 +1208,17 @@ public class CreateTokenPlanKeyResponseBody : Tea.TeaModel {
             if let value = dict["Description"] as? String {
                 self.description_ = value
             }
+            if let value = dict["KeyType"] as? String {
+                self.keyType = value
+            }
             if let value = dict["MaskedApiKey"] as? String {
                 self.maskedApiKey = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["ParentApiKeyId"] as? String {
+                self.parentApiKeyId = value
             }
             if let value = dict["PlainApiKey"] as? String {
                 self.plainApiKey = value
@@ -1991,6 +2023,174 @@ public class DisableApiKeyResponse : Tea.TeaModel {
     }
 }
 
+public class DisableTelemetryRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var resourceId: String?
+
+    public var resourceType: String?
+
+    public var telemetryType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.resourceId != nil {
+            map["resourceId"] = self.resourceId!
+        }
+        if self.resourceType != nil {
+            map["resourceType"] = self.resourceType!
+        }
+        if self.telemetryType != nil {
+            map["telemetryType"] = self.telemetryType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["resourceId"] as? String {
+            self.resourceId = value
+        }
+        if let value = dict["resourceType"] as? String {
+            self.resourceType = value
+        }
+        if let value = dict["telemetryType"] as? String {
+            self.telemetryType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class DisableTelemetryResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.errorMessage != nil {
+            map["errorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["errorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class DisableTelemetryResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DisableTelemetryResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DisableTelemetryResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class EnableApiKeyRequest : Tea.TeaModel {
 
     public override init() {
@@ -2122,6 +2322,174 @@ public class EnableApiKeyResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = EnableApiKeyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class EnableTelemetryRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var resourceId: String?
+
+    public var resourceType: String?
+
+    public var telemetryType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.resourceId != nil {
+            map["resourceId"] = self.resourceId!
+        }
+        if self.resourceType != nil {
+            map["resourceType"] = self.resourceType!
+        }
+        if self.telemetryType != nil {
+            map["telemetryType"] = self.telemetryType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["resourceId"] as? String {
+            self.resourceId = value
+        }
+        if let value = dict["resourceType"] as? String {
+            self.resourceType = value
+        }
+        if let value = dict["telemetryType"] as? String {
+            self.telemetryType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class EnableTelemetryResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.errorMessage != nil {
+            map["errorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["errorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class EnableTelemetryResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: EnableTelemetryResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = EnableTelemetryResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -5427,6 +5795,563 @@ public class GetSubscriptionStatsResponse : Tea.TeaModel {
     }
 }
 
+public class GetTelemetrySettingsRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var resourceIds: [String]?
+
+    public var resourceType: String?
+
+    public var telemetryType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.resourceIds != nil {
+            map["resourceIds"] = self.resourceIds!
+        }
+        if self.resourceType != nil {
+            map["resourceType"] = self.resourceType!
+        }
+        if self.telemetryType != nil {
+            map["telemetryType"] = self.telemetryType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["resourceIds"] as? [String] {
+            self.resourceIds = value
+        }
+        if let value = dict["resourceType"] as? String {
+            self.resourceType = value
+        }
+        if let value = dict["telemetryType"] as? String {
+            self.telemetryType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class GetTelemetrySettingsShrinkRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var resourceIdsShrink: String?
+
+    public var resourceType: String?
+
+    public var telemetryType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.resourceIdsShrink != nil {
+            map["resourceIds"] = self.resourceIdsShrink!
+        }
+        if self.resourceType != nil {
+            map["resourceType"] = self.resourceType!
+        }
+        if self.telemetryType != nil {
+            map["telemetryType"] = self.telemetryType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["resourceIds"] as? String {
+            self.resourceIdsShrink = value
+        }
+        if let value = dict["resourceType"] as? String {
+            self.resourceType = value
+        }
+        if let value = dict["telemetryType"] as? String {
+            self.telemetryType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class GetTelemetrySettingsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var resourceId: String?
+
+        public var resourceType: String?
+
+        public var telemetryStatus: String?
+
+        public var telemetryType: String?
+
+        public var workspaceId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.resourceId != nil {
+                map["resourceId"] = self.resourceId!
+            }
+            if self.resourceType != nil {
+                map["resourceType"] = self.resourceType!
+            }
+            if self.telemetryStatus != nil {
+                map["telemetryStatus"] = self.telemetryStatus!
+            }
+            if self.telemetryType != nil {
+                map["telemetryType"] = self.telemetryType!
+            }
+            if self.workspaceId != nil {
+                map["workspaceId"] = self.workspaceId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["resourceId"] as? String {
+                self.resourceId = value
+            }
+            if let value = dict["resourceType"] as? String {
+                self.resourceType = value
+            }
+            if let value = dict["telemetryStatus"] as? String {
+                self.telemetryStatus = value
+            }
+            if let value = dict["telemetryType"] as? String {
+                self.telemetryType = value
+            }
+            if let value = dict["workspaceId"] as? String {
+                self.workspaceId = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: [GetTelemetrySettingsResponseBody.Data]?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["data"] = tmp
+        }
+        if self.errorMessage != nil {
+            map["errorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [Any?] {
+            var tmp : [GetTelemetrySettingsResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = GetTelemetrySettingsResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["errorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetTelemetrySettingsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetTelemetrySettingsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetTelemetrySettingsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetTelemetryStoreInstanceRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var serviceType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.serviceType != nil {
+            map["serviceType"] = self.serviceType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["serviceType"] as? String {
+            self.serviceType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class GetTelemetryStoreInstanceResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class InstanceInfo : Tea.TeaModel {
+            public var instanceId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.instanceId != nil {
+                    map["instanceId"] = self.instanceId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["instanceId"] as? String {
+                    self.instanceId = value
+                }
+            }
+        }
+        public var instanceInfo: GetTelemetryStoreInstanceResponseBody.Data.InstanceInfo?
+
+        public var instanceStatus: String?
+
+        public var serviceOpenStatus: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.instanceInfo?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.instanceInfo != nil {
+                map["instanceInfo"] = self.instanceInfo?.toMap()
+            }
+            if self.instanceStatus != nil {
+                map["instanceStatus"] = self.instanceStatus!
+            }
+            if self.serviceOpenStatus != nil {
+                map["serviceOpenStatus"] = self.serviceOpenStatus!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["instanceInfo"] as? [String: Any?] {
+                var model = GetTelemetryStoreInstanceResponseBody.Data.InstanceInfo()
+                model.fromMap(value)
+                self.instanceInfo = model
+            }
+            if let value = dict["instanceStatus"] as? String {
+                self.instanceStatus = value
+            }
+            if let value = dict["serviceOpenStatus"] as? Bool {
+                self.serviceOpenStatus = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetTelemetryStoreInstanceResponseBody.Data?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.errorMessage != nil {
+            map["errorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = GetTelemetryStoreInstanceResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["errorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetTelemetryStoreInstanceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetTelemetryStoreInstanceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetTelemetryStoreInstanceResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetTokenPlanAccountDetailRequest : Tea.TeaModel {
 
     public override init() {
@@ -6147,6 +7072,248 @@ public class GetTokenPlanOrgInviteConfigResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetTokenPlanOrgInviteConfigResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class InitTelemetryStoreInstanceRequest : Tea.TeaModel {
+    public var locale: String?
+
+    public var serviceType: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.locale != nil {
+            map["locale"] = self.locale!
+        }
+        if self.serviceType != nil {
+            map["serviceType"] = self.serviceType!
+        }
+        if self.workspaceId != nil {
+            map["workspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["locale"] as? String {
+            self.locale = value
+        }
+        if let value = dict["serviceType"] as? String {
+            self.serviceType = value
+        }
+        if let value = dict["workspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class InitTelemetryStoreInstanceResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class InstanceInfo : Tea.TeaModel {
+            public var instanceId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.instanceId != nil {
+                    map["instanceId"] = self.instanceId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["instanceId"] as? String {
+                    self.instanceId = value
+                }
+            }
+        }
+        public var instanceInfo: InitTelemetryStoreInstanceResponseBody.Data.InstanceInfo?
+
+        public var instanceStatus: String?
+
+        public var serviceOpenStatus: Bool?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.instanceInfo?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.instanceInfo != nil {
+                map["instanceInfo"] = self.instanceInfo?.toMap()
+            }
+            if self.instanceStatus != nil {
+                map["instanceStatus"] = self.instanceStatus!
+            }
+            if self.serviceOpenStatus != nil {
+                map["serviceOpenStatus"] = self.serviceOpenStatus!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["instanceInfo"] as? [String: Any?] {
+                var model = InitTelemetryStoreInstanceResponseBody.Data.InstanceInfo()
+                model.fromMap(value)
+                self.instanceInfo = model
+            }
+            if let value = dict["instanceStatus"] as? String {
+                self.instanceStatus = value
+            }
+            if let value = dict["serviceOpenStatus"] as? Bool {
+                self.serviceOpenStatus = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: InitTelemetryStoreInstanceResponseBody.Data?
+
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.errorMessage != nil {
+            map["errorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = InitTelemetryStoreInstanceResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["errorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class InitTelemetryStoreInstanceResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: InitTelemetryStoreInstanceResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = InitTelemetryStoreInstanceResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -8407,6 +9574,8 @@ public class ListOrganizationMembersResponseBody : Tea.TeaModel {
 
         public var accountName: String?
 
+        public var apiKeyCount: Int32?
+
         public var apiKeyId: String?
 
         public var email: String?
@@ -8454,6 +9623,9 @@ public class ListOrganizationMembersResponseBody : Tea.TeaModel {
             if self.accountName != nil {
                 map["AccountName"] = self.accountName!
             }
+            if self.apiKeyCount != nil {
+                map["ApiKeyCount"] = self.apiKeyCount!
+            }
             if self.apiKeyId != nil {
                 map["ApiKeyId"] = self.apiKeyId!
             }
@@ -8500,6 +9672,9 @@ public class ListOrganizationMembersResponseBody : Tea.TeaModel {
             }
             if let value = dict["AccountName"] as? String {
                 self.accountName = value
+            }
+            if let value = dict["ApiKeyCount"] as? Int32 {
+                self.apiKeyCount = value
             }
             if let value = dict["ApiKeyId"] as? String {
                 self.apiKeyId = value
@@ -9813,7 +10988,11 @@ public class RotateTokenPlanKeyResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var apiKeyId: String?
 
+        public var keyType: String?
+
         public var maskedApiKey: String?
+
+        public var parentApiKeyId: String?
 
         public var plainApiKey: String?
 
@@ -9838,8 +11017,14 @@ public class RotateTokenPlanKeyResponseBody : Tea.TeaModel {
             if self.apiKeyId != nil {
                 map["ApiKeyId"] = self.apiKeyId!
             }
+            if self.keyType != nil {
+                map["KeyType"] = self.keyType!
+            }
             if self.maskedApiKey != nil {
                 map["MaskedApiKey"] = self.maskedApiKey!
+            }
+            if self.parentApiKeyId != nil {
+                map["ParentApiKeyId"] = self.parentApiKeyId!
             }
             if self.plainApiKey != nil {
                 map["PlainApiKey"] = self.plainApiKey!
@@ -9858,8 +11043,14 @@ public class RotateTokenPlanKeyResponseBody : Tea.TeaModel {
             if let value = dict["ApiKeyId"] as? String {
                 self.apiKeyId = value
             }
+            if let value = dict["KeyType"] as? String {
+                self.keyType = value
+            }
             if let value = dict["MaskedApiKey"] as? String {
                 self.maskedApiKey = value
+            }
+            if let value = dict["ParentApiKeyId"] as? String {
+                self.parentApiKeyId = value
             }
             if let value = dict["PlainApiKey"] as? String {
                 self.plainApiKey = value
