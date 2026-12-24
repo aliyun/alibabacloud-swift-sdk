@@ -450,6 +450,8 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
 
         public var fileName: String?
 
+        public var topUpRequired: Bool?
+
         public override init() {
             super.init()
         }
@@ -473,6 +475,9 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
             if self.fileName != nil {
                 map["FileName"] = self.fileName!
             }
+            if self.topUpRequired != nil {
+                map["TopUpRequired"] = self.topUpRequired!
+            }
             return map
         }
 
@@ -486,6 +491,9 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
             }
             if let value = dict["FileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["TopUpRequired"] as? Bool {
+                self.topUpRequired = value
             }
         }
     }
@@ -759,6 +767,8 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
 
         public var costTime: Int64?
 
+        public var creditsDeducted: Bool?
+
         public var errorMessage: String?
 
         public var estimatedCostCredits: Double?
@@ -774,6 +784,8 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
         public var finishedAt: String?
 
         public var fonts: [String: [String]]?
+
+        public var fullPreviewAllowed: Bool?
 
         public var orgId: String?
 
@@ -829,6 +841,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             if self.costTime != nil {
                 map["CostTime"] = self.costTime!
             }
+            if self.creditsDeducted != nil {
+                map["CreditsDeducted"] = self.creditsDeducted!
+            }
             if self.errorMessage != nil {
                 map["ErrorMessage"] = self.errorMessage!
             }
@@ -856,6 +871,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             }
             if self.fonts != nil {
                 map["Fonts"] = self.fonts!
+            }
+            if self.fullPreviewAllowed != nil {
+                map["FullPreviewAllowed"] = self.fullPreviewAllowed!
             }
             if self.orgId != nil {
                 map["OrgId"] = self.orgId!
@@ -912,6 +930,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             if let value = dict["CostTime"] as? Int64 {
                 self.costTime = value
             }
+            if let value = dict["CreditsDeducted"] as? Bool {
+                self.creditsDeducted = value
+            }
             if let value = dict["ErrorMessage"] as? String {
                 self.errorMessage = value
             }
@@ -945,6 +966,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             }
             if let value = dict["Fonts"] as? [String: [String]] {
                 self.fonts = value
+            }
+            if let value = dict["FullPreviewAllowed"] as? Bool {
+                self.fullPreviewAllowed = value
             }
             if let value = dict["OrgId"] as? String {
                 self.orgId = value
@@ -1111,6 +1135,8 @@ public class ListTranslationTasksRequest : Tea.TeaModel {
 
     public var taskId: String?
 
+    public var useNewCommercialFlow: Bool?
+
     public override init() {
         super.init()
     }
@@ -1155,6 +1181,9 @@ public class ListTranslationTasksRequest : Tea.TeaModel {
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
+        if self.useNewCommercialFlow != nil {
+            map["UseNewCommercialFlow"] = self.useNewCommercialFlow!
+        }
         return map
     }
 
@@ -1190,11 +1219,112 @@ public class ListTranslationTasksRequest : Tea.TeaModel {
         if let value = dict["TaskId"] as? String {
             self.taskId = value
         }
+        if let value = dict["UseNewCommercialFlow"] as? Bool {
+            self.useNewCommercialFlow = value
+        }
     }
 }
 
 public class ListTranslationTasksResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class Concurrency : Tea.TeaModel {
+            public class Categories : Tea.TeaModel {
+                public var limit: Int32?
+
+                public var processingTaskCount: Int64?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.limit != nil {
+                        map["Limit"] = self.limit!
+                    }
+                    if self.processingTaskCount != nil {
+                        map["ProcessingTaskCount"] = self.processingTaskCount!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Limit"] as? Int32 {
+                        self.limit = value
+                    }
+                    if let value = dict["ProcessingTaskCount"] as? Int64 {
+                        self.processingTaskCount = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var categories: [ListTranslationTasksResponseBody.Data.Concurrency.Categories]?
+
+            public var seatTier: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.categories != nil {
+                    var tmp : [Any] = []
+                    for k in self.categories! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Categories"] = tmp
+                }
+                if self.seatTier != nil {
+                    map["SeatTier"] = self.seatTier!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Categories"] as? [Any?] {
+                    var tmp : [ListTranslationTasksResponseBody.Data.Concurrency.Categories] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListTranslationTasksResponseBody.Data.Concurrency.Categories()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.categories = tmp
+                }
+                if let value = dict["SeatTier"] as? String {
+                    self.seatTier = value
+                }
+            }
+        }
         public class List : Tea.TeaModel {
             public var completeTime: String?
 
@@ -1393,6 +1523,8 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var concurrency: ListTranslationTasksResponseBody.Data.Concurrency?
+
         public var list: [ListTranslationTasksResponseBody.Data.List]?
 
         public var maxResults: Int32?
@@ -1411,10 +1543,14 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.concurrency?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.concurrency != nil {
+                map["Concurrency"] = self.concurrency?.toMap()
+            }
             if self.list != nil {
                 var tmp : [Any] = []
                 for k in self.list! {
@@ -1436,6 +1572,11 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["Concurrency"] as? [String: Any?] {
+                var model = ListTranslationTasksResponseBody.Data.Concurrency()
+                model.fromMap(value)
+                self.concurrency = model
+            }
             if let value = dict["List"] as? [Any?] {
                 var tmp : [ListTranslationTasksResponseBody.Data.List] = []
                 for v in value {
@@ -1694,6 +1835,8 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
 
     public var taskId: String?
 
+    public var useNewCommercialFlow: Bool?
+
     public override init() {
         super.init()
     }
@@ -1728,6 +1871,9 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
+        if self.useNewCommercialFlow != nil {
+            map["UseNewCommercialFlow"] = self.useNewCommercialFlow!
+        }
         return map
     }
 
@@ -1760,6 +1906,9 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
         if let value = dict["TaskId"] as? String {
             self.taskId = value
         }
+        if let value = dict["UseNewCommercialFlow"] as? Bool {
+            self.useNewCommercialFlow = value
+        }
     }
 }
 
@@ -1773,6 +1922,8 @@ public class SubmitTranslationTaskShrinkRequest : Tea.TeaModel {
     public var customTermsShrink: String?
 
     public var taskId: String?
+
+    public var useNewCommercialFlow: Bool?
 
     public override init() {
         super.init()
@@ -1803,6 +1954,9 @@ public class SubmitTranslationTaskShrinkRequest : Tea.TeaModel {
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
+        if self.useNewCommercialFlow != nil {
+            map["UseNewCommercialFlow"] = self.useNewCommercialFlow!
+        }
         return map
     }
 
@@ -1822,6 +1976,9 @@ public class SubmitTranslationTaskShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["TaskId"] as? String {
             self.taskId = value
+        }
+        if let value = dict["UseNewCommercialFlow"] as? Bool {
+            self.useNewCommercialFlow = value
         }
     }
 }
