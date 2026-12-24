@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1069,6 +1070,8 @@ public class CreateFunctionInput : Tea.TeaModel {
 
     public var runtime: String?
 
+    public var securityGuardConfig: SecurityGuardConfig?
+
     public var sessionAffinity: String?
 
     public var sessionAffinityConfig: String?
@@ -1103,6 +1106,7 @@ public class CreateFunctionInput : Tea.TeaModel {
         try self.nasConfig?.validate()
         try self.ossMountConfig?.validate()
         try self.polarFsConfig?.validate()
+        try self.securityGuardConfig?.validate()
         try self.tracingConfig?.validate()
         try self.vpcConfig?.validate()
     }
@@ -1198,6 +1202,9 @@ public class CreateFunctionInput : Tea.TeaModel {
         }
         if self.runtime != nil {
             map["runtime"] = self.runtime!
+        }
+        if self.securityGuardConfig != nil {
+            map["securityGuardConfig"] = self.securityGuardConfig?.toMap()
         }
         if self.sessionAffinity != nil {
             map["sessionAffinity"] = self.sessionAffinity!
@@ -1340,6 +1347,11 @@ public class CreateFunctionInput : Tea.TeaModel {
         if let value = dict["runtime"] as? String {
             self.runtime = value
         }
+        if let value = dict["securityGuardConfig"] as? [String: Any?] {
+            var model = SecurityGuardConfig()
+            model.fromMap(value)
+            self.securityGuardConfig = model
+        }
         if let value = dict["sessionAffinity"] as? String {
             self.sessionAffinity = value
         }
@@ -1452,6 +1464,8 @@ public class CreateSessionInput : Tea.TeaModel {
 
     public var ossMountConfig: OSSMountConfig?
 
+    public var pausedExpirationSeconds: Int64?
+
     public var polarFsConfig: PolarFsConfig?
 
     public var sessionId: String?
@@ -1459,6 +1473,8 @@ public class CreateSessionInput : Tea.TeaModel {
     public var sessionIdleTimeoutInSeconds: Int64?
 
     public var sessionTTLInSeconds: Int64?
+
+    public var snapshotExpirationSeconds: Int64?
 
     public var snapshotId: String?
 
@@ -1508,6 +1524,9 @@ public class CreateSessionInput : Tea.TeaModel {
         if self.ossMountConfig != nil {
             map["ossMountConfig"] = self.ossMountConfig?.toMap()
         }
+        if self.pausedExpirationSeconds != nil {
+            map["pausedExpirationSeconds"] = self.pausedExpirationSeconds!
+        }
         if self.polarFsConfig != nil {
             map["polarFsConfig"] = self.polarFsConfig?.toMap()
         }
@@ -1519,6 +1538,9 @@ public class CreateSessionInput : Tea.TeaModel {
         }
         if self.sessionTTLInSeconds != nil {
             map["sessionTTLInSeconds"] = self.sessionTTLInSeconds!
+        }
+        if self.snapshotExpirationSeconds != nil {
+            map["snapshotExpirationSeconds"] = self.snapshotExpirationSeconds!
         }
         if self.snapshotId != nil {
             map["snapshotId"] = self.snapshotId!
@@ -1563,6 +1585,9 @@ public class CreateSessionInput : Tea.TeaModel {
             model.fromMap(value)
             self.ossMountConfig = model
         }
+        if let value = dict["pausedExpirationSeconds"] as? Int64 {
+            self.pausedExpirationSeconds = value
+        }
         if let value = dict["polarFsConfig"] as? [String: Any?] {
             var model = PolarFsConfig()
             model.fromMap(value)
@@ -1577,22 +1602,164 @@ public class CreateSessionInput : Tea.TeaModel {
         if let value = dict["sessionTTLInSeconds"] as? Int64 {
             self.sessionTTLInSeconds = value
         }
+        if let value = dict["snapshotExpirationSeconds"] as? Int64 {
+            self.snapshotExpirationSeconds = value
+        }
         if let value = dict["snapshotId"] as? String {
             self.snapshotId = value
         }
     }
 }
 
-public class CreateSessionNetworkConfig : Tea.TeaModel {
-    public var allowOut: [String]?
+public class CreateSessionManagedIdentityConfig : Tea.TeaModel {
+    public var oauth: CreateSessionManagedIdentityOAuthConfig?
 
-    public var allowPublicTraffic: Bool?
+    public var role: CreateSessionManagedIdentityRoleConfig?
 
-    public var denyOut: [String]?
+    public var workloadIdentityName: String?
 
-    public var maskRequestHost: String?
+    public override init() {
+        super.init()
+    }
 
-    public var rules: [String: [SessionNetworkRule]]?
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.oauth?.validate()
+        try self.role?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.oauth != nil {
+            map["oauth"] = self.oauth?.toMap()
+        }
+        if self.role != nil {
+            map["role"] = self.role?.toMap()
+        }
+        if self.workloadIdentityName != nil {
+            map["workloadIdentityName"] = self.workloadIdentityName!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["oauth"] as? [String: Any?] {
+            var model = CreateSessionManagedIdentityOAuthConfig()
+            model.fromMap(value)
+            self.oauth = model
+        }
+        if let value = dict["role"] as? [String: Any?] {
+            var model = CreateSessionManagedIdentityRoleConfig()
+            model.fromMap(value)
+            self.role = model
+        }
+        if let value = dict["workloadIdentityName"] as? String {
+            self.workloadIdentityName = value
+        }
+    }
+}
+
+public class CreateSessionManagedIdentityOAuthConfig : Tea.TeaModel {
+    public var authorizationContext: ManagedIdentityOAuthAuthorizationContext?
+
+    public var m2mOptions: [String: ManagedIdentityOAuthOptions]?
+
+    public var userFederationOptions: [String: ManagedIdentityUserOAuthOptions]?
+
+    public var userId: String?
+
+    public var userToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.authorizationContext?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authorizationContext != nil {
+            map["authorizationContext"] = self.authorizationContext?.toMap()
+        }
+        if self.m2mOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.m2mOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["m2mOptions"] = tmp
+        }
+        if self.userFederationOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.userFederationOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["userFederationOptions"] = tmp
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        if self.userToken != nil {
+            map["userToken"] = self.userToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["authorizationContext"] as? [String: Any?] {
+            var model = ManagedIdentityOAuthAuthorizationContext()
+            model.fromMap(value)
+            self.authorizationContext = model
+        }
+        if let value = dict["m2mOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.m2mOptions = tmp
+        }
+        if let value = dict["userFederationOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityUserOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityUserOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.userFederationOptions = tmp
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+        if let value = dict["userToken"] as? String {
+            self.userToken = value
+        }
+    }
+}
+
+public class CreateSessionManagedIdentityRoleConfig : Tea.TeaModel {
+    public var domains: [String]?
+
+    public var failStrategy: String?
+
+    public var sessionPolicy: String?
 
     public override init() {
         super.init()
@@ -1608,6 +1775,63 @@ public class CreateSessionNetworkConfig : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.domains != nil {
+            map["domains"] = self.domains!
+        }
+        if self.failStrategy != nil {
+            map["failStrategy"] = self.failStrategy!
+        }
+        if self.sessionPolicy != nil {
+            map["sessionPolicy"] = self.sessionPolicy!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["domains"] as? [String] {
+            self.domains = value
+        }
+        if let value = dict["failStrategy"] as? String {
+            self.failStrategy = value
+        }
+        if let value = dict["sessionPolicy"] as? String {
+            self.sessionPolicy = value
+        }
+    }
+}
+
+public class CreateSessionNetworkConfig : Tea.TeaModel {
+    public var allowOut: [String]?
+
+    public var allowPublicTraffic: Bool?
+
+    public var denyOut: [String]?
+
+    public var managedIdentity: CreateSessionManagedIdentityConfig?
+
+    public var maskRequestHost: String?
+
+    public var resourceCredentialOptions: SessionResourceCredentialOptions?
+
+    public var rules: [String: [SessionNetworkRule]]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.managedIdentity?.validate()
+        try self.resourceCredentialOptions?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
         if self.allowOut != nil {
             map["allowOut"] = self.allowOut!
         }
@@ -1617,8 +1841,14 @@ public class CreateSessionNetworkConfig : Tea.TeaModel {
         if self.denyOut != nil {
             map["denyOut"] = self.denyOut!
         }
+        if self.managedIdentity != nil {
+            map["managedIdentity"] = self.managedIdentity?.toMap()
+        }
         if self.maskRequestHost != nil {
             map["maskRequestHost"] = self.maskRequestHost!
+        }
+        if self.resourceCredentialOptions != nil {
+            map["resourceCredentialOptions"] = self.resourceCredentialOptions?.toMap()
         }
         if self.rules != nil {
             var tmp : [String: Any] = [:]
@@ -1645,8 +1875,18 @@ public class CreateSessionNetworkConfig : Tea.TeaModel {
         if let value = dict["denyOut"] as? [String] {
             self.denyOut = value
         }
+        if let value = dict["managedIdentity"] as? [String: Any?] {
+            var model = CreateSessionManagedIdentityConfig()
+            model.fromMap(value)
+            self.managedIdentity = model
+        }
         if let value = dict["maskRequestHost"] as? String {
             self.maskRequestHost = value
+        }
+        if let value = dict["resourceCredentialOptions"] as? [String: Any?] {
+            var model = SessionResourceCredentialOptions()
+            model.fromMap(value)
+            self.resourceCredentialOptions = model
         }
         if let value = dict["rules"] as? [String: Any?] {
             var tmp : [String: [SessionNetworkRule]] = [:]
@@ -3326,6 +3566,8 @@ public class Function : Tea.TeaModel {
 
     public var runtime: String?
 
+    public var securityGuardConfig: SecurityGuardConfig?
+
     public var sessionAffinity: String?
 
     public var sessionAffinityConfig: String?
@@ -3367,6 +3609,7 @@ public class Function : Tea.TeaModel {
         try self.nasConfig?.validate()
         try self.ossMountConfig?.validate()
         try self.polarFsConfig?.validate()
+        try self.securityGuardConfig?.validate()
         try self.tracingConfig?.validate()
         try self.vpcConfig?.validate()
     }
@@ -3496,6 +3739,9 @@ public class Function : Tea.TeaModel {
         }
         if self.runtime != nil {
             map["runtime"] = self.runtime!
+        }
+        if self.securityGuardConfig != nil {
+            map["securityGuardConfig"] = self.securityGuardConfig?.toMap()
         }
         if self.sessionAffinity != nil {
             map["sessionAffinity"] = self.sessionAffinity!
@@ -3688,6 +3934,11 @@ public class Function : Tea.TeaModel {
         }
         if let value = dict["runtime"] as? String {
             self.runtime = value
+        }
+        if let value = dict["securityGuardConfig"] as? [String: Any?] {
+            var model = SecurityGuardConfig()
+            model.fromMap(value)
+            self.securityGuardConfig = model
         }
         if let value = dict["sessionAffinity"] as? String {
             self.sessionAffinity = value
@@ -6143,6 +6394,123 @@ public class MNSTopicTriggerConfig : Tea.TeaModel {
     }
 }
 
+public class ManagedIdentityOAuthAuthorizationContext : Tea.TeaModel {
+    public var callbackUrl: String?
+
+    public var state: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.callbackUrl != nil {
+            map["callbackUrl"] = self.callbackUrl!
+        }
+        if self.state != nil {
+            map["state"] = self.state!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["callbackUrl"] as? String {
+            self.callbackUrl = value
+        }
+        if let value = dict["state"] as? String {
+            self.state = value
+        }
+    }
+}
+
+public class ManagedIdentityOAuthOptions : Tea.TeaModel {
+    public var customParameters: [String: Any]?
+
+    public var scopes: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.customParameters != nil {
+            map["customParameters"] = self.customParameters!
+        }
+        if self.scopes != nil {
+            map["scopes"] = self.scopes!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["customParameters"] as? [String: Any] {
+            self.customParameters = value
+        }
+        if let value = dict["scopes"] as? [String] {
+            self.scopes = value
+        }
+    }
+}
+
+public class ManagedIdentityUserOAuthOptions : Tea.TeaModel {
+    public var customParameters: [String: Any]?
+
+    public var scopes: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.customParameters != nil {
+            map["customParameters"] = self.customParameters!
+        }
+        if self.scopes != nil {
+            map["scopes"] = self.scopes!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["customParameters"] as? [String: Any] {
+            self.customParameters = value
+        }
+        if let value = dict["scopes"] as? [String] {
+            self.scopes = value
+        }
+    }
+}
+
 public class MicroSandboxConfig : Tea.TeaModel {
     public var acrInstanceId: String?
 
@@ -6401,6 +6769,8 @@ public class OSSMountPoint : Tea.TeaModel {
 
     public var mountDir: String?
 
+    public var nonempty: Bool?
+
     public var readOnly: Bool?
 
     public override init() {
@@ -6429,6 +6799,9 @@ public class OSSMountPoint : Tea.TeaModel {
         if self.mountDir != nil {
             map["mountDir"] = self.mountDir!
         }
+        if self.nonempty != nil {
+            map["nonempty"] = self.nonempty!
+        }
         if self.readOnly != nil {
             map["readOnly"] = self.readOnly!
         }
@@ -6448,6 +6821,9 @@ public class OSSMountPoint : Tea.TeaModel {
         }
         if let value = dict["mountDir"] as? String {
             self.mountDir = value
+        }
+        if let value = dict["nonempty"] as? Bool {
+            self.nonempty = value
         }
         if let value = dict["readOnly"] as? Bool {
             self.readOnly = value
@@ -8716,6 +9092,37 @@ public class ScheduledPolicy : Tea.TeaModel {
     }
 }
 
+public class SecurityGuardConfig : Tea.TeaModel {
+    public var enable: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.enable != nil {
+            map["enable"] = self.enable!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["enable"] as? Bool {
+            self.enable = value
+        }
+    }
+}
+
 public class Session : Tea.TeaModel {
     public var allowInternetAccess: Bool?
 
@@ -8743,6 +9150,8 @@ public class Session : Tea.TeaModel {
 
     public var ossMountConfig: OSSMountConfig?
 
+    public var pausedExpirationSeconds: Int64?
+
     public var polarFsConfig: PolarFsConfig?
 
     public var qualifier: String?
@@ -8756,6 +9165,8 @@ public class Session : Tea.TeaModel {
     public var sessionStatus: String?
 
     public var sessionTTLInSeconds: Int64?
+
+    public var snapshotExpirationSeconds: Int64?
 
     public var trafficAccessToken: String?
 
@@ -8817,6 +9228,9 @@ public class Session : Tea.TeaModel {
         if self.ossMountConfig != nil {
             map["ossMountConfig"] = self.ossMountConfig?.toMap()
         }
+        if self.pausedExpirationSeconds != nil {
+            map["pausedExpirationSeconds"] = self.pausedExpirationSeconds!
+        }
         if self.polarFsConfig != nil {
             map["polarFsConfig"] = self.polarFsConfig?.toMap()
         }
@@ -8837,6 +9251,9 @@ public class Session : Tea.TeaModel {
         }
         if self.sessionTTLInSeconds != nil {
             map["sessionTTLInSeconds"] = self.sessionTTLInSeconds!
+        }
+        if self.snapshotExpirationSeconds != nil {
+            map["snapshotExpirationSeconds"] = self.snapshotExpirationSeconds!
         }
         if self.trafficAccessToken != nil {
             map["trafficAccessToken"] = self.trafficAccessToken!
@@ -8893,6 +9310,9 @@ public class Session : Tea.TeaModel {
             model.fromMap(value)
             self.ossMountConfig = model
         }
+        if let value = dict["pausedExpirationSeconds"] as? Int64 {
+            self.pausedExpirationSeconds = value
+        }
         if let value = dict["polarFsConfig"] as? [String: Any?] {
             var model = PolarFsConfig()
             model.fromMap(value)
@@ -8915,6 +9335,9 @@ public class Session : Tea.TeaModel {
         }
         if let value = dict["sessionTTLInSeconds"] as? Int64 {
             self.sessionTTLInSeconds = value
+        }
+        if let value = dict["snapshotExpirationSeconds"] as? Int64 {
+            self.snapshotExpirationSeconds = value
         }
         if let value = dict["trafficAccessToken"] as? String {
             self.trafficAccessToken = value
@@ -9044,6 +9467,69 @@ public class SessionNetworkRuleTransform : Tea.TeaModel {
         }
         if let value = dict["headers"] as? [String: String] {
             self.headers = value
+        }
+    }
+}
+
+public class SessionResourceCredentialOptions : Tea.TeaModel {
+    public var m2mOptions: [String: ManagedIdentityOAuthOptions]?
+
+    public var userFederationOptions: [String: ManagedIdentityUserOAuthOptions]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.m2mOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.m2mOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["m2mOptions"] = tmp
+        }
+        if self.userFederationOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.userFederationOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["userFederationOptions"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["m2mOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.m2mOptions = tmp
+        }
+        if let value = dict["userFederationOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityUserOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityUserOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.userFederationOptions = tmp
         }
     }
 }
@@ -10692,6 +11178,8 @@ public class UpdateFunctionInput : Tea.TeaModel {
 
     public var runtime: String?
 
+    public var securityGuardConfig: SecurityGuardConfig?
+
     public var sessionAffinity: String?
 
     public var sessionAffinityConfig: String?
@@ -10724,6 +11212,7 @@ public class UpdateFunctionInput : Tea.TeaModel {
         try self.nasConfig?.validate()
         try self.ossMountConfig?.validate()
         try self.polarFsConfig?.validate()
+        try self.securityGuardConfig?.validate()
         try self.tracingConfig?.validate()
         try self.vpcConfig?.validate()
     }
@@ -10813,6 +11302,9 @@ public class UpdateFunctionInput : Tea.TeaModel {
         }
         if self.runtime != nil {
             map["runtime"] = self.runtime!
+        }
+        if self.securityGuardConfig != nil {
+            map["securityGuardConfig"] = self.securityGuardConfig?.toMap()
         }
         if self.sessionAffinity != nil {
             map["sessionAffinity"] = self.sessionAffinity!
@@ -10942,6 +11434,11 @@ public class UpdateFunctionInput : Tea.TeaModel {
         if let value = dict["runtime"] as? String {
             self.runtime = value
         }
+        if let value = dict["securityGuardConfig"] as? [String: Any?] {
+            var model = SecurityGuardConfig()
+            model.fromMap(value)
+            self.securityGuardConfig = model
+        }
         if let value = dict["sessionAffinity"] as? String {
             self.sessionAffinity = value
         }
@@ -11022,11 +11519,15 @@ public class UpdateSessionInput : Tea.TeaModel {
 
     public var ossMountConfig: OSSMountConfig?
 
+    public var pausedExpirationSeconds: Int64?
+
     public var polarFsConfig: PolarFsConfig?
 
     public var sessionIdleTimeoutInSeconds: Int64?
 
     public var sessionTTLInSeconds: Int64?
+
+    public var snapshotExpirationSeconds: Int64?
 
     public override init() {
         super.init()
@@ -11074,6 +11575,9 @@ public class UpdateSessionInput : Tea.TeaModel {
         if self.ossMountConfig != nil {
             map["ossMountConfig"] = self.ossMountConfig?.toMap()
         }
+        if self.pausedExpirationSeconds != nil {
+            map["pausedExpirationSeconds"] = self.pausedExpirationSeconds!
+        }
         if self.polarFsConfig != nil {
             map["polarFsConfig"] = self.polarFsConfig?.toMap()
         }
@@ -11082,6 +11586,9 @@ public class UpdateSessionInput : Tea.TeaModel {
         }
         if self.sessionTTLInSeconds != nil {
             map["sessionTTLInSeconds"] = self.sessionTTLInSeconds!
+        }
+        if self.snapshotExpirationSeconds != nil {
+            map["snapshotExpirationSeconds"] = self.snapshotExpirationSeconds!
         }
         return map
     }
@@ -11123,6 +11630,9 @@ public class UpdateSessionInput : Tea.TeaModel {
             model.fromMap(value)
             self.ossMountConfig = model
         }
+        if let value = dict["pausedExpirationSeconds"] as? Int64 {
+            self.pausedExpirationSeconds = value
+        }
         if let value = dict["polarFsConfig"] as? [String: Any?] {
             var model = PolarFsConfig()
             model.fromMap(value)
@@ -11134,6 +11644,133 @@ public class UpdateSessionInput : Tea.TeaModel {
         if let value = dict["sessionTTLInSeconds"] as? Int64 {
             self.sessionTTLInSeconds = value
         }
+        if let value = dict["snapshotExpirationSeconds"] as? Int64 {
+            self.snapshotExpirationSeconds = value
+        }
+    }
+}
+
+public class UpdateSessionManagedIdentityConfig : Tea.TeaModel {
+    public var oauth: UpdateSessionManagedIdentityOAuthConfig?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.oauth?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.oauth != nil {
+            map["oauth"] = self.oauth?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["oauth"] as? [String: Any?] {
+            var model = UpdateSessionManagedIdentityOAuthConfig()
+            model.fromMap(value)
+            self.oauth = model
+        }
+    }
+}
+
+public class UpdateSessionManagedIdentityOAuthConfig : Tea.TeaModel {
+    public var authorizationContext: ManagedIdentityOAuthAuthorizationContext?
+
+    public var m2mOptions: [String: ManagedIdentityOAuthOptions]?
+
+    public var userFederationOptions: [String: ManagedIdentityUserOAuthOptions]?
+
+    public var userId: String?
+
+    public var userToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.authorizationContext?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.authorizationContext != nil {
+            map["authorizationContext"] = self.authorizationContext?.toMap()
+        }
+        if self.m2mOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.m2mOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["m2mOptions"] = tmp
+        }
+        if self.userFederationOptions != nil {
+            var tmp : [String: Any] = [:]
+            for (k, v) in self.userFederationOptions! {
+                tmp[k] = v.toMap()
+            }
+            map["userFederationOptions"] = tmp
+        }
+        if self.userId != nil {
+            map["userId"] = self.userId!
+        }
+        if self.userToken != nil {
+            map["userToken"] = self.userToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["authorizationContext"] as? [String: Any?] {
+            var model = ManagedIdentityOAuthAuthorizationContext()
+            model.fromMap(value)
+            self.authorizationContext = model
+        }
+        if let value = dict["m2mOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.m2mOptions = tmp
+        }
+        if let value = dict["userFederationOptions"] as? [String: Any?] {
+            var tmp : [String: ManagedIdentityUserOAuthOptions] = [:]
+            for (k, v) in value {
+                if v != nil {
+                    var model = ManagedIdentityUserOAuthOptions()
+                    model.fromMap(v as? [String: Any?])
+                    tmp[k] = model
+                }
+            }
+            self.userFederationOptions = tmp
+        }
+        if let value = dict["userId"] as? String {
+            self.userId = value
+        }
+        if let value = dict["userToken"] as? String {
+            self.userToken = value
+        }
     }
 }
 
@@ -11141,6 +11778,8 @@ public class UpdateSessionNetworkConfig : Tea.TeaModel {
     public var allowOut: [String]?
 
     public var denyOut: [String]?
+
+    public var managedIdentity: UpdateSessionManagedIdentityConfig?
 
     public var rules: [String: [SessionNetworkRule]]?
 
@@ -11154,6 +11793,7 @@ public class UpdateSessionNetworkConfig : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.managedIdentity?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -11163,6 +11803,9 @@ public class UpdateSessionNetworkConfig : Tea.TeaModel {
         }
         if self.denyOut != nil {
             map["denyOut"] = self.denyOut!
+        }
+        if self.managedIdentity != nil {
+            map["managedIdentity"] = self.managedIdentity?.toMap()
         }
         if self.rules != nil {
             var tmp : [String: Any] = [:]
@@ -11185,6 +11828,11 @@ public class UpdateSessionNetworkConfig : Tea.TeaModel {
         }
         if let value = dict["denyOut"] as? [String] {
             self.denyOut = value
+        }
+        if let value = dict["managedIdentity"] as? [String: Any?] {
+            var model = UpdateSessionManagedIdentityConfig()
+            model.fromMap(value)
+            self.managedIdentity = model
         }
         if let value = dict["rules"] as? [String: Any?] {
             var tmp : [String: [SessionNetworkRule]] = [:]
