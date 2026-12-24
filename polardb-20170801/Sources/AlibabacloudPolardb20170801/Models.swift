@@ -18377,7 +18377,302 @@ public class CreateKBSyncLinkResponse : Tea.TeaModel {
 }
 
 public class CreateKnowledgeBaseRequest : Tea.TeaModel {
+    public class ShardingStrategyConfig : Tea.TeaModel {
+        public class DefaultStrategy : Tea.TeaModel {
+            public class Parameters : Tea.TeaModel {
+                public var maxTokens: Int32?
+
+                public var mergePeers: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.maxTokens != nil {
+                        map["MaxTokens"] = self.maxTokens!
+                    }
+                    if self.mergePeers != nil {
+                        map["MergePeers"] = self.mergePeers!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["MaxTokens"] as? Int32 {
+                        self.maxTokens = value
+                    }
+                    if let value = dict["MergePeers"] as? Bool {
+                        self.mergePeers = value
+                    }
+                }
+            }
+            public var parameters: CreateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy.Parameters?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.parameters?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.parameters != nil {
+                    map["Parameters"] = self.parameters?.toMap()
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Parameters"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy.Parameters()
+                    model.fromMap(value)
+                    self.parameters = model
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class Rules : Tea.TeaModel {
+            public class Match : Tea.TeaModel {
+                public var contentType: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.contentType != nil {
+                        map["ContentType"] = self.contentType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ContentType"] as? String {
+                        self.contentType = value
+                    }
+                }
+            }
+            public class Strategy : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var markdownTables: String?
+
+                    public var maxTokens: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.markdownTables != nil {
+                            map["MarkdownTables"] = self.markdownTables!
+                        }
+                        if self.maxTokens != nil {
+                            map["MaxTokens"] = self.maxTokens!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["MarkdownTables"] as? String {
+                            self.markdownTables = value
+                        }
+                        if let value = dict["MaxTokens"] as? Int32 {
+                            self.maxTokens = value
+                        }
+                    }
+                }
+                public var parameters: CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy.Parameters?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var match: CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Match?
+
+            public var strategy: CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.match?.validate()
+                try self.strategy?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.match != nil {
+                    map["Match"] = self.match?.toMap()
+                }
+                if self.strategy != nil {
+                    map["Strategy"] = self.strategy?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Match"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Match()
+                    model.fromMap(value)
+                    self.match = model
+                }
+                if let value = dict["Strategy"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy()
+                    model.fromMap(value)
+                    self.strategy = model
+                }
+            }
+        }
+        public var defaultStrategy: CreateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy?
+
+        public var rules: [CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.defaultStrategy?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.defaultStrategy != nil {
+                map["DefaultStrategy"] = self.defaultStrategy?.toMap()
+            }
+            if self.rules != nil {
+                var tmp : [Any] = []
+                for k in self.rules! {
+                    tmp.append(k.toMap())
+                }
+                map["Rules"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DefaultStrategy"] as? [String: Any?] {
+                var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy()
+                model.fromMap(value)
+                self.defaultStrategy = model
+            }
+            if let value = dict["Rules"] as? [Any?] {
+                var tmp : [CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig.Rules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.rules = tmp
+            }
+        }
+    }
+    public var administrators: String?
+
     public var description_: String?
+
+    public var embeddingDimension: Int32?
+
+    public var embeddingModel: String?
+
+    public var indexMode: String?
 
     public var knowledgeBaseType: String?
 
@@ -18387,9 +18682,153 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var rerankModel: String?
+
     public var searchMode: String?
 
+    public var shardingStrategyConfig: CreateKnowledgeBaseRequest.ShardingStrategyConfig?
+
     public var sourceDeleteSyncEnabled: Bool?
+
+    public var stagingEnabled: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.shardingStrategyConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.administrators != nil {
+            map["Administrators"] = self.administrators!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.embeddingDimension != nil {
+            map["EmbeddingDimension"] = self.embeddingDimension!
+        }
+        if self.embeddingModel != nil {
+            map["EmbeddingModel"] = self.embeddingModel!
+        }
+        if self.indexMode != nil {
+            map["IndexMode"] = self.indexMode!
+        }
+        if self.knowledgeBaseType != nil {
+            map["KnowledgeBaseType"] = self.knowledgeBaseType!
+        }
+        if self.knowledgeSpaceId != nil {
+            map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.rerankModel != nil {
+            map["RerankModel"] = self.rerankModel!
+        }
+        if self.searchMode != nil {
+            map["SearchMode"] = self.searchMode!
+        }
+        if self.shardingStrategyConfig != nil {
+            map["ShardingStrategyConfig"] = self.shardingStrategyConfig?.toMap()
+        }
+        if self.sourceDeleteSyncEnabled != nil {
+            map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
+        }
+        if self.stagingEnabled != nil {
+            map["StagingEnabled"] = self.stagingEnabled!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Administrators"] as? String {
+            self.administrators = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EmbeddingDimension"] as? Int32 {
+            self.embeddingDimension = value
+        }
+        if let value = dict["EmbeddingModel"] as? String {
+            self.embeddingModel = value
+        }
+        if let value = dict["IndexMode"] as? String {
+            self.indexMode = value
+        }
+        if let value = dict["KnowledgeBaseType"] as? String {
+            self.knowledgeBaseType = value
+        }
+        if let value = dict["KnowledgeSpaceId"] as? String {
+            self.knowledgeSpaceId = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["RerankModel"] as? String {
+            self.rerankModel = value
+        }
+        if let value = dict["SearchMode"] as? String {
+            self.searchMode = value
+        }
+        if let value = dict["ShardingStrategyConfig"] as? [String: Any?] {
+            var model = CreateKnowledgeBaseRequest.ShardingStrategyConfig()
+            model.fromMap(value)
+            self.shardingStrategyConfig = model
+        }
+        if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
+            self.sourceDeleteSyncEnabled = value
+        }
+        if let value = dict["StagingEnabled"] as? Bool {
+            self.stagingEnabled = value
+        }
+    }
+}
+
+public class CreateKnowledgeBaseShrinkRequest : Tea.TeaModel {
+    public var administrators: String?
+
+    public var description_: String?
+
+    public var embeddingDimension: Int32?
+
+    public var embeddingModel: String?
+
+    public var indexMode: String?
+
+    public var knowledgeBaseType: String?
+
+    public var knowledgeSpaceId: String?
+
+    public var name: String?
+
+    public var regionId: String?
+
+    public var rerankModel: String?
+
+    public var searchMode: String?
+
+    public var shardingStrategyConfigShrink: String?
+
+    public var sourceDeleteSyncEnabled: Bool?
+
+    public var stagingEnabled: Bool?
 
     public override init() {
         super.init()
@@ -18405,8 +18844,20 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.administrators != nil {
+            map["Administrators"] = self.administrators!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.embeddingDimension != nil {
+            map["EmbeddingDimension"] = self.embeddingDimension!
+        }
+        if self.embeddingModel != nil {
+            map["EmbeddingModel"] = self.embeddingModel!
+        }
+        if self.indexMode != nil {
+            map["IndexMode"] = self.indexMode!
         }
         if self.knowledgeBaseType != nil {
             map["KnowledgeBaseType"] = self.knowledgeBaseType!
@@ -18420,19 +18871,40 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.rerankModel != nil {
+            map["RerankModel"] = self.rerankModel!
+        }
         if self.searchMode != nil {
             map["SearchMode"] = self.searchMode!
         }
+        if self.shardingStrategyConfigShrink != nil {
+            map["ShardingStrategyConfig"] = self.shardingStrategyConfigShrink!
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
+        }
+        if self.stagingEnabled != nil {
+            map["StagingEnabled"] = self.stagingEnabled!
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Administrators"] as? String {
+            self.administrators = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["EmbeddingDimension"] as? Int32 {
+            self.embeddingDimension = value
+        }
+        if let value = dict["EmbeddingModel"] as? String {
+            self.embeddingModel = value
+        }
+        if let value = dict["IndexMode"] as? String {
+            self.indexMode = value
         }
         if let value = dict["KnowledgeBaseType"] as? String {
             self.knowledgeBaseType = value
@@ -18446,11 +18918,20 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
+        if let value = dict["RerankModel"] as? String {
+            self.rerankModel = value
+        }
         if let value = dict["SearchMode"] as? String {
             self.searchMode = value
         }
+        if let value = dict["ShardingStrategyConfig"] as? String {
+            self.shardingStrategyConfigShrink = value
+        }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
+        }
+        if let value = dict["StagingEnabled"] as? Bool {
+            self.stagingEnabled = value
         }
     }
 }
@@ -88166,11 +88647,308 @@ public class DescribeKnowledgeBaseAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
+    public class ShardingStrategyConfig : Tea.TeaModel {
+        public class DefaultStrategy : Tea.TeaModel {
+            public class Parameters : Tea.TeaModel {
+                public var maxTokens: Int32?
+
+                public var mergePeers: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.maxTokens != nil {
+                        map["MaxTokens"] = self.maxTokens!
+                    }
+                    if self.mergePeers != nil {
+                        map["MergePeers"] = self.mergePeers!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["MaxTokens"] as? Int32 {
+                        self.maxTokens = value
+                    }
+                    if let value = dict["MergePeers"] as? Bool {
+                        self.mergePeers = value
+                    }
+                }
+            }
+            public var parameters: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.DefaultStrategy.Parameters?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.parameters?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.parameters != nil {
+                    map["Parameters"] = self.parameters?.toMap()
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Parameters"] as? [String: Any?] {
+                    var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.DefaultStrategy.Parameters()
+                    model.fromMap(value)
+                    self.parameters = model
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class Rules : Tea.TeaModel {
+            public class Match : Tea.TeaModel {
+                public var contentType: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.contentType != nil {
+                        map["ContentType"] = self.contentType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ContentType"] as? String {
+                        self.contentType = value
+                    }
+                }
+            }
+            public class Strategy : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var markdownTables: String?
+
+                    public var maxTokens: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.markdownTables != nil {
+                            map["MarkdownTables"] = self.markdownTables!
+                        }
+                        if self.maxTokens != nil {
+                            map["MaxTokens"] = self.maxTokens!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["MarkdownTables"] as? String {
+                            self.markdownTables = value
+                        }
+                        if let value = dict["MaxTokens"] as? Int32 {
+                            self.maxTokens = value
+                        }
+                    }
+                }
+                public var parameters: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Strategy.Parameters?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Strategy.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var match: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Match?
+
+            public var strategy: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Strategy?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.match?.validate()
+                try self.strategy?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.match != nil {
+                    map["Match"] = self.match?.toMap()
+                }
+                if self.strategy != nil {
+                    map["Strategy"] = self.strategy?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Match"] as? [String: Any?] {
+                    var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Match()
+                    model.fromMap(value)
+                    self.match = model
+                }
+                if let value = dict["Strategy"] as? [String: Any?] {
+                    var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules.Strategy()
+                    model.fromMap(value)
+                    self.strategy = model
+                }
+            }
+        }
+        public var defaultStrategy: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.DefaultStrategy?
+
+        public var rules: [DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.defaultStrategy?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.defaultStrategy != nil {
+                map["DefaultStrategy"] = self.defaultStrategy?.toMap()
+            }
+            if self.rules != nil {
+                var tmp : [Any] = []
+                for k in self.rules! {
+                    tmp.append(k.toMap())
+                }
+                map["Rules"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DefaultStrategy"] as? [String: Any?] {
+                var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.DefaultStrategy()
+                model.fromMap(value)
+                self.defaultStrategy = model
+            }
+            if let value = dict["Rules"] as? [Any?] {
+                var tmp : [DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig.Rules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.rules = tmp
+            }
+        }
+    }
+    public var administrators: [String]?
+
     public var bindingAppCount: Int32?
 
     public var creationTime: String?
 
     public var description_: String?
+
+    public var embeddingDimension: Int32?
+
+    public var embeddingModel: String?
+
+    public var indexMode: String?
+
+    public var inheritSpaceStrategy: Bool?
 
     public var knowledgeBaseId: String?
 
@@ -88182,11 +88960,17 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
 
     public var requestId: String?
 
+    public var rerankModel: String?
+
     public var searchMode: String?
 
     public var shardCount: Int32?
 
+    public var shardingStrategyConfig: DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig?
+
     public var sourceDeleteSyncEnabled: Bool?
+
+    public var stagingEnabled: Bool?
 
     public var status: String?
 
@@ -88204,10 +88988,14 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.shardingStrategyConfig?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.administrators != nil {
+            map["Administrators"] = self.administrators!
+        }
         if self.bindingAppCount != nil {
             map["BindingAppCount"] = self.bindingAppCount!
         }
@@ -88216,6 +89004,18 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
         }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.embeddingDimension != nil {
+            map["EmbeddingDimension"] = self.embeddingDimension!
+        }
+        if self.embeddingModel != nil {
+            map["EmbeddingModel"] = self.embeddingModel!
+        }
+        if self.indexMode != nil {
+            map["IndexMode"] = self.indexMode!
+        }
+        if self.inheritSpaceStrategy != nil {
+            map["InheritSpaceStrategy"] = self.inheritSpaceStrategy!
         }
         if self.knowledgeBaseId != nil {
             map["KnowledgeBaseId"] = self.knowledgeBaseId!
@@ -88232,14 +89032,23 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.rerankModel != nil {
+            map["RerankModel"] = self.rerankModel!
+        }
         if self.searchMode != nil {
             map["SearchMode"] = self.searchMode!
         }
         if self.shardCount != nil {
             map["ShardCount"] = self.shardCount!
         }
+        if self.shardingStrategyConfig != nil {
+            map["ShardingStrategyConfig"] = self.shardingStrategyConfig?.toMap()
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
+        }
+        if self.stagingEnabled != nil {
+            map["StagingEnabled"] = self.stagingEnabled!
         }
         if self.status != nil {
             map["Status"] = self.status!
@@ -88255,6 +89064,9 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Administrators"] as? [String] {
+            self.administrators = value
+        }
         if let value = dict["BindingAppCount"] as? Int32 {
             self.bindingAppCount = value
         }
@@ -88263,6 +89075,18 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["EmbeddingDimension"] as? Int32 {
+            self.embeddingDimension = value
+        }
+        if let value = dict["EmbeddingModel"] as? String {
+            self.embeddingModel = value
+        }
+        if let value = dict["IndexMode"] as? String {
+            self.indexMode = value
+        }
+        if let value = dict["InheritSpaceStrategy"] as? Bool {
+            self.inheritSpaceStrategy = value
         }
         if let value = dict["KnowledgeBaseId"] as? String {
             self.knowledgeBaseId = value
@@ -88279,14 +89103,25 @@ public class DescribeKnowledgeBaseAttributeResponseBody : Tea.TeaModel {
         if let value = dict["RequestId"] as? String {
             self.requestId = value
         }
+        if let value = dict["RerankModel"] as? String {
+            self.rerankModel = value
+        }
         if let value = dict["SearchMode"] as? String {
             self.searchMode = value
         }
         if let value = dict["ShardCount"] as? Int32 {
             self.shardCount = value
         }
+        if let value = dict["ShardingStrategyConfig"] as? [String: Any?] {
+            var model = DescribeKnowledgeBaseAttributeResponseBody.ShardingStrategyConfig()
+            model.fromMap(value)
+            self.shardingStrategyConfig = model
+        }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
+        }
+        if let value = dict["StagingEnabled"] as? Bool {
+            self.stagingEnabled = value
         }
         if let value = dict["Status"] as? String {
             self.status = value
@@ -148189,7 +149024,298 @@ public class UpdateKBSyncLinkResponse : Tea.TeaModel {
 }
 
 public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
+    public class ShardingStrategyConfig : Tea.TeaModel {
+        public class DefaultStrategy : Tea.TeaModel {
+            public class Parameters : Tea.TeaModel {
+                public var maxTokens: Int32?
+
+                public var mergePeers: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.maxTokens != nil {
+                        map["MaxTokens"] = self.maxTokens!
+                    }
+                    if self.mergePeers != nil {
+                        map["MergePeers"] = self.mergePeers!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["MaxTokens"] as? Int32 {
+                        self.maxTokens = value
+                    }
+                    if let value = dict["MergePeers"] as? Bool {
+                        self.mergePeers = value
+                    }
+                }
+            }
+            public var parameters: UpdateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy.Parameters?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.parameters?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.parameters != nil {
+                    map["Parameters"] = self.parameters?.toMap()
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Parameters"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy.Parameters()
+                    model.fromMap(value)
+                    self.parameters = model
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class Rules : Tea.TeaModel {
+            public class Match : Tea.TeaModel {
+                public var contentType: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.contentType != nil {
+                        map["ContentType"] = self.contentType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ContentType"] as? String {
+                        self.contentType = value
+                    }
+                }
+            }
+            public class Strategy : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var markdownTables: String?
+
+                    public var maxTokens: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.markdownTables != nil {
+                            map["MarkdownTables"] = self.markdownTables!
+                        }
+                        if self.maxTokens != nil {
+                            map["MaxTokens"] = self.maxTokens!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["MarkdownTables"] as? String {
+                            self.markdownTables = value
+                        }
+                        if let value = dict["MaxTokens"] as? Int32 {
+                            self.maxTokens = value
+                        }
+                    }
+                }
+                public var parameters: UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy.Parameters?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var match: UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Match?
+
+            public var strategy: UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.match?.validate()
+                try self.strategy?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.match != nil {
+                    map["Match"] = self.match?.toMap()
+                }
+                if self.strategy != nil {
+                    map["Strategy"] = self.strategy?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Match"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Match()
+                    model.fromMap(value)
+                    self.match = model
+                }
+                if let value = dict["Strategy"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules.Strategy()
+                    model.fromMap(value)
+                    self.strategy = model
+                }
+            }
+        }
+        public var defaultStrategy: UpdateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy?
+
+        public var rules: [UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.defaultStrategy?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.defaultStrategy != nil {
+                map["DefaultStrategy"] = self.defaultStrategy?.toMap()
+            }
+            if self.rules != nil {
+                var tmp : [Any] = []
+                for k in self.rules! {
+                    tmp.append(k.toMap())
+                }
+                map["Rules"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DefaultStrategy"] as? [String: Any?] {
+                var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.DefaultStrategy()
+                model.fromMap(value)
+                self.defaultStrategy = model
+            }
+            if let value = dict["Rules"] as? [Any?] {
+                var tmp : [UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig.Rules()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.rules = tmp
+            }
+        }
+    }
+    public var administrators: String?
+
     public var description_: String?
+
+    public var inheritSpaceStrategy: Bool?
 
     public var knowledgeBaseId: String?
 
@@ -148199,7 +149325,117 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
     public var searchMode: String?
 
+    public var shardingStrategyConfig: UpdateKnowledgeBaseRequest.ShardingStrategyConfig?
+
     public var sourceDeleteSyncEnabled: Bool?
+
+    public var stagingEnabled: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.shardingStrategyConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.administrators != nil {
+            map["Administrators"] = self.administrators!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.inheritSpaceStrategy != nil {
+            map["InheritSpaceStrategy"] = self.inheritSpaceStrategy!
+        }
+        if self.knowledgeBaseId != nil {
+            map["KnowledgeBaseId"] = self.knowledgeBaseId!
+        }
+        if self.name != nil {
+            map["Name"] = self.name!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.searchMode != nil {
+            map["SearchMode"] = self.searchMode!
+        }
+        if self.shardingStrategyConfig != nil {
+            map["ShardingStrategyConfig"] = self.shardingStrategyConfig?.toMap()
+        }
+        if self.sourceDeleteSyncEnabled != nil {
+            map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
+        }
+        if self.stagingEnabled != nil {
+            map["StagingEnabled"] = self.stagingEnabled!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Administrators"] as? String {
+            self.administrators = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["InheritSpaceStrategy"] as? Bool {
+            self.inheritSpaceStrategy = value
+        }
+        if let value = dict["KnowledgeBaseId"] as? String {
+            self.knowledgeBaseId = value
+        }
+        if let value = dict["Name"] as? String {
+            self.name = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["SearchMode"] as? String {
+            self.searchMode = value
+        }
+        if let value = dict["ShardingStrategyConfig"] as? [String: Any?] {
+            var model = UpdateKnowledgeBaseRequest.ShardingStrategyConfig()
+            model.fromMap(value)
+            self.shardingStrategyConfig = model
+        }
+        if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
+            self.sourceDeleteSyncEnabled = value
+        }
+        if let value = dict["StagingEnabled"] as? Bool {
+            self.stagingEnabled = value
+        }
+    }
+}
+
+public class UpdateKnowledgeBaseShrinkRequest : Tea.TeaModel {
+    public var administrators: String?
+
+    public var description_: String?
+
+    public var inheritSpaceStrategy: Bool?
+
+    public var knowledgeBaseId: String?
+
+    public var name: String?
+
+    public var regionId: String?
+
+    public var searchMode: String?
+
+    public var shardingStrategyConfigShrink: String?
+
+    public var sourceDeleteSyncEnabled: Bool?
+
+    public var stagingEnabled: Bool?
 
     public override init() {
         super.init()
@@ -148215,8 +149451,14 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.administrators != nil {
+            map["Administrators"] = self.administrators!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
+        }
+        if self.inheritSpaceStrategy != nil {
+            map["InheritSpaceStrategy"] = self.inheritSpaceStrategy!
         }
         if self.knowledgeBaseId != nil {
             map["KnowledgeBaseId"] = self.knowledgeBaseId!
@@ -148230,16 +149472,28 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
         if self.searchMode != nil {
             map["SearchMode"] = self.searchMode!
         }
+        if self.shardingStrategyConfigShrink != nil {
+            map["ShardingStrategyConfig"] = self.shardingStrategyConfigShrink!
+        }
         if self.sourceDeleteSyncEnabled != nil {
             map["SourceDeleteSyncEnabled"] = self.sourceDeleteSyncEnabled!
+        }
+        if self.stagingEnabled != nil {
+            map["StagingEnabled"] = self.stagingEnabled!
         }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Administrators"] as? String {
+            self.administrators = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["InheritSpaceStrategy"] as? Bool {
+            self.inheritSpaceStrategy = value
         }
         if let value = dict["KnowledgeBaseId"] as? String {
             self.knowledgeBaseId = value
@@ -148253,8 +149507,14 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
         if let value = dict["SearchMode"] as? String {
             self.searchMode = value
         }
+        if let value = dict["ShardingStrategyConfig"] as? String {
+            self.shardingStrategyConfigShrink = value
+        }
         if let value = dict["SourceDeleteSyncEnabled"] as? Bool {
             self.sourceDeleteSyncEnabled = value
+        }
+        if let value = dict["StagingEnabled"] as? Bool {
+            self.stagingEnabled = value
         }
     }
 }
@@ -149143,6 +150403,10 @@ public class UpdateKnowledgeSpaceRequest : Tea.TeaModel {
     }
     public var description_: String?
 
+    public var embeddingDimension: Int32?
+
+    public var embeddingModel: String?
+
     public var knowledgeSpaceId: String?
 
     public var LLMModel: String?
@@ -149173,6 +150437,12 @@ public class UpdateKnowledgeSpaceRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.embeddingDimension != nil {
+            map["EmbeddingDimension"] = self.embeddingDimension!
+        }
+        if self.embeddingModel != nil {
+            map["EmbeddingModel"] = self.embeddingModel!
+        }
         if self.knowledgeSpaceId != nil {
             map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
         }
@@ -149199,6 +150469,12 @@ public class UpdateKnowledgeSpaceRequest : Tea.TeaModel {
         if let value = dict["Description"] as? String {
             self.description_ = value
         }
+        if let value = dict["EmbeddingDimension"] as? Int32 {
+            self.embeddingDimension = value
+        }
+        if let value = dict["EmbeddingModel"] as? String {
+            self.embeddingModel = value
+        }
         if let value = dict["KnowledgeSpaceId"] as? String {
             self.knowledgeSpaceId = value
         }
@@ -149224,6 +150500,10 @@ public class UpdateKnowledgeSpaceRequest : Tea.TeaModel {
 
 public class UpdateKnowledgeSpaceShrinkRequest : Tea.TeaModel {
     public var description_: String?
+
+    public var embeddingDimension: Int32?
+
+    public var embeddingModel: String?
 
     public var knowledgeSpaceId: String?
 
@@ -149254,6 +150534,12 @@ public class UpdateKnowledgeSpaceShrinkRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.embeddingDimension != nil {
+            map["EmbeddingDimension"] = self.embeddingDimension!
+        }
+        if self.embeddingModel != nil {
+            map["EmbeddingModel"] = self.embeddingModel!
+        }
         if self.knowledgeSpaceId != nil {
             map["KnowledgeSpaceId"] = self.knowledgeSpaceId!
         }
@@ -149279,6 +150565,12 @@ public class UpdateKnowledgeSpaceShrinkRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["EmbeddingDimension"] as? Int32 {
+            self.embeddingDimension = value
+        }
+        if let value = dict["EmbeddingModel"] as? String {
+            self.embeddingModel = value
         }
         if let value = dict["KnowledgeSpaceId"] as? String {
             self.knowledgeSpaceId = value

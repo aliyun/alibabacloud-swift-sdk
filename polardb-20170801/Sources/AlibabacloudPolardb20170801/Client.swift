@@ -4481,11 +4481,28 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createKnowledgeBaseWithOptions(_ request: CreateKnowledgeBaseRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateKnowledgeBaseResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createKnowledgeBaseWithOptions(_ tmpReq: CreateKnowledgeBaseRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateKnowledgeBaseResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateKnowledgeBaseShrinkRequest = CreateKnowledgeBaseShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.administrators)) {
+            query["Administrators"] = request.administrators ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.embeddingDimension)) {
+            query["EmbeddingDimension"] = request.embeddingDimension!;
+        }
+        if (!TeaUtils.Client.isUnset(request.embeddingModel)) {
+            query["EmbeddingModel"] = request.embeddingModel ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.indexMode)) {
+            query["IndexMode"] = request.indexMode ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.knowledgeBaseType)) {
             query["KnowledgeBaseType"] = request.knowledgeBaseType ?? "";
@@ -4499,11 +4516,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.rerankModel)) {
+            query["RerankModel"] = request.rerankModel ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.searchMode)) {
             query["SearchMode"] = request.searchMode ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.shardingStrategyConfigShrink)) {
+            query["ShardingStrategyConfig"] = request.shardingStrategyConfigShrink ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceDeleteSyncEnabled)) {
             query["SourceDeleteSyncEnabled"] = request.sourceDeleteSyncEnabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.stagingEnabled)) {
+            query["StagingEnabled"] = request.stagingEnabled!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -27354,11 +27380,22 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func updateKnowledgeBaseWithOptions(_ request: UpdateKnowledgeBaseRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateKnowledgeBaseResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func updateKnowledgeBaseWithOptions(_ tmpReq: UpdateKnowledgeBaseRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateKnowledgeBaseResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpdateKnowledgeBaseShrinkRequest = UpdateKnowledgeBaseShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.administrators)) {
+            query["Administrators"] = request.administrators ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.inheritSpaceStrategy)) {
+            query["InheritSpaceStrategy"] = request.inheritSpaceStrategy!;
         }
         if (!TeaUtils.Client.isUnset(request.knowledgeBaseId)) {
             query["KnowledgeBaseId"] = request.knowledgeBaseId ?? "";
@@ -27372,8 +27409,14 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.searchMode)) {
             query["SearchMode"] = request.searchMode ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.shardingStrategyConfigShrink)) {
+            query["ShardingStrategyConfig"] = request.shardingStrategyConfigShrink ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceDeleteSyncEnabled)) {
             query["SourceDeleteSyncEnabled"] = request.sourceDeleteSyncEnabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.stagingEnabled)) {
+            query["StagingEnabled"] = request.stagingEnabled!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -27458,6 +27501,12 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.embeddingDimension)) {
+            query["EmbeddingDimension"] = request.embeddingDimension!;
+        }
+        if (!TeaUtils.Client.isUnset(request.embeddingModel)) {
+            query["EmbeddingModel"] = request.embeddingModel ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.knowledgeSpaceId)) {
             query["KnowledgeSpaceId"] = request.knowledgeSpaceId ?? "";
