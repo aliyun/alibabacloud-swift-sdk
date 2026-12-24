@@ -568,6 +568,7 @@ public class AttachUserLoginPolicyUserGroupsResponse : Tea.TeaModel {
 }
 
 public class AuthorizeSaseRequest : Tea.TeaModel {
+    public var businessChannel: String?
 
     public override init() {
         super.init()
@@ -583,11 +584,17 @@ public class AuthorizeSaseRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.businessChannel != nil {
+            map["BusinessChannel"] = self.businessChannel!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["BusinessChannel"] as? String {
+            self.businessChannel = value
+        }
     }
 }
 
