@@ -2516,6 +2516,8 @@ public class CreateListenerRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var connectTimeout: Int32?
+
     public var defaultActions: [CreateListenerRequest.DefaultActions]?
 
     public var dryRun: Bool?
@@ -2579,6 +2581,9 @@ public class CreateListenerRequest : Tea.TeaModel {
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
+        }
+        if self.connectTimeout != nil {
+            map["ConnectTimeout"] = self.connectTimeout!
         }
         if self.defaultActions != nil {
             var tmp : [Any] = []
@@ -2666,6 +2671,9 @@ public class CreateListenerRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["ConnectTimeout"] as? Int32 {
+            self.connectTimeout = value
         }
         if let value = dict["DefaultActions"] as? [Any?] {
             var tmp : [CreateListenerRequest.DefaultActions] = []
@@ -6714,6 +6722,44 @@ public class CreateServerGroupRequest : Tea.TeaModel {
             }
         }
     }
+    public class ConnectionSettings : Tea.TeaModel {
+        public var key: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.key != nil {
+                map["Key"] = self.key!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Key"] as? String {
+                self.key = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
     public class HealthCheckConfig : Tea.TeaModel {
         public var healthCheckCodes: [String]?
 
@@ -7004,6 +7050,8 @@ public class CreateServerGroupRequest : Tea.TeaModel {
 
     public var connectionDrainConfig: CreateServerGroupRequest.ConnectionDrainConfig?
 
+    public var connectionSettings: [CreateServerGroupRequest.ConnectionSettings]?
+
     public var crossZoneEnabled: Bool?
 
     public var dryRun: Bool?
@@ -7062,6 +7110,13 @@ public class CreateServerGroupRequest : Tea.TeaModel {
         }
         if self.connectionDrainConfig != nil {
             map["ConnectionDrainConfig"] = self.connectionDrainConfig?.toMap()
+        }
+        if self.connectionSettings != nil {
+            var tmp : [Any] = []
+            for k in self.connectionSettings! {
+                tmp.append(k.toMap())
+            }
+            map["ConnectionSettings"] = tmp
         }
         if self.crossZoneEnabled != nil {
             map["CrossZoneEnabled"] = self.crossZoneEnabled!
@@ -7130,6 +7185,19 @@ public class CreateServerGroupRequest : Tea.TeaModel {
             var model = CreateServerGroupRequest.ConnectionDrainConfig()
             model.fromMap(value)
             self.connectionDrainConfig = model
+        }
+        if let value = dict["ConnectionSettings"] as? [Any?] {
+            var tmp : [CreateServerGroupRequest.ConnectionSettings] = []
+            for v in value {
+                if v != nil {
+                    var model = CreateServerGroupRequest.ConnectionSettings()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.connectionSettings = tmp
         }
         if let value = dict["CrossZoneEnabled"] as? Bool {
             self.crossZoneEnabled = value
@@ -15734,6 +15802,8 @@ public class ListListenersResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var connectTimeout: Int32?
+
         public var defaultActions: [ListListenersResponseBody.Listeners.DefaultActions]?
 
         public var gzipEnabled: Bool?
@@ -15783,6 +15853,9 @@ public class ListListenersResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.connectTimeout != nil {
+                map["ConnectTimeout"] = self.connectTimeout!
+            }
             if self.defaultActions != nil {
                 var tmp : [Any] = []
                 for k in self.defaultActions! {
@@ -15844,6 +15917,9 @@ public class ListListenersResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["ConnectTimeout"] as? Int32 {
+                self.connectTimeout = value
+            }
             if let value = dict["DefaultActions"] as? [Any?] {
                 var tmp : [ListListenersResponseBody.Listeners.DefaultActions] = []
                 for v in value {
@@ -19825,6 +19901,44 @@ public class ListServerGroupsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class ConnectionSettings : Tea.TeaModel {
+            public var key: String?
+
+            public var value: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.key != nil {
+                    map["Key"] = self.key!
+                }
+                if self.value != nil {
+                    map["Value"] = self.value!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Key"] as? String {
+                    self.key = value
+                }
+                if let value = dict["Value"] as? String {
+                    self.value = value
+                }
+            }
+        }
         public class HealthCheckConfig : Tea.TeaModel {
             public var healthCheckCodes: [String]?
 
@@ -20115,6 +20229,8 @@ public class ListServerGroupsResponseBody : Tea.TeaModel {
 
         public var connectionDrainConfig: ListServerGroupsResponseBody.ServerGroups.ConnectionDrainConfig?
 
+        public var connectionSettings: [ListServerGroupsResponseBody.ServerGroups.ConnectionSettings]?
+
         public var createTime: String?
 
         public var crossZoneEnabled: Bool?
@@ -20181,6 +20297,13 @@ public class ListServerGroupsResponseBody : Tea.TeaModel {
             }
             if self.connectionDrainConfig != nil {
                 map["ConnectionDrainConfig"] = self.connectionDrainConfig?.toMap()
+            }
+            if self.connectionSettings != nil {
+                var tmp : [Any] = []
+                for k in self.connectionSettings! {
+                    tmp.append(k.toMap())
+                }
+                map["ConnectionSettings"] = tmp
             }
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
@@ -20261,6 +20384,19 @@ public class ListServerGroupsResponseBody : Tea.TeaModel {
                 var model = ListServerGroupsResponseBody.ServerGroups.ConnectionDrainConfig()
                 model.fromMap(value)
                 self.connectionDrainConfig = model
+            }
+            if let value = dict["ConnectionSettings"] as? [Any?] {
+                var tmp : [ListServerGroupsResponseBody.ServerGroups.ConnectionSettings] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListServerGroupsResponseBody.ServerGroups.ConnectionSettings()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.connectionSettings = tmp
             }
             if let value = dict["CreateTime"] as? String {
                 self.createTime = value
@@ -24557,6 +24693,8 @@ public class UpdateListenerAttributeRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var connectTimeout: Int32?
+
     public var defaultActions: [UpdateListenerAttributeRequest.DefaultActions]?
 
     public var dryRun: Bool?
@@ -24614,6 +24752,9 @@ public class UpdateListenerAttributeRequest : Tea.TeaModel {
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
+        }
+        if self.connectTimeout != nil {
+            map["ConnectTimeout"] = self.connectTimeout!
         }
         if self.defaultActions != nil {
             var tmp : [Any] = []
@@ -24688,6 +24829,9 @@ public class UpdateListenerAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["ConnectTimeout"] as? Int32 {
+            self.connectTimeout = value
         }
         if let value = dict["DefaultActions"] as? [Any?] {
             var tmp : [UpdateListenerAttributeRequest.DefaultActions] = []
@@ -28953,6 +29097,44 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
             }
         }
     }
+    public class ConnectionSettings : Tea.TeaModel {
+        public var key: String?
+
+        public var value: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.key != nil {
+                map["Key"] = self.key!
+            }
+            if self.value != nil {
+                map["Value"] = self.value!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Key"] as? String {
+                self.key = value
+            }
+            if let value = dict["Value"] as? String {
+                self.value = value
+            }
+        }
+    }
     public class HealthCheckConfig : Tea.TeaModel {
         public var healthCheckCodes: [String]?
 
@@ -29205,6 +29387,8 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
 
     public var connectionDrainConfig: UpdateServerGroupAttributeRequest.ConnectionDrainConfig?
 
+    public var connectionSettings: [UpdateServerGroupAttributeRequest.ConnectionSettings]?
+
     public var crossZoneEnabled: Bool?
 
     public var dryRun: Bool?
@@ -29255,6 +29439,13 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
         }
         if self.connectionDrainConfig != nil {
             map["ConnectionDrainConfig"] = self.connectionDrainConfig?.toMap()
+        }
+        if self.connectionSettings != nil {
+            var tmp : [Any] = []
+            for k in self.connectionSettings! {
+                tmp.append(k.toMap())
+            }
+            map["ConnectionSettings"] = tmp
         }
         if self.crossZoneEnabled != nil {
             map["CrossZoneEnabled"] = self.crossZoneEnabled!
@@ -29307,6 +29498,19 @@ public class UpdateServerGroupAttributeRequest : Tea.TeaModel {
             var model = UpdateServerGroupAttributeRequest.ConnectionDrainConfig()
             model.fromMap(value)
             self.connectionDrainConfig = model
+        }
+        if let value = dict["ConnectionSettings"] as? [Any?] {
+            var tmp : [UpdateServerGroupAttributeRequest.ConnectionSettings] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateServerGroupAttributeRequest.ConnectionSettings()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.connectionSettings = tmp
         }
         if let value = dict["CrossZoneEnabled"] as? Bool {
             self.crossZoneEnabled = value

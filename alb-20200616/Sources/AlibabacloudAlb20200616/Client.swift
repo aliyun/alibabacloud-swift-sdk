@@ -495,6 +495,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.connectTimeout)) {
+            query["ConnectTimeout"] = request.connectTimeout!;
+        }
         if (!TeaUtils.Client.isUnset(request.defaultActions)) {
             query["DefaultActions"] = request.defaultActions ?? [];
         }
@@ -791,6 +794,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.connectionDrainConfig)) {
             query["ConnectionDrainConfig"] = request.connectionDrainConfig!;
+        }
+        if (!TeaUtils.Client.isUnset(request.connectionSettings)) {
+            query["ConnectionSettings"] = request.connectionSettings ?? [];
         }
         if (!TeaUtils.Client.isUnset(request.crossZoneEnabled)) {
             query["CrossZoneEnabled"] = request.crossZoneEnabled!;
@@ -3258,6 +3264,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.connectTimeout)) {
+            query["ConnectTimeout"] = request.connectTimeout!;
+        }
         if (!TeaUtils.Client.isUnset(request.defaultActions)) {
             query["DefaultActions"] = request.defaultActions ?? [];
         }
@@ -3675,6 +3684,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.connectionDrainConfig)) {
             query["ConnectionDrainConfig"] = request.connectionDrainConfig!;
+        }
+        if (!TeaUtils.Client.isUnset(request.connectionSettings)) {
+            query["ConnectionSettings"] = request.connectionSettings ?? [];
         }
         if (!TeaUtils.Client.isUnset(request.crossZoneEnabled)) {
             query["CrossZoneEnabled"] = request.crossZoneEnabled!;
