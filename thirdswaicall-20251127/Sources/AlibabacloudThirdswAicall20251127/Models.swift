@@ -23,6 +23,8 @@ public class CreateCallOutboundInstantRequest : Tea.TeaModel {
 
     public var encryptCall: Bool?
 
+    public var outBizId: String?
+
     public var promptVariables: String?
 
     public var taskId: Int64?
@@ -65,6 +67,9 @@ public class CreateCallOutboundInstantRequest : Tea.TeaModel {
         if self.encryptCall != nil {
             map["EncryptCall"] = self.encryptCall!
         }
+        if self.outBizId != nil {
+            map["OutBizId"] = self.outBizId!
+        }
         if self.promptVariables != nil {
             map["PromptVariables"] = self.promptVariables!
         }
@@ -99,6 +104,9 @@ public class CreateCallOutboundInstantRequest : Tea.TeaModel {
         }
         if let value = dict["EncryptCall"] as? Bool {
             self.encryptCall = value
+        }
+        if let value = dict["OutBizId"] as? String {
+            self.outBizId = value
         }
         if let value = dict["PromptVariables"] as? String {
             self.promptVariables = value
@@ -1062,6 +1070,10 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
 
         public var retryCount: Int32?
 
+        public var robot: Bool?
+
+        public var robotReason: String?
+
         public var sceneId: String?
 
         public var status: String?
@@ -1164,6 +1176,12 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             }
             if self.retryCount != nil {
                 map["RetryCount"] = self.retryCount!
+            }
+            if self.robot != nil {
+                map["Robot"] = self.robot!
+            }
+            if self.robotReason != nil {
+                map["RobotReason"] = self.robotReason!
             }
             if self.sceneId != nil {
                 map["SceneId"] = self.sceneId!
@@ -1276,6 +1294,12 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             }
             if let value = dict["RetryCount"] as? Int32 {
                 self.retryCount = value
+            }
+            if let value = dict["Robot"] as? Bool {
+                self.robot = value
+            }
+            if let value = dict["RobotReason"] as? String {
+                self.robotReason = value
             }
             if let value = dict["SceneId"] as? String {
                 self.sceneId = value

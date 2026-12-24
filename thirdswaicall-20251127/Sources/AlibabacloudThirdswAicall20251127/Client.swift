@@ -55,6 +55,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.encryptCall)) {
             body["EncryptCall"] = request.encryptCall!;
         }
+        if (!TeaUtils.Client.isUnset(request.outBizId)) {
+            body["OutBizId"] = request.outBizId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.promptVariables)) {
             body["PromptVariables"] = request.promptVariables ?? "";
         }
