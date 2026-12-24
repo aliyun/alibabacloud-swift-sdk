@@ -21301,6 +21301,8 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
 
     public var sources: String?
 
+    public var usageTypes: String?
+
     public override init() {
         super.init()
     }
@@ -21336,6 +21338,9 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
         if self.sources != nil {
             map["Sources"] = self.sources!
         }
+        if self.usageTypes != nil {
+            map["UsageTypes"] = self.usageTypes!
+        }
         return map
     }
 
@@ -21361,6 +21366,9 @@ public class ListAgentUsageConversationsRequest : Tea.TeaModel {
         }
         if let value = dict["Sources"] as? String {
             self.sources = value
+        }
+        if let value = dict["UsageTypes"] as? String {
+            self.usageTypes = value
         }
     }
 }
