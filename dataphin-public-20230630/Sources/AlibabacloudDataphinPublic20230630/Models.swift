@@ -46476,6 +46476,2581 @@ public class GetAssetTypeAttributeCodesResponse : Tea.TeaModel {
     }
 }
 
+public class GetAtomicIndexRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetAtomicIndexResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class AtomicIndexLogics : Tea.TeaModel {
+            public var atomIndexId: Int64?
+
+            public var atomIndexLogic: String?
+
+            public var atomIndexLogicByBizUnitAndName: String?
+
+            public var atomIndexLogicByName: String?
+
+            public var bizProcessTimeColumnName: String?
+
+            public var id: Int64?
+
+            public var isAccSum: Bool?
+
+            public var logicSourceIds: [Int64]?
+
+            public var modelId: Int64?
+
+            public var modelName: String?
+
+            public var modelProjectId: Int64?
+
+            public var modelType: String?
+
+            public var parentAtomicIndexIds: [Int64]?
+
+            public var periodType: Int32?
+
+            public var sourcePathAttribute: String?
+
+            public var timeColumn: Int64?
+
+            public var timeColumnName: String?
+
+            public var timeFormat: String?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomIndexId != nil {
+                    map["AtomIndexId"] = self.atomIndexId!
+                }
+                if self.atomIndexLogic != nil {
+                    map["AtomIndexLogic"] = self.atomIndexLogic!
+                }
+                if self.atomIndexLogicByBizUnitAndName != nil {
+                    map["AtomIndexLogicByBizUnitAndName"] = self.atomIndexLogicByBizUnitAndName!
+                }
+                if self.atomIndexLogicByName != nil {
+                    map["AtomIndexLogicByName"] = self.atomIndexLogicByName!
+                }
+                if self.bizProcessTimeColumnName != nil {
+                    map["BizProcessTimeColumnName"] = self.bizProcessTimeColumnName!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isAccSum != nil {
+                    map["IsAccSum"] = self.isAccSum!
+                }
+                if self.logicSourceIds != nil {
+                    map["LogicSourceIds"] = self.logicSourceIds!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelName != nil {
+                    map["ModelName"] = self.modelName!
+                }
+                if self.modelProjectId != nil {
+                    map["ModelProjectId"] = self.modelProjectId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.parentAtomicIndexIds != nil {
+                    map["ParentAtomicIndexIds"] = self.parentAtomicIndexIds!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.timeColumn != nil {
+                    map["TimeColumn"] = self.timeColumn!
+                }
+                if self.timeColumnName != nil {
+                    map["TimeColumnName"] = self.timeColumnName!
+                }
+                if self.timeFormat != nil {
+                    map["TimeFormat"] = self.timeFormat!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomIndexId"] as? Int64 {
+                    self.atomIndexId = value
+                }
+                if let value = dict["AtomIndexLogic"] as? String {
+                    self.atomIndexLogic = value
+                }
+                if let value = dict["AtomIndexLogicByBizUnitAndName"] as? String {
+                    self.atomIndexLogicByBizUnitAndName = value
+                }
+                if let value = dict["AtomIndexLogicByName"] as? String {
+                    self.atomIndexLogicByName = value
+                }
+                if let value = dict["BizProcessTimeColumnName"] as? String {
+                    self.bizProcessTimeColumnName = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsAccSum"] as? Bool {
+                    self.isAccSum = value
+                }
+                if let value = dict["LogicSourceIds"] as? [Int64] {
+                    self.logicSourceIds = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelName"] as? String {
+                    self.modelName = value
+                }
+                if let value = dict["ModelProjectId"] as? Int64 {
+                    self.modelProjectId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["ParentAtomicIndexIds"] as? [Int64] {
+                    self.parentAtomicIndexIds = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["TimeColumn"] as? Int64 {
+                    self.timeColumn = value
+                }
+                if let value = dict["TimeColumnName"] as? String {
+                    self.timeColumnName = value
+                }
+                if let value = dict["TimeFormat"] as? String {
+                    self.timeFormat = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public class BizEntity : Tea.TeaModel {
+            public var approvalProcessId: String?
+
+            public var approvalStatus: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataDomainId: Int64?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var onlineStatus: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var status: Int32?
+
+            public var subdividedType: String?
+
+            public var tenantId: Int64?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.approvalProcessId != nil {
+                    map["ApprovalProcessId"] = self.approvalProcessId!
+                }
+                if self.approvalStatus != nil {
+                    map["ApprovalStatus"] = self.approvalStatus!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomainId != nil {
+                    map["DataDomainId"] = self.dataDomainId!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.onlineStatus != nil {
+                    map["OnlineStatus"] = self.onlineStatus!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.subdividedType != nil {
+                    map["SubdividedType"] = self.subdividedType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApprovalProcessId"] as? String {
+                    self.approvalProcessId = value
+                }
+                if let value = dict["ApprovalStatus"] as? String {
+                    self.approvalStatus = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomainId"] as? Int64 {
+                    self.dataDomainId = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OnlineStatus"] as? String {
+                    self.onlineStatus = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["SubdividedType"] as? String {
+                    self.subdividedType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public var approvalProcessId: Int64?
+
+        public var approvalStatus: String?
+
+        public var atomIndexLogic: String?
+
+        public var atomIndexType: String?
+
+        public var atomicIndexLogics: [GetAtomicIndexResponseBody.Data.AtomicIndexLogics]?
+
+        public var bizEntity: GetAtomicIndexResponseBody.Data.BizEntity?
+
+        public var bizEntityId: Int64?
+
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var bizUnitCn: String?
+
+        public var bizUnitId: Int64?
+
+        public var bizUnitName: String?
+
+        public var cn: String?
+
+        public var dataDomain: GetAtomicIndexResponseBody.Data.DataDomain?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var dataType: String?
+
+        public var des: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var id: Int64?
+
+        public var isAccSum: Bool?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var logicSwitch: Bool?
+
+        public var modelId: Int64?
+
+        public var modelType: String?
+
+        public var name: String?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var parentIds: [Int64]?
+
+        public var periodTypes: [Int32]?
+
+        public var projectCn: String?
+
+        public var projectId: Int64?
+
+        public var projectName: String?
+
+        public var sourceModelProjectId: Int64?
+
+        public var sourcePathAttribute: String?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var timeColAttributeId: Int64?
+
+        public var timeColFormat: String?
+
+        public var unitId: Int64?
+
+        public var unitName: String?
+
+        public var unitType: Int64?
+
+        public var usedAttributes: [String]?
+
+        public var usedFields: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.bizEntity?.validate()
+            try self.dataDomain?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.approvalProcessId != nil {
+                map["ApprovalProcessId"] = self.approvalProcessId!
+            }
+            if self.approvalStatus != nil {
+                map["ApprovalStatus"] = self.approvalStatus!
+            }
+            if self.atomIndexLogic != nil {
+                map["AtomIndexLogic"] = self.atomIndexLogic!
+            }
+            if self.atomIndexType != nil {
+                map["AtomIndexType"] = self.atomIndexType!
+            }
+            if self.atomicIndexLogics != nil {
+                var tmp : [Any] = []
+                for k in self.atomicIndexLogics! {
+                    tmp.append(k.toMap())
+                }
+                map["AtomicIndexLogics"] = tmp
+            }
+            if self.bizEntity != nil {
+                map["BizEntity"] = self.bizEntity?.toMap()
+            }
+            if self.bizEntityId != nil {
+                map["BizEntityId"] = self.bizEntityId!
+            }
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.bizUnitCn != nil {
+                map["BizUnitCn"] = self.bizUnitCn!
+            }
+            if self.bizUnitId != nil {
+                map["BizUnitId"] = self.bizUnitId!
+            }
+            if self.bizUnitName != nil {
+                map["BizUnitName"] = self.bizUnitName!
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.dataType != nil {
+                map["DataType"] = self.dataType!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.isAccSum != nil {
+                map["IsAccSum"] = self.isAccSum!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.parentIds != nil {
+                map["ParentIds"] = self.parentIds!
+            }
+            if self.periodTypes != nil {
+                map["PeriodTypes"] = self.periodTypes!
+            }
+            if self.projectCn != nil {
+                map["ProjectCn"] = self.projectCn!
+            }
+            if self.projectId != nil {
+                map["ProjectId"] = self.projectId!
+            }
+            if self.projectName != nil {
+                map["ProjectName"] = self.projectName!
+            }
+            if self.sourceModelProjectId != nil {
+                map["SourceModelProjectId"] = self.sourceModelProjectId!
+            }
+            if self.sourcePathAttribute != nil {
+                map["SourcePathAttribute"] = self.sourcePathAttribute!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.timeColAttributeId != nil {
+                map["TimeColAttributeId"] = self.timeColAttributeId!
+            }
+            if self.timeColFormat != nil {
+                map["TimeColFormat"] = self.timeColFormat!
+            }
+            if self.unitId != nil {
+                map["UnitId"] = self.unitId!
+            }
+            if self.unitName != nil {
+                map["UnitName"] = self.unitName!
+            }
+            if self.unitType != nil {
+                map["UnitType"] = self.unitType!
+            }
+            if self.usedAttributes != nil {
+                map["UsedAttributes"] = self.usedAttributes!
+            }
+            if self.usedFields != nil {
+                map["UsedFields"] = self.usedFields!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ApprovalProcessId"] as? Int64 {
+                self.approvalProcessId = value
+            }
+            if let value = dict["ApprovalStatus"] as? String {
+                self.approvalStatus = value
+            }
+            if let value = dict["AtomIndexLogic"] as? String {
+                self.atomIndexLogic = value
+            }
+            if let value = dict["AtomIndexType"] as? String {
+                self.atomIndexType = value
+            }
+            if let value = dict["AtomicIndexLogics"] as? [Any?] {
+                var tmp : [GetAtomicIndexResponseBody.Data.AtomicIndexLogics] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetAtomicIndexResponseBody.Data.AtomicIndexLogics()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.atomicIndexLogics = tmp
+            }
+            if let value = dict["BizEntity"] as? [String: Any?] {
+                var model = GetAtomicIndexResponseBody.Data.BizEntity()
+                model.fromMap(value)
+                self.bizEntity = model
+            }
+            if let value = dict["BizEntityId"] as? Int64 {
+                self.bizEntityId = value
+            }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["BizUnitCn"] as? String {
+                self.bizUnitCn = value
+            }
+            if let value = dict["BizUnitId"] as? Int64 {
+                self.bizUnitId = value
+            }
+            if let value = dict["BizUnitName"] as? String {
+                self.bizUnitName = value
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetAtomicIndexResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["DataType"] as? String {
+                self.dataType = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["IsAccSum"] as? Bool {
+                self.isAccSum = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ParentIds"] as? [Int64] {
+                self.parentIds = value
+            }
+            if let value = dict["PeriodTypes"] as? [Int32] {
+                self.periodTypes = value
+            }
+            if let value = dict["ProjectCn"] as? String {
+                self.projectCn = value
+            }
+            if let value = dict["ProjectId"] as? Int64 {
+                self.projectId = value
+            }
+            if let value = dict["ProjectName"] as? String {
+                self.projectName = value
+            }
+            if let value = dict["SourceModelProjectId"] as? Int64 {
+                self.sourceModelProjectId = value
+            }
+            if let value = dict["SourcePathAttribute"] as? String {
+                self.sourcePathAttribute = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["TimeColAttributeId"] as? Int64 {
+                self.timeColAttributeId = value
+            }
+            if let value = dict["TimeColFormat"] as? String {
+                self.timeColFormat = value
+            }
+            if let value = dict["UnitId"] as? Int64 {
+                self.unitId = value
+            }
+            if let value = dict["UnitName"] as? String {
+                self.unitName = value
+            }
+            if let value = dict["UnitType"] as? Int64 {
+                self.unitType = value
+            }
+            if let value = dict["UsedAttributes"] as? [String] {
+                self.usedAttributes = value
+            }
+            if let value = dict["UsedFields"] as? [String] {
+                self.usedFields = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetAtomicIndexResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetAtomicIndexResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetAtomicIndexResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetAtomicIndexResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetAtomicIndexResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetAtomicIndexVersionRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var modelVersion: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.modelVersion != nil {
+            map["ModelVersion"] = self.modelVersion!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["ModelVersion"] as? String {
+            self.modelVersion = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+    }
+}
+
+public class GetAtomicIndexVersionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class AtomicIndexLogics : Tea.TeaModel {
+            public var atomIndexId: Int64?
+
+            public var atomIndexLogic: String?
+
+            public var atomIndexLogicByBizUnitAndName: String?
+
+            public var atomIndexLogicByName: String?
+
+            public var bizProcessTimeColumnName: String?
+
+            public var id: Int64?
+
+            public var isAccSum: Bool?
+
+            public var logicSourceIds: [Int64]?
+
+            public var modelId: Int64?
+
+            public var modelName: String?
+
+            public var modelProjectId: Int64?
+
+            public var modelType: String?
+
+            public var parentAtomicIndexIds: [Int64]?
+
+            public var periodType: Int32?
+
+            public var sourcePathAttribute: String?
+
+            public var timeColumn: Int64?
+
+            public var timeColumnName: String?
+
+            public var timeFormat: String?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomIndexId != nil {
+                    map["AtomIndexId"] = self.atomIndexId!
+                }
+                if self.atomIndexLogic != nil {
+                    map["AtomIndexLogic"] = self.atomIndexLogic!
+                }
+                if self.atomIndexLogicByBizUnitAndName != nil {
+                    map["AtomIndexLogicByBizUnitAndName"] = self.atomIndexLogicByBizUnitAndName!
+                }
+                if self.atomIndexLogicByName != nil {
+                    map["AtomIndexLogicByName"] = self.atomIndexLogicByName!
+                }
+                if self.bizProcessTimeColumnName != nil {
+                    map["BizProcessTimeColumnName"] = self.bizProcessTimeColumnName!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isAccSum != nil {
+                    map["IsAccSum"] = self.isAccSum!
+                }
+                if self.logicSourceIds != nil {
+                    map["LogicSourceIds"] = self.logicSourceIds!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelName != nil {
+                    map["ModelName"] = self.modelName!
+                }
+                if self.modelProjectId != nil {
+                    map["ModelProjectId"] = self.modelProjectId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.parentAtomicIndexIds != nil {
+                    map["ParentAtomicIndexIds"] = self.parentAtomicIndexIds!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.timeColumn != nil {
+                    map["TimeColumn"] = self.timeColumn!
+                }
+                if self.timeColumnName != nil {
+                    map["TimeColumnName"] = self.timeColumnName!
+                }
+                if self.timeFormat != nil {
+                    map["TimeFormat"] = self.timeFormat!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomIndexId"] as? Int64 {
+                    self.atomIndexId = value
+                }
+                if let value = dict["AtomIndexLogic"] as? String {
+                    self.atomIndexLogic = value
+                }
+                if let value = dict["AtomIndexLogicByBizUnitAndName"] as? String {
+                    self.atomIndexLogicByBizUnitAndName = value
+                }
+                if let value = dict["AtomIndexLogicByName"] as? String {
+                    self.atomIndexLogicByName = value
+                }
+                if let value = dict["BizProcessTimeColumnName"] as? String {
+                    self.bizProcessTimeColumnName = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsAccSum"] as? Bool {
+                    self.isAccSum = value
+                }
+                if let value = dict["LogicSourceIds"] as? [Int64] {
+                    self.logicSourceIds = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelName"] as? String {
+                    self.modelName = value
+                }
+                if let value = dict["ModelProjectId"] as? Int64 {
+                    self.modelProjectId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["ParentAtomicIndexIds"] as? [Int64] {
+                    self.parentAtomicIndexIds = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["TimeColumn"] as? Int64 {
+                    self.timeColumn = value
+                }
+                if let value = dict["TimeColumnName"] as? String {
+                    self.timeColumnName = value
+                }
+                if let value = dict["TimeFormat"] as? String {
+                    self.timeFormat = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public class BizEntity : Tea.TeaModel {
+            public var approvalProcessId: String?
+
+            public var approvalStatus: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataDomainId: Int64?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var onlineStatus: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var status: Int32?
+
+            public var subdividedType: String?
+
+            public var tenantId: Int64?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.approvalProcessId != nil {
+                    map["ApprovalProcessId"] = self.approvalProcessId!
+                }
+                if self.approvalStatus != nil {
+                    map["ApprovalStatus"] = self.approvalStatus!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomainId != nil {
+                    map["DataDomainId"] = self.dataDomainId!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.onlineStatus != nil {
+                    map["OnlineStatus"] = self.onlineStatus!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.subdividedType != nil {
+                    map["SubdividedType"] = self.subdividedType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApprovalProcessId"] as? String {
+                    self.approvalProcessId = value
+                }
+                if let value = dict["ApprovalStatus"] as? String {
+                    self.approvalStatus = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomainId"] as? Int64 {
+                    self.dataDomainId = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OnlineStatus"] as? String {
+                    self.onlineStatus = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["SubdividedType"] as? String {
+                    self.subdividedType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class VersionDTO : Tea.TeaModel {
+            public var comment: String?
+
+            public var existPublished: Bool?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var modelId: Int64?
+
+            public var oneDataType: String?
+
+            public var tenantId: Int64?
+
+            public var userId: String?
+
+            public var userName: String?
+
+            public var version: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.comment != nil {
+                    map["Comment"] = self.comment!
+                }
+                if self.existPublished != nil {
+                    map["ExistPublished"] = self.existPublished!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.oneDataType != nil {
+                    map["OneDataType"] = self.oneDataType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.userId != nil {
+                    map["UserId"] = self.userId!
+                }
+                if self.userName != nil {
+                    map["UserName"] = self.userName!
+                }
+                if self.version != nil {
+                    map["Version"] = self.version!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Comment"] as? String {
+                    self.comment = value
+                }
+                if let value = dict["ExistPublished"] as? Bool {
+                    self.existPublished = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["OneDataType"] as? String {
+                    self.oneDataType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["UserId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["UserName"] as? String {
+                    self.userName = value
+                }
+                if let value = dict["Version"] as? String {
+                    self.version = value
+                }
+            }
+        }
+        public var approvalProcessId: Int64?
+
+        public var approvalStatus: String?
+
+        public var atomIndexLogic: String?
+
+        public var atomIndexType: String?
+
+        public var atomicIndexLogics: [GetAtomicIndexVersionResponseBody.Data.AtomicIndexLogics]?
+
+        public var bizEntity: GetAtomicIndexVersionResponseBody.Data.BizEntity?
+
+        public var bizEntityId: Int64?
+
+        public var bizEntityType: Int64?
+
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var bizUnitCn: String?
+
+        public var bizUnitId: Int64?
+
+        public var bizUnitName: String?
+
+        public var cn: String?
+
+        public var dataDomain: GetAtomicIndexVersionResponseBody.Data.DataDomain?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var dataType: String?
+
+        public var des: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var id: Int64?
+
+        public var isAccSum: Bool?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var logicSwitch: Bool?
+
+        public var modelId: Int64?
+
+        public var modelType: String?
+
+        public var name: String?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var parentIds: [Int64]?
+
+        public var periodTypes: [Int32]?
+
+        public var projectCn: String?
+
+        public var projectId: Int64?
+
+        public var projectName: String?
+
+        public var sourceModelProjectId: Int64?
+
+        public var sourcePathAttribute: String?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var timeColAttributeId: Int64?
+
+        public var timeColFormat: String?
+
+        public var unitId: Int64?
+
+        public var unitName: String?
+
+        public var unitType: Int64?
+
+        public var usedAttributes: [String]?
+
+        public var usedFields: [String]?
+
+        public var versionDTO: GetAtomicIndexVersionResponseBody.Data.VersionDTO?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.bizEntity?.validate()
+            try self.dataDomain?.validate()
+            try self.versionDTO?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.approvalProcessId != nil {
+                map["ApprovalProcessId"] = self.approvalProcessId!
+            }
+            if self.approvalStatus != nil {
+                map["ApprovalStatus"] = self.approvalStatus!
+            }
+            if self.atomIndexLogic != nil {
+                map["AtomIndexLogic"] = self.atomIndexLogic!
+            }
+            if self.atomIndexType != nil {
+                map["AtomIndexType"] = self.atomIndexType!
+            }
+            if self.atomicIndexLogics != nil {
+                var tmp : [Any] = []
+                for k in self.atomicIndexLogics! {
+                    tmp.append(k.toMap())
+                }
+                map["AtomicIndexLogics"] = tmp
+            }
+            if self.bizEntity != nil {
+                map["BizEntity"] = self.bizEntity?.toMap()
+            }
+            if self.bizEntityId != nil {
+                map["BizEntityId"] = self.bizEntityId!
+            }
+            if self.bizEntityType != nil {
+                map["BizEntityType"] = self.bizEntityType!
+            }
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.bizUnitCn != nil {
+                map["BizUnitCn"] = self.bizUnitCn!
+            }
+            if self.bizUnitId != nil {
+                map["BizUnitId"] = self.bizUnitId!
+            }
+            if self.bizUnitName != nil {
+                map["BizUnitName"] = self.bizUnitName!
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.dataType != nil {
+                map["DataType"] = self.dataType!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.isAccSum != nil {
+                map["IsAccSum"] = self.isAccSum!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.parentIds != nil {
+                map["ParentIds"] = self.parentIds!
+            }
+            if self.periodTypes != nil {
+                map["PeriodTypes"] = self.periodTypes!
+            }
+            if self.projectCn != nil {
+                map["ProjectCn"] = self.projectCn!
+            }
+            if self.projectId != nil {
+                map["ProjectId"] = self.projectId!
+            }
+            if self.projectName != nil {
+                map["ProjectName"] = self.projectName!
+            }
+            if self.sourceModelProjectId != nil {
+                map["SourceModelProjectId"] = self.sourceModelProjectId!
+            }
+            if self.sourcePathAttribute != nil {
+                map["SourcePathAttribute"] = self.sourcePathAttribute!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.timeColAttributeId != nil {
+                map["TimeColAttributeId"] = self.timeColAttributeId!
+            }
+            if self.timeColFormat != nil {
+                map["TimeColFormat"] = self.timeColFormat!
+            }
+            if self.unitId != nil {
+                map["UnitId"] = self.unitId!
+            }
+            if self.unitName != nil {
+                map["UnitName"] = self.unitName!
+            }
+            if self.unitType != nil {
+                map["UnitType"] = self.unitType!
+            }
+            if self.usedAttributes != nil {
+                map["UsedAttributes"] = self.usedAttributes!
+            }
+            if self.usedFields != nil {
+                map["UsedFields"] = self.usedFields!
+            }
+            if self.versionDTO != nil {
+                map["VersionDTO"] = self.versionDTO?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ApprovalProcessId"] as? Int64 {
+                self.approvalProcessId = value
+            }
+            if let value = dict["ApprovalStatus"] as? String {
+                self.approvalStatus = value
+            }
+            if let value = dict["AtomIndexLogic"] as? String {
+                self.atomIndexLogic = value
+            }
+            if let value = dict["AtomIndexType"] as? String {
+                self.atomIndexType = value
+            }
+            if let value = dict["AtomicIndexLogics"] as? [Any?] {
+                var tmp : [GetAtomicIndexVersionResponseBody.Data.AtomicIndexLogics] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetAtomicIndexVersionResponseBody.Data.AtomicIndexLogics()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.atomicIndexLogics = tmp
+            }
+            if let value = dict["BizEntity"] as? [String: Any?] {
+                var model = GetAtomicIndexVersionResponseBody.Data.BizEntity()
+                model.fromMap(value)
+                self.bizEntity = model
+            }
+            if let value = dict["BizEntityId"] as? Int64 {
+                self.bizEntityId = value
+            }
+            if let value = dict["BizEntityType"] as? Int64 {
+                self.bizEntityType = value
+            }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["BizUnitCn"] as? String {
+                self.bizUnitCn = value
+            }
+            if let value = dict["BizUnitId"] as? Int64 {
+                self.bizUnitId = value
+            }
+            if let value = dict["BizUnitName"] as? String {
+                self.bizUnitName = value
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetAtomicIndexVersionResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["DataType"] as? String {
+                self.dataType = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["IsAccSum"] as? Bool {
+                self.isAccSum = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ParentIds"] as? [Int64] {
+                self.parentIds = value
+            }
+            if let value = dict["PeriodTypes"] as? [Int32] {
+                self.periodTypes = value
+            }
+            if let value = dict["ProjectCn"] as? String {
+                self.projectCn = value
+            }
+            if let value = dict["ProjectId"] as? Int64 {
+                self.projectId = value
+            }
+            if let value = dict["ProjectName"] as? String {
+                self.projectName = value
+            }
+            if let value = dict["SourceModelProjectId"] as? Int64 {
+                self.sourceModelProjectId = value
+            }
+            if let value = dict["SourcePathAttribute"] as? String {
+                self.sourcePathAttribute = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["TimeColAttributeId"] as? Int64 {
+                self.timeColAttributeId = value
+            }
+            if let value = dict["TimeColFormat"] as? String {
+                self.timeColFormat = value
+            }
+            if let value = dict["UnitId"] as? Int64 {
+                self.unitId = value
+            }
+            if let value = dict["UnitName"] as? String {
+                self.unitName = value
+            }
+            if let value = dict["UnitType"] as? Int64 {
+                self.unitType = value
+            }
+            if let value = dict["UsedAttributes"] as? [String] {
+                self.usedAttributes = value
+            }
+            if let value = dict["UsedFields"] as? [String] {
+                self.usedFields = value
+            }
+            if let value = dict["VersionDTO"] as? [String: Any?] {
+                var model = GetAtomicIndexVersionResponseBody.Data.VersionDTO()
+                model.fromMap(value)
+                self.versionDTO = model
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetAtomicIndexVersionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetAtomicIndexVersionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetAtomicIndexVersionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetAtomicIndexVersionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetAtomicIndexVersionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetBatchTaskInfoRequest : Tea.TeaModel {
     public var env: String?
 
@@ -51258,6 +53833,2317 @@ public class GetBelongAssetMappingResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetBelongAssetMappingResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetBizConditionRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetBizConditionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class BizConditionLogics : Tea.TeaModel {
+            public var adjunctWordLogic: String?
+
+            public var adjunctWordLogicId: String?
+
+            public var bizConditionId: Int64?
+
+            public var bizConditionLogicTreeJson: String?
+
+            public var id: Int64?
+
+            public var logicSourceIds: [Int64]?
+
+            public var modelId: Int64?
+
+            public var modelName: String?
+
+            public var modelProjectId: Int64?
+
+            public var modelType: String?
+
+            public var parentBizConditionIds: [Int64]?
+
+            public var periodType: Int32?
+
+            public var sourcePathAttribute: String?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.adjunctWordLogic != nil {
+                    map["AdjunctWordLogic"] = self.adjunctWordLogic!
+                }
+                if self.adjunctWordLogicId != nil {
+                    map["AdjunctWordLogicId"] = self.adjunctWordLogicId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.bizConditionLogicTreeJson != nil {
+                    map["BizConditionLogicTreeJson"] = self.bizConditionLogicTreeJson!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.logicSourceIds != nil {
+                    map["LogicSourceIds"] = self.logicSourceIds!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelName != nil {
+                    map["ModelName"] = self.modelName!
+                }
+                if self.modelProjectId != nil {
+                    map["ModelProjectId"] = self.modelProjectId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.parentBizConditionIds != nil {
+                    map["ParentBizConditionIds"] = self.parentBizConditionIds!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AdjunctWordLogic"] as? String {
+                    self.adjunctWordLogic = value
+                }
+                if let value = dict["AdjunctWordLogicId"] as? String {
+                    self.adjunctWordLogicId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["BizConditionLogicTreeJson"] as? String {
+                    self.bizConditionLogicTreeJson = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LogicSourceIds"] as? [Int64] {
+                    self.logicSourceIds = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelName"] as? String {
+                    self.modelName = value
+                }
+                if let value = dict["ModelProjectId"] as? Int64 {
+                    self.modelProjectId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["ParentBizConditionIds"] as? [Int64] {
+                    self.parentBizConditionIds = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public class BizEntity : Tea.TeaModel {
+            public var approvalProcessId: String?
+
+            public var approvalStatus: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataDomainId: Int64?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var onlineStatus: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var status: Int32?
+
+            public var subdividedType: String?
+
+            public var tenantId: Int64?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.approvalProcessId != nil {
+                    map["ApprovalProcessId"] = self.approvalProcessId!
+                }
+                if self.approvalStatus != nil {
+                    map["ApprovalStatus"] = self.approvalStatus!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomainId != nil {
+                    map["DataDomainId"] = self.dataDomainId!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.onlineStatus != nil {
+                    map["OnlineStatus"] = self.onlineStatus!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.subdividedType != nil {
+                    map["SubdividedType"] = self.subdividedType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApprovalProcessId"] as? String {
+                    self.approvalProcessId = value
+                }
+                if let value = dict["ApprovalStatus"] as? String {
+                    self.approvalStatus = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomainId"] as? Int64 {
+                    self.dataDomainId = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OnlineStatus"] as? String {
+                    self.onlineStatus = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["SubdividedType"] as? String {
+                    self.subdividedType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public var adjunctWordLogic: String?
+
+        public var bizConditionLogics: [GetBizConditionResponseBody.Data.BizConditionLogics]?
+
+        public var bizConditionType: Int32?
+
+        public var bizEntity: GetBizConditionResponseBody.Data.BizEntity?
+
+        public var bizEntityId: Int64?
+
+        public var bizEntityType: Int64?
+
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var bizUnitCn: String?
+
+        public var bizUnitId: Int64?
+
+        public var cn: String?
+
+        public var dataDomain: GetBizConditionResponseBody.Data.DataDomain?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var des: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var id: Int64?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var logicSwitch: Bool?
+
+        public var modelId: Int64?
+
+        public var modelType: String?
+
+        public var name: String?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var projectCn: String?
+
+        public var projectId: Int64?
+
+        public var projectName: String?
+
+        public var sourceModelProjectId: Int64?
+
+        public var sourcePathAttribute: String?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var usedAttributes: [String]?
+
+        public var usedFields: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.bizEntity?.validate()
+            try self.dataDomain?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.adjunctWordLogic != nil {
+                map["AdjunctWordLogic"] = self.adjunctWordLogic!
+            }
+            if self.bizConditionLogics != nil {
+                var tmp : [Any] = []
+                for k in self.bizConditionLogics! {
+                    tmp.append(k.toMap())
+                }
+                map["BizConditionLogics"] = tmp
+            }
+            if self.bizConditionType != nil {
+                map["BizConditionType"] = self.bizConditionType!
+            }
+            if self.bizEntity != nil {
+                map["BizEntity"] = self.bizEntity?.toMap()
+            }
+            if self.bizEntityId != nil {
+                map["BizEntityId"] = self.bizEntityId!
+            }
+            if self.bizEntityType != nil {
+                map["BizEntityType"] = self.bizEntityType!
+            }
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.bizUnitCn != nil {
+                map["BizUnitCn"] = self.bizUnitCn!
+            }
+            if self.bizUnitId != nil {
+                map["BizUnitId"] = self.bizUnitId!
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.projectCn != nil {
+                map["ProjectCn"] = self.projectCn!
+            }
+            if self.projectId != nil {
+                map["ProjectId"] = self.projectId!
+            }
+            if self.projectName != nil {
+                map["ProjectName"] = self.projectName!
+            }
+            if self.sourceModelProjectId != nil {
+                map["SourceModelProjectId"] = self.sourceModelProjectId!
+            }
+            if self.sourcePathAttribute != nil {
+                map["SourcePathAttribute"] = self.sourcePathAttribute!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.usedAttributes != nil {
+                map["UsedAttributes"] = self.usedAttributes!
+            }
+            if self.usedFields != nil {
+                map["UsedFields"] = self.usedFields!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AdjunctWordLogic"] as? String {
+                self.adjunctWordLogic = value
+            }
+            if let value = dict["BizConditionLogics"] as? [Any?] {
+                var tmp : [GetBizConditionResponseBody.Data.BizConditionLogics] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetBizConditionResponseBody.Data.BizConditionLogics()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.bizConditionLogics = tmp
+            }
+            if let value = dict["BizConditionType"] as? Int32 {
+                self.bizConditionType = value
+            }
+            if let value = dict["BizEntity"] as? [String: Any?] {
+                var model = GetBizConditionResponseBody.Data.BizEntity()
+                model.fromMap(value)
+                self.bizEntity = model
+            }
+            if let value = dict["BizEntityId"] as? Int64 {
+                self.bizEntityId = value
+            }
+            if let value = dict["BizEntityType"] as? Int64 {
+                self.bizEntityType = value
+            }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["BizUnitCn"] as? String {
+                self.bizUnitCn = value
+            }
+            if let value = dict["BizUnitId"] as? Int64 {
+                self.bizUnitId = value
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetBizConditionResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ProjectCn"] as? String {
+                self.projectCn = value
+            }
+            if let value = dict["ProjectId"] as? Int64 {
+                self.projectId = value
+            }
+            if let value = dict["ProjectName"] as? String {
+                self.projectName = value
+            }
+            if let value = dict["SourceModelProjectId"] as? Int64 {
+                self.sourceModelProjectId = value
+            }
+            if let value = dict["SourcePathAttribute"] as? String {
+                self.sourcePathAttribute = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["UsedAttributes"] as? [String] {
+                self.usedAttributes = value
+            }
+            if let value = dict["UsedFields"] as? [String] {
+                self.usedFields = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetBizConditionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetBizConditionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetBizConditionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetBizConditionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetBizConditionResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetBizConditionVersionRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var modelVersion: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.modelVersion != nil {
+            map["ModelVersion"] = self.modelVersion!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["ModelVersion"] as? String {
+            self.modelVersion = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+    }
+}
+
+public class GetBizConditionVersionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class BizConditionLogics : Tea.TeaModel {
+            public var adjunctWordLogic: String?
+
+            public var adjunctWordLogicId: String?
+
+            public var bizConditionId: Int64?
+
+            public var bizConditionLogicTreeJson: String?
+
+            public var id: Int64?
+
+            public var logicSourceIds: [Int64]?
+
+            public var modelId: Int64?
+
+            public var modelName: String?
+
+            public var modelProjectId: Int64?
+
+            public var modelType: String?
+
+            public var parentBizConditionIds: [Int64]?
+
+            public var periodType: Int32?
+
+            public var sourcePathAttribute: String?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.adjunctWordLogic != nil {
+                    map["AdjunctWordLogic"] = self.adjunctWordLogic!
+                }
+                if self.adjunctWordLogicId != nil {
+                    map["AdjunctWordLogicId"] = self.adjunctWordLogicId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.bizConditionLogicTreeJson != nil {
+                    map["BizConditionLogicTreeJson"] = self.bizConditionLogicTreeJson!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.logicSourceIds != nil {
+                    map["LogicSourceIds"] = self.logicSourceIds!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelName != nil {
+                    map["ModelName"] = self.modelName!
+                }
+                if self.modelProjectId != nil {
+                    map["ModelProjectId"] = self.modelProjectId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.parentBizConditionIds != nil {
+                    map["ParentBizConditionIds"] = self.parentBizConditionIds!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AdjunctWordLogic"] as? String {
+                    self.adjunctWordLogic = value
+                }
+                if let value = dict["AdjunctWordLogicId"] as? String {
+                    self.adjunctWordLogicId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["BizConditionLogicTreeJson"] as? String {
+                    self.bizConditionLogicTreeJson = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LogicSourceIds"] as? [Int64] {
+                    self.logicSourceIds = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelName"] as? String {
+                    self.modelName = value
+                }
+                if let value = dict["ModelProjectId"] as? Int64 {
+                    self.modelProjectId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["ParentBizConditionIds"] as? [Int64] {
+                    self.parentBizConditionIds = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public class BizEntity : Tea.TeaModel {
+            public var approvalProcessId: String?
+
+            public var approvalStatus: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataDomainId: Int64?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var onlineStatus: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var status: Int32?
+
+            public var subdividedType: String?
+
+            public var tenantId: Int64?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.approvalProcessId != nil {
+                    map["ApprovalProcessId"] = self.approvalProcessId!
+                }
+                if self.approvalStatus != nil {
+                    map["ApprovalStatus"] = self.approvalStatus!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomainId != nil {
+                    map["DataDomainId"] = self.dataDomainId!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.onlineStatus != nil {
+                    map["OnlineStatus"] = self.onlineStatus!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.subdividedType != nil {
+                    map["SubdividedType"] = self.subdividedType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApprovalProcessId"] as? String {
+                    self.approvalProcessId = value
+                }
+                if let value = dict["ApprovalStatus"] as? String {
+                    self.approvalStatus = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomainId"] as? Int64 {
+                    self.dataDomainId = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OnlineStatus"] as? String {
+                    self.onlineStatus = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["SubdividedType"] as? String {
+                    self.subdividedType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class VersionDTO : Tea.TeaModel {
+            public var comment: String?
+
+            public var existPublished: Bool?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var modelId: Int64?
+
+            public var oneDataType: String?
+
+            public var tenantId: Int64?
+
+            public var userId: String?
+
+            public var userName: String?
+
+            public var version: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.comment != nil {
+                    map["Comment"] = self.comment!
+                }
+                if self.existPublished != nil {
+                    map["ExistPublished"] = self.existPublished!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.oneDataType != nil {
+                    map["OneDataType"] = self.oneDataType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.userId != nil {
+                    map["UserId"] = self.userId!
+                }
+                if self.userName != nil {
+                    map["UserName"] = self.userName!
+                }
+                if self.version != nil {
+                    map["Version"] = self.version!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Comment"] as? String {
+                    self.comment = value
+                }
+                if let value = dict["ExistPublished"] as? Bool {
+                    self.existPublished = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["OneDataType"] as? String {
+                    self.oneDataType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["UserId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["UserName"] as? String {
+                    self.userName = value
+                }
+                if let value = dict["Version"] as? String {
+                    self.version = value
+                }
+            }
+        }
+        public var adjunctWordLogic: String?
+
+        public var bizConditionLogics: [GetBizConditionVersionResponseBody.Data.BizConditionLogics]?
+
+        public var bizConditionType: Int32?
+
+        public var bizEntity: GetBizConditionVersionResponseBody.Data.BizEntity?
+
+        public var bizEntityId: Int64?
+
+        public var bizEntityType: Int64?
+
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var bizUnitCn: String?
+
+        public var bizUnitId: Int64?
+
+        public var cn: String?
+
+        public var dataDomain: GetBizConditionVersionResponseBody.Data.DataDomain?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var des: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var id: Int64?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var logicSwitch: Bool?
+
+        public var modelId: Int64?
+
+        public var modelType: String?
+
+        public var name: String?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var projectCn: String?
+
+        public var projectId: Int64?
+
+        public var projectName: String?
+
+        public var sourceModelProjectId: Int64?
+
+        public var sourcePathAttribute: String?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var usedAttributes: [String]?
+
+        public var usedFields: [String]?
+
+        public var versionDTO: GetBizConditionVersionResponseBody.Data.VersionDTO?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.bizEntity?.validate()
+            try self.dataDomain?.validate()
+            try self.versionDTO?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.adjunctWordLogic != nil {
+                map["AdjunctWordLogic"] = self.adjunctWordLogic!
+            }
+            if self.bizConditionLogics != nil {
+                var tmp : [Any] = []
+                for k in self.bizConditionLogics! {
+                    tmp.append(k.toMap())
+                }
+                map["BizConditionLogics"] = tmp
+            }
+            if self.bizConditionType != nil {
+                map["BizConditionType"] = self.bizConditionType!
+            }
+            if self.bizEntity != nil {
+                map["BizEntity"] = self.bizEntity?.toMap()
+            }
+            if self.bizEntityId != nil {
+                map["BizEntityId"] = self.bizEntityId!
+            }
+            if self.bizEntityType != nil {
+                map["BizEntityType"] = self.bizEntityType!
+            }
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.bizUnitCn != nil {
+                map["BizUnitCn"] = self.bizUnitCn!
+            }
+            if self.bizUnitId != nil {
+                map["BizUnitId"] = self.bizUnitId!
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.modelType != nil {
+                map["ModelType"] = self.modelType!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.projectCn != nil {
+                map["ProjectCn"] = self.projectCn!
+            }
+            if self.projectId != nil {
+                map["ProjectId"] = self.projectId!
+            }
+            if self.projectName != nil {
+                map["ProjectName"] = self.projectName!
+            }
+            if self.sourceModelProjectId != nil {
+                map["SourceModelProjectId"] = self.sourceModelProjectId!
+            }
+            if self.sourcePathAttribute != nil {
+                map["SourcePathAttribute"] = self.sourcePathAttribute!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.usedAttributes != nil {
+                map["UsedAttributes"] = self.usedAttributes!
+            }
+            if self.usedFields != nil {
+                map["UsedFields"] = self.usedFields!
+            }
+            if self.versionDTO != nil {
+                map["VersionDTO"] = self.versionDTO?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AdjunctWordLogic"] as? String {
+                self.adjunctWordLogic = value
+            }
+            if let value = dict["BizConditionLogics"] as? [Any?] {
+                var tmp : [GetBizConditionVersionResponseBody.Data.BizConditionLogics] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetBizConditionVersionResponseBody.Data.BizConditionLogics()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.bizConditionLogics = tmp
+            }
+            if let value = dict["BizConditionType"] as? Int32 {
+                self.bizConditionType = value
+            }
+            if let value = dict["BizEntity"] as? [String: Any?] {
+                var model = GetBizConditionVersionResponseBody.Data.BizEntity()
+                model.fromMap(value)
+                self.bizEntity = model
+            }
+            if let value = dict["BizEntityId"] as? Int64 {
+                self.bizEntityId = value
+            }
+            if let value = dict["BizEntityType"] as? Int64 {
+                self.bizEntityType = value
+            }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["BizUnitCn"] as? String {
+                self.bizUnitCn = value
+            }
+            if let value = dict["BizUnitId"] as? Int64 {
+                self.bizUnitId = value
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetBizConditionVersionResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["ModelType"] as? String {
+                self.modelType = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ProjectCn"] as? String {
+                self.projectCn = value
+            }
+            if let value = dict["ProjectId"] as? Int64 {
+                self.projectId = value
+            }
+            if let value = dict["ProjectName"] as? String {
+                self.projectName = value
+            }
+            if let value = dict["SourceModelProjectId"] as? Int64 {
+                self.sourceModelProjectId = value
+            }
+            if let value = dict["SourcePathAttribute"] as? String {
+                self.sourcePathAttribute = value
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["UsedAttributes"] as? [String] {
+                self.usedAttributes = value
+            }
+            if let value = dict["UsedFields"] as? [String] {
+                self.usedFields = value
+            }
+            if let value = dict["VersionDTO"] as? [String: Any?] {
+                var model = GetBizConditionVersionResponseBody.Data.VersionDTO()
+                model.fromMap(value)
+                self.versionDTO = model
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetBizConditionVersionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetBizConditionVersionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetBizConditionVersionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetBizConditionVersionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetBizConditionVersionResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -63888,6 +68774,2147 @@ public class GetDatasetResponse : Tea.TeaModel {
     }
 }
 
+public class GetDerivedIndexRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetDerivedIndexResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class CatalogDTOS : Tea.TeaModel {
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class ParentAtomicIndex : Tea.TeaModel {
+            public class DimPaths : Tea.TeaModel {
+                public var dimCn: String?
+
+                public var dimId: Int64?
+
+                public var dimName: String?
+
+                public var path: String?
+
+                public var roleForIndex: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.dimCn != nil {
+                        map["DimCn"] = self.dimCn!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.dimName != nil {
+                        map["DimName"] = self.dimName!
+                    }
+                    if self.path != nil {
+                        map["Path"] = self.path!
+                    }
+                    if self.roleForIndex != nil {
+                        map["RoleForIndex"] = self.roleForIndex!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DimCn"] as? String {
+                        self.dimCn = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["DimName"] as? String {
+                        self.dimName = value
+                    }
+                    if let value = dict["Path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["RoleForIndex"] as? String {
+                        self.roleForIndex = value
+                    }
+                }
+            }
+            public var atomicIndexId: Int64?
+
+            public var bizConditionId: Int64?
+
+            public var dimPaths: [GetDerivedIndexResponseBody.Data.ParentAtomicIndex.DimPaths]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomicIndexId != nil {
+                    map["AtomicIndexId"] = self.atomicIndexId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.dimPaths != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimPaths! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimPaths"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomicIndexId"] as? Int64 {
+                    self.atomicIndexId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["DimPaths"] as? [Any?] {
+                    var tmp : [GetDerivedIndexResponseBody.Data.ParentAtomicIndex.DimPaths] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDerivedIndexResponseBody.Data.ParentAtomicIndex.DimPaths()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimPaths = tmp
+                }
+            }
+        }
+        public class ParentAtomicIndexes : Tea.TeaModel {
+            public class DimPaths : Tea.TeaModel {
+                public var dimCn: String?
+
+                public var dimId: Int64?
+
+                public var dimName: String?
+
+                public var path: String?
+
+                public var roleForIndex: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.dimCn != nil {
+                        map["DimCn"] = self.dimCn!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.dimName != nil {
+                        map["DimName"] = self.dimName!
+                    }
+                    if self.path != nil {
+                        map["Path"] = self.path!
+                    }
+                    if self.roleForIndex != nil {
+                        map["RoleForIndex"] = self.roleForIndex!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DimCn"] as? String {
+                        self.dimCn = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["DimName"] as? String {
+                        self.dimName = value
+                    }
+                    if let value = dict["Path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["RoleForIndex"] as? String {
+                        self.roleForIndex = value
+                    }
+                }
+            }
+            public var atomicIndexId: Int64?
+
+            public var bizConditionId: Int64?
+
+            public var dimPaths: [GetDerivedIndexResponseBody.Data.ParentAtomicIndexes.DimPaths]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomicIndexId != nil {
+                    map["AtomicIndexId"] = self.atomicIndexId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.dimPaths != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimPaths! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimPaths"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomicIndexId"] as? Int64 {
+                    self.atomicIndexId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["DimPaths"] as? [Any?] {
+                    var tmp : [GetDerivedIndexResponseBody.Data.ParentAtomicIndexes.DimPaths] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDerivedIndexResponseBody.Data.ParentAtomicIndexes.DimPaths()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimPaths = tmp
+                }
+            }
+        }
+        public class Partitions : Tea.TeaModel {
+            public var attributeId: Int64?
+
+            public var partitionCn: String?
+
+            public var partitionColumnDataType: String?
+
+            public var partitionColumnDesc: String?
+
+            public var partitionColumnName: String?
+
+            public var partitionDataType: String?
+
+            public var partitionFormat: String?
+
+            public var partitionName: String?
+
+            public var partitionType: Int32?
+
+            public var physicalColumnExist: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeId != nil {
+                    map["AttributeId"] = self.attributeId!
+                }
+                if self.partitionCn != nil {
+                    map["PartitionCn"] = self.partitionCn!
+                }
+                if self.partitionColumnDataType != nil {
+                    map["PartitionColumnDataType"] = self.partitionColumnDataType!
+                }
+                if self.partitionColumnDesc != nil {
+                    map["PartitionColumnDesc"] = self.partitionColumnDesc!
+                }
+                if self.partitionColumnName != nil {
+                    map["PartitionColumnName"] = self.partitionColumnName!
+                }
+                if self.partitionDataType != nil {
+                    map["PartitionDataType"] = self.partitionDataType!
+                }
+                if self.partitionFormat != nil {
+                    map["PartitionFormat"] = self.partitionFormat!
+                }
+                if self.partitionName != nil {
+                    map["PartitionName"] = self.partitionName!
+                }
+                if self.partitionType != nil {
+                    map["PartitionType"] = self.partitionType!
+                }
+                if self.physicalColumnExist != nil {
+                    map["PhysicalColumnExist"] = self.physicalColumnExist!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeId"] as? Int64 {
+                    self.attributeId = value
+                }
+                if let value = dict["PartitionCn"] as? String {
+                    self.partitionCn = value
+                }
+                if let value = dict["PartitionColumnDataType"] as? String {
+                    self.partitionColumnDataType = value
+                }
+                if let value = dict["PartitionColumnDesc"] as? String {
+                    self.partitionColumnDesc = value
+                }
+                if let value = dict["PartitionColumnName"] as? String {
+                    self.partitionColumnName = value
+                }
+                if let value = dict["PartitionDataType"] as? String {
+                    self.partitionDataType = value
+                }
+                if let value = dict["PartitionFormat"] as? String {
+                    self.partitionFormat = value
+                }
+                if let value = dict["PartitionName"] as? String {
+                    self.partitionName = value
+                }
+                if let value = dict["PartitionType"] as? Int32 {
+                    self.partitionType = value
+                }
+                if let value = dict["PhysicalColumnExist"] as? Bool {
+                    self.physicalColumnExist = value
+                }
+            }
+        }
+        public class PathList : Tea.TeaModel {
+            public var atomIndexId: Int64?
+
+            public var bizObjectCn: String?
+
+            public var bizObjectName: String?
+
+            public var bizOwner: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var derivedIndexId: Int64?
+
+            public var des: String?
+
+            public var dimensionId: Int64?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var owner: String?
+
+            public var roleCn: String?
+
+            public var roleName: String?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomIndexId != nil {
+                    map["AtomIndexId"] = self.atomIndexId!
+                }
+                if self.bizObjectCn != nil {
+                    map["BizObjectCn"] = self.bizObjectCn!
+                }
+                if self.bizObjectName != nil {
+                    map["BizObjectName"] = self.bizObjectName!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.derivedIndexId != nil {
+                    map["DerivedIndexId"] = self.derivedIndexId!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.dimensionId != nil {
+                    map["DimensionId"] = self.dimensionId!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.roleCn != nil {
+                    map["RoleCn"] = self.roleCn!
+                }
+                if self.roleName != nil {
+                    map["RoleName"] = self.roleName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomIndexId"] as? Int64 {
+                    self.atomIndexId = value
+                }
+                if let value = dict["BizObjectCn"] as? String {
+                    self.bizObjectCn = value
+                }
+                if let value = dict["BizObjectName"] as? String {
+                    self.bizObjectName = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DerivedIndexId"] as? Int64 {
+                    self.derivedIndexId = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DimensionId"] as? Int64 {
+                    self.dimensionId = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["RoleCn"] as? String {
+                    self.roleCn = value
+                }
+                if let value = dict["RoleName"] as? String {
+                    self.roleName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class Project : Tea.TeaModel {
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitCn: String?
+
+            public var bizUnitId: Int64?
+
+            public var bizUnitName: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var dataSourceId: Int64?
+
+            public var dataSourceName: String?
+
+            public var des: String?
+
+            public var env: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var isShareComputerProject: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var modeEnum: String?
+
+            public var name: String?
+
+            public var nameSpaceTag: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitCn != nil {
+                    map["BizUnitCn"] = self.bizUnitCn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.bizUnitName != nil {
+                    map["BizUnitName"] = self.bizUnitName!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.dataSourceId != nil {
+                    map["DataSourceId"] = self.dataSourceId!
+                }
+                if self.dataSourceName != nil {
+                    map["DataSourceName"] = self.dataSourceName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.env != nil {
+                    map["Env"] = self.env!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isShareComputerProject != nil {
+                    map["IsShareComputerProject"] = self.isShareComputerProject!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.modeEnum != nil {
+                    map["ModeEnum"] = self.modeEnum!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.nameSpaceTag != nil {
+                    map["NameSpaceTag"] = self.nameSpaceTag!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitCn"] as? String {
+                    self.bizUnitCn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["BizUnitName"] as? String {
+                    self.bizUnitName = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DataSourceId"] as? Int64 {
+                    self.dataSourceId = value
+                }
+                if let value = dict["DataSourceName"] as? String {
+                    self.dataSourceName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["Env"] as? String {
+                    self.env = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsShareComputerProject"] as? Bool {
+                    self.isShareComputerProject = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["ModeEnum"] as? String {
+                    self.modeEnum = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["NameSpaceTag"] as? String {
+                    self.nameSpaceTag = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class StatPeriod : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var endTime: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var logicSwitch: Bool?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var periodEnd: String?
+
+            public var periodStart: String?
+
+            public var periodType: Int32?
+
+            public var startTime: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.endTime != nil {
+                    map["EndTime"] = self.endTime!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.logicSwitch != nil {
+                    map["LogicSwitch"] = self.logicSwitch!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.periodEnd != nil {
+                    map["PeriodEnd"] = self.periodEnd!
+                }
+                if self.periodStart != nil {
+                    map["PeriodStart"] = self.periodStart!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.startTime != nil {
+                    map["StartTime"] = self.startTime!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["EndTime"] as? String {
+                    self.endTime = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LogicSwitch"] as? Bool {
+                    self.logicSwitch = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["PeriodEnd"] as? String {
+                    self.periodEnd = value
+                }
+                if let value = dict["PeriodStart"] as? String {
+                    self.periodStart = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["StartTime"] as? String {
+                    self.startTime = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var catalogDTOS: [GetDerivedIndexResponseBody.Data.CatalogDTOS]?
+
+        public var cn: String?
+
+        public var code: String?
+
+        public var computeType: Int32?
+
+        public var constructionFlag: Bool?
+
+        public var dataDomain: GetDerivedIndexResponseBody.Data.DataDomain?
+
+        public var dataDomainId: Int64?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var dataType: String?
+
+        public var des: String?
+
+        public var dimIds: [Int64]?
+
+        public var dispatchFrequency: Int32?
+
+        public var fileId: String?
+
+        public var fileName: String?
+
+        public var fileOwnerName: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var granularityCn: String?
+
+        public var granularityId: Int64?
+
+        public var hasProd: Bool?
+
+        public var id: Int64?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var lifeCycle: Int32?
+
+        public var logic: String?
+
+        public var logicSwitch: Bool?
+
+        public var name: String?
+
+        public var namingMethod: Int32?
+
+        public var needPublish: Bool?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var parentAtomicIndex: GetDerivedIndexResponseBody.Data.ParentAtomicIndex?
+
+        public var parentAtomicIndexes: [GetDerivedIndexResponseBody.Data.ParentAtomicIndexes]?
+
+        public var partitions: [GetDerivedIndexResponseBody.Data.Partitions]?
+
+        public var pathList: [GetDerivedIndexResponseBody.Data.PathList]?
+
+        public var periodType: Int32?
+
+        public var physicalCatalogTableName: String?
+
+        public var physicalColumnDataType: String?
+
+        public var physicalColumnDesc: String?
+
+        public var physicalColumnExist: Bool?
+
+        public var physicalColumnName: String?
+
+        public var physicalTableDesc: String?
+
+        public var physicalTableExist: Bool?
+
+        public var physicalTableGuid: String?
+
+        public var physicalTableLifeCycle: Int32?
+
+        public var physicalTableName: String?
+
+        public var physicalTableNodeId: String?
+
+        public var physicalTableOwnerName: String?
+
+        public var physicalTableUpdateFrequency: String?
+
+        public var project: GetDerivedIndexResponseBody.Data.Project?
+
+        public var servitizationStatus: Int32?
+
+        public var sourceMetrics: [String: Any]?
+
+        public var statPeriod: GetDerivedIndexResponseBody.Data.StatPeriod?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var unitId: Int64?
+
+        public var unitName: String?
+
+        public var unitSummaryId: Int64?
+
+        public var unitSummaryName: String?
+
+        public var unitType: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.dataDomain?.validate()
+            try self.parentAtomicIndex?.validate()
+            try self.project?.validate()
+            try self.statPeriod?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.catalogDTOS != nil {
+                var tmp : [Any] = []
+                for k in self.catalogDTOS! {
+                    tmp.append(k.toMap())
+                }
+                map["CatalogDTOS"] = tmp
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.code != nil {
+                map["Code"] = self.code!
+            }
+            if self.computeType != nil {
+                map["ComputeType"] = self.computeType!
+            }
+            if self.constructionFlag != nil {
+                map["ConstructionFlag"] = self.constructionFlag!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataDomainId != nil {
+                map["DataDomainId"] = self.dataDomainId!
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.dataType != nil {
+                map["DataType"] = self.dataType!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.dimIds != nil {
+                map["DimIds"] = self.dimIds!
+            }
+            if self.dispatchFrequency != nil {
+                map["DispatchFrequency"] = self.dispatchFrequency!
+            }
+            if self.fileId != nil {
+                map["FileId"] = self.fileId!
+            }
+            if self.fileName != nil {
+                map["FileName"] = self.fileName!
+            }
+            if self.fileOwnerName != nil {
+                map["FileOwnerName"] = self.fileOwnerName!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.granularityCn != nil {
+                map["GranularityCn"] = self.granularityCn!
+            }
+            if self.granularityId != nil {
+                map["GranularityId"] = self.granularityId!
+            }
+            if self.hasProd != nil {
+                map["HasProd"] = self.hasProd!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.lifeCycle != nil {
+                map["LifeCycle"] = self.lifeCycle!
+            }
+            if self.logic != nil {
+                map["Logic"] = self.logic!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.namingMethod != nil {
+                map["NamingMethod"] = self.namingMethod!
+            }
+            if self.needPublish != nil {
+                map["NeedPublish"] = self.needPublish!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.parentAtomicIndex != nil {
+                map["ParentAtomicIndex"] = self.parentAtomicIndex?.toMap()
+            }
+            if self.parentAtomicIndexes != nil {
+                var tmp : [Any] = []
+                for k in self.parentAtomicIndexes! {
+                    tmp.append(k.toMap())
+                }
+                map["ParentAtomicIndexes"] = tmp
+            }
+            if self.partitions != nil {
+                var tmp : [Any] = []
+                for k in self.partitions! {
+                    tmp.append(k.toMap())
+                }
+                map["Partitions"] = tmp
+            }
+            if self.pathList != nil {
+                var tmp : [Any] = []
+                for k in self.pathList! {
+                    tmp.append(k.toMap())
+                }
+                map["PathList"] = tmp
+            }
+            if self.periodType != nil {
+                map["PeriodType"] = self.periodType!
+            }
+            if self.physicalCatalogTableName != nil {
+                map["PhysicalCatalogTableName"] = self.physicalCatalogTableName!
+            }
+            if self.physicalColumnDataType != nil {
+                map["PhysicalColumnDataType"] = self.physicalColumnDataType!
+            }
+            if self.physicalColumnDesc != nil {
+                map["PhysicalColumnDesc"] = self.physicalColumnDesc!
+            }
+            if self.physicalColumnExist != nil {
+                map["PhysicalColumnExist"] = self.physicalColumnExist!
+            }
+            if self.physicalColumnName != nil {
+                map["PhysicalColumnName"] = self.physicalColumnName!
+            }
+            if self.physicalTableDesc != nil {
+                map["PhysicalTableDesc"] = self.physicalTableDesc!
+            }
+            if self.physicalTableExist != nil {
+                map["PhysicalTableExist"] = self.physicalTableExist!
+            }
+            if self.physicalTableGuid != nil {
+                map["PhysicalTableGuid"] = self.physicalTableGuid!
+            }
+            if self.physicalTableLifeCycle != nil {
+                map["PhysicalTableLifeCycle"] = self.physicalTableLifeCycle!
+            }
+            if self.physicalTableName != nil {
+                map["PhysicalTableName"] = self.physicalTableName!
+            }
+            if self.physicalTableNodeId != nil {
+                map["PhysicalTableNodeId"] = self.physicalTableNodeId!
+            }
+            if self.physicalTableOwnerName != nil {
+                map["PhysicalTableOwnerName"] = self.physicalTableOwnerName!
+            }
+            if self.physicalTableUpdateFrequency != nil {
+                map["PhysicalTableUpdateFrequency"] = self.physicalTableUpdateFrequency!
+            }
+            if self.project != nil {
+                map["Project"] = self.project?.toMap()
+            }
+            if self.servitizationStatus != nil {
+                map["ServitizationStatus"] = self.servitizationStatus!
+            }
+            if self.sourceMetrics != nil {
+                map["SourceMetrics"] = self.sourceMetrics!
+            }
+            if self.statPeriod != nil {
+                map["StatPeriod"] = self.statPeriod?.toMap()
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.unitId != nil {
+                map["UnitId"] = self.unitId!
+            }
+            if self.unitName != nil {
+                map["UnitName"] = self.unitName!
+            }
+            if self.unitSummaryId != nil {
+                map["UnitSummaryId"] = self.unitSummaryId!
+            }
+            if self.unitSummaryName != nil {
+                map["UnitSummaryName"] = self.unitSummaryName!
+            }
+            if self.unitType != nil {
+                map["UnitType"] = self.unitType!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["CatalogDTOS"] as? [Any?] {
+                var tmp : [GetDerivedIndexResponseBody.Data.CatalogDTOS] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexResponseBody.Data.CatalogDTOS()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.catalogDTOS = tmp
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["Code"] as? String {
+                self.code = value
+            }
+            if let value = dict["ComputeType"] as? Int32 {
+                self.computeType = value
+            }
+            if let value = dict["ConstructionFlag"] as? Bool {
+                self.constructionFlag = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetDerivedIndexResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataDomainId"] as? Int64 {
+                self.dataDomainId = value
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["DataType"] as? String {
+                self.dataType = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["DimIds"] as? [Int64] {
+                self.dimIds = value
+            }
+            if let value = dict["DispatchFrequency"] as? Int32 {
+                self.dispatchFrequency = value
+            }
+            if let value = dict["FileId"] as? String {
+                self.fileId = value
+            }
+            if let value = dict["FileName"] as? String {
+                self.fileName = value
+            }
+            if let value = dict["FileOwnerName"] as? String {
+                self.fileOwnerName = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["GranularityCn"] as? String {
+                self.granularityCn = value
+            }
+            if let value = dict["GranularityId"] as? Int64 {
+                self.granularityId = value
+            }
+            if let value = dict["HasProd"] as? Bool {
+                self.hasProd = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LifeCycle"] as? Int32 {
+                self.lifeCycle = value
+            }
+            if let value = dict["Logic"] as? String {
+                self.logic = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["NamingMethod"] as? Int32 {
+                self.namingMethod = value
+            }
+            if let value = dict["NeedPublish"] as? Bool {
+                self.needPublish = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ParentAtomicIndex"] as? [String: Any?] {
+                var model = GetDerivedIndexResponseBody.Data.ParentAtomicIndex()
+                model.fromMap(value)
+                self.parentAtomicIndex = model
+            }
+            if let value = dict["ParentAtomicIndexes"] as? [Any?] {
+                var tmp : [GetDerivedIndexResponseBody.Data.ParentAtomicIndexes] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexResponseBody.Data.ParentAtomicIndexes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.parentAtomicIndexes = tmp
+            }
+            if let value = dict["Partitions"] as? [Any?] {
+                var tmp : [GetDerivedIndexResponseBody.Data.Partitions] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexResponseBody.Data.Partitions()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.partitions = tmp
+            }
+            if let value = dict["PathList"] as? [Any?] {
+                var tmp : [GetDerivedIndexResponseBody.Data.PathList] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexResponseBody.Data.PathList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.pathList = tmp
+            }
+            if let value = dict["PeriodType"] as? Int32 {
+                self.periodType = value
+            }
+            if let value = dict["PhysicalCatalogTableName"] as? String {
+                self.physicalCatalogTableName = value
+            }
+            if let value = dict["PhysicalColumnDataType"] as? String {
+                self.physicalColumnDataType = value
+            }
+            if let value = dict["PhysicalColumnDesc"] as? String {
+                self.physicalColumnDesc = value
+            }
+            if let value = dict["PhysicalColumnExist"] as? Bool {
+                self.physicalColumnExist = value
+            }
+            if let value = dict["PhysicalColumnName"] as? String {
+                self.physicalColumnName = value
+            }
+            if let value = dict["PhysicalTableDesc"] as? String {
+                self.physicalTableDesc = value
+            }
+            if let value = dict["PhysicalTableExist"] as? Bool {
+                self.physicalTableExist = value
+            }
+            if let value = dict["PhysicalTableGuid"] as? String {
+                self.physicalTableGuid = value
+            }
+            if let value = dict["PhysicalTableLifeCycle"] as? Int32 {
+                self.physicalTableLifeCycle = value
+            }
+            if let value = dict["PhysicalTableName"] as? String {
+                self.physicalTableName = value
+            }
+            if let value = dict["PhysicalTableNodeId"] as? String {
+                self.physicalTableNodeId = value
+            }
+            if let value = dict["PhysicalTableOwnerName"] as? String {
+                self.physicalTableOwnerName = value
+            }
+            if let value = dict["PhysicalTableUpdateFrequency"] as? String {
+                self.physicalTableUpdateFrequency = value
+            }
+            if let value = dict["Project"] as? [String: Any?] {
+                var model = GetDerivedIndexResponseBody.Data.Project()
+                model.fromMap(value)
+                self.project = model
+            }
+            if let value = dict["ServitizationStatus"] as? Int32 {
+                self.servitizationStatus = value
+            }
+            if let value = dict["SourceMetrics"] as? [String: Any] {
+                self.sourceMetrics = value
+            }
+            if let value = dict["StatPeriod"] as? [String: Any?] {
+                var model = GetDerivedIndexResponseBody.Data.StatPeriod()
+                model.fromMap(value)
+                self.statPeriod = model
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["UnitId"] as? Int64 {
+                self.unitId = value
+            }
+            if let value = dict["UnitName"] as? String {
+                self.unitName = value
+            }
+            if let value = dict["UnitSummaryId"] as? Int64 {
+                self.unitSummaryId = value
+            }
+            if let value = dict["UnitSummaryName"] as? String {
+                self.unitSummaryName = value
+            }
+            if let value = dict["UnitType"] as? Int64 {
+                self.unitType = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetDerivedIndexResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetDerivedIndexResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetDerivedIndexResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDerivedIndexResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDerivedIndexResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetDerivedIndexOptionsRequest : Tea.TeaModel {
     public var atomicIndexId: Int64?
 
@@ -64363,6 +71390,2284 @@ public class GetDerivedIndexOptionsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetDerivedIndexOptionsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetDerivedIndexVersionRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var modelVersion: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.modelVersion != nil {
+            map["ModelVersion"] = self.modelVersion!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["ModelVersion"] as? String {
+            self.modelVersion = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+    }
+}
+
+public class GetDerivedIndexVersionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class CatalogDTOS : Tea.TeaModel {
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class DataDomain : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var fullCn: String?
+
+            public var fullName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDataDomainId: Int64?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.fullCn != nil {
+                    map["FullCn"] = self.fullCn!
+                }
+                if self.fullName != nil {
+                    map["FullName"] = self.fullName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDataDomainId != nil {
+                    map["ParentDataDomainId"] = self.parentDataDomainId!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["FullCn"] as? String {
+                    self.fullCn = value
+                }
+                if let value = dict["FullName"] as? String {
+                    self.fullName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDataDomainId"] as? Int64 {
+                    self.parentDataDomainId = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class ParentAtomicIndex : Tea.TeaModel {
+            public class DimPaths : Tea.TeaModel {
+                public var dimCn: String?
+
+                public var dimId: Int64?
+
+                public var dimName: String?
+
+                public var path: String?
+
+                public var roleForIndex: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.dimCn != nil {
+                        map["DimCn"] = self.dimCn!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.dimName != nil {
+                        map["DimName"] = self.dimName!
+                    }
+                    if self.path != nil {
+                        map["Path"] = self.path!
+                    }
+                    if self.roleForIndex != nil {
+                        map["RoleForIndex"] = self.roleForIndex!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DimCn"] as? String {
+                        self.dimCn = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["DimName"] as? String {
+                        self.dimName = value
+                    }
+                    if let value = dict["Path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["RoleForIndex"] as? String {
+                        self.roleForIndex = value
+                    }
+                }
+            }
+            public var atomicIndexId: Int64?
+
+            public var bizConditionId: Int64?
+
+            public var dimPaths: [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndex.DimPaths]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomicIndexId != nil {
+                    map["AtomicIndexId"] = self.atomicIndexId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.dimPaths != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimPaths! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimPaths"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomicIndexId"] as? Int64 {
+                    self.atomicIndexId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["DimPaths"] as? [Any?] {
+                    var tmp : [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndex.DimPaths] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndex.DimPaths()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimPaths = tmp
+                }
+            }
+        }
+        public class ParentAtomicIndexes : Tea.TeaModel {
+            public class DimPaths : Tea.TeaModel {
+                public var dimCn: String?
+
+                public var dimId: Int64?
+
+                public var dimName: String?
+
+                public var path: String?
+
+                public var roleForIndex: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.dimCn != nil {
+                        map["DimCn"] = self.dimCn!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.dimName != nil {
+                        map["DimName"] = self.dimName!
+                    }
+                    if self.path != nil {
+                        map["Path"] = self.path!
+                    }
+                    if self.roleForIndex != nil {
+                        map["RoleForIndex"] = self.roleForIndex!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DimCn"] as? String {
+                        self.dimCn = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["DimName"] as? String {
+                        self.dimName = value
+                    }
+                    if let value = dict["Path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["RoleForIndex"] as? String {
+                        self.roleForIndex = value
+                    }
+                }
+            }
+            public var atomicIndexId: Int64?
+
+            public var bizConditionId: Int64?
+
+            public var dimPaths: [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes.DimPaths]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomicIndexId != nil {
+                    map["AtomicIndexId"] = self.atomicIndexId!
+                }
+                if self.bizConditionId != nil {
+                    map["BizConditionId"] = self.bizConditionId!
+                }
+                if self.dimPaths != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimPaths! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimPaths"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomicIndexId"] as? Int64 {
+                    self.atomicIndexId = value
+                }
+                if let value = dict["BizConditionId"] as? Int64 {
+                    self.bizConditionId = value
+                }
+                if let value = dict["DimPaths"] as? [Any?] {
+                    var tmp : [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes.DimPaths] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes.DimPaths()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimPaths = tmp
+                }
+            }
+        }
+        public class Partitions : Tea.TeaModel {
+            public var attributeId: Int64?
+
+            public var partitionCn: String?
+
+            public var partitionColumnDataType: String?
+
+            public var partitionColumnDesc: String?
+
+            public var partitionColumnName: String?
+
+            public var partitionDataType: String?
+
+            public var partitionFormat: String?
+
+            public var partitionName: String?
+
+            public var partitionType: Int32?
+
+            public var physicalColumnExist: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeId != nil {
+                    map["AttributeId"] = self.attributeId!
+                }
+                if self.partitionCn != nil {
+                    map["PartitionCn"] = self.partitionCn!
+                }
+                if self.partitionColumnDataType != nil {
+                    map["PartitionColumnDataType"] = self.partitionColumnDataType!
+                }
+                if self.partitionColumnDesc != nil {
+                    map["PartitionColumnDesc"] = self.partitionColumnDesc!
+                }
+                if self.partitionColumnName != nil {
+                    map["PartitionColumnName"] = self.partitionColumnName!
+                }
+                if self.partitionDataType != nil {
+                    map["PartitionDataType"] = self.partitionDataType!
+                }
+                if self.partitionFormat != nil {
+                    map["PartitionFormat"] = self.partitionFormat!
+                }
+                if self.partitionName != nil {
+                    map["PartitionName"] = self.partitionName!
+                }
+                if self.partitionType != nil {
+                    map["PartitionType"] = self.partitionType!
+                }
+                if self.physicalColumnExist != nil {
+                    map["PhysicalColumnExist"] = self.physicalColumnExist!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeId"] as? Int64 {
+                    self.attributeId = value
+                }
+                if let value = dict["PartitionCn"] as? String {
+                    self.partitionCn = value
+                }
+                if let value = dict["PartitionColumnDataType"] as? String {
+                    self.partitionColumnDataType = value
+                }
+                if let value = dict["PartitionColumnDesc"] as? String {
+                    self.partitionColumnDesc = value
+                }
+                if let value = dict["PartitionColumnName"] as? String {
+                    self.partitionColumnName = value
+                }
+                if let value = dict["PartitionDataType"] as? String {
+                    self.partitionDataType = value
+                }
+                if let value = dict["PartitionFormat"] as? String {
+                    self.partitionFormat = value
+                }
+                if let value = dict["PartitionName"] as? String {
+                    self.partitionName = value
+                }
+                if let value = dict["PartitionType"] as? Int32 {
+                    self.partitionType = value
+                }
+                if let value = dict["PhysicalColumnExist"] as? Bool {
+                    self.physicalColumnExist = value
+                }
+            }
+        }
+        public class PathList : Tea.TeaModel {
+            public var atomIndexId: Int64?
+
+            public var bizObjectCn: String?
+
+            public var bizObjectName: String?
+
+            public var bizOwner: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var derivedIndexId: Int64?
+
+            public var des: String?
+
+            public var dimensionId: Int64?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var owner: String?
+
+            public var roleCn: String?
+
+            public var roleName: String?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.atomIndexId != nil {
+                    map["AtomIndexId"] = self.atomIndexId!
+                }
+                if self.bizObjectCn != nil {
+                    map["BizObjectCn"] = self.bizObjectCn!
+                }
+                if self.bizObjectName != nil {
+                    map["BizObjectName"] = self.bizObjectName!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.derivedIndexId != nil {
+                    map["DerivedIndexId"] = self.derivedIndexId!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.dimensionId != nil {
+                    map["DimensionId"] = self.dimensionId!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.roleCn != nil {
+                    map["RoleCn"] = self.roleCn!
+                }
+                if self.roleName != nil {
+                    map["RoleName"] = self.roleName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AtomIndexId"] as? Int64 {
+                    self.atomIndexId = value
+                }
+                if let value = dict["BizObjectCn"] as? String {
+                    self.bizObjectCn = value
+                }
+                if let value = dict["BizObjectName"] as? String {
+                    self.bizObjectName = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DerivedIndexId"] as? Int64 {
+                    self.derivedIndexId = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DimensionId"] as? Int64 {
+                    self.dimensionId = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["RoleCn"] as? String {
+                    self.roleCn = value
+                }
+                if let value = dict["RoleName"] as? String {
+                    self.roleName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class Project : Tea.TeaModel {
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitCn: String?
+
+            public var bizUnitId: Int64?
+
+            public var bizUnitName: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var dataSourceId: Int64?
+
+            public var dataSourceName: String?
+
+            public var des: String?
+
+            public var env: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var isShareComputerProject: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var modeEnum: String?
+
+            public var name: String?
+
+            public var nameSpaceTag: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitCn != nil {
+                    map["BizUnitCn"] = self.bizUnitCn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.bizUnitName != nil {
+                    map["BizUnitName"] = self.bizUnitName!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.dataSourceId != nil {
+                    map["DataSourceId"] = self.dataSourceId!
+                }
+                if self.dataSourceName != nil {
+                    map["DataSourceName"] = self.dataSourceName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.env != nil {
+                    map["Env"] = self.env!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isShareComputerProject != nil {
+                    map["IsShareComputerProject"] = self.isShareComputerProject!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.modeEnum != nil {
+                    map["ModeEnum"] = self.modeEnum!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.nameSpaceTag != nil {
+                    map["NameSpaceTag"] = self.nameSpaceTag!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitCn"] as? String {
+                    self.bizUnitCn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["BizUnitName"] as? String {
+                    self.bizUnitName = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DataSourceId"] as? Int64 {
+                    self.dataSourceId = value
+                }
+                if let value = dict["DataSourceName"] as? String {
+                    self.dataSourceName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["Env"] as? String {
+                    self.env = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsShareComputerProject"] as? Bool {
+                    self.isShareComputerProject = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["ModeEnum"] as? String {
+                    self.modeEnum = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["NameSpaceTag"] as? String {
+                    self.nameSpaceTag = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class StatPeriod : Tea.TeaModel {
+            public var abbreviation: String?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var endTime: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var logicSwitch: Bool?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var periodEnd: String?
+
+            public var periodStart: String?
+
+            public var periodType: Int32?
+
+            public var startTime: String?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.abbreviation != nil {
+                    map["Abbreviation"] = self.abbreviation!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.endTime != nil {
+                    map["EndTime"] = self.endTime!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.logicSwitch != nil {
+                    map["LogicSwitch"] = self.logicSwitch!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.periodEnd != nil {
+                    map["PeriodEnd"] = self.periodEnd!
+                }
+                if self.periodStart != nil {
+                    map["PeriodStart"] = self.periodStart!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.startTime != nil {
+                    map["StartTime"] = self.startTime!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Abbreviation"] as? String {
+                    self.abbreviation = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["EndTime"] as? String {
+                    self.endTime = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LogicSwitch"] as? Bool {
+                    self.logicSwitch = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["PeriodEnd"] as? String {
+                    self.periodEnd = value
+                }
+                if let value = dict["PeriodStart"] as? String {
+                    self.periodStart = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["StartTime"] as? String {
+                    self.startTime = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class VersionDTO : Tea.TeaModel {
+            public var comment: String?
+
+            public var existPublished: Bool?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var modelId: Int64?
+
+            public var oneDataType: String?
+
+            public var tenantId: Int64?
+
+            public var userId: String?
+
+            public var userName: String?
+
+            public var version: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.comment != nil {
+                    map["Comment"] = self.comment!
+                }
+                if self.existPublished != nil {
+                    map["ExistPublished"] = self.existPublished!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.oneDataType != nil {
+                    map["OneDataType"] = self.oneDataType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.userId != nil {
+                    map["UserId"] = self.userId!
+                }
+                if self.userName != nil {
+                    map["UserName"] = self.userName!
+                }
+                if self.version != nil {
+                    map["Version"] = self.version!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Comment"] as? String {
+                    self.comment = value
+                }
+                if let value = dict["ExistPublished"] as? Bool {
+                    self.existPublished = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["OneDataType"] as? String {
+                    self.oneDataType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["UserId"] as? String {
+                    self.userId = value
+                }
+                if let value = dict["UserName"] as? String {
+                    self.userName = value
+                }
+                if let value = dict["Version"] as? String {
+                    self.version = value
+                }
+            }
+        }
+        public var bizOwner: String?
+
+        public var bizOwnerName: String?
+
+        public var catalogDTOS: [GetDerivedIndexVersionResponseBody.Data.CatalogDTOS]?
+
+        public var cn: String?
+
+        public var code: String?
+
+        public var computeType: Int32?
+
+        public var constructionFlag: Bool?
+
+        public var dataDomain: GetDerivedIndexVersionResponseBody.Data.DataDomain?
+
+        public var dataDomainId: Int64?
+
+        public var dataOwner: String?
+
+        public var dataOwnerName: String?
+
+        public var dataType: String?
+
+        public var des: String?
+
+        public var dimIds: [Int64]?
+
+        public var dispatchFrequency: Int32?
+
+        public var domainSummaryId: Int64?
+
+        public var domainSummaryName: String?
+
+        public var fileId: String?
+
+        public var fileName: String?
+
+        public var fileOwnerName: String?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var granularityCn: String?
+
+        public var granularityId: Int64?
+
+        public var hasProd: Bool?
+
+        public var id: Int64?
+
+        public var lastModifier: String?
+
+        public var lastModifierName: String?
+
+        public var lifeCycle: Int32?
+
+        public var logic: String?
+
+        public var logicSwitch: Bool?
+
+        public var name: String?
+
+        public var namingMethod: Int32?
+
+        public var needPublish: Bool?
+
+        public var opsOwner: String?
+
+        public var opsOwnerName: String?
+
+        public var owner: String?
+
+        public var ownerName: String?
+
+        public var parentAtomicIndex: GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndex?
+
+        public var parentAtomicIndexes: [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes]?
+
+        public var partitions: [GetDerivedIndexVersionResponseBody.Data.Partitions]?
+
+        public var pathList: [GetDerivedIndexVersionResponseBody.Data.PathList]?
+
+        public var periodType: Int32?
+
+        public var physicalCatalogTableName: String?
+
+        public var physicalColumnDataType: String?
+
+        public var physicalColumnDesc: String?
+
+        public var physicalColumnExist: Bool?
+
+        public var physicalColumnName: String?
+
+        public var physicalTableDesc: String?
+
+        public var physicalTableExist: Bool?
+
+        public var physicalTableGuid: String?
+
+        public var physicalTableLifeCycle: Int32?
+
+        public var physicalTableName: String?
+
+        public var physicalTableNodeId: String?
+
+        public var physicalTableOwnerName: String?
+
+        public var physicalTableUpdateFrequency: String?
+
+        public var project: GetDerivedIndexVersionResponseBody.Data.Project?
+
+        public var servitizationStatus: Int32?
+
+        public var sourceMetrics: [String: Any]?
+
+        public var statPeriod: GetDerivedIndexVersionResponseBody.Data.StatPeriod?
+
+        public var status: Int32?
+
+        public var tenantId: Int64?
+
+        public var unitId: Int64?
+
+        public var unitName: String?
+
+        public var unitSummaryId: Int64?
+
+        public var unitSummaryName: String?
+
+        public var unitType: Int64?
+
+        public var versionDTO: GetDerivedIndexVersionResponseBody.Data.VersionDTO?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.dataDomain?.validate()
+            try self.parentAtomicIndex?.validate()
+            try self.project?.validate()
+            try self.statPeriod?.validate()
+            try self.versionDTO?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.bizOwner != nil {
+                map["BizOwner"] = self.bizOwner!
+            }
+            if self.bizOwnerName != nil {
+                map["BizOwnerName"] = self.bizOwnerName!
+            }
+            if self.catalogDTOS != nil {
+                var tmp : [Any] = []
+                for k in self.catalogDTOS! {
+                    tmp.append(k.toMap())
+                }
+                map["CatalogDTOS"] = tmp
+            }
+            if self.cn != nil {
+                map["Cn"] = self.cn!
+            }
+            if self.code != nil {
+                map["Code"] = self.code!
+            }
+            if self.computeType != nil {
+                map["ComputeType"] = self.computeType!
+            }
+            if self.constructionFlag != nil {
+                map["ConstructionFlag"] = self.constructionFlag!
+            }
+            if self.dataDomain != nil {
+                map["DataDomain"] = self.dataDomain?.toMap()
+            }
+            if self.dataDomainId != nil {
+                map["DataDomainId"] = self.dataDomainId!
+            }
+            if self.dataOwner != nil {
+                map["DataOwner"] = self.dataOwner!
+            }
+            if self.dataOwnerName != nil {
+                map["DataOwnerName"] = self.dataOwnerName!
+            }
+            if self.dataType != nil {
+                map["DataType"] = self.dataType!
+            }
+            if self.des != nil {
+                map["Des"] = self.des!
+            }
+            if self.dimIds != nil {
+                map["DimIds"] = self.dimIds!
+            }
+            if self.dispatchFrequency != nil {
+                map["DispatchFrequency"] = self.dispatchFrequency!
+            }
+            if self.domainSummaryId != nil {
+                map["DomainSummaryId"] = self.domainSummaryId!
+            }
+            if self.domainSummaryName != nil {
+                map["DomainSummaryName"] = self.domainSummaryName!
+            }
+            if self.fileId != nil {
+                map["FileId"] = self.fileId!
+            }
+            if self.fileName != nil {
+                map["FileName"] = self.fileName!
+            }
+            if self.fileOwnerName != nil {
+                map["FileOwnerName"] = self.fileOwnerName!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.granularityCn != nil {
+                map["GranularityCn"] = self.granularityCn!
+            }
+            if self.granularityId != nil {
+                map["GranularityId"] = self.granularityId!
+            }
+            if self.hasProd != nil {
+                map["HasProd"] = self.hasProd!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.lastModifier != nil {
+                map["LastModifier"] = self.lastModifier!
+            }
+            if self.lastModifierName != nil {
+                map["LastModifierName"] = self.lastModifierName!
+            }
+            if self.lifeCycle != nil {
+                map["LifeCycle"] = self.lifeCycle!
+            }
+            if self.logic != nil {
+                map["Logic"] = self.logic!
+            }
+            if self.logicSwitch != nil {
+                map["LogicSwitch"] = self.logicSwitch!
+            }
+            if self.name != nil {
+                map["Name"] = self.name!
+            }
+            if self.namingMethod != nil {
+                map["NamingMethod"] = self.namingMethod!
+            }
+            if self.needPublish != nil {
+                map["NeedPublish"] = self.needPublish!
+            }
+            if self.opsOwner != nil {
+                map["OpsOwner"] = self.opsOwner!
+            }
+            if self.opsOwnerName != nil {
+                map["OpsOwnerName"] = self.opsOwnerName!
+            }
+            if self.owner != nil {
+                map["Owner"] = self.owner!
+            }
+            if self.ownerName != nil {
+                map["OwnerName"] = self.ownerName!
+            }
+            if self.parentAtomicIndex != nil {
+                map["ParentAtomicIndex"] = self.parentAtomicIndex?.toMap()
+            }
+            if self.parentAtomicIndexes != nil {
+                var tmp : [Any] = []
+                for k in self.parentAtomicIndexes! {
+                    tmp.append(k.toMap())
+                }
+                map["ParentAtomicIndexes"] = tmp
+            }
+            if self.partitions != nil {
+                var tmp : [Any] = []
+                for k in self.partitions! {
+                    tmp.append(k.toMap())
+                }
+                map["Partitions"] = tmp
+            }
+            if self.pathList != nil {
+                var tmp : [Any] = []
+                for k in self.pathList! {
+                    tmp.append(k.toMap())
+                }
+                map["PathList"] = tmp
+            }
+            if self.periodType != nil {
+                map["PeriodType"] = self.periodType!
+            }
+            if self.physicalCatalogTableName != nil {
+                map["PhysicalCatalogTableName"] = self.physicalCatalogTableName!
+            }
+            if self.physicalColumnDataType != nil {
+                map["PhysicalColumnDataType"] = self.physicalColumnDataType!
+            }
+            if self.physicalColumnDesc != nil {
+                map["PhysicalColumnDesc"] = self.physicalColumnDesc!
+            }
+            if self.physicalColumnExist != nil {
+                map["PhysicalColumnExist"] = self.physicalColumnExist!
+            }
+            if self.physicalColumnName != nil {
+                map["PhysicalColumnName"] = self.physicalColumnName!
+            }
+            if self.physicalTableDesc != nil {
+                map["PhysicalTableDesc"] = self.physicalTableDesc!
+            }
+            if self.physicalTableExist != nil {
+                map["PhysicalTableExist"] = self.physicalTableExist!
+            }
+            if self.physicalTableGuid != nil {
+                map["PhysicalTableGuid"] = self.physicalTableGuid!
+            }
+            if self.physicalTableLifeCycle != nil {
+                map["PhysicalTableLifeCycle"] = self.physicalTableLifeCycle!
+            }
+            if self.physicalTableName != nil {
+                map["PhysicalTableName"] = self.physicalTableName!
+            }
+            if self.physicalTableNodeId != nil {
+                map["PhysicalTableNodeId"] = self.physicalTableNodeId!
+            }
+            if self.physicalTableOwnerName != nil {
+                map["PhysicalTableOwnerName"] = self.physicalTableOwnerName!
+            }
+            if self.physicalTableUpdateFrequency != nil {
+                map["PhysicalTableUpdateFrequency"] = self.physicalTableUpdateFrequency!
+            }
+            if self.project != nil {
+                map["Project"] = self.project?.toMap()
+            }
+            if self.servitizationStatus != nil {
+                map["ServitizationStatus"] = self.servitizationStatus!
+            }
+            if self.sourceMetrics != nil {
+                map["SourceMetrics"] = self.sourceMetrics!
+            }
+            if self.statPeriod != nil {
+                map["StatPeriod"] = self.statPeriod?.toMap()
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.unitId != nil {
+                map["UnitId"] = self.unitId!
+            }
+            if self.unitName != nil {
+                map["UnitName"] = self.unitName!
+            }
+            if self.unitSummaryId != nil {
+                map["UnitSummaryId"] = self.unitSummaryId!
+            }
+            if self.unitSummaryName != nil {
+                map["UnitSummaryName"] = self.unitSummaryName!
+            }
+            if self.unitType != nil {
+                map["UnitType"] = self.unitType!
+            }
+            if self.versionDTO != nil {
+                map["VersionDTO"] = self.versionDTO?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BizOwner"] as? String {
+                self.bizOwner = value
+            }
+            if let value = dict["BizOwnerName"] as? String {
+                self.bizOwnerName = value
+            }
+            if let value = dict["CatalogDTOS"] as? [Any?] {
+                var tmp : [GetDerivedIndexVersionResponseBody.Data.CatalogDTOS] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexVersionResponseBody.Data.CatalogDTOS()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.catalogDTOS = tmp
+            }
+            if let value = dict["Cn"] as? String {
+                self.cn = value
+            }
+            if let value = dict["Code"] as? String {
+                self.code = value
+            }
+            if let value = dict["ComputeType"] as? Int32 {
+                self.computeType = value
+            }
+            if let value = dict["ConstructionFlag"] as? Bool {
+                self.constructionFlag = value
+            }
+            if let value = dict["DataDomain"] as? [String: Any?] {
+                var model = GetDerivedIndexVersionResponseBody.Data.DataDomain()
+                model.fromMap(value)
+                self.dataDomain = model
+            }
+            if let value = dict["DataDomainId"] as? Int64 {
+                self.dataDomainId = value
+            }
+            if let value = dict["DataOwner"] as? String {
+                self.dataOwner = value
+            }
+            if let value = dict["DataOwnerName"] as? String {
+                self.dataOwnerName = value
+            }
+            if let value = dict["DataType"] as? String {
+                self.dataType = value
+            }
+            if let value = dict["Des"] as? String {
+                self.des = value
+            }
+            if let value = dict["DimIds"] as? [Int64] {
+                self.dimIds = value
+            }
+            if let value = dict["DispatchFrequency"] as? Int32 {
+                self.dispatchFrequency = value
+            }
+            if let value = dict["DomainSummaryId"] as? Int64 {
+                self.domainSummaryId = value
+            }
+            if let value = dict["DomainSummaryName"] as? String {
+                self.domainSummaryName = value
+            }
+            if let value = dict["FileId"] as? String {
+                self.fileId = value
+            }
+            if let value = dict["FileName"] as? String {
+                self.fileName = value
+            }
+            if let value = dict["FileOwnerName"] as? String {
+                self.fileOwnerName = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["GranularityCn"] as? String {
+                self.granularityCn = value
+            }
+            if let value = dict["GranularityId"] as? Int64 {
+                self.granularityId = value
+            }
+            if let value = dict["HasProd"] as? Bool {
+                self.hasProd = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["LastModifier"] as? String {
+                self.lastModifier = value
+            }
+            if let value = dict["LastModifierName"] as? String {
+                self.lastModifierName = value
+            }
+            if let value = dict["LifeCycle"] as? Int32 {
+                self.lifeCycle = value
+            }
+            if let value = dict["Logic"] as? String {
+                self.logic = value
+            }
+            if let value = dict["LogicSwitch"] as? Bool {
+                self.logicSwitch = value
+            }
+            if let value = dict["Name"] as? String {
+                self.name = value
+            }
+            if let value = dict["NamingMethod"] as? Int32 {
+                self.namingMethod = value
+            }
+            if let value = dict["NeedPublish"] as? Bool {
+                self.needPublish = value
+            }
+            if let value = dict["OpsOwner"] as? String {
+                self.opsOwner = value
+            }
+            if let value = dict["OpsOwnerName"] as? String {
+                self.opsOwnerName = value
+            }
+            if let value = dict["Owner"] as? String {
+                self.owner = value
+            }
+            if let value = dict["OwnerName"] as? String {
+                self.ownerName = value
+            }
+            if let value = dict["ParentAtomicIndex"] as? [String: Any?] {
+                var model = GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndex()
+                model.fromMap(value)
+                self.parentAtomicIndex = model
+            }
+            if let value = dict["ParentAtomicIndexes"] as? [Any?] {
+                var tmp : [GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexVersionResponseBody.Data.ParentAtomicIndexes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.parentAtomicIndexes = tmp
+            }
+            if let value = dict["Partitions"] as? [Any?] {
+                var tmp : [GetDerivedIndexVersionResponseBody.Data.Partitions] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexVersionResponseBody.Data.Partitions()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.partitions = tmp
+            }
+            if let value = dict["PathList"] as? [Any?] {
+                var tmp : [GetDerivedIndexVersionResponseBody.Data.PathList] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDerivedIndexVersionResponseBody.Data.PathList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.pathList = tmp
+            }
+            if let value = dict["PeriodType"] as? Int32 {
+                self.periodType = value
+            }
+            if let value = dict["PhysicalCatalogTableName"] as? String {
+                self.physicalCatalogTableName = value
+            }
+            if let value = dict["PhysicalColumnDataType"] as? String {
+                self.physicalColumnDataType = value
+            }
+            if let value = dict["PhysicalColumnDesc"] as? String {
+                self.physicalColumnDesc = value
+            }
+            if let value = dict["PhysicalColumnExist"] as? Bool {
+                self.physicalColumnExist = value
+            }
+            if let value = dict["PhysicalColumnName"] as? String {
+                self.physicalColumnName = value
+            }
+            if let value = dict["PhysicalTableDesc"] as? String {
+                self.physicalTableDesc = value
+            }
+            if let value = dict["PhysicalTableExist"] as? Bool {
+                self.physicalTableExist = value
+            }
+            if let value = dict["PhysicalTableGuid"] as? String {
+                self.physicalTableGuid = value
+            }
+            if let value = dict["PhysicalTableLifeCycle"] as? Int32 {
+                self.physicalTableLifeCycle = value
+            }
+            if let value = dict["PhysicalTableName"] as? String {
+                self.physicalTableName = value
+            }
+            if let value = dict["PhysicalTableNodeId"] as? String {
+                self.physicalTableNodeId = value
+            }
+            if let value = dict["PhysicalTableOwnerName"] as? String {
+                self.physicalTableOwnerName = value
+            }
+            if let value = dict["PhysicalTableUpdateFrequency"] as? String {
+                self.physicalTableUpdateFrequency = value
+            }
+            if let value = dict["Project"] as? [String: Any?] {
+                var model = GetDerivedIndexVersionResponseBody.Data.Project()
+                model.fromMap(value)
+                self.project = model
+            }
+            if let value = dict["ServitizationStatus"] as? Int32 {
+                self.servitizationStatus = value
+            }
+            if let value = dict["SourceMetrics"] as? [String: Any] {
+                self.sourceMetrics = value
+            }
+            if let value = dict["StatPeriod"] as? [String: Any?] {
+                var model = GetDerivedIndexVersionResponseBody.Data.StatPeriod()
+                model.fromMap(value)
+                self.statPeriod = model
+            }
+            if let value = dict["Status"] as? Int32 {
+                self.status = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["UnitId"] as? Int64 {
+                self.unitId = value
+            }
+            if let value = dict["UnitName"] as? String {
+                self.unitName = value
+            }
+            if let value = dict["UnitSummaryId"] as? Int64 {
+                self.unitSummaryId = value
+            }
+            if let value = dict["UnitSummaryName"] as? String {
+                self.unitSummaryName = value
+            }
+            if let value = dict["UnitType"] as? Int64 {
+                self.unitType = value
+            }
+            if let value = dict["VersionDTO"] as? [String: Any?] {
+                var model = GetDerivedIndexVersionResponseBody.Data.VersionDTO()
+                model.fromMap(value)
+                self.versionDTO = model
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetDerivedIndexVersionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetDerivedIndexVersionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetDerivedIndexVersionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDerivedIndexVersionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDerivedIndexVersionResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -64966,6 +74271,3027 @@ public class GetDevObjectDependencyResponse : Tea.TeaModel {
     }
 }
 
+public class GetDimTableRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var modelId: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.modelId != nil {
+            map["ModelId"] = self.modelId!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["ModelId"] as? Int64 {
+            self.modelId = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetDimTableResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class AttributeList : Tea.TeaModel {
+            public class DimRelationDTOList : Tea.TeaModel {
+                public var attributeDefaultValue: String?
+
+                public var attributeId: Int64?
+
+                public var dimId: Int64?
+
+                public var haveDenepency: Bool?
+
+                public var refBizObjectId: Int64?
+
+                public var refDimId: Int64?
+
+                public var refDimRole: String?
+
+                public var refDimRoleCn: String?
+
+                public var refDimensionPartitionMappingType: String?
+
+                public var relationType: Int32?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeDefaultValue != nil {
+                        map["AttributeDefaultValue"] = self.attributeDefaultValue!
+                    }
+                    if self.attributeId != nil {
+                        map["AttributeId"] = self.attributeId!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.haveDenepency != nil {
+                        map["HaveDenepency"] = self.haveDenepency!
+                    }
+                    if self.refBizObjectId != nil {
+                        map["RefBizObjectId"] = self.refBizObjectId!
+                    }
+                    if self.refDimId != nil {
+                        map["RefDimId"] = self.refDimId!
+                    }
+                    if self.refDimRole != nil {
+                        map["RefDimRole"] = self.refDimRole!
+                    }
+                    if self.refDimRoleCn != nil {
+                        map["RefDimRoleCn"] = self.refDimRoleCn!
+                    }
+                    if self.refDimensionPartitionMappingType != nil {
+                        map["RefDimensionPartitionMappingType"] = self.refDimensionPartitionMappingType!
+                    }
+                    if self.relationType != nil {
+                        map["RelationType"] = self.relationType!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeDefaultValue"] as? String {
+                        self.attributeDefaultValue = value
+                    }
+                    if let value = dict["AttributeId"] as? Int64 {
+                        self.attributeId = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["HaveDenepency"] as? Bool {
+                        self.haveDenepency = value
+                    }
+                    if let value = dict["RefBizObjectId"] as? Int64 {
+                        self.refBizObjectId = value
+                    }
+                    if let value = dict["RefDimId"] as? Int64 {
+                        self.refDimId = value
+                    }
+                    if let value = dict["RefDimRole"] as? String {
+                        self.refDimRole = value
+                    }
+                    if let value = dict["RefDimRoleCn"] as? String {
+                        self.refDimRoleCn = value
+                    }
+                    if let value = dict["RefDimensionPartitionMappingType"] as? String {
+                        self.refDimensionPartitionMappingType = value
+                    }
+                    if let value = dict["RelationType"] as? Int32 {
+                        self.relationType = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var attributeDataType: String?
+
+            public var attributeIsPartition: Bool?
+
+            public var attributeLogic: String?
+
+            public var attributeScope: String?
+
+            public var attributeSeq: Int32?
+
+            public var attributeType: Int32?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizProcessId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var dimRelationDTOList: [GetDimTableResponseBody.Data.AttributeList.DimRelationDTOList]?
+
+            public var dimensionId: Int64?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var hasChildDependence: Bool?
+
+            public var hasOnline: Bool?
+
+            public var hotVal: Double?
+
+            public var id: Int64?
+
+            public var isFk: Bool?
+
+            public var isNotNull: Bool?
+
+            public var isPhysical: Bool?
+
+            public var isPk: Bool?
+
+            public var isRepeat: Bool?
+
+            public var isUnique: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var modelId: Int64?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var partitionSeq: Int32?
+
+            public var partitionType: Int32?
+
+            public var recommend: Bool?
+
+            public var remark: String?
+
+            public var status: Int32?
+
+            public var table: String?
+
+            public var tenantId: Int64?
+
+            public var type: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeDataType != nil {
+                    map["AttributeDataType"] = self.attributeDataType!
+                }
+                if self.attributeIsPartition != nil {
+                    map["AttributeIsPartition"] = self.attributeIsPartition!
+                }
+                if self.attributeLogic != nil {
+                    map["AttributeLogic"] = self.attributeLogic!
+                }
+                if self.attributeScope != nil {
+                    map["AttributeScope"] = self.attributeScope!
+                }
+                if self.attributeSeq != nil {
+                    map["AttributeSeq"] = self.attributeSeq!
+                }
+                if self.attributeType != nil {
+                    map["AttributeType"] = self.attributeType!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizProcessId != nil {
+                    map["BizProcessId"] = self.bizProcessId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.dimRelationDTOList != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimRelationDTOList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimRelationDTOList"] = tmp
+                }
+                if self.dimensionId != nil {
+                    map["DimensionId"] = self.dimensionId!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.hasChildDependence != nil {
+                    map["HasChildDependence"] = self.hasChildDependence!
+                }
+                if self.hasOnline != nil {
+                    map["HasOnline"] = self.hasOnline!
+                }
+                if self.hotVal != nil {
+                    map["HotVal"] = self.hotVal!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isFk != nil {
+                    map["IsFk"] = self.isFk!
+                }
+                if self.isNotNull != nil {
+                    map["IsNotNull"] = self.isNotNull!
+                }
+                if self.isPhysical != nil {
+                    map["IsPhysical"] = self.isPhysical!
+                }
+                if self.isPk != nil {
+                    map["IsPk"] = self.isPk!
+                }
+                if self.isRepeat != nil {
+                    map["IsRepeat"] = self.isRepeat!
+                }
+                if self.isUnique != nil {
+                    map["IsUnique"] = self.isUnique!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.partitionSeq != nil {
+                    map["PartitionSeq"] = self.partitionSeq!
+                }
+                if self.partitionType != nil {
+                    map["PartitionType"] = self.partitionType!
+                }
+                if self.recommend != nil {
+                    map["Recommend"] = self.recommend!
+                }
+                if self.remark != nil {
+                    map["Remark"] = self.remark!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.table != nil {
+                    map["Table"] = self.table!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeDataType"] as? String {
+                    self.attributeDataType = value
+                }
+                if let value = dict["AttributeIsPartition"] as? Bool {
+                    self.attributeIsPartition = value
+                }
+                if let value = dict["AttributeLogic"] as? String {
+                    self.attributeLogic = value
+                }
+                if let value = dict["AttributeScope"] as? String {
+                    self.attributeScope = value
+                }
+                if let value = dict["AttributeSeq"] as? Int32 {
+                    self.attributeSeq = value
+                }
+                if let value = dict["AttributeType"] as? Int32 {
+                    self.attributeType = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizProcessId"] as? Int64 {
+                    self.bizProcessId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DimRelationDTOList"] as? [Any?] {
+                    var tmp : [GetDimTableResponseBody.Data.AttributeList.DimRelationDTOList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDimTableResponseBody.Data.AttributeList.DimRelationDTOList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimRelationDTOList = tmp
+                }
+                if let value = dict["DimensionId"] as? Int64 {
+                    self.dimensionId = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["HasChildDependence"] as? Bool {
+                    self.hasChildDependence = value
+                }
+                if let value = dict["HasOnline"] as? Bool {
+                    self.hasOnline = value
+                }
+                if let value = dict["HotVal"] as? Double {
+                    self.hotVal = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsFk"] as? Bool {
+                    self.isFk = value
+                }
+                if let value = dict["IsNotNull"] as? Bool {
+                    self.isNotNull = value
+                }
+                if let value = dict["IsPhysical"] as? Bool {
+                    self.isPhysical = value
+                }
+                if let value = dict["IsPk"] as? Bool {
+                    self.isPk = value
+                }
+                if let value = dict["IsRepeat"] as? Bool {
+                    self.isRepeat = value
+                }
+                if let value = dict["IsUnique"] as? Bool {
+                    self.isUnique = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["PartitionSeq"] as? Int32 {
+                    self.partitionSeq = value
+                }
+                if let value = dict["PartitionType"] as? Int32 {
+                    self.partitionType = value
+                }
+                if let value = dict["Recommend"] as? Bool {
+                    self.recommend = value
+                }
+                if let value = dict["Remark"] as? String {
+                    self.remark = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["Table"] as? String {
+                    self.table = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? Int32 {
+                    self.type = value
+                }
+            }
+        }
+        public class ChildDims : Tea.TeaModel {
+            public class AttributeList : Tea.TeaModel {
+                public class DimRelationDTOList : Tea.TeaModel {
+                    public var attributeDefaultValue: String?
+
+                    public var attributeId: Int64?
+
+                    public var dimId: Int64?
+
+                    public var haveDenepency: Bool?
+
+                    public var refBizObjectId: Int64?
+
+                    public var refDimId: Int64?
+
+                    public var refDimRole: String?
+
+                    public var refDimRoleCn: String?
+
+                    public var refDimensionPartitionMappingType: String?
+
+                    public var relationType: Int32?
+
+                    public var tenantId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.attributeDefaultValue != nil {
+                            map["AttributeDefaultValue"] = self.attributeDefaultValue!
+                        }
+                        if self.attributeId != nil {
+                            map["AttributeId"] = self.attributeId!
+                        }
+                        if self.dimId != nil {
+                            map["DimId"] = self.dimId!
+                        }
+                        if self.haveDenepency != nil {
+                            map["HaveDenepency"] = self.haveDenepency!
+                        }
+                        if self.refBizObjectId != nil {
+                            map["RefBizObjectId"] = self.refBizObjectId!
+                        }
+                        if self.refDimId != nil {
+                            map["RefDimId"] = self.refDimId!
+                        }
+                        if self.refDimRole != nil {
+                            map["RefDimRole"] = self.refDimRole!
+                        }
+                        if self.refDimRoleCn != nil {
+                            map["RefDimRoleCn"] = self.refDimRoleCn!
+                        }
+                        if self.refDimensionPartitionMappingType != nil {
+                            map["RefDimensionPartitionMappingType"] = self.refDimensionPartitionMappingType!
+                        }
+                        if self.relationType != nil {
+                            map["RelationType"] = self.relationType!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["AttributeDefaultValue"] as? String {
+                            self.attributeDefaultValue = value
+                        }
+                        if let value = dict["AttributeId"] as? Int64 {
+                            self.attributeId = value
+                        }
+                        if let value = dict["DimId"] as? Int64 {
+                            self.dimId = value
+                        }
+                        if let value = dict["HaveDenepency"] as? Bool {
+                            self.haveDenepency = value
+                        }
+                        if let value = dict["RefBizObjectId"] as? Int64 {
+                            self.refBizObjectId = value
+                        }
+                        if let value = dict["RefDimId"] as? Int64 {
+                            self.refDimId = value
+                        }
+                        if let value = dict["RefDimRole"] as? String {
+                            self.refDimRole = value
+                        }
+                        if let value = dict["RefDimRoleCn"] as? String {
+                            self.refDimRoleCn = value
+                        }
+                        if let value = dict["RefDimensionPartitionMappingType"] as? String {
+                            self.refDimensionPartitionMappingType = value
+                        }
+                        if let value = dict["RelationType"] as? Int32 {
+                            self.relationType = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                    }
+                }
+                public var attributeDataType: String?
+
+                public var attributeIsPartition: Bool?
+
+                public var attributeLogic: String?
+
+                public var attributeScope: String?
+
+                public var attributeSeq: Int32?
+
+                public var attributeType: Int32?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizProcessId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var dimRelationDTOList: [GetDimTableResponseBody.Data.ChildDims.AttributeList.DimRelationDTOList]?
+
+                public var dimensionId: Int64?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var hasChildDependence: Bool?
+
+                public var hasOnline: Bool?
+
+                public var hotVal: Double?
+
+                public var id: Int64?
+
+                public var isFk: Bool?
+
+                public var isNotNull: Bool?
+
+                public var isPhysical: Bool?
+
+                public var isPk: Bool?
+
+                public var isRepeat: Bool?
+
+                public var isUnique: Bool?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var modelId: Int64?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var partitionSeq: Int32?
+
+                public var partitionType: Int32?
+
+                public var recommend: Bool?
+
+                public var remark: String?
+
+                public var status: Int32?
+
+                public var table: String?
+
+                public var tenantId: Int64?
+
+                public var type: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeDataType != nil {
+                        map["AttributeDataType"] = self.attributeDataType!
+                    }
+                    if self.attributeIsPartition != nil {
+                        map["AttributeIsPartition"] = self.attributeIsPartition!
+                    }
+                    if self.attributeLogic != nil {
+                        map["AttributeLogic"] = self.attributeLogic!
+                    }
+                    if self.attributeScope != nil {
+                        map["AttributeScope"] = self.attributeScope!
+                    }
+                    if self.attributeSeq != nil {
+                        map["AttributeSeq"] = self.attributeSeq!
+                    }
+                    if self.attributeType != nil {
+                        map["AttributeType"] = self.attributeType!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizProcessId != nil {
+                        map["BizProcessId"] = self.bizProcessId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimRelationDTOList != nil {
+                        var tmp : [Any] = []
+                        for k in self.dimRelationDTOList! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DimRelationDTOList"] = tmp
+                    }
+                    if self.dimensionId != nil {
+                        map["DimensionId"] = self.dimensionId!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.hasChildDependence != nil {
+                        map["HasChildDependence"] = self.hasChildDependence!
+                    }
+                    if self.hasOnline != nil {
+                        map["HasOnline"] = self.hasOnline!
+                    }
+                    if self.hotVal != nil {
+                        map["HotVal"] = self.hotVal!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.isFk != nil {
+                        map["IsFk"] = self.isFk!
+                    }
+                    if self.isNotNull != nil {
+                        map["IsNotNull"] = self.isNotNull!
+                    }
+                    if self.isPhysical != nil {
+                        map["IsPhysical"] = self.isPhysical!
+                    }
+                    if self.isPk != nil {
+                        map["IsPk"] = self.isPk!
+                    }
+                    if self.isRepeat != nil {
+                        map["IsRepeat"] = self.isRepeat!
+                    }
+                    if self.isUnique != nil {
+                        map["IsUnique"] = self.isUnique!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.modelId != nil {
+                        map["ModelId"] = self.modelId!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.partitionSeq != nil {
+                        map["PartitionSeq"] = self.partitionSeq!
+                    }
+                    if self.partitionType != nil {
+                        map["PartitionType"] = self.partitionType!
+                    }
+                    if self.recommend != nil {
+                        map["Recommend"] = self.recommend!
+                    }
+                    if self.remark != nil {
+                        map["Remark"] = self.remark!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.table != nil {
+                        map["Table"] = self.table!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeDataType"] as? String {
+                        self.attributeDataType = value
+                    }
+                    if let value = dict["AttributeIsPartition"] as? Bool {
+                        self.attributeIsPartition = value
+                    }
+                    if let value = dict["AttributeLogic"] as? String {
+                        self.attributeLogic = value
+                    }
+                    if let value = dict["AttributeScope"] as? String {
+                        self.attributeScope = value
+                    }
+                    if let value = dict["AttributeSeq"] as? Int32 {
+                        self.attributeSeq = value
+                    }
+                    if let value = dict["AttributeType"] as? Int32 {
+                        self.attributeType = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizProcessId"] as? Int64 {
+                        self.bizProcessId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimRelationDTOList"] as? [Any?] {
+                        var tmp : [GetDimTableResponseBody.Data.ChildDims.AttributeList.DimRelationDTOList] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetDimTableResponseBody.Data.ChildDims.AttributeList.DimRelationDTOList()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.dimRelationDTOList = tmp
+                    }
+                    if let value = dict["DimensionId"] as? Int64 {
+                        self.dimensionId = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["HasChildDependence"] as? Bool {
+                        self.hasChildDependence = value
+                    }
+                    if let value = dict["HasOnline"] as? Bool {
+                        self.hasOnline = value
+                    }
+                    if let value = dict["HotVal"] as? Double {
+                        self.hotVal = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["IsFk"] as? Bool {
+                        self.isFk = value
+                    }
+                    if let value = dict["IsNotNull"] as? Bool {
+                        self.isNotNull = value
+                    }
+                    if let value = dict["IsPhysical"] as? Bool {
+                        self.isPhysical = value
+                    }
+                    if let value = dict["IsPk"] as? Bool {
+                        self.isPk = value
+                    }
+                    if let value = dict["IsRepeat"] as? Bool {
+                        self.isRepeat = value
+                    }
+                    if let value = dict["IsUnique"] as? Bool {
+                        self.isUnique = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["ModelId"] as? Int64 {
+                        self.modelId = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["PartitionSeq"] as? Int32 {
+                        self.partitionSeq = value
+                    }
+                    if let value = dict["PartitionType"] as? Int32 {
+                        self.partitionType = value
+                    }
+                    if let value = dict["Recommend"] as? Bool {
+                        self.recommend = value
+                    }
+                    if let value = dict["Remark"] as? String {
+                        self.remark = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["Table"] as? String {
+                        self.table = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? Int32 {
+                        self.type = value
+                    }
+                }
+            }
+            public var attributeList: [GetDimTableResponseBody.Data.ChildDims.AttributeList]?
+
+            public var cn: String?
+
+            public var modelId: Int64?
+
+            public var name: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeList != nil {
+                    var tmp : [Any] = []
+                    for k in self.attributeList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["AttributeList"] = tmp
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeList"] as? [Any?] {
+                    var tmp : [GetDimTableResponseBody.Data.ChildDims.AttributeList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDimTableResponseBody.Data.ChildDims.AttributeList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.attributeList = tmp
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+            }
+        }
+        public class DimDTO : Tea.TeaModel {
+            public class DataDomain : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var fullCn: String?
+
+                public var fullName: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var parentDataDomainId: Int64?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.fullCn != nil {
+                        map["FullCn"] = self.fullCn!
+                    }
+                    if self.fullName != nil {
+                        map["FullName"] = self.fullName!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.parentDataDomainId != nil {
+                        map["ParentDataDomainId"] = self.parentDataDomainId!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["FullCn"] as? String {
+                        self.fullCn = value
+                    }
+                    if let value = dict["FullName"] as? String {
+                        self.fullName = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["ParentDataDomainId"] as? Int64 {
+                        self.parentDataDomainId = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class EnumDimensionValueList : Tea.TeaModel {
+                public var cn: String?
+
+                public var des: String?
+
+                public var dimensionId: Int64?
+
+                public var enumDesc: String?
+
+                public var enumValue: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimensionId != nil {
+                        map["DimensionId"] = self.dimensionId!
+                    }
+                    if self.enumDesc != nil {
+                        map["EnumDesc"] = self.enumDesc!
+                    }
+                    if self.enumValue != nil {
+                        map["EnumValue"] = self.enumValue!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimensionId"] as? Int64 {
+                        self.dimensionId = value
+                    }
+                    if let value = dict["EnumDesc"] as? String {
+                        self.enumDesc = value
+                    }
+                    if let value = dict["EnumValue"] as? String {
+                        self.enumValue = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class LevelConfig : Tea.TeaModel {
+                public var childFieldName: String?
+
+                public var cn: String?
+
+                public var des: String?
+
+                public var dimensionList: [Int64]?
+
+                public var emptyLevelDefaultValue: String?
+
+                public var filterCondition: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var hasLeaf: Bool?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var maxLevel: Int32?
+
+                public var midTableName: String?
+
+                public var name: String?
+
+                public var namingFieldCn: String?
+
+                public var namingFieldName: String?
+
+                public var owner: String?
+
+                public var parentFieldName: String?
+
+                public var projectId: Int64?
+
+                public var projectName: String?
+
+                public var rootCondition: String?
+
+                public var sourcePk: String?
+
+                public var sourcePkCn: String?
+
+                public var sourcePkDataType: String?
+
+                public var sourceTableName: String?
+
+                public var status: Int32?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.childFieldName != nil {
+                        map["ChildFieldName"] = self.childFieldName!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimensionList != nil {
+                        map["DimensionList"] = self.dimensionList!
+                    }
+                    if self.emptyLevelDefaultValue != nil {
+                        map["EmptyLevelDefaultValue"] = self.emptyLevelDefaultValue!
+                    }
+                    if self.filterCondition != nil {
+                        map["FilterCondition"] = self.filterCondition!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.hasLeaf != nil {
+                        map["HasLeaf"] = self.hasLeaf!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.maxLevel != nil {
+                        map["MaxLevel"] = self.maxLevel!
+                    }
+                    if self.midTableName != nil {
+                        map["MidTableName"] = self.midTableName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.namingFieldCn != nil {
+                        map["NamingFieldCn"] = self.namingFieldCn!
+                    }
+                    if self.namingFieldName != nil {
+                        map["NamingFieldName"] = self.namingFieldName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.parentFieldName != nil {
+                        map["ParentFieldName"] = self.parentFieldName!
+                    }
+                    if self.projectId != nil {
+                        map["ProjectId"] = self.projectId!
+                    }
+                    if self.projectName != nil {
+                        map["ProjectName"] = self.projectName!
+                    }
+                    if self.rootCondition != nil {
+                        map["RootCondition"] = self.rootCondition!
+                    }
+                    if self.sourcePk != nil {
+                        map["SourcePk"] = self.sourcePk!
+                    }
+                    if self.sourcePkCn != nil {
+                        map["SourcePkCn"] = self.sourcePkCn!
+                    }
+                    if self.sourcePkDataType != nil {
+                        map["SourcePkDataType"] = self.sourcePkDataType!
+                    }
+                    if self.sourceTableName != nil {
+                        map["SourceTableName"] = self.sourceTableName!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ChildFieldName"] as? String {
+                        self.childFieldName = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimensionList"] as? [Int64] {
+                        self.dimensionList = value
+                    }
+                    if let value = dict["EmptyLevelDefaultValue"] as? String {
+                        self.emptyLevelDefaultValue = value
+                    }
+                    if let value = dict["FilterCondition"] as? String {
+                        self.filterCondition = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["HasLeaf"] as? Bool {
+                        self.hasLeaf = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["MaxLevel"] as? Int32 {
+                        self.maxLevel = value
+                    }
+                    if let value = dict["MidTableName"] as? String {
+                        self.midTableName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["NamingFieldCn"] as? String {
+                        self.namingFieldCn = value
+                    }
+                    if let value = dict["NamingFieldName"] as? String {
+                        self.namingFieldName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["ParentFieldName"] as? String {
+                        self.parentFieldName = value
+                    }
+                    if let value = dict["ProjectId"] as? Int64 {
+                        self.projectId = value
+                    }
+                    if let value = dict["ProjectName"] as? String {
+                        self.projectName = value
+                    }
+                    if let value = dict["RootCondition"] as? String {
+                        self.rootCondition = value
+                    }
+                    if let value = dict["SourcePk"] as? String {
+                        self.sourcePk = value
+                    }
+                    if let value = dict["SourcePkCn"] as? String {
+                        self.sourcePkCn = value
+                    }
+                    if let value = dict["SourcePkDataType"] as? String {
+                        self.sourcePkDataType = value
+                    }
+                    if let value = dict["SourceTableName"] as? String {
+                        self.sourceTableName = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var allowRebuild: Bool?
+
+            public var assetOwnerId: String?
+
+            public var assetOwnerName: String?
+
+            public var attributeId: Int64?
+
+            public var bizObjectId: Int64?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitCn: String?
+
+            public var bizUnitId: Int64?
+
+            public var bizUnitName: String?
+
+            public var bridgeDimIds: [Int64]?
+
+            public var cn: String?
+
+            public var columnDataType: String?
+
+            public var computeType: String?
+
+            public var dataDomain: GetDimTableResponseBody.Data.DimDTO.DataDomain?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var derivedIndexPartition: String?
+
+            public var des: String?
+
+            public var designArchiveLogic: String?
+
+            public var designGmtCreate: String?
+
+            public var designGmtModified: String?
+
+            public var designIsArchive: Bool?
+
+            public var designLastModifier: String?
+
+            public var designLifecycle: Int32?
+
+            public var designOwner: String?
+
+            public var designStatus: String?
+
+            public var devOwnerId: String?
+
+            public var devOwnerName: String?
+
+            public var dimColumnDesc: String?
+
+            public var dimColumnName: String?
+
+            public var dimensionPk: String?
+
+            public var dimensionPkCn: String?
+
+            public var dimensionPkDataType: String?
+
+            public var dimensionPkId: Int64?
+
+            public var dimensionPkLogic: String?
+
+            public var dimensionPkSourceTable: String?
+
+            public var dimensionType: String?
+
+            public var enumDimensionValueList: [GetDimTableResponseBody.Data.DimDTO.EnumDimensionValueList]?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var hasProdDimTable: Bool?
+
+            public var id: Int64?
+
+            public var isCompositePk: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var levelConfig: GetDimTableResponseBody.Data.DimDTO.LevelConfig?
+
+            public var mainDimId: Int64?
+
+            public var name: String?
+
+            public var needPublish: Bool?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentDimensionId: Int64?
+
+            public var periodType: String?
+
+            public var physicalColumnExist: Bool?
+
+            public var projectCn: String?
+
+            public var projectId: Int64?
+
+            public var projectName: String?
+
+            public var roleCnForIndex: String?
+
+            public var roleForIndex: String?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.dataDomain?.validate()
+                try self.levelConfig?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowRebuild != nil {
+                    map["AllowRebuild"] = self.allowRebuild!
+                }
+                if self.assetOwnerId != nil {
+                    map["AssetOwnerId"] = self.assetOwnerId!
+                }
+                if self.assetOwnerName != nil {
+                    map["AssetOwnerName"] = self.assetOwnerName!
+                }
+                if self.attributeId != nil {
+                    map["AttributeId"] = self.attributeId!
+                }
+                if self.bizObjectId != nil {
+                    map["BizObjectId"] = self.bizObjectId!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitCn != nil {
+                    map["BizUnitCn"] = self.bizUnitCn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.bizUnitName != nil {
+                    map["BizUnitName"] = self.bizUnitName!
+                }
+                if self.bridgeDimIds != nil {
+                    map["BridgeDimIds"] = self.bridgeDimIds!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.columnDataType != nil {
+                    map["ColumnDataType"] = self.columnDataType!
+                }
+                if self.computeType != nil {
+                    map["ComputeType"] = self.computeType!
+                }
+                if self.dataDomain != nil {
+                    map["DataDomain"] = self.dataDomain?.toMap()
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.derivedIndexPartition != nil {
+                    map["DerivedIndexPartition"] = self.derivedIndexPartition!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.designArchiveLogic != nil {
+                    map["DesignArchiveLogic"] = self.designArchiveLogic!
+                }
+                if self.designGmtCreate != nil {
+                    map["DesignGmtCreate"] = self.designGmtCreate!
+                }
+                if self.designGmtModified != nil {
+                    map["DesignGmtModified"] = self.designGmtModified!
+                }
+                if self.designIsArchive != nil {
+                    map["DesignIsArchive"] = self.designIsArchive!
+                }
+                if self.designLastModifier != nil {
+                    map["DesignLastModifier"] = self.designLastModifier!
+                }
+                if self.designLifecycle != nil {
+                    map["DesignLifecycle"] = self.designLifecycle!
+                }
+                if self.designOwner != nil {
+                    map["DesignOwner"] = self.designOwner!
+                }
+                if self.designStatus != nil {
+                    map["DesignStatus"] = self.designStatus!
+                }
+                if self.devOwnerId != nil {
+                    map["DevOwnerId"] = self.devOwnerId!
+                }
+                if self.devOwnerName != nil {
+                    map["DevOwnerName"] = self.devOwnerName!
+                }
+                if self.dimColumnDesc != nil {
+                    map["DimColumnDesc"] = self.dimColumnDesc!
+                }
+                if self.dimColumnName != nil {
+                    map["DimColumnName"] = self.dimColumnName!
+                }
+                if self.dimensionPk != nil {
+                    map["DimensionPk"] = self.dimensionPk!
+                }
+                if self.dimensionPkCn != nil {
+                    map["DimensionPkCn"] = self.dimensionPkCn!
+                }
+                if self.dimensionPkDataType != nil {
+                    map["DimensionPkDataType"] = self.dimensionPkDataType!
+                }
+                if self.dimensionPkId != nil {
+                    map["DimensionPkId"] = self.dimensionPkId!
+                }
+                if self.dimensionPkLogic != nil {
+                    map["DimensionPkLogic"] = self.dimensionPkLogic!
+                }
+                if self.dimensionPkSourceTable != nil {
+                    map["DimensionPkSourceTable"] = self.dimensionPkSourceTable!
+                }
+                if self.dimensionType != nil {
+                    map["DimensionType"] = self.dimensionType!
+                }
+                if self.enumDimensionValueList != nil {
+                    var tmp : [Any] = []
+                    for k in self.enumDimensionValueList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["EnumDimensionValueList"] = tmp
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.hasProdDimTable != nil {
+                    map["HasProdDimTable"] = self.hasProdDimTable!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isCompositePk != nil {
+                    map["IsCompositePk"] = self.isCompositePk!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.levelConfig != nil {
+                    map["LevelConfig"] = self.levelConfig?.toMap()
+                }
+                if self.mainDimId != nil {
+                    map["MainDimId"] = self.mainDimId!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.needPublish != nil {
+                    map["NeedPublish"] = self.needPublish!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentDimensionId != nil {
+                    map["ParentDimensionId"] = self.parentDimensionId!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.physicalColumnExist != nil {
+                    map["PhysicalColumnExist"] = self.physicalColumnExist!
+                }
+                if self.projectCn != nil {
+                    map["ProjectCn"] = self.projectCn!
+                }
+                if self.projectId != nil {
+                    map["ProjectId"] = self.projectId!
+                }
+                if self.projectName != nil {
+                    map["ProjectName"] = self.projectName!
+                }
+                if self.roleCnForIndex != nil {
+                    map["RoleCnForIndex"] = self.roleCnForIndex!
+                }
+                if self.roleForIndex != nil {
+                    map["RoleForIndex"] = self.roleForIndex!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowRebuild"] as? Bool {
+                    self.allowRebuild = value
+                }
+                if let value = dict["AssetOwnerId"] as? String {
+                    self.assetOwnerId = value
+                }
+                if let value = dict["AssetOwnerName"] as? String {
+                    self.assetOwnerName = value
+                }
+                if let value = dict["AttributeId"] as? Int64 {
+                    self.attributeId = value
+                }
+                if let value = dict["BizObjectId"] as? Int64 {
+                    self.bizObjectId = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitCn"] as? String {
+                    self.bizUnitCn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["BizUnitName"] as? String {
+                    self.bizUnitName = value
+                }
+                if let value = dict["BridgeDimIds"] as? [Int64] {
+                    self.bridgeDimIds = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["ColumnDataType"] as? String {
+                    self.columnDataType = value
+                }
+                if let value = dict["ComputeType"] as? String {
+                    self.computeType = value
+                }
+                if let value = dict["DataDomain"] as? [String: Any?] {
+                    var model = GetDimTableResponseBody.Data.DimDTO.DataDomain()
+                    model.fromMap(value)
+                    self.dataDomain = model
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DerivedIndexPartition"] as? String {
+                    self.derivedIndexPartition = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DesignArchiveLogic"] as? String {
+                    self.designArchiveLogic = value
+                }
+                if let value = dict["DesignGmtCreate"] as? String {
+                    self.designGmtCreate = value
+                }
+                if let value = dict["DesignGmtModified"] as? String {
+                    self.designGmtModified = value
+                }
+                if let value = dict["DesignIsArchive"] as? Bool {
+                    self.designIsArchive = value
+                }
+                if let value = dict["DesignLastModifier"] as? String {
+                    self.designLastModifier = value
+                }
+                if let value = dict["DesignLifecycle"] as? Int32 {
+                    self.designLifecycle = value
+                }
+                if let value = dict["DesignOwner"] as? String {
+                    self.designOwner = value
+                }
+                if let value = dict["DesignStatus"] as? String {
+                    self.designStatus = value
+                }
+                if let value = dict["DevOwnerId"] as? String {
+                    self.devOwnerId = value
+                }
+                if let value = dict["DevOwnerName"] as? String {
+                    self.devOwnerName = value
+                }
+                if let value = dict["DimColumnDesc"] as? String {
+                    self.dimColumnDesc = value
+                }
+                if let value = dict["DimColumnName"] as? String {
+                    self.dimColumnName = value
+                }
+                if let value = dict["DimensionPk"] as? String {
+                    self.dimensionPk = value
+                }
+                if let value = dict["DimensionPkCn"] as? String {
+                    self.dimensionPkCn = value
+                }
+                if let value = dict["DimensionPkDataType"] as? String {
+                    self.dimensionPkDataType = value
+                }
+                if let value = dict["DimensionPkId"] as? Int64 {
+                    self.dimensionPkId = value
+                }
+                if let value = dict["DimensionPkLogic"] as? String {
+                    self.dimensionPkLogic = value
+                }
+                if let value = dict["DimensionPkSourceTable"] as? String {
+                    self.dimensionPkSourceTable = value
+                }
+                if let value = dict["DimensionType"] as? String {
+                    self.dimensionType = value
+                }
+                if let value = dict["EnumDimensionValueList"] as? [Any?] {
+                    var tmp : [GetDimTableResponseBody.Data.DimDTO.EnumDimensionValueList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDimTableResponseBody.Data.DimDTO.EnumDimensionValueList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.enumDimensionValueList = tmp
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["HasProdDimTable"] as? Bool {
+                    self.hasProdDimTable = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsCompositePk"] as? Bool {
+                    self.isCompositePk = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LevelConfig"] as? [String: Any?] {
+                    var model = GetDimTableResponseBody.Data.DimDTO.LevelConfig()
+                    model.fromMap(value)
+                    self.levelConfig = model
+                }
+                if let value = dict["MainDimId"] as? Int64 {
+                    self.mainDimId = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["NeedPublish"] as? Bool {
+                    self.needPublish = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentDimensionId"] as? Int64 {
+                    self.parentDimensionId = value
+                }
+                if let value = dict["PeriodType"] as? String {
+                    self.periodType = value
+                }
+                if let value = dict["PhysicalColumnExist"] as? Bool {
+                    self.physicalColumnExist = value
+                }
+                if let value = dict["ProjectCn"] as? String {
+                    self.projectCn = value
+                }
+                if let value = dict["ProjectId"] as? Int64 {
+                    self.projectId = value
+                }
+                if let value = dict["ProjectName"] as? String {
+                    self.projectName = value
+                }
+                if let value = dict["RoleCnForIndex"] as? String {
+                    self.roleCnForIndex = value
+                }
+                if let value = dict["RoleForIndex"] as? String {
+                    self.roleForIndex = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public class ParentDim : Tea.TeaModel {
+            public class AttributeList : Tea.TeaModel {
+                public class DimRelationDTOList : Tea.TeaModel {
+                    public var attributeDefaultValue: String?
+
+                    public var attributeId: Int64?
+
+                    public var dimId: Int64?
+
+                    public var haveDenepency: Bool?
+
+                    public var refBizObjectId: Int64?
+
+                    public var refDimId: Int64?
+
+                    public var refDimRole: String?
+
+                    public var refDimRoleCn: String?
+
+                    public var refDimensionPartitionMappingType: String?
+
+                    public var relationType: Int32?
+
+                    public var tenantId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.attributeDefaultValue != nil {
+                            map["AttributeDefaultValue"] = self.attributeDefaultValue!
+                        }
+                        if self.attributeId != nil {
+                            map["AttributeId"] = self.attributeId!
+                        }
+                        if self.dimId != nil {
+                            map["DimId"] = self.dimId!
+                        }
+                        if self.haveDenepency != nil {
+                            map["HaveDenepency"] = self.haveDenepency!
+                        }
+                        if self.refBizObjectId != nil {
+                            map["RefBizObjectId"] = self.refBizObjectId!
+                        }
+                        if self.refDimId != nil {
+                            map["RefDimId"] = self.refDimId!
+                        }
+                        if self.refDimRole != nil {
+                            map["RefDimRole"] = self.refDimRole!
+                        }
+                        if self.refDimRoleCn != nil {
+                            map["RefDimRoleCn"] = self.refDimRoleCn!
+                        }
+                        if self.refDimensionPartitionMappingType != nil {
+                            map["RefDimensionPartitionMappingType"] = self.refDimensionPartitionMappingType!
+                        }
+                        if self.relationType != nil {
+                            map["RelationType"] = self.relationType!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["AttributeDefaultValue"] as? String {
+                            self.attributeDefaultValue = value
+                        }
+                        if let value = dict["AttributeId"] as? Int64 {
+                            self.attributeId = value
+                        }
+                        if let value = dict["DimId"] as? Int64 {
+                            self.dimId = value
+                        }
+                        if let value = dict["HaveDenepency"] as? Bool {
+                            self.haveDenepency = value
+                        }
+                        if let value = dict["RefBizObjectId"] as? Int64 {
+                            self.refBizObjectId = value
+                        }
+                        if let value = dict["RefDimId"] as? Int64 {
+                            self.refDimId = value
+                        }
+                        if let value = dict["RefDimRole"] as? String {
+                            self.refDimRole = value
+                        }
+                        if let value = dict["RefDimRoleCn"] as? String {
+                            self.refDimRoleCn = value
+                        }
+                        if let value = dict["RefDimensionPartitionMappingType"] as? String {
+                            self.refDimensionPartitionMappingType = value
+                        }
+                        if let value = dict["RelationType"] as? Int32 {
+                            self.relationType = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                    }
+                }
+                public var attributeDataType: String?
+
+                public var attributeIsPartition: Bool?
+
+                public var attributeLogic: String?
+
+                public var attributeScope: String?
+
+                public var attributeSeq: Int32?
+
+                public var attributeType: Int32?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizProcessId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var dimRelationDTOList: [GetDimTableResponseBody.Data.ParentDim.AttributeList.DimRelationDTOList]?
+
+                public var dimensionId: Int64?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var hasChildDependence: Bool?
+
+                public var hasOnline: Bool?
+
+                public var hotVal: Double?
+
+                public var id: Int64?
+
+                public var isFk: Bool?
+
+                public var isNotNull: Bool?
+
+                public var isPhysical: Bool?
+
+                public var isPk: Bool?
+
+                public var isRepeat: Bool?
+
+                public var isUnique: Bool?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var modelId: Int64?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var partitionSeq: Int32?
+
+                public var partitionType: Int32?
+
+                public var recommend: Bool?
+
+                public var remark: String?
+
+                public var status: Int32?
+
+                public var table: String?
+
+                public var tenantId: Int64?
+
+                public var type: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeDataType != nil {
+                        map["AttributeDataType"] = self.attributeDataType!
+                    }
+                    if self.attributeIsPartition != nil {
+                        map["AttributeIsPartition"] = self.attributeIsPartition!
+                    }
+                    if self.attributeLogic != nil {
+                        map["AttributeLogic"] = self.attributeLogic!
+                    }
+                    if self.attributeScope != nil {
+                        map["AttributeScope"] = self.attributeScope!
+                    }
+                    if self.attributeSeq != nil {
+                        map["AttributeSeq"] = self.attributeSeq!
+                    }
+                    if self.attributeType != nil {
+                        map["AttributeType"] = self.attributeType!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizProcessId != nil {
+                        map["BizProcessId"] = self.bizProcessId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimRelationDTOList != nil {
+                        var tmp : [Any] = []
+                        for k in self.dimRelationDTOList! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DimRelationDTOList"] = tmp
+                    }
+                    if self.dimensionId != nil {
+                        map["DimensionId"] = self.dimensionId!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.hasChildDependence != nil {
+                        map["HasChildDependence"] = self.hasChildDependence!
+                    }
+                    if self.hasOnline != nil {
+                        map["HasOnline"] = self.hasOnline!
+                    }
+                    if self.hotVal != nil {
+                        map["HotVal"] = self.hotVal!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.isFk != nil {
+                        map["IsFk"] = self.isFk!
+                    }
+                    if self.isNotNull != nil {
+                        map["IsNotNull"] = self.isNotNull!
+                    }
+                    if self.isPhysical != nil {
+                        map["IsPhysical"] = self.isPhysical!
+                    }
+                    if self.isPk != nil {
+                        map["IsPk"] = self.isPk!
+                    }
+                    if self.isRepeat != nil {
+                        map["IsRepeat"] = self.isRepeat!
+                    }
+                    if self.isUnique != nil {
+                        map["IsUnique"] = self.isUnique!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.modelId != nil {
+                        map["ModelId"] = self.modelId!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.partitionSeq != nil {
+                        map["PartitionSeq"] = self.partitionSeq!
+                    }
+                    if self.partitionType != nil {
+                        map["PartitionType"] = self.partitionType!
+                    }
+                    if self.recommend != nil {
+                        map["Recommend"] = self.recommend!
+                    }
+                    if self.remark != nil {
+                        map["Remark"] = self.remark!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.table != nil {
+                        map["Table"] = self.table!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeDataType"] as? String {
+                        self.attributeDataType = value
+                    }
+                    if let value = dict["AttributeIsPartition"] as? Bool {
+                        self.attributeIsPartition = value
+                    }
+                    if let value = dict["AttributeLogic"] as? String {
+                        self.attributeLogic = value
+                    }
+                    if let value = dict["AttributeScope"] as? String {
+                        self.attributeScope = value
+                    }
+                    if let value = dict["AttributeSeq"] as? Int32 {
+                        self.attributeSeq = value
+                    }
+                    if let value = dict["AttributeType"] as? Int32 {
+                        self.attributeType = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizProcessId"] as? Int64 {
+                        self.bizProcessId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimRelationDTOList"] as? [Any?] {
+                        var tmp : [GetDimTableResponseBody.Data.ParentDim.AttributeList.DimRelationDTOList] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetDimTableResponseBody.Data.ParentDim.AttributeList.DimRelationDTOList()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.dimRelationDTOList = tmp
+                    }
+                    if let value = dict["DimensionId"] as? Int64 {
+                        self.dimensionId = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["HasChildDependence"] as? Bool {
+                        self.hasChildDependence = value
+                    }
+                    if let value = dict["HasOnline"] as? Bool {
+                        self.hasOnline = value
+                    }
+                    if let value = dict["HotVal"] as? Double {
+                        self.hotVal = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["IsFk"] as? Bool {
+                        self.isFk = value
+                    }
+                    if let value = dict["IsNotNull"] as? Bool {
+                        self.isNotNull = value
+                    }
+                    if let value = dict["IsPhysical"] as? Bool {
+                        self.isPhysical = value
+                    }
+                    if let value = dict["IsPk"] as? Bool {
+                        self.isPk = value
+                    }
+                    if let value = dict["IsRepeat"] as? Bool {
+                        self.isRepeat = value
+                    }
+                    if let value = dict["IsUnique"] as? Bool {
+                        self.isUnique = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["ModelId"] as? Int64 {
+                        self.modelId = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["PartitionSeq"] as? Int32 {
+                        self.partitionSeq = value
+                    }
+                    if let value = dict["PartitionType"] as? Int32 {
+                        self.partitionType = value
+                    }
+                    if let value = dict["Recommend"] as? Bool {
+                        self.recommend = value
+                    }
+                    if let value = dict["Remark"] as? String {
+                        self.remark = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["Table"] as? String {
+                        self.table = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? Int32 {
+                        self.type = value
+                    }
+                }
+            }
+            public var attributeList: [GetDimTableResponseBody.Data.ParentDim.AttributeList]?
+
+            public var cn: String?
+
+            public var modelId: Int64?
+
+            public var name: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeList != nil {
+                    var tmp : [Any] = []
+                    for k in self.attributeList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["AttributeList"] = tmp
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeList"] as? [Any?] {
+                    var tmp : [GetDimTableResponseBody.Data.ParentDim.AttributeList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetDimTableResponseBody.Data.ParentDim.AttributeList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.attributeList = tmp
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+            }
+        }
+        public var attributeList: [GetDimTableResponseBody.Data.AttributeList]?
+
+        public var childDims: [GetDimTableResponseBody.Data.ChildDims]?
+
+        public var dimDTO: GetDimTableResponseBody.Data.DimDTO?
+
+        public var logicalTableScheduleConfigJson: String?
+
+        public var parentDim: GetDimTableResponseBody.Data.ParentDim?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.dimDTO?.validate()
+            try self.parentDim?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.attributeList != nil {
+                var tmp : [Any] = []
+                for k in self.attributeList! {
+                    tmp.append(k.toMap())
+                }
+                map["AttributeList"] = tmp
+            }
+            if self.childDims != nil {
+                var tmp : [Any] = []
+                for k in self.childDims! {
+                    tmp.append(k.toMap())
+                }
+                map["ChildDims"] = tmp
+            }
+            if self.dimDTO != nil {
+                map["DimDTO"] = self.dimDTO?.toMap()
+            }
+            if self.logicalTableScheduleConfigJson != nil {
+                map["LogicalTableScheduleConfigJson"] = self.logicalTableScheduleConfigJson!
+            }
+            if self.parentDim != nil {
+                map["ParentDim"] = self.parentDim?.toMap()
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AttributeList"] as? [Any?] {
+                var tmp : [GetDimTableResponseBody.Data.AttributeList] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDimTableResponseBody.Data.AttributeList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.attributeList = tmp
+            }
+            if let value = dict["ChildDims"] as? [Any?] {
+                var tmp : [GetDimTableResponseBody.Data.ChildDims] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetDimTableResponseBody.Data.ChildDims()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.childDims = tmp
+            }
+            if let value = dict["DimDTO"] as? [String: Any?] {
+                var model = GetDimTableResponseBody.Data.DimDTO()
+                model.fromMap(value)
+                self.dimDTO = model
+            }
+            if let value = dict["LogicalTableScheduleConfigJson"] as? String {
+                self.logicalTableScheduleConfigJson = value
+            }
+            if let value = dict["ParentDim"] as? [String: Any?] {
+                var model = GetDimTableResponseBody.Data.ParentDim()
+                model.fromMap(value)
+                self.parentDim = model
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetDimTableResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetDimTableResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetDimTableResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetDimTableResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetDimTableResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetDirectoryTreeRequest : Tea.TeaModel {
     public var category: String?
 
@@ -65462,6 +77788,2879 @@ public class GetDirectoryTreeResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetDirectoryTreeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetFactTableRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var modelId: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.modelId != nil {
+            map["ModelId"] = self.modelId!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["ModelId"] as? Int64 {
+            self.modelId = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetFactTableResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class AttributeList : Tea.TeaModel {
+            public class DimRelationDTOList : Tea.TeaModel {
+                public var attributeDefaultValue: String?
+
+                public var attributeId: Int64?
+
+                public var dimId: Int64?
+
+                public var haveDenepency: Bool?
+
+                public var refBizObjectId: Int64?
+
+                public var refDimId: Int64?
+
+                public var refDimRole: String?
+
+                public var refDimRoleCn: String?
+
+                public var refDimensionPartitionMappingType: String?
+
+                public var relationType: Int32?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeDefaultValue != nil {
+                        map["AttributeDefaultValue"] = self.attributeDefaultValue!
+                    }
+                    if self.attributeId != nil {
+                        map["AttributeId"] = self.attributeId!
+                    }
+                    if self.dimId != nil {
+                        map["DimId"] = self.dimId!
+                    }
+                    if self.haveDenepency != nil {
+                        map["HaveDenepency"] = self.haveDenepency!
+                    }
+                    if self.refBizObjectId != nil {
+                        map["RefBizObjectId"] = self.refBizObjectId!
+                    }
+                    if self.refDimId != nil {
+                        map["RefDimId"] = self.refDimId!
+                    }
+                    if self.refDimRole != nil {
+                        map["RefDimRole"] = self.refDimRole!
+                    }
+                    if self.refDimRoleCn != nil {
+                        map["RefDimRoleCn"] = self.refDimRoleCn!
+                    }
+                    if self.refDimensionPartitionMappingType != nil {
+                        map["RefDimensionPartitionMappingType"] = self.refDimensionPartitionMappingType!
+                    }
+                    if self.relationType != nil {
+                        map["RelationType"] = self.relationType!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeDefaultValue"] as? String {
+                        self.attributeDefaultValue = value
+                    }
+                    if let value = dict["AttributeId"] as? Int64 {
+                        self.attributeId = value
+                    }
+                    if let value = dict["DimId"] as? Int64 {
+                        self.dimId = value
+                    }
+                    if let value = dict["HaveDenepency"] as? Bool {
+                        self.haveDenepency = value
+                    }
+                    if let value = dict["RefBizObjectId"] as? Int64 {
+                        self.refBizObjectId = value
+                    }
+                    if let value = dict["RefDimId"] as? Int64 {
+                        self.refDimId = value
+                    }
+                    if let value = dict["RefDimRole"] as? String {
+                        self.refDimRole = value
+                    }
+                    if let value = dict["RefDimRoleCn"] as? String {
+                        self.refDimRoleCn = value
+                    }
+                    if let value = dict["RefDimensionPartitionMappingType"] as? String {
+                        self.refDimensionPartitionMappingType = value
+                    }
+                    if let value = dict["RelationType"] as? Int32 {
+                        self.relationType = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var attributeDataType: String?
+
+            public var attributeIsPartition: Bool?
+
+            public var attributeLogic: String?
+
+            public var attributeScope: String?
+
+            public var attributeSeq: Int32?
+
+            public var attributeType: Int32?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizProcessId: Int64?
+
+            public var cn: String?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var dimRelationDTOList: [GetFactTableResponseBody.Data.AttributeList.DimRelationDTOList]?
+
+            public var dimensionId: Int64?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var hasChildDependence: Bool?
+
+            public var hasOnline: Bool?
+
+            public var hotVal: Double?
+
+            public var id: Int64?
+
+            public var isFk: Bool?
+
+            public var isNotNull: Bool?
+
+            public var isPhysical: Bool?
+
+            public var isPk: Bool?
+
+            public var isRepeat: Bool?
+
+            public var isUnique: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var modelId: Int64?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var partitionSeq: Int32?
+
+            public var partitionType: Int32?
+
+            public var recommend: Bool?
+
+            public var remark: String?
+
+            public var status: Int32?
+
+            public var table: String?
+
+            public var tenantId: Int64?
+
+            public var type: Int32?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.attributeDataType != nil {
+                    map["AttributeDataType"] = self.attributeDataType!
+                }
+                if self.attributeIsPartition != nil {
+                    map["AttributeIsPartition"] = self.attributeIsPartition!
+                }
+                if self.attributeLogic != nil {
+                    map["AttributeLogic"] = self.attributeLogic!
+                }
+                if self.attributeScope != nil {
+                    map["AttributeScope"] = self.attributeScope!
+                }
+                if self.attributeSeq != nil {
+                    map["AttributeSeq"] = self.attributeSeq!
+                }
+                if self.attributeType != nil {
+                    map["AttributeType"] = self.attributeType!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizProcessId != nil {
+                    map["BizProcessId"] = self.bizProcessId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.dimRelationDTOList != nil {
+                    var tmp : [Any] = []
+                    for k in self.dimRelationDTOList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["DimRelationDTOList"] = tmp
+                }
+                if self.dimensionId != nil {
+                    map["DimensionId"] = self.dimensionId!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.hasChildDependence != nil {
+                    map["HasChildDependence"] = self.hasChildDependence!
+                }
+                if self.hasOnline != nil {
+                    map["HasOnline"] = self.hasOnline!
+                }
+                if self.hotVal != nil {
+                    map["HotVal"] = self.hotVal!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isFk != nil {
+                    map["IsFk"] = self.isFk!
+                }
+                if self.isNotNull != nil {
+                    map["IsNotNull"] = self.isNotNull!
+                }
+                if self.isPhysical != nil {
+                    map["IsPhysical"] = self.isPhysical!
+                }
+                if self.isPk != nil {
+                    map["IsPk"] = self.isPk!
+                }
+                if self.isRepeat != nil {
+                    map["IsRepeat"] = self.isRepeat!
+                }
+                if self.isUnique != nil {
+                    map["IsUnique"] = self.isUnique!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.partitionSeq != nil {
+                    map["PartitionSeq"] = self.partitionSeq!
+                }
+                if self.partitionType != nil {
+                    map["PartitionType"] = self.partitionType!
+                }
+                if self.recommend != nil {
+                    map["Recommend"] = self.recommend!
+                }
+                if self.remark != nil {
+                    map["Remark"] = self.remark!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.table != nil {
+                    map["Table"] = self.table!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AttributeDataType"] as? String {
+                    self.attributeDataType = value
+                }
+                if let value = dict["AttributeIsPartition"] as? Bool {
+                    self.attributeIsPartition = value
+                }
+                if let value = dict["AttributeLogic"] as? String {
+                    self.attributeLogic = value
+                }
+                if let value = dict["AttributeScope"] as? String {
+                    self.attributeScope = value
+                }
+                if let value = dict["AttributeSeq"] as? Int32 {
+                    self.attributeSeq = value
+                }
+                if let value = dict["AttributeType"] as? Int32 {
+                    self.attributeType = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizProcessId"] as? Int64 {
+                    self.bizProcessId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DimRelationDTOList"] as? [Any?] {
+                    var tmp : [GetFactTableResponseBody.Data.AttributeList.DimRelationDTOList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetFactTableResponseBody.Data.AttributeList.DimRelationDTOList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.dimRelationDTOList = tmp
+                }
+                if let value = dict["DimensionId"] as? Int64 {
+                    self.dimensionId = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["HasChildDependence"] as? Bool {
+                    self.hasChildDependence = value
+                }
+                if let value = dict["HasOnline"] as? Bool {
+                    self.hasOnline = value
+                }
+                if let value = dict["HotVal"] as? Double {
+                    self.hotVal = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsFk"] as? Bool {
+                    self.isFk = value
+                }
+                if let value = dict["IsNotNull"] as? Bool {
+                    self.isNotNull = value
+                }
+                if let value = dict["IsPhysical"] as? Bool {
+                    self.isPhysical = value
+                }
+                if let value = dict["IsPk"] as? Bool {
+                    self.isPk = value
+                }
+                if let value = dict["IsRepeat"] as? Bool {
+                    self.isRepeat = value
+                }
+                if let value = dict["IsUnique"] as? Bool {
+                    self.isUnique = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["PartitionSeq"] as? Int32 {
+                    self.partitionSeq = value
+                }
+                if let value = dict["PartitionType"] as? Int32 {
+                    self.partitionType = value
+                }
+                if let value = dict["Recommend"] as? Bool {
+                    self.recommend = value
+                }
+                if let value = dict["Remark"] as? String {
+                    self.remark = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["Table"] as? String {
+                    self.table = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["Type"] as? Int32 {
+                    self.type = value
+                }
+            }
+        }
+        public class FactTableDTO : Tea.TeaModel {
+            public class BizProcessDTOS : Tea.TeaModel {
+                public class ContainedBizEvents : Tea.TeaModel {
+                    public var approvalProcessId: String?
+
+                    public var approvalStatus: String?
+
+                    public var bizUnitId: Int64?
+
+                    public var cn: String?
+
+                    public var dataDomainId: Int64?
+
+                    public var deleting: Bool?
+
+                    public var des: String?
+
+                    public var gmtCreate: String?
+
+                    public var gmtModified: String?
+
+                    public var id: Int64?
+
+                    public var lastModifier: String?
+
+                    public var lastModifierName: String?
+
+                    public var name: String?
+
+                    public var offlining: Bool?
+
+                    public var onlineStatus: String?
+
+                    public var owner: String?
+
+                    public var ownerName: String?
+
+                    public var publishing: Bool?
+
+                    public var status: Int32?
+
+                    public var subdividedType: String?
+
+                    public var submitting: Bool?
+
+                    public var tenantId: Int64?
+
+                    public var type: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.approvalProcessId != nil {
+                            map["ApprovalProcessId"] = self.approvalProcessId!
+                        }
+                        if self.approvalStatus != nil {
+                            map["ApprovalStatus"] = self.approvalStatus!
+                        }
+                        if self.bizUnitId != nil {
+                            map["BizUnitId"] = self.bizUnitId!
+                        }
+                        if self.cn != nil {
+                            map["Cn"] = self.cn!
+                        }
+                        if self.dataDomainId != nil {
+                            map["DataDomainId"] = self.dataDomainId!
+                        }
+                        if self.deleting != nil {
+                            map["Deleting"] = self.deleting!
+                        }
+                        if self.des != nil {
+                            map["Des"] = self.des!
+                        }
+                        if self.gmtCreate != nil {
+                            map["GmtCreate"] = self.gmtCreate!
+                        }
+                        if self.gmtModified != nil {
+                            map["GmtModified"] = self.gmtModified!
+                        }
+                        if self.id != nil {
+                            map["Id"] = self.id!
+                        }
+                        if self.lastModifier != nil {
+                            map["LastModifier"] = self.lastModifier!
+                        }
+                        if self.lastModifierName != nil {
+                            map["LastModifierName"] = self.lastModifierName!
+                        }
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.offlining != nil {
+                            map["Offlining"] = self.offlining!
+                        }
+                        if self.onlineStatus != nil {
+                            map["OnlineStatus"] = self.onlineStatus!
+                        }
+                        if self.owner != nil {
+                            map["Owner"] = self.owner!
+                        }
+                        if self.ownerName != nil {
+                            map["OwnerName"] = self.ownerName!
+                        }
+                        if self.publishing != nil {
+                            map["Publishing"] = self.publishing!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.subdividedType != nil {
+                            map["SubdividedType"] = self.subdividedType!
+                        }
+                        if self.submitting != nil {
+                            map["Submitting"] = self.submitting!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        if self.type != nil {
+                            map["Type"] = self.type!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["ApprovalProcessId"] as? String {
+                            self.approvalProcessId = value
+                        }
+                        if let value = dict["ApprovalStatus"] as? String {
+                            self.approvalStatus = value
+                        }
+                        if let value = dict["BizUnitId"] as? Int64 {
+                            self.bizUnitId = value
+                        }
+                        if let value = dict["Cn"] as? String {
+                            self.cn = value
+                        }
+                        if let value = dict["DataDomainId"] as? Int64 {
+                            self.dataDomainId = value
+                        }
+                        if let value = dict["Deleting"] as? Bool {
+                            self.deleting = value
+                        }
+                        if let value = dict["Des"] as? String {
+                            self.des = value
+                        }
+                        if let value = dict["GmtCreate"] as? String {
+                            self.gmtCreate = value
+                        }
+                        if let value = dict["GmtModified"] as? String {
+                            self.gmtModified = value
+                        }
+                        if let value = dict["Id"] as? Int64 {
+                            self.id = value
+                        }
+                        if let value = dict["LastModifier"] as? String {
+                            self.lastModifier = value
+                        }
+                        if let value = dict["LastModifierName"] as? String {
+                            self.lastModifierName = value
+                        }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Offlining"] as? Bool {
+                            self.offlining = value
+                        }
+                        if let value = dict["OnlineStatus"] as? String {
+                            self.onlineStatus = value
+                        }
+                        if let value = dict["Owner"] as? String {
+                            self.owner = value
+                        }
+                        if let value = dict["OwnerName"] as? String {
+                            self.ownerName = value
+                        }
+                        if let value = dict["Publishing"] as? Bool {
+                            self.publishing = value
+                        }
+                        if let value = dict["Status"] as? Int32 {
+                            self.status = value
+                        }
+                        if let value = dict["SubdividedType"] as? String {
+                            self.subdividedType = value
+                        }
+                        if let value = dict["Submitting"] as? Bool {
+                            self.submitting = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                        if let value = dict["Type"] as? String {
+                            self.type = value
+                        }
+                    }
+                }
+                public class PrecursorBizProcesses : Tea.TeaModel {
+                    public var approvalProcessId: String?
+
+                    public var approvalStatus: String?
+
+                    public var bizUnitId: Int64?
+
+                    public var cn: String?
+
+                    public var dataDomainId: Int64?
+
+                    public var deleting: Bool?
+
+                    public var des: String?
+
+                    public var gmtCreate: String?
+
+                    public var gmtModified: String?
+
+                    public var id: Int64?
+
+                    public var lastModifier: String?
+
+                    public var lastModifierName: String?
+
+                    public var name: String?
+
+                    public var offlining: Bool?
+
+                    public var onlineStatus: String?
+
+                    public var owner: String?
+
+                    public var ownerName: String?
+
+                    public var publishing: Bool?
+
+                    public var status: Int32?
+
+                    public var subdividedType: String?
+
+                    public var submitting: Bool?
+
+                    public var tenantId: Int64?
+
+                    public var type: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.approvalProcessId != nil {
+                            map["ApprovalProcessId"] = self.approvalProcessId!
+                        }
+                        if self.approvalStatus != nil {
+                            map["ApprovalStatus"] = self.approvalStatus!
+                        }
+                        if self.bizUnitId != nil {
+                            map["BizUnitId"] = self.bizUnitId!
+                        }
+                        if self.cn != nil {
+                            map["Cn"] = self.cn!
+                        }
+                        if self.dataDomainId != nil {
+                            map["DataDomainId"] = self.dataDomainId!
+                        }
+                        if self.deleting != nil {
+                            map["Deleting"] = self.deleting!
+                        }
+                        if self.des != nil {
+                            map["Des"] = self.des!
+                        }
+                        if self.gmtCreate != nil {
+                            map["GmtCreate"] = self.gmtCreate!
+                        }
+                        if self.gmtModified != nil {
+                            map["GmtModified"] = self.gmtModified!
+                        }
+                        if self.id != nil {
+                            map["Id"] = self.id!
+                        }
+                        if self.lastModifier != nil {
+                            map["LastModifier"] = self.lastModifier!
+                        }
+                        if self.lastModifierName != nil {
+                            map["LastModifierName"] = self.lastModifierName!
+                        }
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.offlining != nil {
+                            map["Offlining"] = self.offlining!
+                        }
+                        if self.onlineStatus != nil {
+                            map["OnlineStatus"] = self.onlineStatus!
+                        }
+                        if self.owner != nil {
+                            map["Owner"] = self.owner!
+                        }
+                        if self.ownerName != nil {
+                            map["OwnerName"] = self.ownerName!
+                        }
+                        if self.publishing != nil {
+                            map["Publishing"] = self.publishing!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.subdividedType != nil {
+                            map["SubdividedType"] = self.subdividedType!
+                        }
+                        if self.submitting != nil {
+                            map["Submitting"] = self.submitting!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        if self.type != nil {
+                            map["Type"] = self.type!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["ApprovalProcessId"] as? String {
+                            self.approvalProcessId = value
+                        }
+                        if let value = dict["ApprovalStatus"] as? String {
+                            self.approvalStatus = value
+                        }
+                        if let value = dict["BizUnitId"] as? Int64 {
+                            self.bizUnitId = value
+                        }
+                        if let value = dict["Cn"] as? String {
+                            self.cn = value
+                        }
+                        if let value = dict["DataDomainId"] as? Int64 {
+                            self.dataDomainId = value
+                        }
+                        if let value = dict["Deleting"] as? Bool {
+                            self.deleting = value
+                        }
+                        if let value = dict["Des"] as? String {
+                            self.des = value
+                        }
+                        if let value = dict["GmtCreate"] as? String {
+                            self.gmtCreate = value
+                        }
+                        if let value = dict["GmtModified"] as? String {
+                            self.gmtModified = value
+                        }
+                        if let value = dict["Id"] as? Int64 {
+                            self.id = value
+                        }
+                        if let value = dict["LastModifier"] as? String {
+                            self.lastModifier = value
+                        }
+                        if let value = dict["LastModifierName"] as? String {
+                            self.lastModifierName = value
+                        }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Offlining"] as? Bool {
+                            self.offlining = value
+                        }
+                        if let value = dict["OnlineStatus"] as? String {
+                            self.onlineStatus = value
+                        }
+                        if let value = dict["Owner"] as? String {
+                            self.owner = value
+                        }
+                        if let value = dict["OwnerName"] as? String {
+                            self.ownerName = value
+                        }
+                        if let value = dict["Publishing"] as? Bool {
+                            self.publishing = value
+                        }
+                        if let value = dict["Status"] as? Int32 {
+                            self.status = value
+                        }
+                        if let value = dict["SubdividedType"] as? String {
+                            self.subdividedType = value
+                        }
+                        if let value = dict["Submitting"] as? Bool {
+                            self.submitting = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                        if let value = dict["Type"] as? String {
+                            self.type = value
+                        }
+                    }
+                }
+                public class RefRelations : Tea.TeaModel {
+                    public var approvalProcessId: String?
+
+                    public var approvalStatus: String?
+
+                    public var bizUnitId: Int64?
+
+                    public var cn: String?
+
+                    public var dataDomainId: Int64?
+
+                    public var deleting: Bool?
+
+                    public var des: String?
+
+                    public var gmtCreate: String?
+
+                    public var gmtModified: String?
+
+                    public var id: Int64?
+
+                    public var lastModifier: String?
+
+                    public var lastModifierName: String?
+
+                    public var name: String?
+
+                    public var offlining: Bool?
+
+                    public var onlineStatus: String?
+
+                    public var owner: String?
+
+                    public var ownerName: String?
+
+                    public var publishing: Bool?
+
+                    public var status: Int32?
+
+                    public var subdividedType: String?
+
+                    public var submitting: Bool?
+
+                    public var tenantId: Int64?
+
+                    public var type: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.approvalProcessId != nil {
+                            map["ApprovalProcessId"] = self.approvalProcessId!
+                        }
+                        if self.approvalStatus != nil {
+                            map["ApprovalStatus"] = self.approvalStatus!
+                        }
+                        if self.bizUnitId != nil {
+                            map["BizUnitId"] = self.bizUnitId!
+                        }
+                        if self.cn != nil {
+                            map["Cn"] = self.cn!
+                        }
+                        if self.dataDomainId != nil {
+                            map["DataDomainId"] = self.dataDomainId!
+                        }
+                        if self.deleting != nil {
+                            map["Deleting"] = self.deleting!
+                        }
+                        if self.des != nil {
+                            map["Des"] = self.des!
+                        }
+                        if self.gmtCreate != nil {
+                            map["GmtCreate"] = self.gmtCreate!
+                        }
+                        if self.gmtModified != nil {
+                            map["GmtModified"] = self.gmtModified!
+                        }
+                        if self.id != nil {
+                            map["Id"] = self.id!
+                        }
+                        if self.lastModifier != nil {
+                            map["LastModifier"] = self.lastModifier!
+                        }
+                        if self.lastModifierName != nil {
+                            map["LastModifierName"] = self.lastModifierName!
+                        }
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.offlining != nil {
+                            map["Offlining"] = self.offlining!
+                        }
+                        if self.onlineStatus != nil {
+                            map["OnlineStatus"] = self.onlineStatus!
+                        }
+                        if self.owner != nil {
+                            map["Owner"] = self.owner!
+                        }
+                        if self.ownerName != nil {
+                            map["OwnerName"] = self.ownerName!
+                        }
+                        if self.publishing != nil {
+                            map["Publishing"] = self.publishing!
+                        }
+                        if self.status != nil {
+                            map["Status"] = self.status!
+                        }
+                        if self.subdividedType != nil {
+                            map["SubdividedType"] = self.subdividedType!
+                        }
+                        if self.submitting != nil {
+                            map["Submitting"] = self.submitting!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        if self.type != nil {
+                            map["Type"] = self.type!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["ApprovalProcessId"] as? String {
+                            self.approvalProcessId = value
+                        }
+                        if let value = dict["ApprovalStatus"] as? String {
+                            self.approvalStatus = value
+                        }
+                        if let value = dict["BizUnitId"] as? Int64 {
+                            self.bizUnitId = value
+                        }
+                        if let value = dict["Cn"] as? String {
+                            self.cn = value
+                        }
+                        if let value = dict["DataDomainId"] as? Int64 {
+                            self.dataDomainId = value
+                        }
+                        if let value = dict["Deleting"] as? Bool {
+                            self.deleting = value
+                        }
+                        if let value = dict["Des"] as? String {
+                            self.des = value
+                        }
+                        if let value = dict["GmtCreate"] as? String {
+                            self.gmtCreate = value
+                        }
+                        if let value = dict["GmtModified"] as? String {
+                            self.gmtModified = value
+                        }
+                        if let value = dict["Id"] as? Int64 {
+                            self.id = value
+                        }
+                        if let value = dict["LastModifier"] as? String {
+                            self.lastModifier = value
+                        }
+                        if let value = dict["LastModifierName"] as? String {
+                            self.lastModifierName = value
+                        }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Offlining"] as? Bool {
+                            self.offlining = value
+                        }
+                        if let value = dict["OnlineStatus"] as? String {
+                            self.onlineStatus = value
+                        }
+                        if let value = dict["Owner"] as? String {
+                            self.owner = value
+                        }
+                        if let value = dict["OwnerName"] as? String {
+                            self.ownerName = value
+                        }
+                        if let value = dict["Publishing"] as? Bool {
+                            self.publishing = value
+                        }
+                        if let value = dict["Status"] as? Int32 {
+                            self.status = value
+                        }
+                        if let value = dict["SubdividedType"] as? String {
+                            self.subdividedType = value
+                        }
+                        if let value = dict["Submitting"] as? Bool {
+                            self.submitting = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                        if let value = dict["Type"] as? String {
+                            self.type = value
+                        }
+                    }
+                }
+                public var approvalProcessId: String?
+
+                public var approvalStatus: Int32?
+
+                public var bizUnitCn: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var containedBizEvents: [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.ContainedBizEvents]?
+
+                public var dataDomainId: Int64?
+
+                public var deleting: Bool?
+
+                public var des: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var hasDependcy: Bool?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var nodeCns: [String]?
+
+                public var nodeNames: [String]?
+
+                public var nodes: [Int64]?
+
+                public var offlining: Bool?
+
+                public var onlineStatus: Int32?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var precursorBizProcesses: [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.PrecursorBizProcesses]?
+
+                public var projectId: Int64?
+
+                public var publishing: Bool?
+
+                public var refFactTableCount: Int32?
+
+                public var refRelations: [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.RefRelations]?
+
+                public var status: Int32?
+
+                public var submitComment: String?
+
+                public var submitting: Bool?
+
+                public var tenantId: Int64?
+
+                public var type: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.approvalProcessId != nil {
+                        map["ApprovalProcessId"] = self.approvalProcessId!
+                    }
+                    if self.approvalStatus != nil {
+                        map["ApprovalStatus"] = self.approvalStatus!
+                    }
+                    if self.bizUnitCn != nil {
+                        map["BizUnitCn"] = self.bizUnitCn!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.containedBizEvents != nil {
+                        var tmp : [Any] = []
+                        for k in self.containedBizEvents! {
+                            tmp.append(k.toMap())
+                        }
+                        map["ContainedBizEvents"] = tmp
+                    }
+                    if self.dataDomainId != nil {
+                        map["DataDomainId"] = self.dataDomainId!
+                    }
+                    if self.deleting != nil {
+                        map["Deleting"] = self.deleting!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.hasDependcy != nil {
+                        map["HasDependcy"] = self.hasDependcy!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.nodeCns != nil {
+                        map["NodeCns"] = self.nodeCns!
+                    }
+                    if self.nodeNames != nil {
+                        map["NodeNames"] = self.nodeNames!
+                    }
+                    if self.nodes != nil {
+                        map["Nodes"] = self.nodes!
+                    }
+                    if self.offlining != nil {
+                        map["Offlining"] = self.offlining!
+                    }
+                    if self.onlineStatus != nil {
+                        map["OnlineStatus"] = self.onlineStatus!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.precursorBizProcesses != nil {
+                        var tmp : [Any] = []
+                        for k in self.precursorBizProcesses! {
+                            tmp.append(k.toMap())
+                        }
+                        map["PrecursorBizProcesses"] = tmp
+                    }
+                    if self.projectId != nil {
+                        map["ProjectId"] = self.projectId!
+                    }
+                    if self.publishing != nil {
+                        map["Publishing"] = self.publishing!
+                    }
+                    if self.refFactTableCount != nil {
+                        map["RefFactTableCount"] = self.refFactTableCount!
+                    }
+                    if self.refRelations != nil {
+                        var tmp : [Any] = []
+                        for k in self.refRelations! {
+                            tmp.append(k.toMap())
+                        }
+                        map["RefRelations"] = tmp
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.submitComment != nil {
+                        map["SubmitComment"] = self.submitComment!
+                    }
+                    if self.submitting != nil {
+                        map["Submitting"] = self.submitting!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ApprovalProcessId"] as? String {
+                        self.approvalProcessId = value
+                    }
+                    if let value = dict["ApprovalStatus"] as? Int32 {
+                        self.approvalStatus = value
+                    }
+                    if let value = dict["BizUnitCn"] as? String {
+                        self.bizUnitCn = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["ContainedBizEvents"] as? [Any?] {
+                        var tmp : [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.ContainedBizEvents] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.ContainedBizEvents()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.containedBizEvents = tmp
+                    }
+                    if let value = dict["DataDomainId"] as? Int64 {
+                        self.dataDomainId = value
+                    }
+                    if let value = dict["Deleting"] as? Bool {
+                        self.deleting = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["HasDependcy"] as? Bool {
+                        self.hasDependcy = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["NodeCns"] as? [String] {
+                        self.nodeCns = value
+                    }
+                    if let value = dict["NodeNames"] as? [String] {
+                        self.nodeNames = value
+                    }
+                    if let value = dict["Nodes"] as? [Int64] {
+                        self.nodes = value
+                    }
+                    if let value = dict["Offlining"] as? Bool {
+                        self.offlining = value
+                    }
+                    if let value = dict["OnlineStatus"] as? Int32 {
+                        self.onlineStatus = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["PrecursorBizProcesses"] as? [Any?] {
+                        var tmp : [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.PrecursorBizProcesses] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.PrecursorBizProcesses()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.precursorBizProcesses = tmp
+                    }
+                    if let value = dict["ProjectId"] as? Int64 {
+                        self.projectId = value
+                    }
+                    if let value = dict["Publishing"] as? Bool {
+                        self.publishing = value
+                    }
+                    if let value = dict["RefFactTableCount"] as? Int32 {
+                        self.refFactTableCount = value
+                    }
+                    if let value = dict["RefRelations"] as? [Any?] {
+                        var tmp : [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.RefRelations] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS.RefRelations()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.refRelations = tmp
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["SubmitComment"] as? String {
+                        self.submitComment = value
+                    }
+                    if let value = dict["Submitting"] as? Bool {
+                        self.submitting = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? Int32 {
+                        self.type = value
+                    }
+                }
+            }
+            public class DataDomain : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var fullCn: String?
+
+                public var fullName: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var parentDataDomainId: Int64?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.fullCn != nil {
+                        map["FullCn"] = self.fullCn!
+                    }
+                    if self.fullName != nil {
+                        map["FullName"] = self.fullName!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.parentDataDomainId != nil {
+                        map["ParentDataDomainId"] = self.parentDataDomainId!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["FullCn"] as? String {
+                        self.fullCn = value
+                    }
+                    if let value = dict["FullName"] as? String {
+                        self.fullName = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["ParentDataDomainId"] as? Int64 {
+                        self.parentDataDomainId = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class MainTable : Tea.TeaModel {
+                public var desc: String?
+
+                public var guid: String?
+
+                public var isParamView: Bool?
+
+                public var lastModifierTime: Int64?
+
+                public var projectId: Int64?
+
+                public var tableId: String?
+
+                public var tableName: String?
+
+                public var tableType: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.desc != nil {
+                        map["Desc"] = self.desc!
+                    }
+                    if self.guid != nil {
+                        map["Guid"] = self.guid!
+                    }
+                    if self.isParamView != nil {
+                        map["IsParamView"] = self.isParamView!
+                    }
+                    if self.lastModifierTime != nil {
+                        map["LastModifierTime"] = self.lastModifierTime!
+                    }
+                    if self.projectId != nil {
+                        map["ProjectId"] = self.projectId!
+                    }
+                    if self.tableId != nil {
+                        map["TableId"] = self.tableId!
+                    }
+                    if self.tableName != nil {
+                        map["TableName"] = self.tableName!
+                    }
+                    if self.tableType != nil {
+                        map["TableType"] = self.tableType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Desc"] as? String {
+                        self.desc = value
+                    }
+                    if let value = dict["Guid"] as? String {
+                        self.guid = value
+                    }
+                    if let value = dict["IsParamView"] as? Bool {
+                        self.isParamView = value
+                    }
+                    if let value = dict["LastModifierTime"] as? Int64 {
+                        self.lastModifierTime = value
+                    }
+                    if let value = dict["ProjectId"] as? Int64 {
+                        self.projectId = value
+                    }
+                    if let value = dict["TableId"] as? String {
+                        self.tableId = value
+                    }
+                    if let value = dict["TableName"] as? String {
+                        self.tableName = value
+                    }
+                    if let value = dict["TableType"] as? Int32 {
+                        self.tableType = value
+                    }
+                }
+            }
+            public class PkAttribute : Tea.TeaModel {
+                public class DimRelationDTOList : Tea.TeaModel {
+                    public var attributeDefaultValue: String?
+
+                    public var attributeId: Int64?
+
+                    public var dimId: Int64?
+
+                    public var haveDenepency: Bool?
+
+                    public var refBizObjectId: Int64?
+
+                    public var refDimId: Int64?
+
+                    public var refDimRole: String?
+
+                    public var refDimRoleCn: String?
+
+                    public var refDimensionPartitionMappingType: String?
+
+                    public var relationType: Int32?
+
+                    public var tenantId: Int64?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.attributeDefaultValue != nil {
+                            map["AttributeDefaultValue"] = self.attributeDefaultValue!
+                        }
+                        if self.attributeId != nil {
+                            map["AttributeId"] = self.attributeId!
+                        }
+                        if self.dimId != nil {
+                            map["DimId"] = self.dimId!
+                        }
+                        if self.haveDenepency != nil {
+                            map["HaveDenepency"] = self.haveDenepency!
+                        }
+                        if self.refBizObjectId != nil {
+                            map["RefBizObjectId"] = self.refBizObjectId!
+                        }
+                        if self.refDimId != nil {
+                            map["RefDimId"] = self.refDimId!
+                        }
+                        if self.refDimRole != nil {
+                            map["RefDimRole"] = self.refDimRole!
+                        }
+                        if self.refDimRoleCn != nil {
+                            map["RefDimRoleCn"] = self.refDimRoleCn!
+                        }
+                        if self.refDimensionPartitionMappingType != nil {
+                            map["RefDimensionPartitionMappingType"] = self.refDimensionPartitionMappingType!
+                        }
+                        if self.relationType != nil {
+                            map["RelationType"] = self.relationType!
+                        }
+                        if self.tenantId != nil {
+                            map["TenantId"] = self.tenantId!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["AttributeDefaultValue"] as? String {
+                            self.attributeDefaultValue = value
+                        }
+                        if let value = dict["AttributeId"] as? Int64 {
+                            self.attributeId = value
+                        }
+                        if let value = dict["DimId"] as? Int64 {
+                            self.dimId = value
+                        }
+                        if let value = dict["HaveDenepency"] as? Bool {
+                            self.haveDenepency = value
+                        }
+                        if let value = dict["RefBizObjectId"] as? Int64 {
+                            self.refBizObjectId = value
+                        }
+                        if let value = dict["RefDimId"] as? Int64 {
+                            self.refDimId = value
+                        }
+                        if let value = dict["RefDimRole"] as? String {
+                            self.refDimRole = value
+                        }
+                        if let value = dict["RefDimRoleCn"] as? String {
+                            self.refDimRoleCn = value
+                        }
+                        if let value = dict["RefDimensionPartitionMappingType"] as? String {
+                            self.refDimensionPartitionMappingType = value
+                        }
+                        if let value = dict["RelationType"] as? Int32 {
+                            self.relationType = value
+                        }
+                        if let value = dict["TenantId"] as? Int64 {
+                            self.tenantId = value
+                        }
+                    }
+                }
+                public var attributeDataType: String?
+
+                public var attributeIsPartition: Bool?
+
+                public var attributeLogic: String?
+
+                public var attributeScope: String?
+
+                public var attributeSeq: Int32?
+
+                public var attributeType: Int32?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizProcessId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var dimRelationDTOList: [GetFactTableResponseBody.Data.FactTableDTO.PkAttribute.DimRelationDTOList]?
+
+                public var dimensionId: Int64?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var hasChildDependence: Bool?
+
+                public var hasOnline: Bool?
+
+                public var hotVal: Double?
+
+                public var id: Int64?
+
+                public var isFk: Bool?
+
+                public var isNotNull: Bool?
+
+                public var isPhysical: Bool?
+
+                public var isPk: Bool?
+
+                public var isRepeat: Bool?
+
+                public var isUnique: Bool?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var modelId: Int64?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var partitionSeq: Int32?
+
+                public var partitionType: Int32?
+
+                public var recommend: Bool?
+
+                public var remark: String?
+
+                public var status: Int32?
+
+                public var table: String?
+
+                public var tenantId: Int64?
+
+                public var type: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeDataType != nil {
+                        map["AttributeDataType"] = self.attributeDataType!
+                    }
+                    if self.attributeIsPartition != nil {
+                        map["AttributeIsPartition"] = self.attributeIsPartition!
+                    }
+                    if self.attributeLogic != nil {
+                        map["AttributeLogic"] = self.attributeLogic!
+                    }
+                    if self.attributeScope != nil {
+                        map["AttributeScope"] = self.attributeScope!
+                    }
+                    if self.attributeSeq != nil {
+                        map["AttributeSeq"] = self.attributeSeq!
+                    }
+                    if self.attributeType != nil {
+                        map["AttributeType"] = self.attributeType!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizProcessId != nil {
+                        map["BizProcessId"] = self.bizProcessId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimRelationDTOList != nil {
+                        var tmp : [Any] = []
+                        for k in self.dimRelationDTOList! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DimRelationDTOList"] = tmp
+                    }
+                    if self.dimensionId != nil {
+                        map["DimensionId"] = self.dimensionId!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.hasChildDependence != nil {
+                        map["HasChildDependence"] = self.hasChildDependence!
+                    }
+                    if self.hasOnline != nil {
+                        map["HasOnline"] = self.hasOnline!
+                    }
+                    if self.hotVal != nil {
+                        map["HotVal"] = self.hotVal!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.isFk != nil {
+                        map["IsFk"] = self.isFk!
+                    }
+                    if self.isNotNull != nil {
+                        map["IsNotNull"] = self.isNotNull!
+                    }
+                    if self.isPhysical != nil {
+                        map["IsPhysical"] = self.isPhysical!
+                    }
+                    if self.isPk != nil {
+                        map["IsPk"] = self.isPk!
+                    }
+                    if self.isRepeat != nil {
+                        map["IsRepeat"] = self.isRepeat!
+                    }
+                    if self.isUnique != nil {
+                        map["IsUnique"] = self.isUnique!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.modelId != nil {
+                        map["ModelId"] = self.modelId!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.partitionSeq != nil {
+                        map["PartitionSeq"] = self.partitionSeq!
+                    }
+                    if self.partitionType != nil {
+                        map["PartitionType"] = self.partitionType!
+                    }
+                    if self.recommend != nil {
+                        map["Recommend"] = self.recommend!
+                    }
+                    if self.remark != nil {
+                        map["Remark"] = self.remark!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.table != nil {
+                        map["Table"] = self.table!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeDataType"] as? String {
+                        self.attributeDataType = value
+                    }
+                    if let value = dict["AttributeIsPartition"] as? Bool {
+                        self.attributeIsPartition = value
+                    }
+                    if let value = dict["AttributeLogic"] as? String {
+                        self.attributeLogic = value
+                    }
+                    if let value = dict["AttributeScope"] as? String {
+                        self.attributeScope = value
+                    }
+                    if let value = dict["AttributeSeq"] as? Int32 {
+                        self.attributeSeq = value
+                    }
+                    if let value = dict["AttributeType"] as? Int32 {
+                        self.attributeType = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizProcessId"] as? Int64 {
+                        self.bizProcessId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimRelationDTOList"] as? [Any?] {
+                        var tmp : [GetFactTableResponseBody.Data.FactTableDTO.PkAttribute.DimRelationDTOList] = []
+                        for v in value {
+                            if v != nil {
+                                var model = GetFactTableResponseBody.Data.FactTableDTO.PkAttribute.DimRelationDTOList()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.dimRelationDTOList = tmp
+                    }
+                    if let value = dict["DimensionId"] as? Int64 {
+                        self.dimensionId = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["HasChildDependence"] as? Bool {
+                        self.hasChildDependence = value
+                    }
+                    if let value = dict["HasOnline"] as? Bool {
+                        self.hasOnline = value
+                    }
+                    if let value = dict["HotVal"] as? Double {
+                        self.hotVal = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["IsFk"] as? Bool {
+                        self.isFk = value
+                    }
+                    if let value = dict["IsNotNull"] as? Bool {
+                        self.isNotNull = value
+                    }
+                    if let value = dict["IsPhysical"] as? Bool {
+                        self.isPhysical = value
+                    }
+                    if let value = dict["IsPk"] as? Bool {
+                        self.isPk = value
+                    }
+                    if let value = dict["IsRepeat"] as? Bool {
+                        self.isRepeat = value
+                    }
+                    if let value = dict["IsUnique"] as? Bool {
+                        self.isUnique = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["ModelId"] as? Int64 {
+                        self.modelId = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["PartitionSeq"] as? Int32 {
+                        self.partitionSeq = value
+                    }
+                    if let value = dict["PartitionType"] as? Int32 {
+                        self.partitionType = value
+                    }
+                    if let value = dict["Recommend"] as? Bool {
+                        self.recommend = value
+                    }
+                    if let value = dict["Remark"] as? String {
+                        self.remark = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["Table"] as? String {
+                        self.table = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? Int32 {
+                        self.type = value
+                    }
+                }
+            }
+            public var allowRebuild: Bool?
+
+            public var bizEndCondition: String?
+
+            public var bizMainTable: String?
+
+            public var bizMainTableCondition: String?
+
+            public var bizMainTableLogic: String?
+
+            public var bizMainTableLogicName: String?
+
+            public var bizMainTableType: Int32?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizProcessDTOS: [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS]?
+
+            public var bizProcessIds: [Int64]?
+
+            public var bizTimeColumn: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var computeType: Int32?
+
+            public var dataDomain: GetFactTableResponseBody.Data.FactTableDTO.DataDomain?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var derivedIndexPartition: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var hasEventTimeAttribute: Bool?
+
+            public var hasProd: Bool?
+
+            public var id: Int64?
+
+            public var isBizMainTableParamView: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var mainTable: GetFactTableResponseBody.Data.FactTableDTO.MainTable?
+
+            public var modelLifecycle: Int32?
+
+            public var modelType: Int32?
+
+            public var name: String?
+
+            public var needPublish: Bool?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var periodType: Int32?
+
+            public var pkAttribute: GetFactTableResponseBody.Data.FactTableDTO.PkAttribute?
+
+            public var projectCn: String?
+
+            public var projectId: Int64?
+
+            public var projectName: String?
+
+            public var status: Int32?
+
+            public var suffixType: Int32?
+
+            public var tenantId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.dataDomain?.validate()
+                try self.mainTable?.validate()
+                try self.pkAttribute?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowRebuild != nil {
+                    map["AllowRebuild"] = self.allowRebuild!
+                }
+                if self.bizEndCondition != nil {
+                    map["BizEndCondition"] = self.bizEndCondition!
+                }
+                if self.bizMainTable != nil {
+                    map["BizMainTable"] = self.bizMainTable!
+                }
+                if self.bizMainTableCondition != nil {
+                    map["BizMainTableCondition"] = self.bizMainTableCondition!
+                }
+                if self.bizMainTableLogic != nil {
+                    map["BizMainTableLogic"] = self.bizMainTableLogic!
+                }
+                if self.bizMainTableLogicName != nil {
+                    map["BizMainTableLogicName"] = self.bizMainTableLogicName!
+                }
+                if self.bizMainTableType != nil {
+                    map["BizMainTableType"] = self.bizMainTableType!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizProcessDTOS != nil {
+                    var tmp : [Any] = []
+                    for k in self.bizProcessDTOS! {
+                        tmp.append(k.toMap())
+                    }
+                    map["BizProcessDTOS"] = tmp
+                }
+                if self.bizProcessIds != nil {
+                    map["BizProcessIds"] = self.bizProcessIds!
+                }
+                if self.bizTimeColumn != nil {
+                    map["BizTimeColumn"] = self.bizTimeColumn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.computeType != nil {
+                    map["ComputeType"] = self.computeType!
+                }
+                if self.dataDomain != nil {
+                    map["DataDomain"] = self.dataDomain?.toMap()
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.derivedIndexPartition != nil {
+                    map["DerivedIndexPartition"] = self.derivedIndexPartition!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.hasEventTimeAttribute != nil {
+                    map["HasEventTimeAttribute"] = self.hasEventTimeAttribute!
+                }
+                if self.hasProd != nil {
+                    map["HasProd"] = self.hasProd!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isBizMainTableParamView != nil {
+                    map["IsBizMainTableParamView"] = self.isBizMainTableParamView!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.mainTable != nil {
+                    map["MainTable"] = self.mainTable?.toMap()
+                }
+                if self.modelLifecycle != nil {
+                    map["ModelLifecycle"] = self.modelLifecycle!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.needPublish != nil {
+                    map["NeedPublish"] = self.needPublish!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.pkAttribute != nil {
+                    map["PkAttribute"] = self.pkAttribute?.toMap()
+                }
+                if self.projectCn != nil {
+                    map["ProjectCn"] = self.projectCn!
+                }
+                if self.projectId != nil {
+                    map["ProjectId"] = self.projectId!
+                }
+                if self.projectName != nil {
+                    map["ProjectName"] = self.projectName!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.suffixType != nil {
+                    map["SuffixType"] = self.suffixType!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowRebuild"] as? Bool {
+                    self.allowRebuild = value
+                }
+                if let value = dict["BizEndCondition"] as? String {
+                    self.bizEndCondition = value
+                }
+                if let value = dict["BizMainTable"] as? String {
+                    self.bizMainTable = value
+                }
+                if let value = dict["BizMainTableCondition"] as? String {
+                    self.bizMainTableCondition = value
+                }
+                if let value = dict["BizMainTableLogic"] as? String {
+                    self.bizMainTableLogic = value
+                }
+                if let value = dict["BizMainTableLogicName"] as? String {
+                    self.bizMainTableLogicName = value
+                }
+                if let value = dict["BizMainTableType"] as? Int32 {
+                    self.bizMainTableType = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizProcessDTOS"] as? [Any?] {
+                    var tmp : [GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetFactTableResponseBody.Data.FactTableDTO.BizProcessDTOS()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.bizProcessDTOS = tmp
+                }
+                if let value = dict["BizProcessIds"] as? [Int64] {
+                    self.bizProcessIds = value
+                }
+                if let value = dict["BizTimeColumn"] as? String {
+                    self.bizTimeColumn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["ComputeType"] as? Int32 {
+                    self.computeType = value
+                }
+                if let value = dict["DataDomain"] as? [String: Any?] {
+                    var model = GetFactTableResponseBody.Data.FactTableDTO.DataDomain()
+                    model.fromMap(value)
+                    self.dataDomain = model
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DerivedIndexPartition"] as? String {
+                    self.derivedIndexPartition = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["HasEventTimeAttribute"] as? Bool {
+                    self.hasEventTimeAttribute = value
+                }
+                if let value = dict["HasProd"] as? Bool {
+                    self.hasProd = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsBizMainTableParamView"] as? Bool {
+                    self.isBizMainTableParamView = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["MainTable"] as? [String: Any?] {
+                    var model = GetFactTableResponseBody.Data.FactTableDTO.MainTable()
+                    model.fromMap(value)
+                    self.mainTable = model
+                }
+                if let value = dict["ModelLifecycle"] as? Int32 {
+                    self.modelLifecycle = value
+                }
+                if let value = dict["ModelType"] as? Int32 {
+                    self.modelType = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["NeedPublish"] as? Bool {
+                    self.needPublish = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["PkAttribute"] as? [String: Any?] {
+                    var model = GetFactTableResponseBody.Data.FactTableDTO.PkAttribute()
+                    model.fromMap(value)
+                    self.pkAttribute = model
+                }
+                if let value = dict["ProjectCn"] as? String {
+                    self.projectCn = value
+                }
+                if let value = dict["ProjectId"] as? Int64 {
+                    self.projectId = value
+                }
+                if let value = dict["ProjectName"] as? String {
+                    self.projectName = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["SuffixType"] as? Int32 {
+                    self.suffixType = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+            }
+        }
+        public var attributeList: [GetFactTableResponseBody.Data.AttributeList]?
+
+        public var factTableDTO: GetFactTableResponseBody.Data.FactTableDTO?
+
+        public var logicalTableScheduleConfigJson: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.factTableDTO?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.attributeList != nil {
+                var tmp : [Any] = []
+                for k in self.attributeList! {
+                    tmp.append(k.toMap())
+                }
+                map["AttributeList"] = tmp
+            }
+            if self.factTableDTO != nil {
+                map["FactTableDTO"] = self.factTableDTO?.toMap()
+            }
+            if self.logicalTableScheduleConfigJson != nil {
+                map["LogicalTableScheduleConfigJson"] = self.logicalTableScheduleConfigJson!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AttributeList"] as? [Any?] {
+                var tmp : [GetFactTableResponseBody.Data.AttributeList] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetFactTableResponseBody.Data.AttributeList()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.attributeList = tmp
+            }
+            if let value = dict["FactTableDTO"] as? [String: Any?] {
+                var model = GetFactTableResponseBody.Data.FactTableDTO()
+                model.fromMap(value)
+                self.factTableDTO = model
+            }
+            if let value = dict["LogicalTableScheduleConfigJson"] as? String {
+                self.logicalTableScheduleConfigJson = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetFactTableResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetFactTableResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetFactTableResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetFactTableResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetFactTableResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -66273,6 +81472,560 @@ public class GetGranularityBySummaryIdResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetGranularityBySummaryIdResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetHomoAtomicIndexRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetHomoAtomicIndexResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class DerivedAtomicIndexGroups : Tea.TeaModel {
+            public var groupKey: String?
+
+            public var ids: [Int64]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.groupKey != nil {
+                    map["GroupKey"] = self.groupKey!
+                }
+                if self.ids != nil {
+                    map["Ids"] = self.ids!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["GroupKey"] as? String {
+                    self.groupKey = value
+                }
+                if let value = dict["Ids"] as? [Int64] {
+                    self.ids = value
+                }
+            }
+        }
+        public var derivedAtomicIndexGroups: [GetHomoAtomicIndexResponseBody.Data.DerivedAtomicIndexGroups]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.derivedAtomicIndexGroups != nil {
+                var tmp : [Any] = []
+                for k in self.derivedAtomicIndexGroups! {
+                    tmp.append(k.toMap())
+                }
+                map["DerivedAtomicIndexGroups"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DerivedAtomicIndexGroups"] as? [Any?] {
+                var tmp : [GetHomoAtomicIndexResponseBody.Data.DerivedAtomicIndexGroups] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetHomoAtomicIndexResponseBody.Data.DerivedAtomicIndexGroups()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.derivedAtomicIndexGroups = tmp
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetHomoAtomicIndexResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetHomoAtomicIndexResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetHomoAtomicIndexResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetHomoAtomicIndexResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetHomoAtomicIndexResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetHomoBizConditionRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var queryDraft: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.queryDraft != nil {
+            map["QueryDraft"] = self.queryDraft!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["QueryDraft"] as? Bool {
+            self.queryDraft = value
+        }
+    }
+}
+
+public class GetHomoBizConditionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class DerivedBizConditionGroups : Tea.TeaModel {
+            public var groupKey: String?
+
+            public var ids: [Int64]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.groupKey != nil {
+                    map["GroupKey"] = self.groupKey!
+                }
+                if self.ids != nil {
+                    map["Ids"] = self.ids!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["GroupKey"] as? String {
+                    self.groupKey = value
+                }
+                if let value = dict["Ids"] as? [Int64] {
+                    self.ids = value
+                }
+            }
+        }
+        public var derivedBizConditionGroups: [GetHomoBizConditionResponseBody.Data.DerivedBizConditionGroups]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.derivedBizConditionGroups != nil {
+                var tmp : [Any] = []
+                for k in self.derivedBizConditionGroups! {
+                    tmp.append(k.toMap())
+                }
+                map["DerivedBizConditionGroups"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DerivedBizConditionGroups"] as? [Any?] {
+                var tmp : [GetHomoBizConditionResponseBody.Data.DerivedBizConditionGroups] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetHomoBizConditionResponseBody.Data.DerivedBizConditionGroups()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.derivedBizConditionGroups = tmp
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetHomoBizConditionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = GetHomoBizConditionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetHomoBizConditionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetHomoBizConditionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetHomoBizConditionResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -71862,6 +87615,322 @@ public class GetNodeUpDownStreamResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetNodeUpDownStreamResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetObjectVersionsRequest : Tea.TeaModel {
+    public var env: String?
+
+    public var id: Int64?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var projectId: Int64?
+
+    public var type: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.id != nil {
+            map["Id"] = self.id!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["Id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+    }
+}
+
+public class GetObjectVersionsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var comment: String?
+
+        public var existPublished: Bool?
+
+        public var gmtCreate: String?
+
+        public var gmtModified: String?
+
+        public var id: Int64?
+
+        public var modelId: Int64?
+
+        public var oneDataType: String?
+
+        public var tenantId: Int64?
+
+        public var userId: String?
+
+        public var userName: String?
+
+        public var version: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.comment != nil {
+                map["Comment"] = self.comment!
+            }
+            if self.existPublished != nil {
+                map["ExistPublished"] = self.existPublished!
+            }
+            if self.gmtCreate != nil {
+                map["GmtCreate"] = self.gmtCreate!
+            }
+            if self.gmtModified != nil {
+                map["GmtModified"] = self.gmtModified!
+            }
+            if self.id != nil {
+                map["Id"] = self.id!
+            }
+            if self.modelId != nil {
+                map["ModelId"] = self.modelId!
+            }
+            if self.oneDataType != nil {
+                map["OneDataType"] = self.oneDataType!
+            }
+            if self.tenantId != nil {
+                map["TenantId"] = self.tenantId!
+            }
+            if self.userId != nil {
+                map["UserId"] = self.userId!
+            }
+            if self.userName != nil {
+                map["UserName"] = self.userName!
+            }
+            if self.version != nil {
+                map["Version"] = self.version!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Comment"] as? String {
+                self.comment = value
+            }
+            if let value = dict["ExistPublished"] as? Bool {
+                self.existPublished = value
+            }
+            if let value = dict["GmtCreate"] as? String {
+                self.gmtCreate = value
+            }
+            if let value = dict["GmtModified"] as? String {
+                self.gmtModified = value
+            }
+            if let value = dict["Id"] as? Int64 {
+                self.id = value
+            }
+            if let value = dict["ModelId"] as? Int64 {
+                self.modelId = value
+            }
+            if let value = dict["OneDataType"] as? String {
+                self.oneDataType = value
+            }
+            if let value = dict["TenantId"] as? Int64 {
+                self.tenantId = value
+            }
+            if let value = dict["UserId"] as? String {
+                self.userId = value
+            }
+            if let value = dict["UserName"] as? String {
+                self.userName = value
+            }
+            if let value = dict["Version"] as? String {
+                self.version = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: [GetObjectVersionsResponseBody.Data]?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["Data"] = tmp
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [Any?] {
+            var tmp : [GetObjectVersionsResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = GetObjectVersionsResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetObjectVersionsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetObjectVersionsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetObjectVersionsResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -107166,6 +123235,1531 @@ public class ListAssetTopicsResponse : Tea.TeaModel {
     }
 }
 
+public class ListAtomicIndexRequest : Tea.TeaModel {
+    public class AtomicIndexFilterCriteria : Tea.TeaModel {
+        public var atomIndexType: String?
+
+        public var bizEntityIdList: [String]?
+
+        public var statusList: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.atomIndexType != nil {
+                map["AtomIndexType"] = self.atomIndexType!
+            }
+            if self.bizEntityIdList != nil {
+                map["BizEntityIdList"] = self.bizEntityIdList!
+            }
+            if self.statusList != nil {
+                map["StatusList"] = self.statusList!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AtomIndexType"] as? String {
+                self.atomIndexType = value
+            }
+            if let value = dict["BizEntityIdList"] as? [String] {
+                self.bizEntityIdList = value
+            }
+            if let value = dict["StatusList"] as? [String] {
+                self.statusList = value
+            }
+        }
+    }
+    public class PaginationCriteria : Tea.TeaModel {
+        public var doNotCount: Bool?
+
+        public var offset: Int32?
+
+        public var page: Int32?
+
+        public var pageSize: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.doNotCount != nil {
+                map["DoNotCount"] = self.doNotCount!
+            }
+            if self.offset != nil {
+                map["Offset"] = self.offset!
+            }
+            if self.page != nil {
+                map["Page"] = self.page!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DoNotCount"] as? Bool {
+                self.doNotCount = value
+            }
+            if let value = dict["Offset"] as? Int32 {
+                self.offset = value
+            }
+            if let value = dict["Page"] as? Int32 {
+                self.page = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+        }
+    }
+    public class SearchCriteria : Tea.TeaModel {
+        public var keyword: String?
+
+        public var ownerIdList: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.keyword != nil {
+                map["Keyword"] = self.keyword!
+            }
+            if self.ownerIdList != nil {
+                map["OwnerIdList"] = self.ownerIdList!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Keyword"] as? String {
+                self.keyword = value
+            }
+            if let value = dict["OwnerIdList"] as? [String] {
+                self.ownerIdList = value
+            }
+        }
+    }
+    public var atomicIndexFilterCriteria: ListAtomicIndexRequest.AtomicIndexFilterCriteria?
+
+    public var bizUnitId: Int64?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteria: ListAtomicIndexRequest.PaginationCriteria?
+
+    public var projectId: Int64?
+
+    public var searchCriteria: ListAtomicIndexRequest.SearchCriteria?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.atomicIndexFilterCriteria?.validate()
+        try self.paginationCriteria?.validate()
+        try self.searchCriteria?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.atomicIndexFilterCriteria != nil {
+            map["AtomicIndexFilterCriteria"] = self.atomicIndexFilterCriteria?.toMap()
+        }
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteria != nil {
+            map["PaginationCriteria"] = self.paginationCriteria?.toMap()
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteria != nil {
+            map["SearchCriteria"] = self.searchCriteria?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AtomicIndexFilterCriteria"] as? [String: Any?] {
+            var model = ListAtomicIndexRequest.AtomicIndexFilterCriteria()
+            model.fromMap(value)
+            self.atomicIndexFilterCriteria = model
+        }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? [String: Any?] {
+            var model = ListAtomicIndexRequest.PaginationCriteria()
+            model.fromMap(value)
+            self.paginationCriteria = model
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? [String: Any?] {
+            var model = ListAtomicIndexRequest.SearchCriteria()
+            model.fromMap(value)
+            self.searchCriteria = model
+        }
+    }
+}
+
+public class ListAtomicIndexShrinkRequest : Tea.TeaModel {
+    public var atomicIndexFilterCriteriaShrink: String?
+
+    public var bizUnitId: Int64?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteriaShrink: String?
+
+    public var projectId: Int64?
+
+    public var searchCriteriaShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.atomicIndexFilterCriteriaShrink != nil {
+            map["AtomicIndexFilterCriteria"] = self.atomicIndexFilterCriteriaShrink!
+        }
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteriaShrink != nil {
+            map["PaginationCriteria"] = self.paginationCriteriaShrink!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteriaShrink != nil {
+            map["SearchCriteria"] = self.searchCriteriaShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AtomicIndexFilterCriteria"] as? String {
+            self.atomicIndexFilterCriteriaShrink = value
+        }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? String {
+            self.paginationCriteriaShrink = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? String {
+            self.searchCriteriaShrink = value
+        }
+    }
+}
+
+public class ListAtomicIndexResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class Data : Tea.TeaModel {
+            public class AtomicIndexLogics : Tea.TeaModel {
+                public var atomIndexId: Int64?
+
+                public var atomIndexLogic: String?
+
+                public var atomIndexLogicByBizUnitAndName: String?
+
+                public var atomIndexLogicByName: String?
+
+                public var bizProcessTimeColumnName: String?
+
+                public var id: Int64?
+
+                public var isAccSum: Bool?
+
+                public var logicSourceIds: [Int64]?
+
+                public var modelId: Int64?
+
+                public var modelName: String?
+
+                public var modelProjectId: Int64?
+
+                public var modelType: String?
+
+                public var parentAtomicIndexIds: [Int64]?
+
+                public var periodType: Int32?
+
+                public var sourcePathAttribute: String?
+
+                public var timeColumn: Int64?
+
+                public var timeColumnName: String?
+
+                public var timeFormat: String?
+
+                public var usedAttributes: [String]?
+
+                public var usedFields: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.atomIndexId != nil {
+                        map["AtomIndexId"] = self.atomIndexId!
+                    }
+                    if self.atomIndexLogic != nil {
+                        map["AtomIndexLogic"] = self.atomIndexLogic!
+                    }
+                    if self.atomIndexLogicByBizUnitAndName != nil {
+                        map["AtomIndexLogicByBizUnitAndName"] = self.atomIndexLogicByBizUnitAndName!
+                    }
+                    if self.atomIndexLogicByName != nil {
+                        map["AtomIndexLogicByName"] = self.atomIndexLogicByName!
+                    }
+                    if self.bizProcessTimeColumnName != nil {
+                        map["BizProcessTimeColumnName"] = self.bizProcessTimeColumnName!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.isAccSum != nil {
+                        map["IsAccSum"] = self.isAccSum!
+                    }
+                    if self.logicSourceIds != nil {
+                        map["LogicSourceIds"] = self.logicSourceIds!
+                    }
+                    if self.modelId != nil {
+                        map["ModelId"] = self.modelId!
+                    }
+                    if self.modelName != nil {
+                        map["ModelName"] = self.modelName!
+                    }
+                    if self.modelProjectId != nil {
+                        map["ModelProjectId"] = self.modelProjectId!
+                    }
+                    if self.modelType != nil {
+                        map["ModelType"] = self.modelType!
+                    }
+                    if self.parentAtomicIndexIds != nil {
+                        map["ParentAtomicIndexIds"] = self.parentAtomicIndexIds!
+                    }
+                    if self.periodType != nil {
+                        map["PeriodType"] = self.periodType!
+                    }
+                    if self.sourcePathAttribute != nil {
+                        map["SourcePathAttribute"] = self.sourcePathAttribute!
+                    }
+                    if self.timeColumn != nil {
+                        map["TimeColumn"] = self.timeColumn!
+                    }
+                    if self.timeColumnName != nil {
+                        map["TimeColumnName"] = self.timeColumnName!
+                    }
+                    if self.timeFormat != nil {
+                        map["TimeFormat"] = self.timeFormat!
+                    }
+                    if self.usedAttributes != nil {
+                        map["UsedAttributes"] = self.usedAttributes!
+                    }
+                    if self.usedFields != nil {
+                        map["UsedFields"] = self.usedFields!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AtomIndexId"] as? Int64 {
+                        self.atomIndexId = value
+                    }
+                    if let value = dict["AtomIndexLogic"] as? String {
+                        self.atomIndexLogic = value
+                    }
+                    if let value = dict["AtomIndexLogicByBizUnitAndName"] as? String {
+                        self.atomIndexLogicByBizUnitAndName = value
+                    }
+                    if let value = dict["AtomIndexLogicByName"] as? String {
+                        self.atomIndexLogicByName = value
+                    }
+                    if let value = dict["BizProcessTimeColumnName"] as? String {
+                        self.bizProcessTimeColumnName = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["IsAccSum"] as? Bool {
+                        self.isAccSum = value
+                    }
+                    if let value = dict["LogicSourceIds"] as? [Int64] {
+                        self.logicSourceIds = value
+                    }
+                    if let value = dict["ModelId"] as? Int64 {
+                        self.modelId = value
+                    }
+                    if let value = dict["ModelName"] as? String {
+                        self.modelName = value
+                    }
+                    if let value = dict["ModelProjectId"] as? Int64 {
+                        self.modelProjectId = value
+                    }
+                    if let value = dict["ModelType"] as? String {
+                        self.modelType = value
+                    }
+                    if let value = dict["ParentAtomicIndexIds"] as? [Int64] {
+                        self.parentAtomicIndexIds = value
+                    }
+                    if let value = dict["PeriodType"] as? Int32 {
+                        self.periodType = value
+                    }
+                    if let value = dict["SourcePathAttribute"] as? String {
+                        self.sourcePathAttribute = value
+                    }
+                    if let value = dict["TimeColumn"] as? Int64 {
+                        self.timeColumn = value
+                    }
+                    if let value = dict["TimeColumnName"] as? String {
+                        self.timeColumnName = value
+                    }
+                    if let value = dict["TimeFormat"] as? String {
+                        self.timeFormat = value
+                    }
+                    if let value = dict["UsedAttributes"] as? [String] {
+                        self.usedAttributes = value
+                    }
+                    if let value = dict["UsedFields"] as? [String] {
+                        self.usedFields = value
+                    }
+                }
+            }
+            public class BizEntity : Tea.TeaModel {
+                public var approvalProcessId: String?
+
+                public var approvalStatus: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataDomainId: Int64?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var onlineStatus: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var status: Int32?
+
+                public var subdividedType: String?
+
+                public var tenantId: Int64?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.approvalProcessId != nil {
+                        map["ApprovalProcessId"] = self.approvalProcessId!
+                    }
+                    if self.approvalStatus != nil {
+                        map["ApprovalStatus"] = self.approvalStatus!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataDomainId != nil {
+                        map["DataDomainId"] = self.dataDomainId!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.onlineStatus != nil {
+                        map["OnlineStatus"] = self.onlineStatus!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.subdividedType != nil {
+                        map["SubdividedType"] = self.subdividedType!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ApprovalProcessId"] as? String {
+                        self.approvalProcessId = value
+                    }
+                    if let value = dict["ApprovalStatus"] as? String {
+                        self.approvalStatus = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataDomainId"] as? Int64 {
+                        self.dataDomainId = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OnlineStatus"] as? String {
+                        self.onlineStatus = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["SubdividedType"] as? String {
+                        self.subdividedType = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class DataDomain : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var fullCn: String?
+
+                public var fullName: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var parentDataDomainId: Int64?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.fullCn != nil {
+                        map["FullCn"] = self.fullCn!
+                    }
+                    if self.fullName != nil {
+                        map["FullName"] = self.fullName!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.parentDataDomainId != nil {
+                        map["ParentDataDomainId"] = self.parentDataDomainId!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["FullCn"] as? String {
+                        self.fullCn = value
+                    }
+                    if let value = dict["FullName"] as? String {
+                        self.fullName = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["ParentDataDomainId"] as? Int64 {
+                        self.parentDataDomainId = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var approvalProcessId: Int64?
+
+            public var approvalStatus: String?
+
+            public var atomIndexLogic: String?
+
+            public var atomIndexType: String?
+
+            public var atomicIndexLogics: [ListAtomicIndexResponseBody.Data.Data.AtomicIndexLogics]?
+
+            public var bizEntity: ListAtomicIndexResponseBody.Data.Data.BizEntity?
+
+            public var bizEntityId: Int64?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitCn: String?
+
+            public var bizUnitId: Int64?
+
+            public var bizUnitName: String?
+
+            public var cn: String?
+
+            public var dataDomain: ListAtomicIndexResponseBody.Data.Data.DataDomain?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var dataType: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var isAccSum: Bool?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var logicSwitch: Bool?
+
+            public var modelId: Int64?
+
+            public var modelType: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentIds: [Int64]?
+
+            public var periodTypes: [Int32]?
+
+            public var projectCn: String?
+
+            public var projectId: Int64?
+
+            public var projectName: String?
+
+            public var sourceModelProjectId: Int64?
+
+            public var sourcePathAttribute: String?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public var timeColAttributeId: Int64?
+
+            public var timeColFormat: String?
+
+            public var unitId: Int64?
+
+            public var unitName: String?
+
+            public var unitType: Int64?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.bizEntity?.validate()
+                try self.dataDomain?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.approvalProcessId != nil {
+                    map["ApprovalProcessId"] = self.approvalProcessId!
+                }
+                if self.approvalStatus != nil {
+                    map["ApprovalStatus"] = self.approvalStatus!
+                }
+                if self.atomIndexLogic != nil {
+                    map["AtomIndexLogic"] = self.atomIndexLogic!
+                }
+                if self.atomIndexType != nil {
+                    map["AtomIndexType"] = self.atomIndexType!
+                }
+                if self.atomicIndexLogics != nil {
+                    var tmp : [Any] = []
+                    for k in self.atomicIndexLogics! {
+                        tmp.append(k.toMap())
+                    }
+                    map["AtomicIndexLogics"] = tmp
+                }
+                if self.bizEntity != nil {
+                    map["BizEntity"] = self.bizEntity?.toMap()
+                }
+                if self.bizEntityId != nil {
+                    map["BizEntityId"] = self.bizEntityId!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitCn != nil {
+                    map["BizUnitCn"] = self.bizUnitCn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.bizUnitName != nil {
+                    map["BizUnitName"] = self.bizUnitName!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomain != nil {
+                    map["DataDomain"] = self.dataDomain?.toMap()
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.dataType != nil {
+                    map["DataType"] = self.dataType!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.isAccSum != nil {
+                    map["IsAccSum"] = self.isAccSum!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.logicSwitch != nil {
+                    map["LogicSwitch"] = self.logicSwitch!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentIds != nil {
+                    map["ParentIds"] = self.parentIds!
+                }
+                if self.periodTypes != nil {
+                    map["PeriodTypes"] = self.periodTypes!
+                }
+                if self.projectCn != nil {
+                    map["ProjectCn"] = self.projectCn!
+                }
+                if self.projectId != nil {
+                    map["ProjectId"] = self.projectId!
+                }
+                if self.projectName != nil {
+                    map["ProjectName"] = self.projectName!
+                }
+                if self.sourceModelProjectId != nil {
+                    map["SourceModelProjectId"] = self.sourceModelProjectId!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.timeColAttributeId != nil {
+                    map["TimeColAttributeId"] = self.timeColAttributeId!
+                }
+                if self.timeColFormat != nil {
+                    map["TimeColFormat"] = self.timeColFormat!
+                }
+                if self.unitId != nil {
+                    map["UnitId"] = self.unitId!
+                }
+                if self.unitName != nil {
+                    map["UnitName"] = self.unitName!
+                }
+                if self.unitType != nil {
+                    map["UnitType"] = self.unitType!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["ApprovalProcessId"] as? Int64 {
+                    self.approvalProcessId = value
+                }
+                if let value = dict["ApprovalStatus"] as? String {
+                    self.approvalStatus = value
+                }
+                if let value = dict["AtomIndexLogic"] as? String {
+                    self.atomIndexLogic = value
+                }
+                if let value = dict["AtomIndexType"] as? String {
+                    self.atomIndexType = value
+                }
+                if let value = dict["AtomicIndexLogics"] as? [Any?] {
+                    var tmp : [ListAtomicIndexResponseBody.Data.Data.AtomicIndexLogics] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListAtomicIndexResponseBody.Data.Data.AtomicIndexLogics()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.atomicIndexLogics = tmp
+                }
+                if let value = dict["BizEntity"] as? [String: Any?] {
+                    var model = ListAtomicIndexResponseBody.Data.Data.BizEntity()
+                    model.fromMap(value)
+                    self.bizEntity = model
+                }
+                if let value = dict["BizEntityId"] as? Int64 {
+                    self.bizEntityId = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitCn"] as? String {
+                    self.bizUnitCn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["BizUnitName"] as? String {
+                    self.bizUnitName = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomain"] as? [String: Any?] {
+                    var model = ListAtomicIndexResponseBody.Data.Data.DataDomain()
+                    model.fromMap(value)
+                    self.dataDomain = model
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DataType"] as? String {
+                    self.dataType = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["IsAccSum"] as? Bool {
+                    self.isAccSum = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LogicSwitch"] as? Bool {
+                    self.logicSwitch = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentIds"] as? [Int64] {
+                    self.parentIds = value
+                }
+                if let value = dict["PeriodTypes"] as? [Int32] {
+                    self.periodTypes = value
+                }
+                if let value = dict["ProjectCn"] as? String {
+                    self.projectCn = value
+                }
+                if let value = dict["ProjectId"] as? Int64 {
+                    self.projectId = value
+                }
+                if let value = dict["ProjectName"] as? String {
+                    self.projectName = value
+                }
+                if let value = dict["SourceModelProjectId"] as? Int64 {
+                    self.sourceModelProjectId = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["TimeColAttributeId"] as? Int64 {
+                    self.timeColAttributeId = value
+                }
+                if let value = dict["TimeColFormat"] as? String {
+                    self.timeColFormat = value
+                }
+                if let value = dict["UnitId"] as? Int64 {
+                    self.unitId = value
+                }
+                if let value = dict["UnitName"] as? String {
+                    self.unitName = value
+                }
+                if let value = dict["UnitType"] as? Int64 {
+                    self.unitType = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public var data: [ListAtomicIndexResponseBody.Data.Data]?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.data != nil {
+                var tmp : [Any] = []
+                for k in self.data! {
+                    tmp.append(k.toMap())
+                }
+                map["Data"] = tmp
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Data"] as? [Any?] {
+                var tmp : [ListAtomicIndexResponseBody.Data.Data] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListAtomicIndexResponseBody.Data.Data()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.data = tmp
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: ListAtomicIndexResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = ListAtomicIndexResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListAtomicIndexResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListAtomicIndexResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListAtomicIndexResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListAuthorizedDataServiceApiDetailsRequest : Tea.TeaModel {
     public class ListQuery : Tea.TeaModel {
         public var appKey: Int64?
@@ -109168,6 +126762,1395 @@ public class ListBatchTemplatesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListBatchTemplatesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListBizConditionRequest : Tea.TeaModel {
+    public class BizConditionFilterCriteria : Tea.TeaModel {
+        public var bizEntityIdList: [String]?
+
+        public var statusList: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.bizEntityIdList != nil {
+                map["BizEntityIdList"] = self.bizEntityIdList!
+            }
+            if self.statusList != nil {
+                map["StatusList"] = self.statusList!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BizEntityIdList"] as? [String] {
+                self.bizEntityIdList = value
+            }
+            if let value = dict["StatusList"] as? [String] {
+                self.statusList = value
+            }
+        }
+    }
+    public class PaginationCriteria : Tea.TeaModel {
+        public var doNotCount: Bool?
+
+        public var offset: Int32?
+
+        public var page: Int32?
+
+        public var pageSize: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.doNotCount != nil {
+                map["DoNotCount"] = self.doNotCount!
+            }
+            if self.offset != nil {
+                map["Offset"] = self.offset!
+            }
+            if self.page != nil {
+                map["Page"] = self.page!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DoNotCount"] as? Bool {
+                self.doNotCount = value
+            }
+            if let value = dict["Offset"] as? Int32 {
+                self.offset = value
+            }
+            if let value = dict["Page"] as? Int32 {
+                self.page = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+        }
+    }
+    public class SearchCriteria : Tea.TeaModel {
+        public var keyword: String?
+
+        public var ownerIdList: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.keyword != nil {
+                map["Keyword"] = self.keyword!
+            }
+            if self.ownerIdList != nil {
+                map["OwnerIdList"] = self.ownerIdList!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Keyword"] as? String {
+                self.keyword = value
+            }
+            if let value = dict["OwnerIdList"] as? [String] {
+                self.ownerIdList = value
+            }
+        }
+    }
+    public var bizConditionFilterCriteria: ListBizConditionRequest.BizConditionFilterCriteria?
+
+    public var bizUnitId: Int64?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteria: ListBizConditionRequest.PaginationCriteria?
+
+    public var projectId: Int64?
+
+    public var searchCriteria: ListBizConditionRequest.SearchCriteria?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.bizConditionFilterCriteria?.validate()
+        try self.paginationCriteria?.validate()
+        try self.searchCriteria?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizConditionFilterCriteria != nil {
+            map["BizConditionFilterCriteria"] = self.bizConditionFilterCriteria?.toMap()
+        }
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteria != nil {
+            map["PaginationCriteria"] = self.paginationCriteria?.toMap()
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteria != nil {
+            map["SearchCriteria"] = self.searchCriteria?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizConditionFilterCriteria"] as? [String: Any?] {
+            var model = ListBizConditionRequest.BizConditionFilterCriteria()
+            model.fromMap(value)
+            self.bizConditionFilterCriteria = model
+        }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? [String: Any?] {
+            var model = ListBizConditionRequest.PaginationCriteria()
+            model.fromMap(value)
+            self.paginationCriteria = model
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? [String: Any?] {
+            var model = ListBizConditionRequest.SearchCriteria()
+            model.fromMap(value)
+            self.searchCriteria = model
+        }
+    }
+}
+
+public class ListBizConditionShrinkRequest : Tea.TeaModel {
+    public var bizConditionFilterCriteriaShrink: String?
+
+    public var bizUnitId: Int64?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteriaShrink: String?
+
+    public var projectId: Int64?
+
+    public var searchCriteriaShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizConditionFilterCriteriaShrink != nil {
+            map["BizConditionFilterCriteria"] = self.bizConditionFilterCriteriaShrink!
+        }
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteriaShrink != nil {
+            map["PaginationCriteria"] = self.paginationCriteriaShrink!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteriaShrink != nil {
+            map["SearchCriteria"] = self.searchCriteriaShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizConditionFilterCriteria"] as? String {
+            self.bizConditionFilterCriteriaShrink = value
+        }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? String {
+            self.paginationCriteriaShrink = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? String {
+            self.searchCriteriaShrink = value
+        }
+    }
+}
+
+public class ListBizConditionResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class Data : Tea.TeaModel {
+            public class BizConditionLogics : Tea.TeaModel {
+                public var adjunctWordLogic: String?
+
+                public var adjunctWordLogicId: String?
+
+                public var bizConditionId: Int64?
+
+                public var bizConditionLogicTreeJson: String?
+
+                public var id: Int64?
+
+                public var logicSourceIds: [Int64]?
+
+                public var modelId: Int64?
+
+                public var modelName: String?
+
+                public var modelProjectId: Int64?
+
+                public var modelType: String?
+
+                public var parentBizConditionIds: [Int64]?
+
+                public var periodType: Int32?
+
+                public var sourcePathAttribute: String?
+
+                public var usedAttributes: [String]?
+
+                public var usedFields: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.adjunctWordLogic != nil {
+                        map["AdjunctWordLogic"] = self.adjunctWordLogic!
+                    }
+                    if self.adjunctWordLogicId != nil {
+                        map["AdjunctWordLogicId"] = self.adjunctWordLogicId!
+                    }
+                    if self.bizConditionId != nil {
+                        map["BizConditionId"] = self.bizConditionId!
+                    }
+                    if self.bizConditionLogicTreeJson != nil {
+                        map["BizConditionLogicTreeJson"] = self.bizConditionLogicTreeJson!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.logicSourceIds != nil {
+                        map["LogicSourceIds"] = self.logicSourceIds!
+                    }
+                    if self.modelId != nil {
+                        map["ModelId"] = self.modelId!
+                    }
+                    if self.modelName != nil {
+                        map["ModelName"] = self.modelName!
+                    }
+                    if self.modelProjectId != nil {
+                        map["ModelProjectId"] = self.modelProjectId!
+                    }
+                    if self.modelType != nil {
+                        map["ModelType"] = self.modelType!
+                    }
+                    if self.parentBizConditionIds != nil {
+                        map["ParentBizConditionIds"] = self.parentBizConditionIds!
+                    }
+                    if self.periodType != nil {
+                        map["PeriodType"] = self.periodType!
+                    }
+                    if self.sourcePathAttribute != nil {
+                        map["SourcePathAttribute"] = self.sourcePathAttribute!
+                    }
+                    if self.usedAttributes != nil {
+                        map["UsedAttributes"] = self.usedAttributes!
+                    }
+                    if self.usedFields != nil {
+                        map["UsedFields"] = self.usedFields!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AdjunctWordLogic"] as? String {
+                        self.adjunctWordLogic = value
+                    }
+                    if let value = dict["AdjunctWordLogicId"] as? String {
+                        self.adjunctWordLogicId = value
+                    }
+                    if let value = dict["BizConditionId"] as? Int64 {
+                        self.bizConditionId = value
+                    }
+                    if let value = dict["BizConditionLogicTreeJson"] as? String {
+                        self.bizConditionLogicTreeJson = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LogicSourceIds"] as? [Int64] {
+                        self.logicSourceIds = value
+                    }
+                    if let value = dict["ModelId"] as? Int64 {
+                        self.modelId = value
+                    }
+                    if let value = dict["ModelName"] as? String {
+                        self.modelName = value
+                    }
+                    if let value = dict["ModelProjectId"] as? Int64 {
+                        self.modelProjectId = value
+                    }
+                    if let value = dict["ModelType"] as? String {
+                        self.modelType = value
+                    }
+                    if let value = dict["ParentBizConditionIds"] as? [Int64] {
+                        self.parentBizConditionIds = value
+                    }
+                    if let value = dict["PeriodType"] as? Int32 {
+                        self.periodType = value
+                    }
+                    if let value = dict["SourcePathAttribute"] as? String {
+                        self.sourcePathAttribute = value
+                    }
+                    if let value = dict["UsedAttributes"] as? [String] {
+                        self.usedAttributes = value
+                    }
+                    if let value = dict["UsedFields"] as? [String] {
+                        self.usedFields = value
+                    }
+                }
+            }
+            public class BizEntity : Tea.TeaModel {
+                public var approvalProcessId: String?
+
+                public var approvalStatus: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataDomainId: Int64?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var onlineStatus: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var status: Int32?
+
+                public var subdividedType: String?
+
+                public var tenantId: Int64?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.approvalProcessId != nil {
+                        map["ApprovalProcessId"] = self.approvalProcessId!
+                    }
+                    if self.approvalStatus != nil {
+                        map["ApprovalStatus"] = self.approvalStatus!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataDomainId != nil {
+                        map["DataDomainId"] = self.dataDomainId!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.onlineStatus != nil {
+                        map["OnlineStatus"] = self.onlineStatus!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.subdividedType != nil {
+                        map["SubdividedType"] = self.subdividedType!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["ApprovalProcessId"] as? String {
+                        self.approvalProcessId = value
+                    }
+                    if let value = dict["ApprovalStatus"] as? String {
+                        self.approvalStatus = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataDomainId"] as? Int64 {
+                        self.dataDomainId = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OnlineStatus"] as? String {
+                        self.onlineStatus = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["SubdividedType"] as? String {
+                        self.subdividedType = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class DataDomain : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var fullCn: String?
+
+                public var fullName: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var parentDataDomainId: Int64?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.fullCn != nil {
+                        map["FullCn"] = self.fullCn!
+                    }
+                    if self.fullName != nil {
+                        map["FullName"] = self.fullName!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.parentDataDomainId != nil {
+                        map["ParentDataDomainId"] = self.parentDataDomainId!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["FullCn"] as? String {
+                        self.fullCn = value
+                    }
+                    if let value = dict["FullName"] as? String {
+                        self.fullName = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["ParentDataDomainId"] as? Int64 {
+                        self.parentDataDomainId = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var adjunctWordLogic: String?
+
+            public var bizConditionLogics: [ListBizConditionResponseBody.Data.Data.BizConditionLogics]?
+
+            public var bizConditionType: Int32?
+
+            public var bizEntity: ListBizConditionResponseBody.Data.Data.BizEntity?
+
+            public var bizEntityId: Int64?
+
+            public var bizEntityType: Int64?
+
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var bizUnitCn: String?
+
+            public var bizUnitId: Int64?
+
+            public var cn: String?
+
+            public var dataDomain: ListBizConditionResponseBody.Data.Data.DataDomain?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var des: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var logicSwitch: Bool?
+
+            public var modelId: Int64?
+
+            public var modelType: String?
+
+            public var name: String?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var projectCn: String?
+
+            public var projectId: Int64?
+
+            public var projectName: String?
+
+            public var sourceModelProjectId: Int64?
+
+            public var sourcePathAttribute: String?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public var usedAttributes: [String]?
+
+            public var usedFields: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.bizEntity?.validate()
+                try self.dataDomain?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.adjunctWordLogic != nil {
+                    map["AdjunctWordLogic"] = self.adjunctWordLogic!
+                }
+                if self.bizConditionLogics != nil {
+                    var tmp : [Any] = []
+                    for k in self.bizConditionLogics! {
+                        tmp.append(k.toMap())
+                    }
+                    map["BizConditionLogics"] = tmp
+                }
+                if self.bizConditionType != nil {
+                    map["BizConditionType"] = self.bizConditionType!
+                }
+                if self.bizEntity != nil {
+                    map["BizEntity"] = self.bizEntity?.toMap()
+                }
+                if self.bizEntityId != nil {
+                    map["BizEntityId"] = self.bizEntityId!
+                }
+                if self.bizEntityType != nil {
+                    map["BizEntityType"] = self.bizEntityType!
+                }
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.bizUnitCn != nil {
+                    map["BizUnitCn"] = self.bizUnitCn!
+                }
+                if self.bizUnitId != nil {
+                    map["BizUnitId"] = self.bizUnitId!
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.dataDomain != nil {
+                    map["DataDomain"] = self.dataDomain?.toMap()
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.logicSwitch != nil {
+                    map["LogicSwitch"] = self.logicSwitch!
+                }
+                if self.modelId != nil {
+                    map["ModelId"] = self.modelId!
+                }
+                if self.modelType != nil {
+                    map["ModelType"] = self.modelType!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.projectCn != nil {
+                    map["ProjectCn"] = self.projectCn!
+                }
+                if self.projectId != nil {
+                    map["ProjectId"] = self.projectId!
+                }
+                if self.projectName != nil {
+                    map["ProjectName"] = self.projectName!
+                }
+                if self.sourceModelProjectId != nil {
+                    map["SourceModelProjectId"] = self.sourceModelProjectId!
+                }
+                if self.sourcePathAttribute != nil {
+                    map["SourcePathAttribute"] = self.sourcePathAttribute!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.usedAttributes != nil {
+                    map["UsedAttributes"] = self.usedAttributes!
+                }
+                if self.usedFields != nil {
+                    map["UsedFields"] = self.usedFields!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AdjunctWordLogic"] as? String {
+                    self.adjunctWordLogic = value
+                }
+                if let value = dict["BizConditionLogics"] as? [Any?] {
+                    var tmp : [ListBizConditionResponseBody.Data.Data.BizConditionLogics] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListBizConditionResponseBody.Data.Data.BizConditionLogics()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.bizConditionLogics = tmp
+                }
+                if let value = dict["BizConditionType"] as? Int32 {
+                    self.bizConditionType = value
+                }
+                if let value = dict["BizEntity"] as? [String: Any?] {
+                    var model = ListBizConditionResponseBody.Data.Data.BizEntity()
+                    model.fromMap(value)
+                    self.bizEntity = model
+                }
+                if let value = dict["BizEntityId"] as? Int64 {
+                    self.bizEntityId = value
+                }
+                if let value = dict["BizEntityType"] as? Int64 {
+                    self.bizEntityType = value
+                }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["BizUnitCn"] as? String {
+                    self.bizUnitCn = value
+                }
+                if let value = dict["BizUnitId"] as? Int64 {
+                    self.bizUnitId = value
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["DataDomain"] as? [String: Any?] {
+                    var model = ListBizConditionResponseBody.Data.Data.DataDomain()
+                    model.fromMap(value)
+                    self.dataDomain = model
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LogicSwitch"] as? Bool {
+                    self.logicSwitch = value
+                }
+                if let value = dict["ModelId"] as? Int64 {
+                    self.modelId = value
+                }
+                if let value = dict["ModelType"] as? String {
+                    self.modelType = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ProjectCn"] as? String {
+                    self.projectCn = value
+                }
+                if let value = dict["ProjectId"] as? Int64 {
+                    self.projectId = value
+                }
+                if let value = dict["ProjectName"] as? String {
+                    self.projectName = value
+                }
+                if let value = dict["SourceModelProjectId"] as? Int64 {
+                    self.sourceModelProjectId = value
+                }
+                if let value = dict["SourcePathAttribute"] as? String {
+                    self.sourcePathAttribute = value
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["UsedAttributes"] as? [String] {
+                    self.usedAttributes = value
+                }
+                if let value = dict["UsedFields"] as? [String] {
+                    self.usedFields = value
+                }
+            }
+        }
+        public var data: [ListBizConditionResponseBody.Data.Data]?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.data != nil {
+                var tmp : [Any] = []
+                for k in self.data! {
+                    tmp.append(k.toMap())
+                }
+                map["Data"] = tmp
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Data"] as? [Any?] {
+                var tmp : [ListBizConditionResponseBody.Data.Data] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListBizConditionResponseBody.Data.Data()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.data = tmp
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: ListBizConditionResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = ListBizConditionResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListBizConditionResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListBizConditionResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListBizConditionResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -118980,6 +137963,2521 @@ public class ListDatasetsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListDatasetsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ListDerivedIndexRequest : Tea.TeaModel {
+    public class DerivedIndexFilterCriteria : Tea.TeaModel {
+        public var atomicIndexId: [String]?
+
+        public var bizConditionId: [String]?
+
+        public var bizOwnerId: [String]?
+
+        public var computeType: [String]?
+
+        public var creator: [String]?
+
+        public var granularityId: [String]?
+
+        public var indexCatalog: [String]?
+
+        public var periodType: [String]?
+
+        public var statPeriod: [String]?
+
+        public var statusList: [String]?
+
+        public var summaryIds: [String]?
+
+        public var themeDomainId: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.atomicIndexId != nil {
+                map["AtomicIndexId"] = self.atomicIndexId!
+            }
+            if self.bizConditionId != nil {
+                map["BizConditionId"] = self.bizConditionId!
+            }
+            if self.bizOwnerId != nil {
+                map["BizOwnerId"] = self.bizOwnerId!
+            }
+            if self.computeType != nil {
+                map["ComputeType"] = self.computeType!
+            }
+            if self.creator != nil {
+                map["Creator"] = self.creator!
+            }
+            if self.granularityId != nil {
+                map["GranularityId"] = self.granularityId!
+            }
+            if self.indexCatalog != nil {
+                map["IndexCatalog"] = self.indexCatalog!
+            }
+            if self.periodType != nil {
+                map["PeriodType"] = self.periodType!
+            }
+            if self.statPeriod != nil {
+                map["StatPeriod"] = self.statPeriod!
+            }
+            if self.statusList != nil {
+                map["StatusList"] = self.statusList!
+            }
+            if self.summaryIds != nil {
+                map["SummaryIds"] = self.summaryIds!
+            }
+            if self.themeDomainId != nil {
+                map["ThemeDomainId"] = self.themeDomainId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AtomicIndexId"] as? [String] {
+                self.atomicIndexId = value
+            }
+            if let value = dict["BizConditionId"] as? [String] {
+                self.bizConditionId = value
+            }
+            if let value = dict["BizOwnerId"] as? [String] {
+                self.bizOwnerId = value
+            }
+            if let value = dict["ComputeType"] as? [String] {
+                self.computeType = value
+            }
+            if let value = dict["Creator"] as? [String] {
+                self.creator = value
+            }
+            if let value = dict["GranularityId"] as? [String] {
+                self.granularityId = value
+            }
+            if let value = dict["IndexCatalog"] as? [String] {
+                self.indexCatalog = value
+            }
+            if let value = dict["PeriodType"] as? [String] {
+                self.periodType = value
+            }
+            if let value = dict["StatPeriod"] as? [String] {
+                self.statPeriod = value
+            }
+            if let value = dict["StatusList"] as? [String] {
+                self.statusList = value
+            }
+            if let value = dict["SummaryIds"] as? [String] {
+                self.summaryIds = value
+            }
+            if let value = dict["ThemeDomainId"] as? [String] {
+                self.themeDomainId = value
+            }
+        }
+    }
+    public class PaginationCriteria : Tea.TeaModel {
+        public var doNotCount: Bool?
+
+        public var offset: Int32?
+
+        public var page: Int32?
+
+        public var pageSize: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.doNotCount != nil {
+                map["DoNotCount"] = self.doNotCount!
+            }
+            if self.offset != nil {
+                map["Offset"] = self.offset!
+            }
+            if self.page != nil {
+                map["Page"] = self.page!
+            }
+            if self.pageSize != nil {
+                map["PageSize"] = self.pageSize!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DoNotCount"] as? Bool {
+                self.doNotCount = value
+            }
+            if let value = dict["Offset"] as? Int32 {
+                self.offset = value
+            }
+            if let value = dict["Page"] as? Int32 {
+                self.page = value
+            }
+            if let value = dict["PageSize"] as? Int32 {
+                self.pageSize = value
+            }
+        }
+    }
+    public class SearchCriteria : Tea.TeaModel {
+        public var keyword: String?
+
+        public var ownerIdList: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.keyword != nil {
+                map["Keyword"] = self.keyword!
+            }
+            if self.ownerIdList != nil {
+                map["OwnerIdList"] = self.ownerIdList!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Keyword"] as? String {
+                self.keyword = value
+            }
+            if let value = dict["OwnerIdList"] as? [String] {
+                self.ownerIdList = value
+            }
+        }
+    }
+    public var bizUnitId: Int64?
+
+    public var derivedIndexFilterCriteria: ListDerivedIndexRequest.DerivedIndexFilterCriteria?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteria: ListDerivedIndexRequest.PaginationCriteria?
+
+    public var projectId: Int64?
+
+    public var searchCriteria: ListDerivedIndexRequest.SearchCriteria?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.derivedIndexFilterCriteria?.validate()
+        try self.paginationCriteria?.validate()
+        try self.searchCriteria?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.derivedIndexFilterCriteria != nil {
+            map["DerivedIndexFilterCriteria"] = self.derivedIndexFilterCriteria?.toMap()
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteria != nil {
+            map["PaginationCriteria"] = self.paginationCriteria?.toMap()
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteria != nil {
+            map["SearchCriteria"] = self.searchCriteria?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["DerivedIndexFilterCriteria"] as? [String: Any?] {
+            var model = ListDerivedIndexRequest.DerivedIndexFilterCriteria()
+            model.fromMap(value)
+            self.derivedIndexFilterCriteria = model
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? [String: Any?] {
+            var model = ListDerivedIndexRequest.PaginationCriteria()
+            model.fromMap(value)
+            self.paginationCriteria = model
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? [String: Any?] {
+            var model = ListDerivedIndexRequest.SearchCriteria()
+            model.fromMap(value)
+            self.searchCriteria = model
+        }
+    }
+}
+
+public class ListDerivedIndexShrinkRequest : Tea.TeaModel {
+    public var bizUnitId: Int64?
+
+    public var derivedIndexFilterCriteriaShrink: String?
+
+    public var env: String?
+
+    public var opTenantId: Int64?
+
+    public var opUserId: String?
+
+    public var paginationCriteriaShrink: String?
+
+    public var projectId: Int64?
+
+    public var searchCriteriaShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bizUnitId != nil {
+            map["BizUnitId"] = self.bizUnitId!
+        }
+        if self.derivedIndexFilterCriteriaShrink != nil {
+            map["DerivedIndexFilterCriteria"] = self.derivedIndexFilterCriteriaShrink!
+        }
+        if self.env != nil {
+            map["Env"] = self.env!
+        }
+        if self.opTenantId != nil {
+            map["OpTenantId"] = self.opTenantId!
+        }
+        if self.opUserId != nil {
+            map["OpUserId"] = self.opUserId!
+        }
+        if self.paginationCriteriaShrink != nil {
+            map["PaginationCriteria"] = self.paginationCriteriaShrink!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.searchCriteriaShrink != nil {
+            map["SearchCriteria"] = self.searchCriteriaShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BizUnitId"] as? Int64 {
+            self.bizUnitId = value
+        }
+        if let value = dict["DerivedIndexFilterCriteria"] as? String {
+            self.derivedIndexFilterCriteriaShrink = value
+        }
+        if let value = dict["Env"] as? String {
+            self.env = value
+        }
+        if let value = dict["OpTenantId"] as? Int64 {
+            self.opTenantId = value
+        }
+        if let value = dict["OpUserId"] as? String {
+            self.opUserId = value
+        }
+        if let value = dict["PaginationCriteria"] as? String {
+            self.paginationCriteriaShrink = value
+        }
+        if let value = dict["ProjectId"] as? Int64 {
+            self.projectId = value
+        }
+        if let value = dict["SearchCriteria"] as? String {
+            self.searchCriteriaShrink = value
+        }
+    }
+}
+
+public class ListDerivedIndexResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class Data : Tea.TeaModel {
+            public class CatalogDTOS : Tea.TeaModel {
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class DataDomain : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitId: Int64?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var fullCn: String?
+
+                public var fullName: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var parentDataDomainId: Int64?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.fullCn != nil {
+                        map["FullCn"] = self.fullCn!
+                    }
+                    if self.fullName != nil {
+                        map["FullName"] = self.fullName!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.parentDataDomainId != nil {
+                        map["ParentDataDomainId"] = self.parentDataDomainId!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["FullCn"] as? String {
+                        self.fullCn = value
+                    }
+                    if let value = dict["FullName"] as? String {
+                        self.fullName = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["ParentDataDomainId"] as? Int64 {
+                        self.parentDataDomainId = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class ParentAtomicIndex : Tea.TeaModel {
+                public class DimPaths : Tea.TeaModel {
+                    public var dimCn: String?
+
+                    public var dimId: Int64?
+
+                    public var dimName: String?
+
+                    public var path: String?
+
+                    public var roleForIndex: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.dimCn != nil {
+                            map["DimCn"] = self.dimCn!
+                        }
+                        if self.dimId != nil {
+                            map["DimId"] = self.dimId!
+                        }
+                        if self.dimName != nil {
+                            map["DimName"] = self.dimName!
+                        }
+                        if self.path != nil {
+                            map["Path"] = self.path!
+                        }
+                        if self.roleForIndex != nil {
+                            map["RoleForIndex"] = self.roleForIndex!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["DimCn"] as? String {
+                            self.dimCn = value
+                        }
+                        if let value = dict["DimId"] as? Int64 {
+                            self.dimId = value
+                        }
+                        if let value = dict["DimName"] as? String {
+                            self.dimName = value
+                        }
+                        if let value = dict["Path"] as? String {
+                            self.path = value
+                        }
+                        if let value = dict["RoleForIndex"] as? String {
+                            self.roleForIndex = value
+                        }
+                    }
+                }
+                public var atomicIndexId: Int64?
+
+                public var bizConditionId: Int64?
+
+                public var dimPaths: [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndex.DimPaths]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.atomicIndexId != nil {
+                        map["AtomicIndexId"] = self.atomicIndexId!
+                    }
+                    if self.bizConditionId != nil {
+                        map["BizConditionId"] = self.bizConditionId!
+                    }
+                    if self.dimPaths != nil {
+                        var tmp : [Any] = []
+                        for k in self.dimPaths! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DimPaths"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AtomicIndexId"] as? Int64 {
+                        self.atomicIndexId = value
+                    }
+                    if let value = dict["BizConditionId"] as? Int64 {
+                        self.bizConditionId = value
+                    }
+                    if let value = dict["DimPaths"] as? [Any?] {
+                        var tmp : [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndex.DimPaths] = []
+                        for v in value {
+                            if v != nil {
+                                var model = ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndex.DimPaths()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.dimPaths = tmp
+                    }
+                }
+            }
+            public class ParentAtomicIndexes : Tea.TeaModel {
+                public class DimPaths : Tea.TeaModel {
+                    public var dimCn: String?
+
+                    public var dimId: Int64?
+
+                    public var dimName: String?
+
+                    public var path: String?
+
+                    public var roleForIndex: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.dimCn != nil {
+                            map["DimCn"] = self.dimCn!
+                        }
+                        if self.dimId != nil {
+                            map["DimId"] = self.dimId!
+                        }
+                        if self.dimName != nil {
+                            map["DimName"] = self.dimName!
+                        }
+                        if self.path != nil {
+                            map["Path"] = self.path!
+                        }
+                        if self.roleForIndex != nil {
+                            map["RoleForIndex"] = self.roleForIndex!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["DimCn"] as? String {
+                            self.dimCn = value
+                        }
+                        if let value = dict["DimId"] as? Int64 {
+                            self.dimId = value
+                        }
+                        if let value = dict["DimName"] as? String {
+                            self.dimName = value
+                        }
+                        if let value = dict["Path"] as? String {
+                            self.path = value
+                        }
+                        if let value = dict["RoleForIndex"] as? String {
+                            self.roleForIndex = value
+                        }
+                    }
+                }
+                public var atomicIndexId: Int64?
+
+                public var bizConditionId: Int64?
+
+                public var dimPaths: [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes.DimPaths]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.atomicIndexId != nil {
+                        map["AtomicIndexId"] = self.atomicIndexId!
+                    }
+                    if self.bizConditionId != nil {
+                        map["BizConditionId"] = self.bizConditionId!
+                    }
+                    if self.dimPaths != nil {
+                        var tmp : [Any] = []
+                        for k in self.dimPaths! {
+                            tmp.append(k.toMap())
+                        }
+                        map["DimPaths"] = tmp
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AtomicIndexId"] as? Int64 {
+                        self.atomicIndexId = value
+                    }
+                    if let value = dict["BizConditionId"] as? Int64 {
+                        self.bizConditionId = value
+                    }
+                    if let value = dict["DimPaths"] as? [Any?] {
+                        var tmp : [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes.DimPaths] = []
+                        for v in value {
+                            if v != nil {
+                                var model = ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes.DimPaths()
+                                if v != nil {
+                                    model.fromMap(v as? [String: Any?])
+                                }
+                                tmp.append(model)
+                            }
+                        }
+                        self.dimPaths = tmp
+                    }
+                }
+            }
+            public class Partitions : Tea.TeaModel {
+                public var attributeId: Int64?
+
+                public var partitionCn: String?
+
+                public var partitionColumnDataType: String?
+
+                public var partitionColumnDesc: String?
+
+                public var partitionColumnName: String?
+
+                public var partitionDataType: String?
+
+                public var partitionFormat: String?
+
+                public var partitionName: String?
+
+                public var partitionType: Int32?
+
+                public var physicalColumnExist: Bool?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.attributeId != nil {
+                        map["AttributeId"] = self.attributeId!
+                    }
+                    if self.partitionCn != nil {
+                        map["PartitionCn"] = self.partitionCn!
+                    }
+                    if self.partitionColumnDataType != nil {
+                        map["PartitionColumnDataType"] = self.partitionColumnDataType!
+                    }
+                    if self.partitionColumnDesc != nil {
+                        map["PartitionColumnDesc"] = self.partitionColumnDesc!
+                    }
+                    if self.partitionColumnName != nil {
+                        map["PartitionColumnName"] = self.partitionColumnName!
+                    }
+                    if self.partitionDataType != nil {
+                        map["PartitionDataType"] = self.partitionDataType!
+                    }
+                    if self.partitionFormat != nil {
+                        map["PartitionFormat"] = self.partitionFormat!
+                    }
+                    if self.partitionName != nil {
+                        map["PartitionName"] = self.partitionName!
+                    }
+                    if self.partitionType != nil {
+                        map["PartitionType"] = self.partitionType!
+                    }
+                    if self.physicalColumnExist != nil {
+                        map["PhysicalColumnExist"] = self.physicalColumnExist!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AttributeId"] as? Int64 {
+                        self.attributeId = value
+                    }
+                    if let value = dict["PartitionCn"] as? String {
+                        self.partitionCn = value
+                    }
+                    if let value = dict["PartitionColumnDataType"] as? String {
+                        self.partitionColumnDataType = value
+                    }
+                    if let value = dict["PartitionColumnDesc"] as? String {
+                        self.partitionColumnDesc = value
+                    }
+                    if let value = dict["PartitionColumnName"] as? String {
+                        self.partitionColumnName = value
+                    }
+                    if let value = dict["PartitionDataType"] as? String {
+                        self.partitionDataType = value
+                    }
+                    if let value = dict["PartitionFormat"] as? String {
+                        self.partitionFormat = value
+                    }
+                    if let value = dict["PartitionName"] as? String {
+                        self.partitionName = value
+                    }
+                    if let value = dict["PartitionType"] as? Int32 {
+                        self.partitionType = value
+                    }
+                    if let value = dict["PhysicalColumnExist"] as? Bool {
+                        self.physicalColumnExist = value
+                    }
+                }
+            }
+            public class PathList : Tea.TeaModel {
+                public var atomIndexId: Int64?
+
+                public var bizObjectCn: String?
+
+                public var bizObjectName: String?
+
+                public var bizOwner: String?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var derivedIndexId: Int64?
+
+                public var des: String?
+
+                public var dimensionId: Int64?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var owner: String?
+
+                public var roleCn: String?
+
+                public var roleName: String?
+
+                public var status: Int32?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.atomIndexId != nil {
+                        map["AtomIndexId"] = self.atomIndexId!
+                    }
+                    if self.bizObjectCn != nil {
+                        map["BizObjectCn"] = self.bizObjectCn!
+                    }
+                    if self.bizObjectName != nil {
+                        map["BizObjectName"] = self.bizObjectName!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.derivedIndexId != nil {
+                        map["DerivedIndexId"] = self.derivedIndexId!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.dimensionId != nil {
+                        map["DimensionId"] = self.dimensionId!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.roleCn != nil {
+                        map["RoleCn"] = self.roleCn!
+                    }
+                    if self.roleName != nil {
+                        map["RoleName"] = self.roleName!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AtomIndexId"] as? Int64 {
+                        self.atomIndexId = value
+                    }
+                    if let value = dict["BizObjectCn"] as? String {
+                        self.bizObjectCn = value
+                    }
+                    if let value = dict["BizObjectName"] as? String {
+                        self.bizObjectName = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DerivedIndexId"] as? Int64 {
+                        self.derivedIndexId = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["DimensionId"] as? Int64 {
+                        self.dimensionId = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["RoleCn"] as? String {
+                        self.roleCn = value
+                    }
+                    if let value = dict["RoleName"] as? String {
+                        self.roleName = value
+                    }
+                    if let value = dict["Status"] as? Int32 {
+                        self.status = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class Project : Tea.TeaModel {
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var bizUnitCn: String?
+
+                public var bizUnitId: Int64?
+
+                public var bizUnitName: String?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var dataSourceId: Int64?
+
+                public var dataSourceName: String?
+
+                public var des: String?
+
+                public var env: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var isShareComputerProject: Bool?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var modeEnum: String?
+
+                public var name: String?
+
+                public var nameSpaceTag: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.bizUnitCn != nil {
+                        map["BizUnitCn"] = self.bizUnitCn!
+                    }
+                    if self.bizUnitId != nil {
+                        map["BizUnitId"] = self.bizUnitId!
+                    }
+                    if self.bizUnitName != nil {
+                        map["BizUnitName"] = self.bizUnitName!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.dataSourceId != nil {
+                        map["DataSourceId"] = self.dataSourceId!
+                    }
+                    if self.dataSourceName != nil {
+                        map["DataSourceName"] = self.dataSourceName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.env != nil {
+                        map["Env"] = self.env!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.isShareComputerProject != nil {
+                        map["IsShareComputerProject"] = self.isShareComputerProject!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.modeEnum != nil {
+                        map["ModeEnum"] = self.modeEnum!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.nameSpaceTag != nil {
+                        map["NameSpaceTag"] = self.nameSpaceTag!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["BizUnitCn"] as? String {
+                        self.bizUnitCn = value
+                    }
+                    if let value = dict["BizUnitId"] as? Int64 {
+                        self.bizUnitId = value
+                    }
+                    if let value = dict["BizUnitName"] as? String {
+                        self.bizUnitName = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["DataSourceId"] as? Int64 {
+                        self.dataSourceId = value
+                    }
+                    if let value = dict["DataSourceName"] as? String {
+                        self.dataSourceName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["Env"] as? String {
+                        self.env = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["IsShareComputerProject"] as? Bool {
+                        self.isShareComputerProject = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["ModeEnum"] as? String {
+                        self.modeEnum = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["NameSpaceTag"] as? String {
+                        self.nameSpaceTag = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public class StatPeriod : Tea.TeaModel {
+                public var abbreviation: String?
+
+                public var bizOwner: String?
+
+                public var bizOwnerName: String?
+
+                public var cn: String?
+
+                public var dataOwner: String?
+
+                public var dataOwnerName: String?
+
+                public var des: String?
+
+                public var endTime: String?
+
+                public var gmtCreate: String?
+
+                public var gmtModified: String?
+
+                public var id: Int64?
+
+                public var lastModifier: String?
+
+                public var lastModifierName: String?
+
+                public var logicSwitch: Bool?
+
+                public var name: String?
+
+                public var opsOwner: String?
+
+                public var opsOwnerName: String?
+
+                public var owner: String?
+
+                public var ownerName: String?
+
+                public var periodEnd: String?
+
+                public var periodStart: String?
+
+                public var periodType: Int32?
+
+                public var startTime: String?
+
+                public var tenantId: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.abbreviation != nil {
+                        map["Abbreviation"] = self.abbreviation!
+                    }
+                    if self.bizOwner != nil {
+                        map["BizOwner"] = self.bizOwner!
+                    }
+                    if self.bizOwnerName != nil {
+                        map["BizOwnerName"] = self.bizOwnerName!
+                    }
+                    if self.cn != nil {
+                        map["Cn"] = self.cn!
+                    }
+                    if self.dataOwner != nil {
+                        map["DataOwner"] = self.dataOwner!
+                    }
+                    if self.dataOwnerName != nil {
+                        map["DataOwnerName"] = self.dataOwnerName!
+                    }
+                    if self.des != nil {
+                        map["Des"] = self.des!
+                    }
+                    if self.endTime != nil {
+                        map["EndTime"] = self.endTime!
+                    }
+                    if self.gmtCreate != nil {
+                        map["GmtCreate"] = self.gmtCreate!
+                    }
+                    if self.gmtModified != nil {
+                        map["GmtModified"] = self.gmtModified!
+                    }
+                    if self.id != nil {
+                        map["Id"] = self.id!
+                    }
+                    if self.lastModifier != nil {
+                        map["LastModifier"] = self.lastModifier!
+                    }
+                    if self.lastModifierName != nil {
+                        map["LastModifierName"] = self.lastModifierName!
+                    }
+                    if self.logicSwitch != nil {
+                        map["LogicSwitch"] = self.logicSwitch!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.opsOwner != nil {
+                        map["OpsOwner"] = self.opsOwner!
+                    }
+                    if self.opsOwnerName != nil {
+                        map["OpsOwnerName"] = self.opsOwnerName!
+                    }
+                    if self.owner != nil {
+                        map["Owner"] = self.owner!
+                    }
+                    if self.ownerName != nil {
+                        map["OwnerName"] = self.ownerName!
+                    }
+                    if self.periodEnd != nil {
+                        map["PeriodEnd"] = self.periodEnd!
+                    }
+                    if self.periodStart != nil {
+                        map["PeriodStart"] = self.periodStart!
+                    }
+                    if self.periodType != nil {
+                        map["PeriodType"] = self.periodType!
+                    }
+                    if self.startTime != nil {
+                        map["StartTime"] = self.startTime!
+                    }
+                    if self.tenantId != nil {
+                        map["TenantId"] = self.tenantId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Abbreviation"] as? String {
+                        self.abbreviation = value
+                    }
+                    if let value = dict["BizOwner"] as? String {
+                        self.bizOwner = value
+                    }
+                    if let value = dict["BizOwnerName"] as? String {
+                        self.bizOwnerName = value
+                    }
+                    if let value = dict["Cn"] as? String {
+                        self.cn = value
+                    }
+                    if let value = dict["DataOwner"] as? String {
+                        self.dataOwner = value
+                    }
+                    if let value = dict["DataOwnerName"] as? String {
+                        self.dataOwnerName = value
+                    }
+                    if let value = dict["Des"] as? String {
+                        self.des = value
+                    }
+                    if let value = dict["EndTime"] as? String {
+                        self.endTime = value
+                    }
+                    if let value = dict["GmtCreate"] as? String {
+                        self.gmtCreate = value
+                    }
+                    if let value = dict["GmtModified"] as? String {
+                        self.gmtModified = value
+                    }
+                    if let value = dict["Id"] as? Int64 {
+                        self.id = value
+                    }
+                    if let value = dict["LastModifier"] as? String {
+                        self.lastModifier = value
+                    }
+                    if let value = dict["LastModifierName"] as? String {
+                        self.lastModifierName = value
+                    }
+                    if let value = dict["LogicSwitch"] as? Bool {
+                        self.logicSwitch = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["OpsOwner"] as? String {
+                        self.opsOwner = value
+                    }
+                    if let value = dict["OpsOwnerName"] as? String {
+                        self.opsOwnerName = value
+                    }
+                    if let value = dict["Owner"] as? String {
+                        self.owner = value
+                    }
+                    if let value = dict["OwnerName"] as? String {
+                        self.ownerName = value
+                    }
+                    if let value = dict["PeriodEnd"] as? String {
+                        self.periodEnd = value
+                    }
+                    if let value = dict["PeriodStart"] as? String {
+                        self.periodStart = value
+                    }
+                    if let value = dict["PeriodType"] as? Int32 {
+                        self.periodType = value
+                    }
+                    if let value = dict["StartTime"] as? String {
+                        self.startTime = value
+                    }
+                    if let value = dict["TenantId"] as? Int64 {
+                        self.tenantId = value
+                    }
+                }
+            }
+            public var bizOwner: String?
+
+            public var bizOwnerName: String?
+
+            public var catalogDTOS: [ListDerivedIndexResponseBody.Data.Data.CatalogDTOS]?
+
+            public var cn: String?
+
+            public var code: String?
+
+            public var computeType: Int32?
+
+            public var constructionFlag: Bool?
+
+            public var dataDomain: ListDerivedIndexResponseBody.Data.Data.DataDomain?
+
+            public var dataDomainId: Int64?
+
+            public var dataOwner: String?
+
+            public var dataOwnerName: String?
+
+            public var dataType: String?
+
+            public var des: String?
+
+            public var dimIds: [Int64]?
+
+            public var dispatchFrequency: Int32?
+
+            public var fileId: String?
+
+            public var fileName: String?
+
+            public var fileOwnerName: String?
+
+            public var gmtCreate: String?
+
+            public var gmtModified: String?
+
+            public var granularityCn: String?
+
+            public var granularityId: Int64?
+
+            public var hasProd: Bool?
+
+            public var id: Int64?
+
+            public var lastModifier: String?
+
+            public var lastModifierName: String?
+
+            public var lifeCycle: Int32?
+
+            public var logic: String?
+
+            public var logicSwitch: Bool?
+
+            public var name: String?
+
+            public var namingMethod: Int32?
+
+            public var needPublish: Bool?
+
+            public var opsOwner: String?
+
+            public var opsOwnerName: String?
+
+            public var owner: String?
+
+            public var ownerName: String?
+
+            public var parentAtomicIndex: ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndex?
+
+            public var parentAtomicIndexes: [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes]?
+
+            public var partitions: [ListDerivedIndexResponseBody.Data.Data.Partitions]?
+
+            public var pathList: [ListDerivedIndexResponseBody.Data.Data.PathList]?
+
+            public var periodType: Int32?
+
+            public var physicalCatalogTableName: String?
+
+            public var physicalColumnDataType: String?
+
+            public var physicalColumnDesc: String?
+
+            public var physicalColumnExist: Bool?
+
+            public var physicalColumnName: String?
+
+            public var physicalTableDesc: String?
+
+            public var physicalTableExist: Bool?
+
+            public var physicalTableGuid: String?
+
+            public var physicalTableLifeCycle: Int32?
+
+            public var physicalTableName: String?
+
+            public var physicalTableNodeId: String?
+
+            public var physicalTableOwnerName: String?
+
+            public var physicalTableUpdateFrequency: String?
+
+            public var project: ListDerivedIndexResponseBody.Data.Data.Project?
+
+            public var servitizationStatus: Int32?
+
+            public var sourceMetrics: [String: String]?
+
+            public var statPeriod: ListDerivedIndexResponseBody.Data.Data.StatPeriod?
+
+            public var status: Int32?
+
+            public var tenantId: Int64?
+
+            public var unitId: Int64?
+
+            public var unitName: String?
+
+            public var unitSummaryId: Int64?
+
+            public var unitSummaryName: String?
+
+            public var unitType: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.dataDomain?.validate()
+                try self.parentAtomicIndex?.validate()
+                try self.project?.validate()
+                try self.statPeriod?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.bizOwner != nil {
+                    map["BizOwner"] = self.bizOwner!
+                }
+                if self.bizOwnerName != nil {
+                    map["BizOwnerName"] = self.bizOwnerName!
+                }
+                if self.catalogDTOS != nil {
+                    var tmp : [Any] = []
+                    for k in self.catalogDTOS! {
+                        tmp.append(k.toMap())
+                    }
+                    map["CatalogDTOS"] = tmp
+                }
+                if self.cn != nil {
+                    map["Cn"] = self.cn!
+                }
+                if self.code != nil {
+                    map["Code"] = self.code!
+                }
+                if self.computeType != nil {
+                    map["ComputeType"] = self.computeType!
+                }
+                if self.constructionFlag != nil {
+                    map["ConstructionFlag"] = self.constructionFlag!
+                }
+                if self.dataDomain != nil {
+                    map["DataDomain"] = self.dataDomain?.toMap()
+                }
+                if self.dataDomainId != nil {
+                    map["DataDomainId"] = self.dataDomainId!
+                }
+                if self.dataOwner != nil {
+                    map["DataOwner"] = self.dataOwner!
+                }
+                if self.dataOwnerName != nil {
+                    map["DataOwnerName"] = self.dataOwnerName!
+                }
+                if self.dataType != nil {
+                    map["DataType"] = self.dataType!
+                }
+                if self.des != nil {
+                    map["Des"] = self.des!
+                }
+                if self.dimIds != nil {
+                    map["DimIds"] = self.dimIds!
+                }
+                if self.dispatchFrequency != nil {
+                    map["DispatchFrequency"] = self.dispatchFrequency!
+                }
+                if self.fileId != nil {
+                    map["FileId"] = self.fileId!
+                }
+                if self.fileName != nil {
+                    map["FileName"] = self.fileName!
+                }
+                if self.fileOwnerName != nil {
+                    map["FileOwnerName"] = self.fileOwnerName!
+                }
+                if self.gmtCreate != nil {
+                    map["GmtCreate"] = self.gmtCreate!
+                }
+                if self.gmtModified != nil {
+                    map["GmtModified"] = self.gmtModified!
+                }
+                if self.granularityCn != nil {
+                    map["GranularityCn"] = self.granularityCn!
+                }
+                if self.granularityId != nil {
+                    map["GranularityId"] = self.granularityId!
+                }
+                if self.hasProd != nil {
+                    map["HasProd"] = self.hasProd!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.lastModifier != nil {
+                    map["LastModifier"] = self.lastModifier!
+                }
+                if self.lastModifierName != nil {
+                    map["LastModifierName"] = self.lastModifierName!
+                }
+                if self.lifeCycle != nil {
+                    map["LifeCycle"] = self.lifeCycle!
+                }
+                if self.logic != nil {
+                    map["Logic"] = self.logic!
+                }
+                if self.logicSwitch != nil {
+                    map["LogicSwitch"] = self.logicSwitch!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.namingMethod != nil {
+                    map["NamingMethod"] = self.namingMethod!
+                }
+                if self.needPublish != nil {
+                    map["NeedPublish"] = self.needPublish!
+                }
+                if self.opsOwner != nil {
+                    map["OpsOwner"] = self.opsOwner!
+                }
+                if self.opsOwnerName != nil {
+                    map["OpsOwnerName"] = self.opsOwnerName!
+                }
+                if self.owner != nil {
+                    map["Owner"] = self.owner!
+                }
+                if self.ownerName != nil {
+                    map["OwnerName"] = self.ownerName!
+                }
+                if self.parentAtomicIndex != nil {
+                    map["ParentAtomicIndex"] = self.parentAtomicIndex?.toMap()
+                }
+                if self.parentAtomicIndexes != nil {
+                    var tmp : [Any] = []
+                    for k in self.parentAtomicIndexes! {
+                        tmp.append(k.toMap())
+                    }
+                    map["ParentAtomicIndexes"] = tmp
+                }
+                if self.partitions != nil {
+                    var tmp : [Any] = []
+                    for k in self.partitions! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Partitions"] = tmp
+                }
+                if self.pathList != nil {
+                    var tmp : [Any] = []
+                    for k in self.pathList! {
+                        tmp.append(k.toMap())
+                    }
+                    map["PathList"] = tmp
+                }
+                if self.periodType != nil {
+                    map["PeriodType"] = self.periodType!
+                }
+                if self.physicalCatalogTableName != nil {
+                    map["PhysicalCatalogTableName"] = self.physicalCatalogTableName!
+                }
+                if self.physicalColumnDataType != nil {
+                    map["PhysicalColumnDataType"] = self.physicalColumnDataType!
+                }
+                if self.physicalColumnDesc != nil {
+                    map["PhysicalColumnDesc"] = self.physicalColumnDesc!
+                }
+                if self.physicalColumnExist != nil {
+                    map["PhysicalColumnExist"] = self.physicalColumnExist!
+                }
+                if self.physicalColumnName != nil {
+                    map["PhysicalColumnName"] = self.physicalColumnName!
+                }
+                if self.physicalTableDesc != nil {
+                    map["PhysicalTableDesc"] = self.physicalTableDesc!
+                }
+                if self.physicalTableExist != nil {
+                    map["PhysicalTableExist"] = self.physicalTableExist!
+                }
+                if self.physicalTableGuid != nil {
+                    map["PhysicalTableGuid"] = self.physicalTableGuid!
+                }
+                if self.physicalTableLifeCycle != nil {
+                    map["PhysicalTableLifeCycle"] = self.physicalTableLifeCycle!
+                }
+                if self.physicalTableName != nil {
+                    map["PhysicalTableName"] = self.physicalTableName!
+                }
+                if self.physicalTableNodeId != nil {
+                    map["PhysicalTableNodeId"] = self.physicalTableNodeId!
+                }
+                if self.physicalTableOwnerName != nil {
+                    map["PhysicalTableOwnerName"] = self.physicalTableOwnerName!
+                }
+                if self.physicalTableUpdateFrequency != nil {
+                    map["PhysicalTableUpdateFrequency"] = self.physicalTableUpdateFrequency!
+                }
+                if self.project != nil {
+                    map["Project"] = self.project?.toMap()
+                }
+                if self.servitizationStatus != nil {
+                    map["ServitizationStatus"] = self.servitizationStatus!
+                }
+                if self.sourceMetrics != nil {
+                    map["SourceMetrics"] = self.sourceMetrics!
+                }
+                if self.statPeriod != nil {
+                    map["StatPeriod"] = self.statPeriod?.toMap()
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.tenantId != nil {
+                    map["TenantId"] = self.tenantId!
+                }
+                if self.unitId != nil {
+                    map["UnitId"] = self.unitId!
+                }
+                if self.unitName != nil {
+                    map["UnitName"] = self.unitName!
+                }
+                if self.unitSummaryId != nil {
+                    map["UnitSummaryId"] = self.unitSummaryId!
+                }
+                if self.unitSummaryName != nil {
+                    map["UnitSummaryName"] = self.unitSummaryName!
+                }
+                if self.unitType != nil {
+                    map["UnitType"] = self.unitType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["BizOwner"] as? String {
+                    self.bizOwner = value
+                }
+                if let value = dict["BizOwnerName"] as? String {
+                    self.bizOwnerName = value
+                }
+                if let value = dict["CatalogDTOS"] as? [Any?] {
+                    var tmp : [ListDerivedIndexResponseBody.Data.Data.CatalogDTOS] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListDerivedIndexResponseBody.Data.Data.CatalogDTOS()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.catalogDTOS = tmp
+                }
+                if let value = dict["Cn"] as? String {
+                    self.cn = value
+                }
+                if let value = dict["Code"] as? String {
+                    self.code = value
+                }
+                if let value = dict["ComputeType"] as? Int32 {
+                    self.computeType = value
+                }
+                if let value = dict["ConstructionFlag"] as? Bool {
+                    self.constructionFlag = value
+                }
+                if let value = dict["DataDomain"] as? [String: Any?] {
+                    var model = ListDerivedIndexResponseBody.Data.Data.DataDomain()
+                    model.fromMap(value)
+                    self.dataDomain = model
+                }
+                if let value = dict["DataDomainId"] as? Int64 {
+                    self.dataDomainId = value
+                }
+                if let value = dict["DataOwner"] as? String {
+                    self.dataOwner = value
+                }
+                if let value = dict["DataOwnerName"] as? String {
+                    self.dataOwnerName = value
+                }
+                if let value = dict["DataType"] as? String {
+                    self.dataType = value
+                }
+                if let value = dict["Des"] as? String {
+                    self.des = value
+                }
+                if let value = dict["DimIds"] as? [Int64] {
+                    self.dimIds = value
+                }
+                if let value = dict["DispatchFrequency"] as? Int32 {
+                    self.dispatchFrequency = value
+                }
+                if let value = dict["FileId"] as? String {
+                    self.fileId = value
+                }
+                if let value = dict["FileName"] as? String {
+                    self.fileName = value
+                }
+                if let value = dict["FileOwnerName"] as? String {
+                    self.fileOwnerName = value
+                }
+                if let value = dict["GmtCreate"] as? String {
+                    self.gmtCreate = value
+                }
+                if let value = dict["GmtModified"] as? String {
+                    self.gmtModified = value
+                }
+                if let value = dict["GranularityCn"] as? String {
+                    self.granularityCn = value
+                }
+                if let value = dict["GranularityId"] as? Int64 {
+                    self.granularityId = value
+                }
+                if let value = dict["HasProd"] as? Bool {
+                    self.hasProd = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["LastModifier"] as? String {
+                    self.lastModifier = value
+                }
+                if let value = dict["LastModifierName"] as? String {
+                    self.lastModifierName = value
+                }
+                if let value = dict["LifeCycle"] as? Int32 {
+                    self.lifeCycle = value
+                }
+                if let value = dict["Logic"] as? String {
+                    self.logic = value
+                }
+                if let value = dict["LogicSwitch"] as? Bool {
+                    self.logicSwitch = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["NamingMethod"] as? Int32 {
+                    self.namingMethod = value
+                }
+                if let value = dict["NeedPublish"] as? Bool {
+                    self.needPublish = value
+                }
+                if let value = dict["OpsOwner"] as? String {
+                    self.opsOwner = value
+                }
+                if let value = dict["OpsOwnerName"] as? String {
+                    self.opsOwnerName = value
+                }
+                if let value = dict["Owner"] as? String {
+                    self.owner = value
+                }
+                if let value = dict["OwnerName"] as? String {
+                    self.ownerName = value
+                }
+                if let value = dict["ParentAtomicIndex"] as? [String: Any?] {
+                    var model = ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndex()
+                    model.fromMap(value)
+                    self.parentAtomicIndex = model
+                }
+                if let value = dict["ParentAtomicIndexes"] as? [Any?] {
+                    var tmp : [ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListDerivedIndexResponseBody.Data.Data.ParentAtomicIndexes()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.parentAtomicIndexes = tmp
+                }
+                if let value = dict["Partitions"] as? [Any?] {
+                    var tmp : [ListDerivedIndexResponseBody.Data.Data.Partitions] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListDerivedIndexResponseBody.Data.Data.Partitions()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.partitions = tmp
+                }
+                if let value = dict["PathList"] as? [Any?] {
+                    var tmp : [ListDerivedIndexResponseBody.Data.Data.PathList] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListDerivedIndexResponseBody.Data.Data.PathList()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.pathList = tmp
+                }
+                if let value = dict["PeriodType"] as? Int32 {
+                    self.periodType = value
+                }
+                if let value = dict["PhysicalCatalogTableName"] as? String {
+                    self.physicalCatalogTableName = value
+                }
+                if let value = dict["PhysicalColumnDataType"] as? String {
+                    self.physicalColumnDataType = value
+                }
+                if let value = dict["PhysicalColumnDesc"] as? String {
+                    self.physicalColumnDesc = value
+                }
+                if let value = dict["PhysicalColumnExist"] as? Bool {
+                    self.physicalColumnExist = value
+                }
+                if let value = dict["PhysicalColumnName"] as? String {
+                    self.physicalColumnName = value
+                }
+                if let value = dict["PhysicalTableDesc"] as? String {
+                    self.physicalTableDesc = value
+                }
+                if let value = dict["PhysicalTableExist"] as? Bool {
+                    self.physicalTableExist = value
+                }
+                if let value = dict["PhysicalTableGuid"] as? String {
+                    self.physicalTableGuid = value
+                }
+                if let value = dict["PhysicalTableLifeCycle"] as? Int32 {
+                    self.physicalTableLifeCycle = value
+                }
+                if let value = dict["PhysicalTableName"] as? String {
+                    self.physicalTableName = value
+                }
+                if let value = dict["PhysicalTableNodeId"] as? String {
+                    self.physicalTableNodeId = value
+                }
+                if let value = dict["PhysicalTableOwnerName"] as? String {
+                    self.physicalTableOwnerName = value
+                }
+                if let value = dict["PhysicalTableUpdateFrequency"] as? String {
+                    self.physicalTableUpdateFrequency = value
+                }
+                if let value = dict["Project"] as? [String: Any?] {
+                    var model = ListDerivedIndexResponseBody.Data.Data.Project()
+                    model.fromMap(value)
+                    self.project = model
+                }
+                if let value = dict["ServitizationStatus"] as? Int32 {
+                    self.servitizationStatus = value
+                }
+                if let value = dict["SourceMetrics"] as? [String: String] {
+                    self.sourceMetrics = value
+                }
+                if let value = dict["StatPeriod"] as? [String: Any?] {
+                    var model = ListDerivedIndexResponseBody.Data.Data.StatPeriod()
+                    model.fromMap(value)
+                    self.statPeriod = model
+                }
+                if let value = dict["Status"] as? Int32 {
+                    self.status = value
+                }
+                if let value = dict["TenantId"] as? Int64 {
+                    self.tenantId = value
+                }
+                if let value = dict["UnitId"] as? Int64 {
+                    self.unitId = value
+                }
+                if let value = dict["UnitName"] as? String {
+                    self.unitName = value
+                }
+                if let value = dict["UnitSummaryId"] as? Int64 {
+                    self.unitSummaryId = value
+                }
+                if let value = dict["UnitSummaryName"] as? String {
+                    self.unitSummaryName = value
+                }
+                if let value = dict["UnitType"] as? Int64 {
+                    self.unitType = value
+                }
+            }
+        }
+        public var data: [ListDerivedIndexResponseBody.Data.Data]?
+
+        public var totalCount: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.data != nil {
+                var tmp : [Any] = []
+                for k in self.data! {
+                    tmp.append(k.toMap())
+                }
+                map["Data"] = tmp
+            }
+            if self.totalCount != nil {
+                map["TotalCount"] = self.totalCount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Data"] as? [Any?] {
+                var tmp : [ListDerivedIndexResponseBody.Data.Data] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListDerivedIndexResponseBody.Data.Data()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.data = tmp
+            }
+            if let value = dict["TotalCount"] as? Int32 {
+                self.totalCount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: ListDerivedIndexResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? String {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = ListDerivedIndexResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class ListDerivedIndexResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListDerivedIndexResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListDerivedIndexResponseBody()
             model.fromMap(value)
             self.body = model
         }
