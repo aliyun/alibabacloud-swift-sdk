@@ -5838,6 +5838,8 @@ public class DocOcrMaxV2Request : Tea.TeaModel {
 
     public var sceneCode: String?
 
+    public var sceneId: String?
+
     public override init() {
         super.init()
     }
@@ -5894,6 +5896,9 @@ public class DocOcrMaxV2Request : Tea.TeaModel {
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         return map
     }
 
@@ -5941,6 +5946,9 @@ public class DocOcrMaxV2Request : Tea.TeaModel {
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
     }
 }
 
@@ -5972,6 +5980,8 @@ public class DocOcrMaxV2AdvanceRequest : Tea.TeaModel {
     public var productCode: String?
 
     public var sceneCode: String?
+
+    public var sceneId: String?
 
     public override init() {
         super.init()
@@ -6029,6 +6039,9 @@ public class DocOcrMaxV2AdvanceRequest : Tea.TeaModel {
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         return map
     }
 
@@ -6075,6 +6088,9 @@ public class DocOcrMaxV2AdvanceRequest : Tea.TeaModel {
         }
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
     }
 }
@@ -8772,6 +8788,8 @@ public class FaceCompareV2Request : Tea.TeaModel {
 
     public var merchantBizId: String?
 
+    public var sceneId: String?
+
     public var sourceFacePicture: String?
 
     public var sourceFacePictureFile: String?
@@ -8807,6 +8825,9 @@ public class FaceCompareV2Request : Tea.TeaModel {
         if self.merchantBizId != nil {
             map["MerchantBizId"] = self.merchantBizId!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         if self.sourceFacePicture != nil {
             map["SourceFacePicture"] = self.sourceFacePicture!
         }
@@ -8839,6 +8860,9 @@ public class FaceCompareV2Request : Tea.TeaModel {
         if let value = dict["MerchantBizId"] as? String {
             self.merchantBizId = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
         if let value = dict["SourceFacePicture"] as? String {
             self.sourceFacePicture = value
         }
@@ -8866,6 +8890,8 @@ public class FaceCompareV2AdvanceRequest : Tea.TeaModel {
     public var faceQualityCheck: String?
 
     public var merchantBizId: String?
+
+    public var sceneId: String?
 
     public var sourceFacePicture: String?
 
@@ -8902,6 +8928,9 @@ public class FaceCompareV2AdvanceRequest : Tea.TeaModel {
         if self.merchantBizId != nil {
             map["MerchantBizId"] = self.merchantBizId!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         if self.sourceFacePicture != nil {
             map["SourceFacePicture"] = self.sourceFacePicture!
         }
@@ -8933,6 +8962,9 @@ public class FaceCompareV2AdvanceRequest : Tea.TeaModel {
         }
         if let value = dict["MerchantBizId"] as? String {
             self.merchantBizId = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
         if let value = dict["SourceFacePicture"] as? String {
             self.sourceFacePicture = value
@@ -9530,6 +9562,8 @@ public class FaceDuplicationCheckIntlRequest : Tea.TeaModel {
 
     public var sceneCode: String?
 
+    public var sceneId: String?
+
     public var sourceFacePicture: String?
 
     public var sourceFacePictureUrl: String?
@@ -9595,6 +9629,9 @@ public class FaceDuplicationCheckIntlRequest : Tea.TeaModel {
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         if self.sourceFacePicture != nil {
             map["SourceFacePicture"] = self.sourceFacePicture!
         }
@@ -9656,6 +9693,9 @@ public class FaceDuplicationCheckIntlRequest : Tea.TeaModel {
         }
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
         if let value = dict["SourceFacePicture"] as? String {
             self.sourceFacePicture = value
@@ -10629,6 +10669,8 @@ public class FaceLivenessV2Request : Tea.TeaModel {
 
     public var productCode: String?
 
+    public var sceneId: String?
+
     public override init() {
         super.init()
     }
@@ -10667,6 +10709,9 @@ public class FaceLivenessV2Request : Tea.TeaModel {
         if self.productCode != nil {
             map["ProductCode"] = self.productCode!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         return map
     }
 
@@ -10696,6 +10741,9 @@ public class FaceLivenessV2Request : Tea.TeaModel {
         if let value = dict["ProductCode"] as? String {
             self.productCode = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
     }
 }
 
@@ -10715,6 +10763,8 @@ public class FaceLivenessV2AdvanceRequest : Tea.TeaModel {
     public var merchantUserId: String?
 
     public var productCode: String?
+
+    public var sceneId: String?
 
     public override init() {
         super.init()
@@ -10754,6 +10804,9 @@ public class FaceLivenessV2AdvanceRequest : Tea.TeaModel {
         if self.productCode != nil {
             map["ProductCode"] = self.productCode!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         return map
     }
 
@@ -10782,6 +10835,9 @@ public class FaceLivenessV2AdvanceRequest : Tea.TeaModel {
         }
         if let value = dict["ProductCode"] as? String {
             self.productCode = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
     }
 }
@@ -11802,6 +11858,8 @@ public class FaceVerifyIntlRequest : Tea.TeaModel {
 
     public var returnFaces: String?
 
+    public var sceneId: String?
+
     public var sourceFacePicture: String?
 
     public var sourceFacePictureFile: String?
@@ -11859,6 +11917,9 @@ public class FaceVerifyIntlRequest : Tea.TeaModel {
         if self.returnFaces != nil {
             map["ReturnFaces"] = self.returnFaces!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         if self.sourceFacePicture != nil {
             map["SourceFacePicture"] = self.sourceFacePicture!
         }
@@ -11915,6 +11976,9 @@ public class FaceVerifyIntlRequest : Tea.TeaModel {
         if let value = dict["ReturnFaces"] as? String {
             self.returnFaces = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
         if let value = dict["SourceFacePicture"] as? String {
             self.sourceFacePicture = value
         }
@@ -11960,6 +12024,8 @@ public class FaceVerifyIntlAdvanceRequest : Tea.TeaModel {
     public var productCode: String?
 
     public var returnFaces: String?
+
+    public var sceneId: String?
 
     public var sourceFacePicture: String?
 
@@ -12018,6 +12084,9 @@ public class FaceVerifyIntlAdvanceRequest : Tea.TeaModel {
         if self.returnFaces != nil {
             map["ReturnFaces"] = self.returnFaces!
         }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
+        }
         if self.sourceFacePicture != nil {
             map["SourceFacePicture"] = self.sourceFacePicture!
         }
@@ -12073,6 +12142,9 @@ public class FaceVerifyIntlAdvanceRequest : Tea.TeaModel {
         }
         if let value = dict["ReturnFaces"] as? String {
             self.returnFaces = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
         if let value = dict["SourceFacePicture"] as? String {
             self.sourceFacePicture = value
@@ -14733,6 +14805,8 @@ public class InitializeV2Request : Tea.TeaModel {
 
     public var sceneCode: String?
 
+    public var sceneId: String?
+
     public var securityLevel: String?
 
     public var showAlbumIcon: String?
@@ -14921,6 +14995,9 @@ public class InitializeV2Request : Tea.TeaModel {
         }
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
+        }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
         }
         if self.securityLevel != nil {
             map["SecurityLevel"] = self.securityLevel!
@@ -15116,6 +15193,9 @@ public class InitializeV2Request : Tea.TeaModel {
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
         if let value = dict["SecurityLevel"] as? String {
             self.securityLevel = value
         }
@@ -15259,6 +15339,8 @@ public class InitializeV2AdvanceRequest : Tea.TeaModel {
     public var saveFacePicture: String?
 
     public var sceneCode: String?
+
+    public var sceneId: String?
 
     public var securityLevel: String?
 
@@ -15448,6 +15530,9 @@ public class InitializeV2AdvanceRequest : Tea.TeaModel {
         }
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
+        }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
         }
         if self.securityLevel != nil {
             map["SecurityLevel"] = self.securityLevel!
@@ -15643,6 +15728,9 @@ public class InitializeV2AdvanceRequest : Tea.TeaModel {
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
         }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
+        }
         if let value = dict["SecurityLevel"] as? String {
             self.securityLevel = value
         }
@@ -15786,6 +15874,8 @@ public class InitializeV2ShrinkRequest : Tea.TeaModel {
     public var saveFacePicture: String?
 
     public var sceneCode: String?
+
+    public var sceneId: String?
 
     public var securityLevel: String?
 
@@ -15975,6 +16065,9 @@ public class InitializeV2ShrinkRequest : Tea.TeaModel {
         }
         if self.sceneCode != nil {
             map["SceneCode"] = self.sceneCode!
+        }
+        if self.sceneId != nil {
+            map["SceneId"] = self.sceneId!
         }
         if self.securityLevel != nil {
             map["SecurityLevel"] = self.securityLevel!
@@ -16169,6 +16262,9 @@ public class InitializeV2ShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["SceneCode"] as? String {
             self.sceneCode = value
+        }
+        if let value = dict["SceneId"] as? String {
+            self.sceneId = value
         }
         if let value = dict["SecurityLevel"] as? String {
             self.securityLevel = value

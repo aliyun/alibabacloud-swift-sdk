@@ -1719,6 +1719,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.sceneCode)) {
             body["SceneCode"] = request.sceneCode ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            body["SceneId"] = request.sceneId ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query),
             "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
@@ -2658,6 +2661,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.merchantBizId)) {
             query["MerchantBizId"] = request.merchantBizId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            query["SceneId"] = request.sceneId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceFacePictureUrl)) {
             query["SourceFacePictureUrl"] = request.sourceFacePictureUrl ?? "";
         }
@@ -2916,6 +2922,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.sceneCode)) {
             body["SceneCode"] = request.sceneCode ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            body["SceneId"] = request.sceneId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.sourceFacePicture)) {
             body["SourceFacePicture"] = request.sourceFacePicture ?? "";
         }
@@ -3086,6 +3095,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.productCode)) {
             query["ProductCode"] = request.productCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            query["SceneId"] = request.sceneId ?? "";
         }
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.facePictureBase64)) {
@@ -3487,6 +3499,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.returnFaces)) {
             query["ReturnFaces"] = request.returnFaces ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            query["SceneId"] = request.sceneId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sourceFacePictureFile)) {
             query["SourceFacePictureFile"] = request.sourceFacePictureFile ?? "";
@@ -4303,6 +4318,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.sceneCode)) {
             query["SceneCode"] = request.sceneCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sceneId)) {
+            query["SceneId"] = request.sceneId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.securityLevel)) {
             query["SecurityLevel"] = request.securityLevel ?? "";
