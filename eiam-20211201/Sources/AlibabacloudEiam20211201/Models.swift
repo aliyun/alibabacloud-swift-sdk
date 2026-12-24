@@ -53117,6 +53117,10 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
     }
     public var cloudAccountId: String?
 
+    public var cloudAccountRoleHealth: String?
+
+    public var cloudAccountRoleNameStartsWith: String?
+
     public var filter: [ListCloudAccountRolesRequest.Filter]?
 
     public var instanceId: String?
@@ -53124,6 +53128,8 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
     public var maxResults: Int32?
 
     public var nextToken: String?
+
+    public var status: String?
 
     public override init() {
         super.init()
@@ -53142,6 +53148,12 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
         if self.cloudAccountId != nil {
             map["CloudAccountId"] = self.cloudAccountId!
         }
+        if self.cloudAccountRoleHealth != nil {
+            map["CloudAccountRoleHealth"] = self.cloudAccountRoleHealth!
+        }
+        if self.cloudAccountRoleNameStartsWith != nil {
+            map["CloudAccountRoleNameStartsWith"] = self.cloudAccountRoleNameStartsWith!
+        }
         if self.filter != nil {
             var tmp : [Any] = []
             for k in self.filter! {
@@ -53158,6 +53170,9 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["NextToken"] = self.nextToken!
         }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
         return map
     }
 
@@ -53165,6 +53180,12 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CloudAccountId"] as? String {
             self.cloudAccountId = value
+        }
+        if let value = dict["CloudAccountRoleHealth"] as? String {
+            self.cloudAccountRoleHealth = value
+        }
+        if let value = dict["CloudAccountRoleNameStartsWith"] as? String {
+            self.cloudAccountRoleNameStartsWith = value
         }
         if let value = dict["Filter"] as? [Any?] {
             var tmp : [ListCloudAccountRolesRequest.Filter] = []
@@ -53187,6 +53208,9 @@ public class ListCloudAccountRolesRequest : Tea.TeaModel {
         }
         if let value = dict["NextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
         }
     }
 }
@@ -53581,6 +53605,10 @@ public class ListCloudAccountsRequest : Tea.TeaModel {
             }
         }
     }
+    public var cloudAccountHealth: String?
+
+    public var cloudAccountNameStartsWith: String?
+
     public var filter: [ListCloudAccountsRequest.Filter]?
 
     public var instanceId: String?
@@ -53588,6 +53616,8 @@ public class ListCloudAccountsRequest : Tea.TeaModel {
     public var maxResults: Int32?
 
     public var nextToken: String?
+
+    public var privilegeStatus: String?
 
     public override init() {
         super.init()
@@ -53603,6 +53633,12 @@ public class ListCloudAccountsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.cloudAccountHealth != nil {
+            map["CloudAccountHealth"] = self.cloudAccountHealth!
+        }
+        if self.cloudAccountNameStartsWith != nil {
+            map["CloudAccountNameStartsWith"] = self.cloudAccountNameStartsWith!
+        }
         if self.filter != nil {
             var tmp : [Any] = []
             for k in self.filter! {
@@ -53619,11 +53655,20 @@ public class ListCloudAccountsRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["NextToken"] = self.nextToken!
         }
+        if self.privilegeStatus != nil {
+            map["PrivilegeStatus"] = self.privilegeStatus!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CloudAccountHealth"] as? String {
+            self.cloudAccountHealth = value
+        }
+        if let value = dict["CloudAccountNameStartsWith"] as? String {
+            self.cloudAccountNameStartsWith = value
+        }
         if let value = dict["Filter"] as? [Any?] {
             var tmp : [ListCloudAccountsRequest.Filter] = []
             for v in value {
@@ -53645,6 +53690,9 @@ public class ListCloudAccountsRequest : Tea.TeaModel {
         }
         if let value = dict["NextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["PrivilegeStatus"] as? String {
+            self.privilegeStatus = value
         }
     }
 }
@@ -54058,6 +54106,8 @@ public class ListCloudAccountsResponse : Tea.TeaModel {
 }
 
 public class ListCloudPermissionTemplatesRequest : Tea.TeaModel {
+    public var approvalExemptStatus: String?
+
     public var cloudAccountId: String?
 
     public var cloudPermissionTemplateNamePrefix: String?
@@ -54074,6 +54124,8 @@ public class ListCloudPermissionTemplatesRequest : Tea.TeaModel {
 
     public var nextToken: String?
 
+    public var status: String?
+
     public override init() {
         super.init()
     }
@@ -54088,6 +54140,9 @@ public class ListCloudPermissionTemplatesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.approvalExemptStatus != nil {
+            map["ApprovalExemptStatus"] = self.approvalExemptStatus!
+        }
         if self.cloudAccountId != nil {
             map["CloudAccountId"] = self.cloudAccountId!
         }
@@ -54112,11 +54167,17 @@ public class ListCloudPermissionTemplatesRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["NextToken"] = self.nextToken!
         }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ApprovalExemptStatus"] as? String {
+            self.approvalExemptStatus = value
+        }
         if let value = dict["CloudAccountId"] as? String {
             self.cloudAccountId = value
         }
@@ -54140,6 +54201,9 @@ public class ListCloudPermissionTemplatesRequest : Tea.TeaModel {
         }
         if let value = dict["NextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
         }
     }
 }

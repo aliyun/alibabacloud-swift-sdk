@@ -8934,6 +8934,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.cloudAccountId)) {
             query["CloudAccountId"] = request.cloudAccountId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.cloudAccountRoleHealth)) {
+            query["CloudAccountRoleHealth"] = request.cloudAccountRoleHealth ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudAccountRoleNameStartsWith)) {
+            query["CloudAccountRoleNameStartsWith"] = request.cloudAccountRoleNameStartsWith ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.filter)) {
             query["Filter"] = request.filter ?? [];
         }
@@ -8945,6 +8951,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.nextToken)) {
             query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["Status"] = request.status ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -8974,6 +8983,12 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listCloudAccountsWithOptions(_ request: ListCloudAccountsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListCloudAccountsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cloudAccountHealth)) {
+            query["CloudAccountHealth"] = request.cloudAccountHealth ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudAccountNameStartsWith)) {
+            query["CloudAccountNameStartsWith"] = request.cloudAccountNameStartsWith ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.filter)) {
             query["Filter"] = request.filter ?? [];
         }
@@ -8985,6 +9000,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.nextToken)) {
             query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.privilegeStatus)) {
+            query["PrivilegeStatus"] = request.privilegeStatus ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -9014,6 +9032,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listCloudPermissionTemplatesWithOptions(_ request: ListCloudPermissionTemplatesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListCloudPermissionTemplatesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.approvalExemptStatus)) {
+            query["ApprovalExemptStatus"] = request.approvalExemptStatus ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.cloudAccountId)) {
             query["CloudAccountId"] = request.cloudAccountId ?? "";
         }
@@ -9037,6 +9058,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.nextToken)) {
             query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["Status"] = request.status ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
