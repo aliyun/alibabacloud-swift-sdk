@@ -1314,6 +1314,218 @@ public class DeletePlaybookResponse : Tea.TeaModel {
     }
 }
 
+public class DescribeApiListRequest : Tea.TeaModel {
+    public var lang: String?
+
+    public var roleFor: String?
+
+    public var roleType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.roleFor != nil {
+            map["RoleFor"] = self.roleFor!
+        }
+        if self.roleType != nil {
+            map["RoleType"] = self.roleType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["RoleFor"] as? String {
+            self.roleFor = value
+        }
+        if let value = dict["RoleType"] as? String {
+            self.roleType = value
+        }
+    }
+}
+
+public class DescribeApiListResponseBody : Tea.TeaModel {
+    public class ApiList : Tea.TeaModel {
+        public var docUrl: String?
+
+        public var hideFlag: Bool?
+
+        public var popCode: String?
+
+        public var productName: String?
+
+        public var requestUrl: [String: Any]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.docUrl != nil {
+                map["DocUrl"] = self.docUrl!
+            }
+            if self.hideFlag != nil {
+                map["HideFlag"] = self.hideFlag!
+            }
+            if self.popCode != nil {
+                map["PopCode"] = self.popCode!
+            }
+            if self.productName != nil {
+                map["ProductName"] = self.productName!
+            }
+            if self.requestUrl != nil {
+                map["RequestUrl"] = self.requestUrl!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DocUrl"] as? String {
+                self.docUrl = value
+            }
+            if let value = dict["HideFlag"] as? Bool {
+                self.hideFlag = value
+            }
+            if let value = dict["PopCode"] as? String {
+                self.popCode = value
+            }
+            if let value = dict["ProductName"] as? String {
+                self.productName = value
+            }
+            if let value = dict["RequestUrl"] as? [String: Any] {
+                self.requestUrl = value
+            }
+        }
+    }
+    public var apiList: [DescribeApiListResponseBody.ApiList]?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.apiList != nil {
+            var tmp : [Any] = []
+            for k in self.apiList! {
+                tmp.append(k.toMap())
+            }
+            map["ApiList"] = tmp
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ApiList"] as? [Any?] {
+            var tmp : [DescribeApiListResponseBody.ApiList] = []
+            for v in value {
+                if v != nil {
+                    var model = DescribeApiListResponseBody.ApiList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.apiList = tmp
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribeApiListResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeApiListResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeApiListResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class DescribeComponentAssetFormRequest : Tea.TeaModel {
     public var componentName: String?
 
