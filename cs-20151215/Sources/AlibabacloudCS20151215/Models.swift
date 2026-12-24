@@ -33583,6 +33583,266 @@ public class ListOperationPlansForRegionResponse : Tea.TeaModel {
     }
 }
 
+public class ListSessionsRequest : Tea.TeaModel {
+    public var filters: String?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.filters != nil {
+            map["filters"] = self.filters!
+        }
+        if self.maxResults != nil {
+            map["max_results"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["next_token"] = self.nextToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["filters"] as? String {
+            self.filters = value
+        }
+        if let value = dict["max_results"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["next_token"] as? String {
+            self.nextToken = value
+        }
+    }
+}
+
+public class ListSessionsResponseBody : Tea.TeaModel {
+    public class Sessions : Tea.TeaModel {
+        public var abstract: [String: Any]?
+
+        public var clusterId: String?
+
+        public var context: [String: Any]?
+
+        public var createTime: String?
+
+        public var mode: String?
+
+        public var sessionId: String?
+
+        public var source: String?
+
+        public var title: String?
+
+        public var updateTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.abstract != nil {
+                map["abstract"] = self.abstract!
+            }
+            if self.clusterId != nil {
+                map["cluster_id"] = self.clusterId!
+            }
+            if self.context != nil {
+                map["context"] = self.context!
+            }
+            if self.createTime != nil {
+                map["create_time"] = self.createTime!
+            }
+            if self.mode != nil {
+                map["mode"] = self.mode!
+            }
+            if self.sessionId != nil {
+                map["session_id"] = self.sessionId!
+            }
+            if self.source != nil {
+                map["source"] = self.source!
+            }
+            if self.title != nil {
+                map["title"] = self.title!
+            }
+            if self.updateTime != nil {
+                map["update_time"] = self.updateTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["abstract"] as? [String: Any] {
+                self.abstract = value
+            }
+            if let value = dict["cluster_id"] as? String {
+                self.clusterId = value
+            }
+            if let value = dict["context"] as? [String: Any] {
+                self.context = value
+            }
+            if let value = dict["create_time"] as? String {
+                self.createTime = value
+            }
+            if let value = dict["mode"] as? String {
+                self.mode = value
+            }
+            if let value = dict["session_id"] as? String {
+                self.sessionId = value
+            }
+            if let value = dict["source"] as? String {
+                self.source = value
+            }
+            if let value = dict["title"] as? String {
+                self.title = value
+            }
+            if let value = dict["update_time"] as? String {
+                self.updateTime = value
+            }
+        }
+    }
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var sessions: [ListSessionsResponseBody.Sessions]?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["max_results"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["next_token"] = self.nextToken!
+        }
+        if self.sessions != nil {
+            var tmp : [Any] = []
+            for k in self.sessions! {
+                tmp.append(k.toMap())
+            }
+            map["sessions"] = tmp
+        }
+        if self.totalCount != nil {
+            map["total_count"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["max_results"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["next_token"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["sessions"] as? [Any?] {
+            var tmp : [ListSessionsResponseBody.Sessions] = []
+            for v in value {
+                if v != nil {
+                    var model = ListSessionsResponseBody.Sessions()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.sessions = tmp
+        }
+        if let value = dict["total_count"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListSessionsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListSessionsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListSessionsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListTagResourcesRequest : Tea.TeaModel {
     public var nextToken: String?
 
