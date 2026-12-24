@@ -130,6 +130,8 @@ public class GetApprovalResponseBody : Tea.TeaModel {
     }
     public var actionPlan: String?
 
+    public var agentScene: String?
+
     public var approvalReqId: String?
 
     public var approvedAt: String?
@@ -185,6 +187,9 @@ public class GetApprovalResponseBody : Tea.TeaModel {
         var map = super.toMap()
         if self.actionPlan != nil {
             map["ActionPlan"] = self.actionPlan!
+        }
+        if self.agentScene != nil {
+            map["AgentScene"] = self.agentScene!
         }
         if self.approvalReqId != nil {
             map["ApprovalReqId"] = self.approvalReqId!
@@ -250,6 +255,9 @@ public class GetApprovalResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ActionPlan"] as? String {
             self.actionPlan = value
+        }
+        if let value = dict["AgentScene"] as? String {
+            self.agentScene = value
         }
         if let value = dict["ApprovalReqId"] as? String {
             self.approvalReqId = value
@@ -420,6 +428,8 @@ public class ListApprovalsRequest : Tea.TeaModel {
 
 public class ListApprovalsResponseBody : Tea.TeaModel {
     public class Approvals : Tea.TeaModel {
+        public var agentScene: String?
+
         public var approvalReqId: String?
 
         public var clientAgentName: String?
@@ -456,6 +466,9 @@ public class ListApprovalsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agentScene != nil {
+                map["AgentScene"] = self.agentScene!
+            }
             if self.approvalReqId != nil {
                 map["ApprovalReqId"] = self.approvalReqId!
             }
@@ -494,6 +507,9 @@ public class ListApprovalsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgentScene"] as? String {
+                self.agentScene = value
+            }
             if let value = dict["ApprovalReqId"] as? String {
                 self.approvalReqId = value
             }
