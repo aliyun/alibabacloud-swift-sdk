@@ -30022,11 +30022,17 @@ public class GetInstanceGroupInspectReportListResponseBody : Tea.TeaModel {
 
         public var endDate: String?
 
+        public var region: String?
+
         public var reportDate: String?
 
         public var reportId: String?
 
+        public var reportLanguage: String?
+
         public var reportType: String?
+
+        public var sections: [String]?
 
         public var startDate: String?
 
@@ -30052,14 +30058,23 @@ public class GetInstanceGroupInspectReportListResponseBody : Tea.TeaModel {
             if self.endDate != nil {
                 map["EndDate"] = self.endDate!
             }
+            if self.region != nil {
+                map["Region"] = self.region!
+            }
             if self.reportDate != nil {
                 map["ReportDate"] = self.reportDate!
             }
             if self.reportId != nil {
                 map["ReportId"] = self.reportId!
             }
+            if self.reportLanguage != nil {
+                map["ReportLanguage"] = self.reportLanguage!
+            }
             if self.reportType != nil {
                 map["ReportType"] = self.reportType!
+            }
+            if self.sections != nil {
+                map["Sections"] = self.sections!
             }
             if self.startDate != nil {
                 map["StartDate"] = self.startDate!
@@ -30078,14 +30093,23 @@ public class GetInstanceGroupInspectReportListResponseBody : Tea.TeaModel {
             if let value = dict["EndDate"] as? String {
                 self.endDate = value
             }
+            if let value = dict["Region"] as? String {
+                self.region = value
+            }
             if let value = dict["ReportDate"] as? String {
                 self.reportDate = value
             }
             if let value = dict["ReportId"] as? String {
                 self.reportId = value
             }
+            if let value = dict["ReportLanguage"] as? String {
+                self.reportLanguage = value
+            }
             if let value = dict["ReportType"] as? String {
                 self.reportType = value
+            }
+            if let value = dict["Sections"] as? [String] {
+                self.sections = value
             }
             if let value = dict["StartDate"] as? String {
                 self.startDate = value
