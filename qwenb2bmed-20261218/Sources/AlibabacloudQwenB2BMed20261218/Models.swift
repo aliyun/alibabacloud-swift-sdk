@@ -1186,7 +1186,17 @@ public class MedicalModelInferenceRequest : Tea.TeaModel {
 
         public var outputAudio: Bool?
 
+        public var presencePenalty: Double?
+
+        public var reasoningEffort: String?
+
+        public var repetitionPenalty: Double?
+
         public var responseStreaming: Bool?
+
+        public var temperature: Double?
+
+        public var topP: Double?
 
         public override init() {
             super.init()
@@ -1208,8 +1218,23 @@ public class MedicalModelInferenceRequest : Tea.TeaModel {
             if self.outputAudio != nil {
                 map["outputAudio"] = self.outputAudio!
             }
+            if self.presencePenalty != nil {
+                map["presencePenalty"] = self.presencePenalty!
+            }
+            if self.reasoningEffort != nil {
+                map["reasoningEffort"] = self.reasoningEffort!
+            }
+            if self.repetitionPenalty != nil {
+                map["repetitionPenalty"] = self.repetitionPenalty!
+            }
             if self.responseStreaming != nil {
                 map["responseStreaming"] = self.responseStreaming!
+            }
+            if self.temperature != nil {
+                map["temperature"] = self.temperature!
+            }
+            if self.topP != nil {
+                map["topP"] = self.topP!
             }
             return map
         }
@@ -1222,8 +1247,23 @@ public class MedicalModelInferenceRequest : Tea.TeaModel {
             if let value = dict["outputAudio"] as? Bool {
                 self.outputAudio = value
             }
+            if let value = dict["presencePenalty"] as? Double {
+                self.presencePenalty = value
+            }
+            if let value = dict["reasoningEffort"] as? String {
+                self.reasoningEffort = value
+            }
+            if let value = dict["repetitionPenalty"] as? Double {
+                self.repetitionPenalty = value
+            }
             if let value = dict["responseStreaming"] as? Bool {
                 self.responseStreaming = value
+            }
+            if let value = dict["temperature"] as? Double {
+                self.temperature = value
+            }
+            if let value = dict["topP"] as? Double {
+                self.topP = value
             }
         }
     }
