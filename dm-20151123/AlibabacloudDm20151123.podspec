@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudDm20151123"
-  spec.version      = "1.11.4"
+  spec.version      = "1.11.5"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud Dm (20151123) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/dm-20151123" 
@@ -19,7 +19,7 @@ Pod::Spec.new do |spec|
 
   spec.dependency 'Tea',  '~> 1.0.3'
   spec.dependency 'TeaUtils',  '~> 1.1.1'
-  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.4'
+  spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
   spec.dependency 'DarabonbaXML',  '~> 1.0.1'
   spec.dependency 'AlibabaCloudCredentials',  '~> 1.0.1'
   spec.dependency 'TeaFileForm',  '~> 1.0.3'

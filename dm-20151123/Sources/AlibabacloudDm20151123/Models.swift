@@ -17550,6 +17550,8 @@ public class UpdateUserResponse : Tea.TeaModel {
 }
 
 public class ValidateEmailRequest : Tea.TeaModel {
+    public var asyncOnRateLimit: Bool?
+
     public var checkGraylist: Bool?
 
     public var email: String?
@@ -17572,6 +17574,9 @@ public class ValidateEmailRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.asyncOnRateLimit != nil {
+            map["AsyncOnRateLimit"] = self.asyncOnRateLimit!
+        }
         if self.checkGraylist != nil {
             map["CheckGraylist"] = self.checkGraylist!
         }
@@ -17589,6 +17594,9 @@ public class ValidateEmailRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AsyncOnRateLimit"] as? Bool {
+            self.asyncOnRateLimit = value
+        }
         if let value = dict["CheckGraylist"] as? Bool {
             self.checkGraylist = value
         }
@@ -17606,6 +17614,8 @@ public class ValidateEmailRequest : Tea.TeaModel {
 
 public class ValidateEmailResponseBody : Tea.TeaModel {
     public var domainPart: String?
+
+    public var isAsync: Bool?
 
     public var isFreeMail: Bool?
 
@@ -17636,6 +17646,9 @@ public class ValidateEmailResponseBody : Tea.TeaModel {
         if self.domainPart != nil {
             map["DomainPart"] = self.domainPart!
         }
+        if self.isAsync != nil {
+            map["IsAsync"] = self.isAsync!
+        }
         if self.isFreeMail != nil {
             map["IsFreeMail"] = self.isFreeMail!
         }
@@ -17661,6 +17674,9 @@ public class ValidateEmailResponseBody : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["DomainPart"] as? String {
             self.domainPart = value
+        }
+        if let value = dict["IsAsync"] as? Bool {
+            self.isAsync = value
         }
         if let value = dict["IsFreeMail"] as? Bool {
             self.isFreeMail = value

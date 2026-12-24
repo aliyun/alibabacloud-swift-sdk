@@ -3795,6 +3795,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func validateEmailWithOptions(_ request: ValidateEmailRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ValidateEmailResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.asyncOnRateLimit)) {
+            query["AsyncOnRateLimit"] = request.asyncOnRateLimit!;
+        }
         if (!TeaUtils.Client.isUnset(request.checkGraylist)) {
             query["CheckGraylist"] = request.checkGraylist!;
         }
