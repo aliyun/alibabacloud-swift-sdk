@@ -18815,7 +18815,11 @@ public class UpdateSubscriptionRequest : Tea.TeaModel {
 
     public var callRestrict: String?
 
+    public var callTimeout: Int32?
+
     public var expiration: String?
+
+    public var extend: String?
 
     public var groupId: String?
 
@@ -18871,8 +18875,14 @@ public class UpdateSubscriptionRequest : Tea.TeaModel {
         if self.callRestrict != nil {
             map["CallRestrict"] = self.callRestrict!
         }
+        if self.callTimeout != nil {
+            map["CallTimeout"] = self.callTimeout!
+        }
         if self.expiration != nil {
             map["Expiration"] = self.expiration!
+        }
+        if self.extend != nil {
+            map["Extend"] = self.extend!
         }
         if self.groupId != nil {
             map["GroupId"] = self.groupId!
@@ -18933,8 +18943,14 @@ public class UpdateSubscriptionRequest : Tea.TeaModel {
         if let value = dict["CallRestrict"] as? String {
             self.callRestrict = value
         }
+        if let value = dict["CallTimeout"] as? Int32 {
+            self.callTimeout = value
+        }
         if let value = dict["Expiration"] as? String {
             self.expiration = value
+        }
+        if let value = dict["Extend"] as? String {
+            self.extend = value
         }
         if let value = dict["GroupId"] as? String {
             self.groupId = value
