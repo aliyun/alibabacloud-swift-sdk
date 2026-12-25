@@ -705,6 +705,471 @@ public class DisposalContent : Tea.TeaModel {
     }
 }
 
+public class DownloadControlFileType : Tea.TeaModel {
+    public var category: String?
+
+    public var fileId: String?
+
+    public var format: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.category != nil {
+            map["Category"] = self.category!
+        }
+        if self.fileId != nil {
+            map["FileId"] = self.fileId!
+        }
+        if self.format != nil {
+            map["Format"] = self.format!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Category"] as? String {
+            self.category = value
+        }
+        if let value = dict["FileId"] as? String {
+            self.fileId = value
+        }
+        if let value = dict["Format"] as? String {
+            self.format = value
+        }
+    }
+}
+
+public class DownloadControlFileTypeGroup : Tea.TeaModel {
+    public var category: String?
+
+    public var count: Int32?
+
+    public var model: [DownloadControlFileType]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.category != nil {
+            map["Category"] = self.category!
+        }
+        if self.count != nil {
+            map["Count"] = self.count!
+        }
+        if self.model != nil {
+            var tmp : [Any] = []
+            for k in self.model! {
+                tmp.append(k.toMap())
+            }
+            map["Model"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Category"] as? String {
+            self.category = value
+        }
+        if let value = dict["Count"] as? Int32 {
+            self.count = value
+        }
+        if let value = dict["Model"] as? [Any?] {
+            var tmp : [DownloadControlFileType] = []
+            for v in value {
+                if v != nil {
+                    var model = DownloadControlFileType()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.model = tmp
+        }
+    }
+}
+
+public class DownloadControlHintConfig : Tea.TeaModel {
+    public var blockTextEn: DownloadControlHintText?
+
+    public var blockTextZh: DownloadControlHintText?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.blockTextEn?.validate()
+        try self.blockTextZh?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.blockTextEn != nil {
+            map["BlockTextEn"] = self.blockTextEn?.toMap()
+        }
+        if self.blockTextZh != nil {
+            map["BlockTextZh"] = self.blockTextZh?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BlockTextEn"] as? [String: Any?] {
+            var model = DownloadControlHintText()
+            model.fromMap(value)
+            self.blockTextEn = model
+        }
+        if let value = dict["BlockTextZh"] as? [String: Any?] {
+            var model = DownloadControlHintText()
+            model.fromMap(value)
+            self.blockTextZh = model
+        }
+    }
+}
+
+public class DownloadControlHintText : Tea.TeaModel {
+    public var alertContent: String?
+
+    public var alertTitle: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.alertContent != nil {
+            map["AlertContent"] = self.alertContent!
+        }
+        if self.alertTitle != nil {
+            map["AlertTitle"] = self.alertTitle!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AlertContent"] as? String {
+            self.alertContent = value
+        }
+        if let value = dict["AlertTitle"] as? String {
+            self.alertTitle = value
+        }
+    }
+}
+
+public class DownloadControlMatchExpression : Tea.TeaModel {
+    public var conditions: [DownloadControlMatchExpressionCondition]?
+
+    public var formula: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.conditions != nil {
+            var tmp : [Any] = []
+            for k in self.conditions! {
+                tmp.append(k.toMap())
+            }
+            map["Conditions"] = tmp
+        }
+        if self.formula != nil {
+            map["Formula"] = self.formula!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Conditions"] as? [Any?] {
+            var tmp : [DownloadControlMatchExpressionCondition] = []
+            for v in value {
+                if v != nil {
+                    var model = DownloadControlMatchExpressionCondition()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.conditions = tmp
+        }
+        if let value = dict["Formula"] as? String {
+            self.formula = value
+        }
+    }
+}
+
+public class DownloadControlMatchExpressionCondition : Tea.TeaModel {
+    public var eleId: String?
+
+    public var eleItemNo: String?
+
+    public var eleName: String?
+
+    public var key: String?
+
+    public var operate: String?
+
+    public var valStr: String?
+
+    public var valType: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.eleId != nil {
+            map["EleId"] = self.eleId!
+        }
+        if self.eleItemNo != nil {
+            map["EleItemNo"] = self.eleItemNo!
+        }
+        if self.eleName != nil {
+            map["EleName"] = self.eleName!
+        }
+        if self.key != nil {
+            map["Key"] = self.key!
+        }
+        if self.operate != nil {
+            map["Operate"] = self.operate!
+        }
+        if self.valStr != nil {
+            map["ValStr"] = self.valStr!
+        }
+        if self.valType != nil {
+            map["ValType"] = self.valType!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["EleId"] as? String {
+            self.eleId = value
+        }
+        if let value = dict["EleItemNo"] as? String {
+            self.eleItemNo = value
+        }
+        if let value = dict["EleName"] as? String {
+            self.eleName = value
+        }
+        if let value = dict["Key"] as? String {
+            self.key = value
+        }
+        if let value = dict["Operate"] as? String {
+            self.operate = value
+        }
+        if let value = dict["ValStr"] as? String {
+            self.valStr = value
+        }
+        if let value = dict["ValType"] as? String {
+            self.valType = value
+        }
+    }
+}
+
+public class DownloadControlPolicy : Tea.TeaModel {
+    public var description_: String?
+
+    public var devTags: [String]?
+
+    public var deviceGroupIds: [String]?
+
+    public var downloadAction: String?
+
+    public var matchExpression: DownloadControlMatchExpression?
+
+    public var matchMode: String?
+
+    public var policyId: String?
+
+    public var policyName: String?
+
+    public var popHintConfig: DownloadControlHintConfig?
+
+    public var priority: Int32?
+
+    public var status: String?
+
+    public var targetIds: [String]?
+
+    public var targetType: String?
+
+    public var userGroupIds: [String]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.matchExpression?.validate()
+        try self.popHintConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.devTags != nil {
+            map["DevTags"] = self.devTags!
+        }
+        if self.deviceGroupIds != nil {
+            map["DeviceGroupIds"] = self.deviceGroupIds!
+        }
+        if self.downloadAction != nil {
+            map["DownloadAction"] = self.downloadAction!
+        }
+        if self.matchExpression != nil {
+            map["MatchExpression"] = self.matchExpression?.toMap()
+        }
+        if self.matchMode != nil {
+            map["MatchMode"] = self.matchMode!
+        }
+        if self.policyId != nil {
+            map["PolicyId"] = self.policyId!
+        }
+        if self.policyName != nil {
+            map["PolicyName"] = self.policyName!
+        }
+        if self.popHintConfig != nil {
+            map["PopHintConfig"] = self.popHintConfig?.toMap()
+        }
+        if self.priority != nil {
+            map["Priority"] = self.priority!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.targetIds != nil {
+            map["TargetIds"] = self.targetIds!
+        }
+        if self.targetType != nil {
+            map["TargetType"] = self.targetType!
+        }
+        if self.userGroupIds != nil {
+            map["UserGroupIds"] = self.userGroupIds!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["DevTags"] as? [String] {
+            self.devTags = value
+        }
+        if let value = dict["DeviceGroupIds"] as? [String] {
+            self.deviceGroupIds = value
+        }
+        if let value = dict["DownloadAction"] as? String {
+            self.downloadAction = value
+        }
+        if let value = dict["MatchExpression"] as? [String: Any?] {
+            var model = DownloadControlMatchExpression()
+            model.fromMap(value)
+            self.matchExpression = model
+        }
+        if let value = dict["MatchMode"] as? String {
+            self.matchMode = value
+        }
+        if let value = dict["PolicyId"] as? String {
+            self.policyId = value
+        }
+        if let value = dict["PolicyName"] as? String {
+            self.policyName = value
+        }
+        if let value = dict["PopHintConfig"] as? [String: Any?] {
+            var model = DownloadControlHintConfig()
+            model.fromMap(value)
+            self.popHintConfig = model
+        }
+        if let value = dict["Priority"] as? Int32 {
+            self.priority = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["TargetIds"] as? [String] {
+            self.targetIds = value
+        }
+        if let value = dict["TargetType"] as? String {
+            self.targetType = value
+        }
+        if let value = dict["UserGroupIds"] as? [String] {
+            self.userGroupIds = value
+        }
+    }
+}
+
 public class ExecutePeriod : Tea.TeaModel {
     public class EffectDay : Tea.TeaModel {
         public var friday: Bool?
@@ -28927,6 +29392,8 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var downloadControlPolicyIds: [String]?
+
         public var healthCheckConfig: HealthCheckConfig?
 
         public var healthCheckMode: String?
@@ -29001,6 +29468,9 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["Description"] = self.description_!
+            }
+            if self.downloadControlPolicyIds != nil {
+                map["DownloadControlPolicyIds"] = self.downloadControlPolicyIds!
             }
             if self.healthCheckConfig != nil {
                 map["HealthCheckConfig"] = self.healthCheckConfig?.toMap()
@@ -29086,6 +29556,9 @@ public class GetPrivateAccessApplicationResponseBody : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["DownloadControlPolicyIds"] as? [String] {
+                self.downloadControlPolicyIds = value
             }
             if let value = dict["HealthCheckConfig"] as? [String: Any?] {
                 var model = HealthCheckConfig()
@@ -46020,6 +46493,8 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var downloadControlPolicyIds: [String]?
+
         public var healthCheckConfig: HealthCheckConfig?
 
         public var healthCheckMode: String?
@@ -46088,6 +46563,9 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["Description"] = self.description_!
+            }
+            if self.downloadControlPolicyIds != nil {
+                map["DownloadControlPolicyIds"] = self.downloadControlPolicyIds!
             }
             if self.healthCheckConfig != nil {
                 map["HealthCheckConfig"] = self.healthCheckConfig?.toMap()
@@ -46167,6 +46645,9 @@ public class ListPrivateAccessApplicationsResponseBody : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["DownloadControlPolicyIds"] as? [String] {
+                self.downloadControlPolicyIds = value
             }
             if let value = dict["HealthCheckConfig"] as? [String: Any?] {
                 var model = HealthCheckConfig()
@@ -47226,6 +47707,8 @@ public class ListPrivateAccessTagsResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var downloadControlPolicyIds: [String]?
+
         public var name: String?
 
         public var policyIds: [String]?
@@ -47257,6 +47740,9 @@ public class ListPrivateAccessTagsResponseBody : Tea.TeaModel {
             if self.description_ != nil {
                 map["Description"] = self.description_!
             }
+            if self.downloadControlPolicyIds != nil {
+                map["DownloadControlPolicyIds"] = self.downloadControlPolicyIds!
+            }
             if self.name != nil {
                 map["Name"] = self.name!
             }
@@ -47282,6 +47768,9 @@ public class ListPrivateAccessTagsResponseBody : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["DownloadControlPolicyIds"] as? [String] {
+                self.downloadControlPolicyIds = value
             }
             if let value = dict["Name"] as? String {
                 self.name = value
