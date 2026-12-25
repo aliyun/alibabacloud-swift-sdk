@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1788,6 +1789,10 @@ public class DeleteRdMemberListResponse : Tea.TeaModel {
 public class DescribeAssetGroupRequest : Tea.TeaModel {
     public var name: String?
 
+    public var pageNo: Int32?
+
+    public var pageSize: Int32?
+
     public var region: String?
 
     public var regionId: String?
@@ -1811,6 +1816,12 @@ public class DescribeAssetGroupRequest : Tea.TeaModel {
         if self.name != nil {
             map["Name"] = self.name!
         }
+        if self.pageNo != nil {
+            map["PageNo"] = self.pageNo!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
         if self.region != nil {
             map["Region"] = self.region!
         }
@@ -1827,6 +1838,12 @@ public class DescribeAssetGroupRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Name"] as? String {
             self.name = value
+        }
+        if let value = dict["PageNo"] as? Int32 {
+            self.pageNo = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
         }
         if let value = dict["Region"] as? String {
             self.region = value
@@ -2004,6 +2021,10 @@ public class DescribeAssetGroupToInstanceRequest : Tea.TeaModel {
 
     public var name: String?
 
+    public var pageNo: Int32?
+
+    public var pageSize: Int32?
+
     public var region: String?
 
     public var regionId: String?
@@ -2033,6 +2054,12 @@ public class DescribeAssetGroupToInstanceRequest : Tea.TeaModel {
         if self.name != nil {
             map["Name"] = self.name!
         }
+        if self.pageNo != nil {
+            map["PageNo"] = self.pageNo!
+        }
+        if self.pageSize != nil {
+            map["PageSize"] = self.pageSize!
+        }
         if self.region != nil {
             map["Region"] = self.region!
         }
@@ -2055,6 +2082,12 @@ public class DescribeAssetGroupToInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["Name"] as? String {
             self.name = value
+        }
+        if let value = dict["PageNo"] as? Int32 {
+            self.pageNo = value
+        }
+        if let value = dict["PageSize"] as? Int32 {
+            self.pageSize = value
         }
         if let value = dict["Region"] as? String {
             self.region = value
@@ -3448,6 +3481,8 @@ public class DescribeInstanceListResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var agenticSpec: Int32?
+
         public var autoProtectCondition: DescribeInstanceListResponseBody.InstanceList.AutoProtectCondition?
 
         public var autoRenewal: Bool?
@@ -3495,6 +3530,9 @@ public class DescribeInstanceListResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.agenticSpec != nil {
+                map["AgenticSpec"] = self.agenticSpec!
+            }
             if self.autoProtectCondition != nil {
                 map["AutoProtectCondition"] = self.autoProtectCondition?.toMap()
             }
@@ -3548,6 +3586,9 @@ public class DescribeInstanceListResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AgenticSpec"] as? Int32 {
+                self.agenticSpec = value
+            }
             if let value = dict["AutoProtectCondition"] as? [String: Any?] {
                 var model = DescribeInstanceListResponseBody.InstanceList.AutoProtectCondition()
                 model.fromMap(value)
