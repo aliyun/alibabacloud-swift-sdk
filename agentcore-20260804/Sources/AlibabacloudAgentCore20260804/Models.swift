@@ -2462,6 +2462,8 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
 
         public var sourceUri: String?
 
+        public var tags: [String]?
+
         public override init() {
             super.init()
         }
@@ -2508,6 +2510,9 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
             if self.sourceUri != nil {
                 map["sourceUri"] = self.sourceUri!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             return map
         }
 
@@ -2551,6 +2556,9 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
             }
             if let value = dict["sourceUri"] as? String {
                 self.sourceUri = value
+            }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
             }
         }
     }
@@ -3604,6 +3612,8 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
         }
         public var assetId: String?
 
+        public var audioChunkCount: Int32?
+
         public var chunkConfiguration: CompleteAssetUploadResponseBody.Data.ChunkConfiguration?
 
         public var chunkCount: Int32?
@@ -3612,9 +3622,13 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
 
         public var createdAt: String?
 
+        public var durationMs: Int64?
+
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var imageChunkCount: Int32?
 
         public var knowledgeBaseId: String?
 
@@ -3636,7 +3650,11 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
 
         public var status: String?
 
+        public var tags: [String]?
+
         public var updatedAt: String?
+
+        public var videoChunkCount: Int32?
 
         public var workspaceId: String?
 
@@ -3659,6 +3677,9 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             if self.assetId != nil {
                 map["assetId"] = self.assetId!
             }
+            if self.audioChunkCount != nil {
+                map["audioChunkCount"] = self.audioChunkCount!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -3671,11 +3692,17 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
             }
+            if self.durationMs != nil {
+                map["durationMs"] = self.durationMs!
+            }
             if self.enabled != nil {
                 map["enabled"] = self.enabled!
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.imageChunkCount != nil {
+                map["imageChunkCount"] = self.imageChunkCount!
             }
             if self.knowledgeBaseId != nil {
                 map["knowledgeBaseId"] = self.knowledgeBaseId!
@@ -3711,8 +3738,14 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["status"] = self.status!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
+            }
+            if self.videoChunkCount != nil {
+                map["videoChunkCount"] = self.videoChunkCount!
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
@@ -3724,6 +3757,9 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["assetId"] as? String {
                 self.assetId = value
+            }
+            if let value = dict["audioChunkCount"] as? Int32 {
+                self.audioChunkCount = value
             }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = CompleteAssetUploadResponseBody.Data.ChunkConfiguration()
@@ -3739,11 +3775,17 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
             }
+            if let value = dict["durationMs"] as? Int64 {
+                self.durationMs = value
+            }
             if let value = dict["enabled"] as? Bool {
                 self.enabled = value
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["imageChunkCount"] as? Int32 {
+                self.imageChunkCount = value
             }
             if let value = dict["knowledgeBaseId"] as? String {
                 self.knowledgeBaseId = value
@@ -3787,8 +3829,14 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             if let value = dict["status"] as? String {
                 self.status = value
             }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
+            }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
+            }
+            if let value = dict["videoChunkCount"] as? Int32 {
+                self.videoChunkCount = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -9231,6 +9279,10 @@ public class CreateCredentialResponse : Tea.TeaModel {
 public class CreateCustomAgentRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -9253,6 +9305,12 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -9270,6 +9328,12 @@ public class CreateCustomAgentRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -10893,6 +10957,10 @@ public class CreateCustomAgentShrinkRequest : Tea.TeaModel {
 public class CreateCustomAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -10915,6 +10983,12 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -10932,6 +11006,12 @@ public class CreateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -17659,6 +17739,329 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: CreateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = CreateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: CreateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = CreateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var assetTypes: [String]?
+
+            public var image: CreateKnowledgeBaseRequest.Body.Multimodal.Image?
+
+            public var text: CreateKnowledgeBaseRequest.Body.Multimodal.Text?
+
+            public var video: CreateKnowledgeBaseRequest.Body.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetTypes != nil {
+                    map["assetTypes"] = self.assetTypes!
+                }
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["assetTypes"] as? [String] {
+                    self.assetTypes = value
+                }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.Body.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.Body.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.Body.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -17739,6 +18142,8 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
         }
         public var chunkConfiguration: CreateKnowledgeBaseRequest.Body.ChunkConfiguration?
 
+        public var configurationMode: String?
+
         public var description_: String?
 
         public var embeddingDimension: Int32?
@@ -17748,6 +18153,8 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
         public var encryption: CreateKnowledgeBaseRequest.Body.Encryption?
 
         public var metadataSchema: [CreateKnowledgeBaseRequest.Body.MetadataSchema]?
+
+        public var multimodal: CreateKnowledgeBaseRequest.Body.Multimodal?
 
         public var name: String?
 
@@ -17765,6 +18172,7 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.chunkConfiguration?.validate()
             try self.encryption?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
@@ -17772,6 +18180,9 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
             var map = super.toMap()
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+            }
+            if self.configurationMode != nil {
+                map["configurationMode"] = self.configurationMode!
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
@@ -17792,6 +18203,9 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                 }
                 map["metadataSchema"] = tmp
             }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -17807,6 +18221,9 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                 var model = CreateKnowledgeBaseRequest.Body.ChunkConfiguration()
                 model.fromMap(value)
                 self.chunkConfiguration = model
+            }
+            if let value = dict["configurationMode"] as? String {
+                self.configurationMode = value
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
@@ -17834,6 +18251,11 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                     }
                 }
                 self.metadataSchema = tmp
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = CreateKnowledgeBaseRequest.Body.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -18208,6 +18630,329 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: CreateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: CreateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var assetTypes: [String]?
+
+            public var image: CreateKnowledgeBaseResponseBody.Data.Multimodal.Image?
+
+            public var text: CreateKnowledgeBaseResponseBody.Data.Multimodal.Text?
+
+            public var video: CreateKnowledgeBaseResponseBody.Data.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetTypes != nil {
+                    map["assetTypes"] = self.assetTypes!
+                }
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["assetTypes"] as? [String] {
+                    self.assetTypes = value
+                }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -18286,7 +19031,11 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var assetTagsEnabled: Bool?
+
         public var chunkConfiguration: CreateKnowledgeBaseResponseBody.Data.ChunkConfiguration?
+
+        public var configurationMode: String?
 
         public var createdAt: String?
 
@@ -18303,6 +19052,8 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
         public var lastError: CreateKnowledgeBaseResponseBody.Data.LastError?
 
         public var metadataSchema: [CreateKnowledgeBaseResponseBody.Data.MetadataSchema]?
+
+        public var multimodal: CreateKnowledgeBaseResponseBody.Data.Multimodal?
 
         public var name: String?
 
@@ -18331,13 +19082,20 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
             try self.chunkConfiguration?.validate()
             try self.encryption?.validate()
             try self.lastError?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.assetTagsEnabled != nil {
+                map["assetTagsEnabled"] = self.assetTagsEnabled!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+            }
+            if self.configurationMode != nil {
+                map["configurationMode"] = self.configurationMode!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -18367,6 +19125,9 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
                 map["metadataSchema"] = tmp
             }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -18393,10 +19154,16 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["assetTagsEnabled"] as? Bool {
+                self.assetTagsEnabled = value
+            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = CreateKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
                 self.chunkConfiguration = model
+            }
+            if let value = dict["configurationMode"] as? String {
+                self.configurationMode = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -18435,6 +19202,11 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                     }
                 }
                 self.metadataSchema = tmp
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = CreateKnowledgeBaseResponseBody.Data.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -18587,6 +19359,10 @@ public class CreateKnowledgeBaseResponse : Tea.TeaModel {
 public class CreateManagedAgentRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -18609,6 +19385,12 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -18626,6 +19408,12 @@ public class CreateManagedAgentRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -20609,6 +21397,10 @@ public class CreateManagedAgentShrinkRequest : Tea.TeaModel {
 public class CreateManagedAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -20631,6 +21423,12 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -20648,6 +21446,12 @@ public class CreateManagedAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -46502,6 +47306,8 @@ public class GetAssetResponseBody : Tea.TeaModel {
         }
         public var assetId: String?
 
+        public var audioChunkCount: Int32?
+
         public var chunkConfiguration: GetAssetResponseBody.Data.ChunkConfiguration?
 
         public var chunkCount: Int32?
@@ -46510,9 +47316,13 @@ public class GetAssetResponseBody : Tea.TeaModel {
 
         public var createdAt: String?
 
+        public var durationMs: Int64?
+
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var imageChunkCount: Int32?
 
         public var knowledgeBaseId: String?
 
@@ -46534,7 +47344,11 @@ public class GetAssetResponseBody : Tea.TeaModel {
 
         public var status: String?
 
+        public var tags: [String]?
+
         public var updatedAt: String?
+
+        public var videoChunkCount: Int32?
 
         public var workspaceId: String?
 
@@ -46557,6 +47371,9 @@ public class GetAssetResponseBody : Tea.TeaModel {
             if self.assetId != nil {
                 map["assetId"] = self.assetId!
             }
+            if self.audioChunkCount != nil {
+                map["audioChunkCount"] = self.audioChunkCount!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -46569,11 +47386,17 @@ public class GetAssetResponseBody : Tea.TeaModel {
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
             }
+            if self.durationMs != nil {
+                map["durationMs"] = self.durationMs!
+            }
             if self.enabled != nil {
                 map["enabled"] = self.enabled!
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.imageChunkCount != nil {
+                map["imageChunkCount"] = self.imageChunkCount!
             }
             if self.knowledgeBaseId != nil {
                 map["knowledgeBaseId"] = self.knowledgeBaseId!
@@ -46609,8 +47432,14 @@ public class GetAssetResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["status"] = self.status!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
+            }
+            if self.videoChunkCount != nil {
+                map["videoChunkCount"] = self.videoChunkCount!
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
@@ -46622,6 +47451,9 @@ public class GetAssetResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["assetId"] as? String {
                 self.assetId = value
+            }
+            if let value = dict["audioChunkCount"] as? Int32 {
+                self.audioChunkCount = value
             }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = GetAssetResponseBody.Data.ChunkConfiguration()
@@ -46637,11 +47469,17 @@ public class GetAssetResponseBody : Tea.TeaModel {
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
             }
+            if let value = dict["durationMs"] as? Int64 {
+                self.durationMs = value
+            }
             if let value = dict["enabled"] as? Bool {
                 self.enabled = value
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["imageChunkCount"] as? Int32 {
+                self.imageChunkCount = value
             }
             if let value = dict["knowledgeBaseId"] as? String {
                 self.knowledgeBaseId = value
@@ -46685,8 +47523,14 @@ public class GetAssetResponseBody : Tea.TeaModel {
             if let value = dict["status"] as? String {
                 self.status = value
             }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
+            }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
+            }
+            if let value = dict["videoChunkCount"] as? Int32 {
+                self.videoChunkCount = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -47052,6 +47896,108 @@ public class GetChunkRequest : Tea.TeaModel {
 
 public class GetChunkResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class Location : Tea.TeaModel {
+            public var boxPx: [Int32]?
+
+            public var endMs: Int64?
+
+            public var figure: Int32?
+
+            public var kind: String?
+
+            public var matchedFrameMs: Int64?
+
+            public var page: Int32?
+
+            public var pageSizePx: [Int32]?
+
+            public var paragraph: Int32?
+
+            public var slide: Int32?
+
+            public var startMs: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.boxPx != nil {
+                    map["boxPx"] = self.boxPx!
+                }
+                if self.endMs != nil {
+                    map["endMs"] = self.endMs!
+                }
+                if self.figure != nil {
+                    map["figure"] = self.figure!
+                }
+                if self.kind != nil {
+                    map["kind"] = self.kind!
+                }
+                if self.matchedFrameMs != nil {
+                    map["matchedFrameMs"] = self.matchedFrameMs!
+                }
+                if self.page != nil {
+                    map["page"] = self.page!
+                }
+                if self.pageSizePx != nil {
+                    map["pageSizePx"] = self.pageSizePx!
+                }
+                if self.paragraph != nil {
+                    map["paragraph"] = self.paragraph!
+                }
+                if self.slide != nil {
+                    map["slide"] = self.slide!
+                }
+                if self.startMs != nil {
+                    map["startMs"] = self.startMs!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["boxPx"] as? [Int32] {
+                    self.boxPx = value
+                }
+                if let value = dict["endMs"] as? Int64 {
+                    self.endMs = value
+                }
+                if let value = dict["figure"] as? Int32 {
+                    self.figure = value
+                }
+                if let value = dict["kind"] as? String {
+                    self.kind = value
+                }
+                if let value = dict["matchedFrameMs"] as? Int64 {
+                    self.matchedFrameMs = value
+                }
+                if let value = dict["page"] as? Int32 {
+                    self.page = value
+                }
+                if let value = dict["pageSizePx"] as? [Int32] {
+                    self.pageSizePx = value
+                }
+                if let value = dict["paragraph"] as? Int32 {
+                    self.paragraph = value
+                }
+                if let value = dict["slide"] as? Int32 {
+                    self.slide = value
+                }
+                if let value = dict["startMs"] as? Int64 {
+                    self.startMs = value
+                }
+            }
+        }
         public var assetId: String?
 
         public var chunkSeq: Int32?
@@ -47060,13 +48006,21 @@ public class GetChunkResponseBody : Tea.TeaModel {
 
         public var chunkToken: String?
 
+        public var chunkType: String?
+
         public var content: String?
+
+        public var contentSource: String?
 
         public var createdAt: String?
 
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var location: GetChunkResponseBody.Data.Location?
+
+        public var mediaToken: String?
 
         public var sourceLocation: String?
 
@@ -47084,6 +48038,7 @@ public class GetChunkResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.location?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -47100,8 +48055,14 @@ public class GetChunkResponseBody : Tea.TeaModel {
             if self.chunkToken != nil {
                 map["chunkToken"] = self.chunkToken!
             }
+            if self.chunkType != nil {
+                map["chunkType"] = self.chunkType!
+            }
             if self.content != nil {
                 map["content"] = self.content!
+            }
+            if self.contentSource != nil {
+                map["contentSource"] = self.contentSource!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -47111,6 +48072,12 @@ public class GetChunkResponseBody : Tea.TeaModel {
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.location != nil {
+                map["location"] = self.location?.toMap()
+            }
+            if self.mediaToken != nil {
+                map["mediaToken"] = self.mediaToken!
             }
             if self.sourceLocation != nil {
                 map["sourceLocation"] = self.sourceLocation!
@@ -47138,8 +48105,14 @@ public class GetChunkResponseBody : Tea.TeaModel {
             if let value = dict["chunkToken"] as? String {
                 self.chunkToken = value
             }
+            if let value = dict["chunkType"] as? String {
+                self.chunkType = value
+            }
             if let value = dict["content"] as? String {
                 self.content = value
+            }
+            if let value = dict["contentSource"] as? String {
+                self.contentSource = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -47149,6 +48122,14 @@ public class GetChunkResponseBody : Tea.TeaModel {
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["location"] as? [String: Any?] {
+                var model = GetChunkResponseBody.Data.Location()
+                model.fromMap(value)
+                self.location = model
+            }
+            if let value = dict["mediaToken"] as? String {
+                self.mediaToken = value
             }
             if let value = dict["sourceLocation"] as? String {
                 self.sourceLocation = value
@@ -47278,6 +48259,215 @@ public class GetChunkResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetChunkResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetChunkMediaUrlRequest : Tea.TeaModel {
+    public var mediaToken: String?
+
+    public var mediaVariant: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.mediaToken != nil {
+            map["mediaToken"] = self.mediaToken!
+        }
+        if self.mediaVariant != nil {
+            map["mediaVariant"] = self.mediaVariant!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["mediaToken"] as? String {
+            self.mediaToken = value
+        }
+        if let value = dict["mediaVariant"] as? String {
+            self.mediaVariant = value
+        }
+    }
+}
+
+public class GetChunkMediaUrlResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var contentType: String?
+
+        public var expiresAt: String?
+
+        public var mediaUrl: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.contentType != nil {
+                map["contentType"] = self.contentType!
+            }
+            if self.expiresAt != nil {
+                map["expiresAt"] = self.expiresAt!
+            }
+            if self.mediaUrl != nil {
+                map["mediaUrl"] = self.mediaUrl!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["contentType"] as? String {
+                self.contentType = value
+            }
+            if let value = dict["expiresAt"] as? String {
+                self.expiresAt = value
+            }
+            if let value = dict["mediaUrl"] as? String {
+                self.mediaUrl = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: GetChunkMediaUrlResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["httpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = GetChunkMediaUrlResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["httpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetChunkMediaUrlResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetChunkMediaUrlResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetChunkMediaUrlResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -47689,6 +48879,10 @@ public class GetCustomAgentRequest : Tea.TeaModel {
 public class GetCustomAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -47711,6 +48905,12 @@ public class GetCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -47728,6 +48928,12 @@ public class GetCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -53511,6 +54717,329 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: GetKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: GetKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var assetTypes: [String]?
+
+            public var image: GetKnowledgeBaseResponseBody.Data.Multimodal.Image?
+
+            public var text: GetKnowledgeBaseResponseBody.Data.Multimodal.Text?
+
+            public var video: GetKnowledgeBaseResponseBody.Data.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetTypes != nil {
+                    map["assetTypes"] = self.assetTypes!
+                }
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["assetTypes"] as? [String] {
+                    self.assetTypes = value
+                }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -53589,7 +55118,11 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var assetTagsEnabled: Bool?
+
         public var chunkConfiguration: GetKnowledgeBaseResponseBody.Data.ChunkConfiguration?
+
+        public var configurationMode: String?
 
         public var createdAt: String?
 
@@ -53606,6 +55139,8 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
         public var lastError: GetKnowledgeBaseResponseBody.Data.LastError?
 
         public var metadataSchema: [GetKnowledgeBaseResponseBody.Data.MetadataSchema]?
+
+        public var multimodal: GetKnowledgeBaseResponseBody.Data.Multimodal?
 
         public var name: String?
 
@@ -53634,13 +55169,20 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
             try self.chunkConfiguration?.validate()
             try self.encryption?.validate()
             try self.lastError?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.assetTagsEnabled != nil {
+                map["assetTagsEnabled"] = self.assetTagsEnabled!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+            }
+            if self.configurationMode != nil {
+                map["configurationMode"] = self.configurationMode!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -53670,6 +55212,9 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
                 map["metadataSchema"] = tmp
             }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -53696,10 +55241,16 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["assetTagsEnabled"] as? Bool {
+                self.assetTagsEnabled = value
+            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = GetKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
                 self.chunkConfiguration = model
+            }
+            if let value = dict["configurationMode"] as? String {
+                self.configurationMode = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -53738,6 +55289,11 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                     }
                 }
                 self.metadataSchema = tmp
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = GetKnowledgeBaseResponseBody.Data.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -53914,6 +55470,10 @@ public class GetManagedAgentRequest : Tea.TeaModel {
 public class GetManagedAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -53936,6 +55496,12 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -53953,6 +55519,12 @@ public class GetManagedAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -73517,6 +75089,8 @@ public class ListAssetsResponseBody : Tea.TeaModel {
         }
         public var assetId: String?
 
+        public var audioChunkCount: Int32?
+
         public var chunkConfiguration: ListAssetsResponseBody.Items.ChunkConfiguration?
 
         public var chunkCount: Int32?
@@ -73525,9 +75099,13 @@ public class ListAssetsResponseBody : Tea.TeaModel {
 
         public var createdAt: String?
 
+        public var durationMs: Int64?
+
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var imageChunkCount: Int32?
 
         public var knowledgeBaseId: String?
 
@@ -73549,7 +75127,11 @@ public class ListAssetsResponseBody : Tea.TeaModel {
 
         public var status: String?
 
+        public var tags: [String]?
+
         public var updatedAt: String?
+
+        public var videoChunkCount: Int32?
 
         public var workspaceId: String?
 
@@ -73572,6 +75154,9 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             if self.assetId != nil {
                 map["assetId"] = self.assetId!
             }
+            if self.audioChunkCount != nil {
+                map["audioChunkCount"] = self.audioChunkCount!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -73584,11 +75169,17 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
             }
+            if self.durationMs != nil {
+                map["durationMs"] = self.durationMs!
+            }
             if self.enabled != nil {
                 map["enabled"] = self.enabled!
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.imageChunkCount != nil {
+                map["imageChunkCount"] = self.imageChunkCount!
             }
             if self.knowledgeBaseId != nil {
                 map["knowledgeBaseId"] = self.knowledgeBaseId!
@@ -73624,8 +75215,14 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["status"] = self.status!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
+            }
+            if self.videoChunkCount != nil {
+                map["videoChunkCount"] = self.videoChunkCount!
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
@@ -73637,6 +75234,9 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["assetId"] as? String {
                 self.assetId = value
+            }
+            if let value = dict["audioChunkCount"] as? Int32 {
+                self.audioChunkCount = value
             }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = ListAssetsResponseBody.Items.ChunkConfiguration()
@@ -73652,11 +75252,17 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
             }
+            if let value = dict["durationMs"] as? Int64 {
+                self.durationMs = value
+            }
             if let value = dict["enabled"] as? Bool {
                 self.enabled = value
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["imageChunkCount"] as? Int32 {
+                self.imageChunkCount = value
             }
             if let value = dict["knowledgeBaseId"] as? String {
                 self.knowledgeBaseId = value
@@ -73700,8 +75306,14 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             if let value = dict["status"] as? String {
                 self.status = value
             }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
+            }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
+            }
+            if let value = dict["videoChunkCount"] as? Int32 {
+                self.videoChunkCount = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -73869,6 +75481,8 @@ public class ListAssetsResponse : Tea.TeaModel {
 public class ListChunksRequest : Tea.TeaModel {
     public var assetId: String?
 
+    public var chunkType: String?
+
     public var enabled: Bool?
 
     public var keyword: String?
@@ -73894,6 +75508,9 @@ public class ListChunksRequest : Tea.TeaModel {
         if self.assetId != nil {
             map["assetId"] = self.assetId!
         }
+        if self.chunkType != nil {
+            map["chunkType"] = self.chunkType!
+        }
         if self.enabled != nil {
             map["enabled"] = self.enabled!
         }
@@ -73914,6 +75531,9 @@ public class ListChunksRequest : Tea.TeaModel {
         if let value = dict["assetId"] as? String {
             self.assetId = value
         }
+        if let value = dict["chunkType"] as? String {
+            self.chunkType = value
+        }
         if let value = dict["enabled"] as? Bool {
             self.enabled = value
         }
@@ -73931,6 +75551,108 @@ public class ListChunksRequest : Tea.TeaModel {
 
 public class ListChunksResponseBody : Tea.TeaModel {
     public class Items : Tea.TeaModel {
+        public class Location : Tea.TeaModel {
+            public var boxPx: [Int32]?
+
+            public var endMs: Int64?
+
+            public var figure: Int32?
+
+            public var kind: String?
+
+            public var matchedFrameMs: Int64?
+
+            public var page: Int32?
+
+            public var pageSizePx: [Int32]?
+
+            public var paragraph: Int32?
+
+            public var slide: Int32?
+
+            public var startMs: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.boxPx != nil {
+                    map["boxPx"] = self.boxPx!
+                }
+                if self.endMs != nil {
+                    map["endMs"] = self.endMs!
+                }
+                if self.figure != nil {
+                    map["figure"] = self.figure!
+                }
+                if self.kind != nil {
+                    map["kind"] = self.kind!
+                }
+                if self.matchedFrameMs != nil {
+                    map["matchedFrameMs"] = self.matchedFrameMs!
+                }
+                if self.page != nil {
+                    map["page"] = self.page!
+                }
+                if self.pageSizePx != nil {
+                    map["pageSizePx"] = self.pageSizePx!
+                }
+                if self.paragraph != nil {
+                    map["paragraph"] = self.paragraph!
+                }
+                if self.slide != nil {
+                    map["slide"] = self.slide!
+                }
+                if self.startMs != nil {
+                    map["startMs"] = self.startMs!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["boxPx"] as? [Int32] {
+                    self.boxPx = value
+                }
+                if let value = dict["endMs"] as? Int64 {
+                    self.endMs = value
+                }
+                if let value = dict["figure"] as? Int32 {
+                    self.figure = value
+                }
+                if let value = dict["kind"] as? String {
+                    self.kind = value
+                }
+                if let value = dict["matchedFrameMs"] as? Int64 {
+                    self.matchedFrameMs = value
+                }
+                if let value = dict["page"] as? Int32 {
+                    self.page = value
+                }
+                if let value = dict["pageSizePx"] as? [Int32] {
+                    self.pageSizePx = value
+                }
+                if let value = dict["paragraph"] as? Int32 {
+                    self.paragraph = value
+                }
+                if let value = dict["slide"] as? Int32 {
+                    self.slide = value
+                }
+                if let value = dict["startMs"] as? Int64 {
+                    self.startMs = value
+                }
+            }
+        }
         public var assetId: String?
 
         public var chunkSeq: Int32?
@@ -73939,13 +75661,21 @@ public class ListChunksResponseBody : Tea.TeaModel {
 
         public var chunkToken: String?
 
+        public var chunkType: String?
+
         public var content: String?
+
+        public var contentSource: String?
 
         public var createdAt: String?
 
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var location: ListChunksResponseBody.Items.Location?
+
+        public var mediaToken: String?
 
         public var sourceLocation: String?
 
@@ -73963,6 +75693,7 @@ public class ListChunksResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.location?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -73979,8 +75710,14 @@ public class ListChunksResponseBody : Tea.TeaModel {
             if self.chunkToken != nil {
                 map["chunkToken"] = self.chunkToken!
             }
+            if self.chunkType != nil {
+                map["chunkType"] = self.chunkType!
+            }
             if self.content != nil {
                 map["content"] = self.content!
+            }
+            if self.contentSource != nil {
+                map["contentSource"] = self.contentSource!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -73990,6 +75727,12 @@ public class ListChunksResponseBody : Tea.TeaModel {
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.location != nil {
+                map["location"] = self.location?.toMap()
+            }
+            if self.mediaToken != nil {
+                map["mediaToken"] = self.mediaToken!
             }
             if self.sourceLocation != nil {
                 map["sourceLocation"] = self.sourceLocation!
@@ -74017,8 +75760,14 @@ public class ListChunksResponseBody : Tea.TeaModel {
             if let value = dict["chunkToken"] as? String {
                 self.chunkToken = value
             }
+            if let value = dict["chunkType"] as? String {
+                self.chunkType = value
+            }
             if let value = dict["content"] as? String {
                 self.content = value
+            }
+            if let value = dict["contentSource"] as? String {
+                self.contentSource = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -74028,6 +75777,14 @@ public class ListChunksResponseBody : Tea.TeaModel {
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["location"] as? [String: Any?] {
+                var model = ListChunksResponseBody.Items.Location()
+                model.fromMap(value)
+                self.location = model
+            }
+            if let value = dict["mediaToken"] as? String {
+                self.mediaToken = value
             }
             if let value = dict["sourceLocation"] as? String {
                 self.sourceLocation = value
@@ -78718,6 +80475,329 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: ListKnowledgeBasesResponseBody.Items.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: ListKnowledgeBasesResponseBody.Items.Multimodal.Text.ChunkConfiguration?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var assetTypes: [String]?
+
+            public var image: ListKnowledgeBasesResponseBody.Items.Multimodal.Image?
+
+            public var text: ListKnowledgeBasesResponseBody.Items.Multimodal.Text?
+
+            public var video: ListKnowledgeBasesResponseBody.Items.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetTypes != nil {
+                    map["assetTypes"] = self.assetTypes!
+                }
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["assetTypes"] as? [String] {
+                    self.assetTypes = value
+                }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -78796,7 +80876,11 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var assetTagsEnabled: Bool?
+
         public var chunkConfiguration: ListKnowledgeBasesResponseBody.Items.ChunkConfiguration?
+
+        public var configurationMode: String?
 
         public var createdAt: String?
 
@@ -78813,6 +80897,8 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
         public var lastError: ListKnowledgeBasesResponseBody.Items.LastError?
 
         public var metadataSchema: [ListKnowledgeBasesResponseBody.Items.MetadataSchema]?
+
+        public var multimodal: ListKnowledgeBasesResponseBody.Items.Multimodal?
 
         public var name: String?
 
@@ -78841,13 +80927,20 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
             try self.chunkConfiguration?.validate()
             try self.encryption?.validate()
             try self.lastError?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.assetTagsEnabled != nil {
+                map["assetTagsEnabled"] = self.assetTagsEnabled!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+            }
+            if self.configurationMode != nil {
+                map["configurationMode"] = self.configurationMode!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -78877,6 +80970,9 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 }
                 map["metadataSchema"] = tmp
             }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -78903,10 +80999,16 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["assetTagsEnabled"] as? Bool {
+                self.assetTagsEnabled = value
+            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = ListKnowledgeBasesResponseBody.Items.ChunkConfiguration()
                 model.fromMap(value)
                 self.chunkConfiguration = model
+            }
+            if let value = dict["configurationMode"] as? String {
+                self.configurationMode = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -78945,6 +81047,11 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                     }
                 }
                 self.metadataSchema = tmp
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = ListKnowledgeBasesResponseBody.Items.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -96203,6 +98310,164 @@ public class RevokeMemoryResponse : Tea.TeaModel {
 
 public class SearchKnowledgeBaseRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
+        public class Audios : Tea.TeaModel {
+            public var data: String?
+
+            public var format: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.data != nil {
+                    map["data"] = self.data!
+                }
+                if self.format != nil {
+                    map["format"] = self.format!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["data"] as? String {
+                    self.data = value
+                }
+                if let value = dict["format"] as? String {
+                    self.format = value
+                }
+            }
+        }
+        public class Images : Tea.TeaModel {
+            public var data: String?
+
+            public var format: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.data != nil {
+                    map["data"] = self.data!
+                }
+                if self.format != nil {
+                    map["format"] = self.format!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["data"] as? String {
+                    self.data = value
+                }
+                if let value = dict["format"] as? String {
+                    self.format = value
+                }
+            }
+        }
+        public class Tags : Tea.TeaModel {
+            public var andAll: [String]?
+
+            public var orAll: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.andAll != nil {
+                    map["andAll"] = self.andAll!
+                }
+                if self.orAll != nil {
+                    map["orAll"] = self.orAll!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["andAll"] as? [String] {
+                    self.andAll = value
+                }
+                if let value = dict["orAll"] as? [String] {
+                    self.orAll = value
+                }
+            }
+        }
+        public class Videos : Tea.TeaModel {
+            public var data: String?
+
+            public var format: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.data != nil {
+                    map["data"] = self.data!
+                }
+                if self.format != nil {
+                    map["format"] = self.format!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["data"] as? String {
+                    self.data = value
+                }
+                if let value = dict["format"] as? String {
+                    self.format = value
+                }
+            }
+        }
+        public var audios: [SearchKnowledgeBaseRequest.Body.Audios]?
+
+        public var images: [SearchKnowledgeBaseRequest.Body.Images]?
+
+        public var mediaReturnMode: String?
+
         public var metadataFilter: String?
 
         public var mode: String?
@@ -96215,11 +98480,17 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
 
         public var rerankModel: String?
 
+        public var resultTypes: [String]?
+
         public var rrfK: Int32?
+
+        public var tags: SearchKnowledgeBaseRequest.Body.Tags?
 
         public var topK: Int32?
 
         public var vectorWeight: Double?
+
+        public var videos: [SearchKnowledgeBaseRequest.Body.Videos]?
 
         public override init() {
             super.init()
@@ -96231,10 +98502,28 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.tags?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.audios != nil {
+                var tmp : [Any] = []
+                for k in self.audios! {
+                    tmp.append(k.toMap())
+                }
+                map["audios"] = tmp
+            }
+            if self.images != nil {
+                var tmp : [Any] = []
+                for k in self.images! {
+                    tmp.append(k.toMap())
+                }
+                map["images"] = tmp
+            }
+            if self.mediaReturnMode != nil {
+                map["mediaReturnMode"] = self.mediaReturnMode!
+            }
             if self.metadataFilter != nil {
                 map["metadataFilter"] = self.metadataFilter!
             }
@@ -96253,8 +98542,14 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
             if self.rerankModel != nil {
                 map["rerankModel"] = self.rerankModel!
             }
+            if self.resultTypes != nil {
+                map["resultTypes"] = self.resultTypes!
+            }
             if self.rrfK != nil {
                 map["rrfK"] = self.rrfK!
+            }
+            if self.tags != nil {
+                map["tags"] = self.tags?.toMap()
             }
             if self.topK != nil {
                 map["topK"] = self.topK!
@@ -96262,11 +98557,47 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
             if self.vectorWeight != nil {
                 map["vectorWeight"] = self.vectorWeight!
             }
+            if self.videos != nil {
+                var tmp : [Any] = []
+                for k in self.videos! {
+                    tmp.append(k.toMap())
+                }
+                map["videos"] = tmp
+            }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["audios"] as? [Any?] {
+                var tmp : [SearchKnowledgeBaseRequest.Body.Audios] = []
+                for v in value {
+                    if v != nil {
+                        var model = SearchKnowledgeBaseRequest.Body.Audios()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.audios = tmp
+            }
+            if let value = dict["images"] as? [Any?] {
+                var tmp : [SearchKnowledgeBaseRequest.Body.Images] = []
+                for v in value {
+                    if v != nil {
+                        var model = SearchKnowledgeBaseRequest.Body.Images()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.images = tmp
+            }
+            if let value = dict["mediaReturnMode"] as? String {
+                self.mediaReturnMode = value
+            }
             if let value = dict["metadataFilter"] as? String {
                 self.metadataFilter = value
             }
@@ -96285,14 +98616,35 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
             if let value = dict["rerankModel"] as? String {
                 self.rerankModel = value
             }
+            if let value = dict["resultTypes"] as? [String] {
+                self.resultTypes = value
+            }
             if let value = dict["rrfK"] as? Int32 {
                 self.rrfK = value
+            }
+            if let value = dict["tags"] as? [String: Any?] {
+                var model = SearchKnowledgeBaseRequest.Body.Tags()
+                model.fromMap(value)
+                self.tags = model
             }
             if let value = dict["topK"] as? Int32 {
                 self.topK = value
             }
             if let value = dict["vectorWeight"] as? Double {
                 self.vectorWeight = value
+            }
+            if let value = dict["videos"] as? [Any?] {
+                var tmp : [SearchKnowledgeBaseRequest.Body.Videos] = []
+                for v in value {
+                    if v != nil {
+                        var model = SearchKnowledgeBaseRequest.Body.Videos()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.videos = tmp
             }
         }
     }
@@ -96363,6 +98715,108 @@ public class SearchKnowledgeBaseShrinkRequest : Tea.TeaModel {
 public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Chunks : Tea.TeaModel {
+            public class Location : Tea.TeaModel {
+                public var boxPx: [Int32]?
+
+                public var endMs: Int64?
+
+                public var figure: Int32?
+
+                public var kind: String?
+
+                public var matchedFrameMs: Int64?
+
+                public var page: Int32?
+
+                public var pageSizePx: [Int32]?
+
+                public var paragraph: Int32?
+
+                public var slide: Int32?
+
+                public var startMs: Int64?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.boxPx != nil {
+                        map["boxPx"] = self.boxPx!
+                    }
+                    if self.endMs != nil {
+                        map["endMs"] = self.endMs!
+                    }
+                    if self.figure != nil {
+                        map["figure"] = self.figure!
+                    }
+                    if self.kind != nil {
+                        map["kind"] = self.kind!
+                    }
+                    if self.matchedFrameMs != nil {
+                        map["matchedFrameMs"] = self.matchedFrameMs!
+                    }
+                    if self.page != nil {
+                        map["page"] = self.page!
+                    }
+                    if self.pageSizePx != nil {
+                        map["pageSizePx"] = self.pageSizePx!
+                    }
+                    if self.paragraph != nil {
+                        map["paragraph"] = self.paragraph!
+                    }
+                    if self.slide != nil {
+                        map["slide"] = self.slide!
+                    }
+                    if self.startMs != nil {
+                        map["startMs"] = self.startMs!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["boxPx"] as? [Int32] {
+                        self.boxPx = value
+                    }
+                    if let value = dict["endMs"] as? Int64 {
+                        self.endMs = value
+                    }
+                    if let value = dict["figure"] as? Int32 {
+                        self.figure = value
+                    }
+                    if let value = dict["kind"] as? String {
+                        self.kind = value
+                    }
+                    if let value = dict["matchedFrameMs"] as? Int64 {
+                        self.matchedFrameMs = value
+                    }
+                    if let value = dict["page"] as? Int32 {
+                        self.page = value
+                    }
+                    if let value = dict["pageSizePx"] as? [Int32] {
+                        self.pageSizePx = value
+                    }
+                    if let value = dict["paragraph"] as? Int32 {
+                        self.paragraph = value
+                    }
+                    if let value = dict["slide"] as? Int32 {
+                        self.slide = value
+                    }
+                    if let value = dict["startMs"] as? Int64 {
+                        self.startMs = value
+                    }
+                }
+            }
             public class Scores : Tea.TeaModel {
                 public var fusion: Double?
 
@@ -96371,6 +98825,8 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
                 public var rerank: Double?
 
                 public var vector: Double?
+
+                public var visual: Double?
 
                 public override init() {
                     super.init()
@@ -96398,6 +98854,9 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
                     if self.vector != nil {
                         map["vector"] = self.vector!
                     }
+                    if self.visual != nil {
+                        map["visual"] = self.visual!
+                    }
                     return map
                 }
 
@@ -96415,6 +98874,9 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
                     if let value = dict["vector"] as? Double {
                         self.vector = value
                     }
+                    if let value = dict["visual"] as? Double {
+                        self.visual = value
+                    }
                 }
             }
             public var assetId: String?
@@ -96425,9 +98887,23 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
 
             public var chunkToken: String?
 
+            public var chunkType: String?
+
             public var content: String?
 
+            public var contentSource: String?
+
+            public var contentType: String?
+
+            public var expiresAt: String?
+
             public var fileName: String?
+
+            public var location: SearchKnowledgeBaseResponseBody.Data.Chunks.Location?
+
+            public var mediaToken: String?
+
+            public var mediaUrl: String?
 
             public var score: Double?
 
@@ -96447,6 +98923,7 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.location?.validate()
                 try self.scores?.validate()
             }
 
@@ -96464,11 +98941,32 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
                 if self.chunkToken != nil {
                     map["chunkToken"] = self.chunkToken!
                 }
+                if self.chunkType != nil {
+                    map["chunkType"] = self.chunkType!
+                }
                 if self.content != nil {
                     map["content"] = self.content!
                 }
+                if self.contentSource != nil {
+                    map["contentSource"] = self.contentSource!
+                }
+                if self.contentType != nil {
+                    map["contentType"] = self.contentType!
+                }
+                if self.expiresAt != nil {
+                    map["expiresAt"] = self.expiresAt!
+                }
                 if self.fileName != nil {
                     map["fileName"] = self.fileName!
+                }
+                if self.location != nil {
+                    map["location"] = self.location?.toMap()
+                }
+                if self.mediaToken != nil {
+                    map["mediaToken"] = self.mediaToken!
+                }
+                if self.mediaUrl != nil {
+                    map["mediaUrl"] = self.mediaUrl!
                 }
                 if self.score != nil {
                     map["score"] = self.score!
@@ -96499,11 +98997,34 @@ public class SearchKnowledgeBaseResponseBody : Tea.TeaModel {
                 if let value = dict["chunkToken"] as? String {
                     self.chunkToken = value
                 }
+                if let value = dict["chunkType"] as? String {
+                    self.chunkType = value
+                }
                 if let value = dict["content"] as? String {
                     self.content = value
                 }
+                if let value = dict["contentSource"] as? String {
+                    self.contentSource = value
+                }
+                if let value = dict["contentType"] as? String {
+                    self.contentType = value
+                }
+                if let value = dict["expiresAt"] as? String {
+                    self.expiresAt = value
+                }
                 if let value = dict["fileName"] as? String {
                     self.fileName = value
+                }
+                if let value = dict["location"] as? [String: Any?] {
+                    var model = SearchKnowledgeBaseResponseBody.Data.Chunks.Location()
+                    model.fromMap(value)
+                    self.location = model
+                }
+                if let value = dict["mediaToken"] as? String {
+                    self.mediaToken = value
+                }
+                if let value = dict["mediaUrl"] as? String {
+                    self.mediaUrl = value
                 }
                 if let value = dict["score"] as? Double {
                     self.score = value
@@ -99135,6 +101656,8 @@ public class UpdateAssetRequest : Tea.TeaModel {
 
         public var name: String?
 
+        public var tags: [String]?
+
         public override init() {
             super.init()
         }
@@ -99166,6 +101689,9 @@ public class UpdateAssetRequest : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             return map
         }
 
@@ -99194,6 +101720,9 @@ public class UpdateAssetRequest : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
             }
         }
     }
@@ -99452,6 +101981,8 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
         }
         public var assetId: String?
 
+        public var audioChunkCount: Int32?
+
         public var chunkConfiguration: UpdateAssetResponseBody.Data.ChunkConfiguration?
 
         public var chunkCount: Int32?
@@ -99460,9 +101991,13 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
 
         public var createdAt: String?
 
+        public var durationMs: Int64?
+
         public var enabled: Bool?
 
         public var fileName: String?
+
+        public var imageChunkCount: Int32?
 
         public var knowledgeBaseId: String?
 
@@ -99484,7 +102019,11 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
 
         public var status: String?
 
+        public var tags: [String]?
+
         public var updatedAt: String?
+
+        public var videoChunkCount: Int32?
 
         public var workspaceId: String?
 
@@ -99507,6 +102046,9 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             if self.assetId != nil {
                 map["assetId"] = self.assetId!
             }
+            if self.audioChunkCount != nil {
+                map["audioChunkCount"] = self.audioChunkCount!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -99519,11 +102061,17 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
             }
+            if self.durationMs != nil {
+                map["durationMs"] = self.durationMs!
+            }
             if self.enabled != nil {
                 map["enabled"] = self.enabled!
             }
             if self.fileName != nil {
                 map["fileName"] = self.fileName!
+            }
+            if self.imageChunkCount != nil {
+                map["imageChunkCount"] = self.imageChunkCount!
             }
             if self.knowledgeBaseId != nil {
                 map["knowledgeBaseId"] = self.knowledgeBaseId!
@@ -99559,8 +102107,14 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             if self.status != nil {
                 map["status"] = self.status!
             }
+            if self.tags != nil {
+                map["tags"] = self.tags!
+            }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
+            }
+            if self.videoChunkCount != nil {
+                map["videoChunkCount"] = self.videoChunkCount!
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
@@ -99572,6 +102126,9 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["assetId"] as? String {
                 self.assetId = value
+            }
+            if let value = dict["audioChunkCount"] as? Int32 {
+                self.audioChunkCount = value
             }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = UpdateAssetResponseBody.Data.ChunkConfiguration()
@@ -99587,11 +102144,17 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
             }
+            if let value = dict["durationMs"] as? Int64 {
+                self.durationMs = value
+            }
             if let value = dict["enabled"] as? Bool {
                 self.enabled = value
             }
             if let value = dict["fileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["imageChunkCount"] as? Int32 {
+                self.imageChunkCount = value
             }
             if let value = dict["knowledgeBaseId"] as? String {
                 self.knowledgeBaseId = value
@@ -99635,8 +102198,14 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             if let value = dict["status"] as? String {
                 self.status = value
             }
+            if let value = dict["tags"] as? [String] {
+                self.tags = value
+            }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
+            }
+            if let value = dict["videoChunkCount"] as? Int32 {
+                self.videoChunkCount = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -101589,6 +104158,10 @@ public class UpdateCredentialResponse : Tea.TeaModel {
 public class UpdateCustomAgentRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -101611,6 +104184,12 @@ public class UpdateCustomAgentRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -101628,6 +104207,12 @@ public class UpdateCustomAgentRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -102953,6 +105538,10 @@ public class UpdateCustomAgentShrinkRequest : Tea.TeaModel {
 public class UpdateCustomAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -102975,6 +105564,12 @@ public class UpdateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -102992,6 +105587,12 @@ public class UpdateCustomAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -108221,6 +110822,273 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: UpdateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: UpdateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var image: UpdateKnowledgeBaseRequest.Body.Multimodal.Image?
+
+            public var text: UpdateKnowledgeBaseRequest.Body.Multimodal.Text?
+
+            public var video: UpdateKnowledgeBaseRequest.Body.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -108303,6 +111171,8 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
         public var description_: String?
 
+        public var multimodal: UpdateKnowledgeBaseRequest.Body.Multimodal?
+
         public var name: String?
 
         public var searchConfiguration: UpdateKnowledgeBaseRequest.Body.SearchConfiguration?
@@ -108318,6 +111188,7 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.chunkConfiguration?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
@@ -108328,6 +111199,9 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
+            }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -108347,6 +111221,11 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = UpdateKnowledgeBaseRequest.Body.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -108721,6 +111600,329 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Multimodal : Tea.TeaModel {
+            public class Image : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Text : Tea.TeaModel {
+                public class ChunkConfiguration : Tea.TeaModel {
+                    public class PreprocessRules : Tea.TeaModel {
+                        public var removeUrlsAndEmails: Bool?
+
+                        public var replaceConsecutiveWhitespace: Bool?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.removeUrlsAndEmails != nil {
+                                map["removeUrlsAndEmails"] = self.removeUrlsAndEmails!
+                            }
+                            if self.replaceConsecutiveWhitespace != nil {
+                                map["replaceConsecutiveWhitespace"] = self.replaceConsecutiveWhitespace!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["removeUrlsAndEmails"] as? Bool {
+                                self.removeUrlsAndEmails = value
+                            }
+                            if let value = dict["replaceConsecutiveWhitespace"] as? Bool {
+                                self.replaceConsecutiveWhitespace = value
+                            }
+                        }
+                    }
+                    public var headingLevel: Int32?
+
+                    public var maxChunkSize: Int32?
+
+                    public var overlapSize: Int32?
+
+                    public var preprocessRules: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules?
+
+                    public var separator: String?
+
+                    public var strategy: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.preprocessRules?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.headingLevel != nil {
+                            map["headingLevel"] = self.headingLevel!
+                        }
+                        if self.maxChunkSize != nil {
+                            map["maxChunkSize"] = self.maxChunkSize!
+                        }
+                        if self.overlapSize != nil {
+                            map["overlapSize"] = self.overlapSize!
+                        }
+                        if self.preprocessRules != nil {
+                            map["preprocessRules"] = self.preprocessRules?.toMap()
+                        }
+                        if self.separator != nil {
+                            map["separator"] = self.separator!
+                        }
+                        if self.strategy != nil {
+                            map["strategy"] = self.strategy!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["headingLevel"] as? Int32 {
+                            self.headingLevel = value
+                        }
+                        if let value = dict["maxChunkSize"] as? Int32 {
+                            self.maxChunkSize = value
+                        }
+                        if let value = dict["overlapSize"] as? Int32 {
+                            self.overlapSize = value
+                        }
+                        if let value = dict["preprocessRules"] as? [String: Any?] {
+                            var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration.PreprocessRules()
+                            model.fromMap(value)
+                            self.preprocessRules = model
+                        }
+                        if let value = dict["separator"] as? String {
+                            self.separator = value
+                        }
+                        if let value = dict["strategy"] as? String {
+                            self.strategy = value
+                        }
+                    }
+                }
+                public var chunkConfiguration: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.chunkConfiguration?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkConfiguration != nil {
+                        map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkConfiguration"] as? [String: Any?] {
+                        var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text.ChunkConfiguration()
+                        model.fromMap(value)
+                        self.chunkConfiguration = model
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var embeddingDimension: Int32?
+
+                public var embeddingModel: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.embeddingDimension != nil {
+                        map["embeddingDimension"] = self.embeddingDimension!
+                    }
+                    if self.embeddingModel != nil {
+                        map["embeddingModel"] = self.embeddingModel!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["embeddingDimension"] as? Int32 {
+                        self.embeddingDimension = value
+                    }
+                    if let value = dict["embeddingModel"] as? String {
+                        self.embeddingModel = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
+            public var assetTypes: [String]?
+
+            public var image: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Image?
+
+            public var text: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text?
+
+            public var video: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Video?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.image?.validate()
+                try self.text?.validate()
+                try self.video?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.assetTypes != nil {
+                    map["assetTypes"] = self.assetTypes!
+                }
+                if self.image != nil {
+                    map["image"] = self.image?.toMap()
+                }
+                if self.text != nil {
+                    map["text"] = self.text?.toMap()
+                }
+                if self.video != nil {
+                    map["video"] = self.video?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["assetTypes"] as? [String] {
+                    self.assetTypes = value
+                }
+                if let value = dict["image"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Image()
+                    model.fromMap(value)
+                    self.image = model
+                }
+                if let value = dict["text"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text()
+                    model.fromMap(value)
+                    self.text = model
+                }
+                if let value = dict["video"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Video()
+                    model.fromMap(value)
+                    self.video = model
+                }
+            }
+        }
         public class SearchConfiguration : Tea.TeaModel {
             public var mode: String?
 
@@ -108799,7 +112001,11 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var assetTagsEnabled: Bool?
+
         public var chunkConfiguration: UpdateKnowledgeBaseResponseBody.Data.ChunkConfiguration?
+
+        public var configurationMode: String?
 
         public var createdAt: String?
 
@@ -108816,6 +112022,8 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
         public var lastError: UpdateKnowledgeBaseResponseBody.Data.LastError?
 
         public var metadataSchema: [UpdateKnowledgeBaseResponseBody.Data.MetadataSchema]?
+
+        public var multimodal: UpdateKnowledgeBaseResponseBody.Data.Multimodal?
 
         public var name: String?
 
@@ -108844,13 +112052,20 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
             try self.chunkConfiguration?.validate()
             try self.encryption?.validate()
             try self.lastError?.validate()
+            try self.multimodal?.validate()
             try self.searchConfiguration?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.assetTagsEnabled != nil {
+                map["assetTagsEnabled"] = self.assetTagsEnabled!
+            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
+            }
+            if self.configurationMode != nil {
+                map["configurationMode"] = self.configurationMode!
             }
             if self.createdAt != nil {
                 map["createdAt"] = self.createdAt!
@@ -108880,6 +112095,9 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
                 map["metadataSchema"] = tmp
             }
+            if self.multimodal != nil {
+                map["multimodal"] = self.multimodal?.toMap()
+            }
             if self.name != nil {
                 map["name"] = self.name!
             }
@@ -108906,10 +112124,16 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["assetTagsEnabled"] as? Bool {
+                self.assetTagsEnabled = value
+            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = UpdateKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
                 self.chunkConfiguration = model
+            }
+            if let value = dict["configurationMode"] as? String {
+                self.configurationMode = value
             }
             if let value = dict["createdAt"] as? String {
                 self.createdAt = value
@@ -108948,6 +112172,11 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                     }
                 }
                 self.metadataSchema = tmp
+            }
+            if let value = dict["multimodal"] as? [String: Any?] {
+                var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal()
+                model.fromMap(value)
+                self.multimodal = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -109100,6 +112329,10 @@ public class UpdateKnowledgeBaseResponse : Tea.TeaModel {
 public class UpdateManagedAgentRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -109122,6 +112355,12 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -109139,6 +112378,12 @@ public class UpdateManagedAgentRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
@@ -110824,6 +114069,10 @@ public class UpdateManagedAgentShrinkRequest : Tea.TeaModel {
 public class UpdateManagedAgentResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AgenticFsMounts : Tea.TeaModel {
+            public var accessPointId: String?
+
+            public var fileSystemId: String?
+
             public var mountPath: String?
 
             public var path: String?
@@ -110846,6 +114095,12 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.accessPointId != nil {
+                    map["accessPointId"] = self.accessPointId!
+                }
+                if self.fileSystemId != nil {
+                    map["fileSystemId"] = self.fileSystemId!
+                }
                 if self.mountPath != nil {
                     map["mountPath"] = self.mountPath!
                 }
@@ -110863,6 +114118,12 @@ public class UpdateManagedAgentResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["accessPointId"] as? String {
+                    self.accessPointId = value
+                }
+                if let value = dict["fileSystemId"] as? String {
+                    self.fileSystemId = value
+                }
                 if let value = dict["mountPath"] as? String {
                     self.mountPath = value
                 }
