@@ -33005,6 +33005,8 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var capabilities: [String]?
+
         public var config: String?
 
         public var creditMultiplier: ListLlmTemplatesResponseBody.Data.CreditMultiplier?
@@ -33053,6 +33055,9 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.capabilities != nil {
+                map["Capabilities"] = self.capabilities!
+            }
             if self.config != nil {
                 map["Config"] = self.config!
             }
@@ -33110,6 +33115,9 @@ public class ListLlmTemplatesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["Capabilities"] as? [String] {
+                self.capabilities = value
+            }
             if let value = dict["Config"] as? String {
                 self.config = value
             }
