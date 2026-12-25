@@ -1068,6 +1068,55 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createUserCloudAccessWithOptions(_ request: CreateUserCloudAccessRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateUserCloudAccessResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cloudAccessDesc)) {
+            query["CloudAccessDesc"] = request.cloudAccessDesc ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudAccessKey)) {
+            query["CloudAccessKey"] = request.cloudAccessKey ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudAccessSecret)) {
+            query["CloudAccessSecret"] = request.cloudAccessSecret ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudType)) {
+            query["CloudType"] = request.cloudType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cloudUserId)) {
+            query["CloudUserId"] = request.cloudUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.kmsKeyRegion)) {
+            query["KmsKeyRegion"] = request.kmsKeyRegion ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.kmsMainKeyId)) {
+            query["KmsMainKeyId"] = request.kmsMainKeyId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "CreateUserCloudAccess",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(CreateUserCloudAccessResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func createUserCloudAccess(_ request: CreateUserCloudAccessRequest) async throws -> CreateUserCloudAccessResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await createUserCloudAccessWithOptions(request as! CreateUserCloudAccessRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func cursorWithOptions(_ tmpReq: CursorRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CursorResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: CursorShrinkRequest = CursorShrinkRequest([:])
@@ -1929,6 +1978,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteResourceReportTaskWithOptions(_ request: DeleteResourceReportTaskRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteResourceReportTaskResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.reportTaskUuid)) {
+            query["ReportTaskUuid"] = request.reportTaskUuid ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteResourceReportTask",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteResourceReportTaskResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteResourceReportTask(_ request: DeleteResourceReportTaskRequest) async throws -> DeleteResourceReportTaskResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteResourceReportTaskWithOptions(request as! DeleteResourceReportTaskRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func deleteSiteMonitorsWithOptions(_ request: DeleteSiteMonitorsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteSiteMonitorsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1960,6 +2040,37 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteSiteMonitors(_ request: DeleteSiteMonitorsRequest) async throws -> DeleteSiteMonitorsResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteSiteMonitorsWithOptions(request as! DeleteSiteMonitorsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteUserCloudAccessWithOptions(_ request: DeleteUserCloudAccessRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteUserCloudAccessResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cloudAccessId)) {
+            query["CloudAccessId"] = request.cloudAccessId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteUserCloudAccess",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteUserCloudAccessResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteUserCloudAccess(_ request: DeleteUserCloudAccessRequest) async throws -> DeleteUserCloudAccessResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteUserCloudAccessWithOptions(request as! DeleteUserCloudAccessRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -4414,6 +4525,49 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeSiteMonitorExecutionPackageWithOptions(_ request: DescribeSiteMonitorExecutionPackageRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeSiteMonitorExecutionPackageResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.endTime)) {
+            query["EndTime"] = request.endTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.probeIp)) {
+            query["ProbeIp"] = request.probeIp ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.startTime)) {
+            query["StartTime"] = request.startTime!;
+        }
+        if (!TeaUtils.Client.isUnset(request.taskId)) {
+            query["TaskId"] = request.taskId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.transactionId)) {
+            query["TransactionId"] = request.transactionId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeSiteMonitorExecutionPackage",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeSiteMonitorExecutionPackageResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeSiteMonitorExecutionPackage(_ request: DescribeSiteMonitorExecutionPackageRequest) async throws -> DescribeSiteMonitorExecutionPackageResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeSiteMonitorExecutionPackageWithOptions(request as! DescribeSiteMonitorExecutionPackageRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func describeSiteMonitorISPCityListWithOptions(_ request: DescribeSiteMonitorISPCityListRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeSiteMonitorISPCityListResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -5350,6 +5504,40 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSyntheticFileUploadURLWithOptions(_ request: GetSyntheticFileUploadURLRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetSyntheticFileUploadURLResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fileName)) {
+            query["FileName"] = request.fileName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.fileType)) {
+            query["FileType"] = request.fileType!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetSyntheticFileUploadURL",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetSyntheticFileUploadURLResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getSyntheticFileUploadURL(_ request: GetSyntheticFileUploadURLRequest) async throws -> GetSyntheticFileUploadURLResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getSyntheticFileUploadURLWithOptions(request as! GetSyntheticFileUploadURLRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func installMonitoringAgentWithOptions(_ request: InstallMonitoringAgentRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> InstallMonitoringAgentResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -5872,6 +6060,31 @@ open class Client : AlibabacloudOpenApi.Client {
     public func modifySiteMonitor(_ request: ModifySiteMonitorRequest) async throws -> ModifySiteMonitorResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await modifySiteMonitorWithOptions(request as! ModifySiteMonitorRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func openCmsServiceWithOptions(_ request: OpenCmsServiceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> OpenCmsServiceResponse {
+        try TeaUtils.Client.validateModel(request)
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([:])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "OpenCmsService",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(OpenCmsServiceResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func openCmsService(_ request: OpenCmsServiceRequest) async throws -> OpenCmsServiceResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await openCmsServiceWithOptions(request as! OpenCmsServiceRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -6826,6 +7039,40 @@ open class Client : AlibabacloudOpenApi.Client {
     public func removeTags(_ request: RemoveTagsRequest) async throws -> RemoveTagsResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await removeTagsWithOptions(request as! RemoveTagsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func reportSyntheticFileUploadedWithOptions(_ request: ReportSyntheticFileUploadedRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ReportSyntheticFileUploadedResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.fileName)) {
+            query["FileName"] = request.fileName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.fileType)) {
+            query["FileType"] = request.fileType!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ReportSyntheticFileUploaded",
+            "version": "2019-01-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ReportSyntheticFileUploadedResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func reportSyntheticFileUploaded(_ request: ReportSyntheticFileUploadedRequest) async throws -> ReportSyntheticFileUploadedResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await reportSyntheticFileUploadedWithOptions(request as! ReportSyntheticFileUploadedRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
