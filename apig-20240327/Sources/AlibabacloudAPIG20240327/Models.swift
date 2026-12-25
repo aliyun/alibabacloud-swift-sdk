@@ -47184,6 +47184,36 @@ public class GetGatewayResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class GatewayOperation : Tea.TeaModel {
+            public var enterpriseUpgrading: Bool?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enterpriseUpgrading != nil {
+                    map["enterpriseUpgrading"] = self.enterpriseUpgrading!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enterpriseUpgrading"] as? Bool {
+                    self.enterpriseUpgrading = value
+                }
+            }
+        }
         public class LoadBalancers : Tea.TeaModel {
             public class Ports : Tea.TeaModel {
                 public var port: Int32?
@@ -47841,6 +47871,8 @@ public class GetGatewayResponseBody : Tea.TeaModel {
 
         public var gatewayMode: String?
 
+        public var gatewayOperation: GetGatewayResponseBody.Data.GatewayOperation?
+
         public var gatewayType: String?
 
         public var isp: String?
@@ -47901,6 +47933,7 @@ public class GetGatewayResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.gatewayOperation?.validate()
             try self.maintenancePeriod?.validate()
             try self.networkAccessConfig?.validate()
             try self.networkAccessOperation?.validate()
@@ -47942,6 +47975,9 @@ public class GetGatewayResponseBody : Tea.TeaModel {
             }
             if self.gatewayMode != nil {
                 map["gatewayMode"] = self.gatewayMode!
+            }
+            if self.gatewayOperation != nil {
+                map["gatewayOperation"] = self.gatewayOperation?.toMap()
             }
             if self.gatewayType != nil {
                 map["gatewayType"] = self.gatewayType!
@@ -48075,6 +48111,11 @@ public class GetGatewayResponseBody : Tea.TeaModel {
             }
             if let value = dict["gatewayMode"] as? String {
                 self.gatewayMode = value
+            }
+            if let value = dict["gatewayOperation"] as? [String: Any?] {
+                var model = GetGatewayResponseBody.Data.GatewayOperation()
+                model.fromMap(value)
+                self.gatewayOperation = model
             }
             if let value = dict["gatewayType"] as? String {
                 self.gatewayType = value
@@ -66420,6 +66461,8 @@ public class ListConsumerQuotaRulesResponse : Tea.TeaModel {
 }
 
 public class ListConsumersRequest : Tea.TeaModel {
+    public var descriptionLike: String?
+
     public var expireStatus: String?
 
     public var gatewayType: String?
@@ -66448,6 +66491,9 @@ public class ListConsumersRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.descriptionLike != nil {
+            map["descriptionLike"] = self.descriptionLike!
+        }
         if self.expireStatus != nil {
             map["expireStatus"] = self.expireStatus!
         }
@@ -66474,6 +66520,9 @@ public class ListConsumersRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["descriptionLike"] as? String {
+            self.descriptionLike = value
+        }
         if let value = dict["expireStatus"] as? String {
             self.expireStatus = value
         }
@@ -76736,6 +76785,8 @@ public class ListModelApisResponse : Tea.TeaModel {
 }
 
 public class ListModelCardsRequest : Tea.TeaModel {
+    public var gatewayId: String?
+
     public var provider: String?
 
     public override init() {
@@ -76752,6 +76803,9 @@ public class ListModelCardsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.gatewayId != nil {
+            map["gatewayId"] = self.gatewayId!
+        }
         if self.provider != nil {
             map["provider"] = self.provider!
         }
@@ -76760,6 +76814,9 @@ public class ListModelCardsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["gatewayId"] as? String {
+            self.gatewayId = value
+        }
         if let value = dict["provider"] as? String {
             self.provider = value
         }

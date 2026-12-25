@@ -6332,6 +6332,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listConsumersWithOptions(_ request: ListConsumersRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListConsumersResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.descriptionLike)) {
+            query["descriptionLike"] = request.descriptionLike ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.expireStatus)) {
             query["expireStatus"] = request.expireStatus ?? "";
         }
@@ -7611,6 +7614,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func listModelCardsWithOptions(_ request: ListModelCardsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListModelCardsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.gatewayId)) {
+            query["gatewayId"] = request.gatewayId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.provider)) {
             query["provider"] = request.provider ?? "";
         }
