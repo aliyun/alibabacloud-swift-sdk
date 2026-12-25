@@ -5282,6 +5282,8 @@ public class ContentPlanTopic : Tea.TeaModel {
 
     public var planId: String?
 
+    public var plannedWebsiteId: String?
+
     public var projectId: String?
 
     public var rationale: String?
@@ -5301,6 +5303,8 @@ public class ContentPlanTopic : Tea.TeaModel {
     public var topicId: String?
 
     public var websiteDraftId: String?
+
+    public var websiteDraftVersion: Int64?
 
     public var websiteId: String?
 
@@ -5352,6 +5356,9 @@ public class ContentPlanTopic : Tea.TeaModel {
         if self.planId != nil {
             map["PlanId"] = self.planId!
         }
+        if self.plannedWebsiteId != nil {
+            map["PlannedWebsiteId"] = self.plannedWebsiteId!
+        }
         if self.projectId != nil {
             map["ProjectId"] = self.projectId!
         }
@@ -5381,6 +5388,9 @@ public class ContentPlanTopic : Tea.TeaModel {
         }
         if self.websiteDraftId != nil {
             map["WebsiteDraftId"] = self.websiteDraftId!
+        }
+        if self.websiteDraftVersion != nil {
+            map["WebsiteDraftVersion"] = self.websiteDraftVersion!
         }
         if self.websiteId != nil {
             map["WebsiteId"] = self.websiteId!
@@ -5426,6 +5436,9 @@ public class ContentPlanTopic : Tea.TeaModel {
         if let value = dict["PlanId"] as? String {
             self.planId = value
         }
+        if let value = dict["PlannedWebsiteId"] as? String {
+            self.plannedWebsiteId = value
+        }
         if let value = dict["ProjectId"] as? String {
             self.projectId = value
         }
@@ -5455,6 +5468,9 @@ public class ContentPlanTopic : Tea.TeaModel {
         }
         if let value = dict["WebsiteDraftId"] as? String {
             self.websiteDraftId = value
+        }
+        if let value = dict["WebsiteDraftVersion"] as? Int64 {
+            self.websiteDraftVersion = value
         }
         if let value = dict["WebsiteId"] as? String {
             self.websiteId = value
@@ -12343,6 +12359,8 @@ public class CreateAIStaffChatResponse : Tea.TeaModel {
 }
 
 public class CreateAIStaffConversationRequest : Tea.TeaModel {
+    public var knowledgeBaseId: String?
+
     public var text: String?
 
     public override init() {
@@ -12359,6 +12377,9 @@ public class CreateAIStaffConversationRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.knowledgeBaseId != nil {
+            map["KnowledgeBaseId"] = self.knowledgeBaseId!
+        }
         if self.text != nil {
             map["Text"] = self.text!
         }
@@ -12367,6 +12388,9 @@ public class CreateAIStaffConversationRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["KnowledgeBaseId"] as? String {
+            self.knowledgeBaseId = value
+        }
         if let value = dict["Text"] as? String {
             self.text = value
         }
@@ -13292,6 +13316,8 @@ public class CreateAppChatRequest : Tea.TeaModel {
 
     public var messages: String?
 
+    public var metaData: String?
+
     public var siteId: String?
 
     public override init() {
@@ -13320,6 +13346,9 @@ public class CreateAppChatRequest : Tea.TeaModel {
         if self.messages != nil {
             map["Messages"] = self.messages!
         }
+        if self.metaData != nil {
+            map["MetaData"] = self.metaData!
+        }
         if self.siteId != nil {
             map["SiteId"] = self.siteId!
         }
@@ -13339,6 +13368,9 @@ public class CreateAppChatRequest : Tea.TeaModel {
         }
         if let value = dict["Messages"] as? String {
             self.messages = value
+        }
+        if let value = dict["MetaData"] as? String {
+            self.metaData = value
         }
         if let value = dict["SiteId"] as? String {
             self.siteId = value
@@ -15856,6 +15888,12 @@ public class CreateDistributionRequest : Tea.TeaModel {
 
     public var channels: [String]?
 
+    public var clientToken: String?
+
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var takeOverWebsite: Bool?
+
     public var websiteId: String?
 
     public override init() {
@@ -15878,6 +15916,15 @@ public class CreateDistributionRequest : Tea.TeaModel {
         if self.channels != nil {
             map["Channels"] = self.channels!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.takeOverWebsite != nil {
+            map["TakeOverWebsite"] = self.takeOverWebsite!
+        }
         if self.websiteId != nil {
             map["WebsiteId"] = self.websiteId!
         }
@@ -15892,6 +15939,15 @@ public class CreateDistributionRequest : Tea.TeaModel {
         if let value = dict["Channels"] as? [String] {
             self.channels = value
         }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["TakeOverWebsite"] as? Bool {
+            self.takeOverWebsite = value
+        }
         if let value = dict["WebsiteId"] as? String {
             self.websiteId = value
         }
@@ -15902,6 +15958,12 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
     public var articleId: String?
 
     public var channelsShrink: String?
+
+    public var clientToken: String?
+
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var takeOverWebsite: Bool?
 
     public var websiteId: String?
 
@@ -15925,6 +15987,15 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
         if self.channelsShrink != nil {
             map["Channels"] = self.channelsShrink!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.takeOverWebsite != nil {
+            map["TakeOverWebsite"] = self.takeOverWebsite!
+        }
         if self.websiteId != nil {
             map["WebsiteId"] = self.websiteId!
         }
@@ -15938,6 +16009,15 @@ public class CreateDistributionShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Channels"] as? String {
             self.channelsShrink = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["TakeOverWebsite"] as? Bool {
+            self.takeOverWebsite = value
         }
         if let value = dict["WebsiteId"] as? String {
             self.websiteId = value
@@ -16014,6 +16094,8 @@ public class CreateDistributionResponseBody : Tea.TeaModel {
 
             public var draftId: String?
 
+            public var draftVersion: Int64?
+
             public var externalId: String?
 
             public var externalUrl: String?
@@ -16073,6 +16155,9 @@ public class CreateDistributionResponseBody : Tea.TeaModel {
                 }
                 if self.draftId != nil {
                     map["DraftId"] = self.draftId!
+                }
+                if self.draftVersion != nil {
+                    map["DraftVersion"] = self.draftVersion!
                 }
                 if self.externalId != nil {
                     map["ExternalId"] = self.externalId!
@@ -16136,6 +16221,9 @@ public class CreateDistributionResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["DraftId"] as? String {
                     self.draftId = value
+                }
+                if let value = dict["DraftVersion"] as? Int64 {
+                    self.draftVersion = value
                 }
                 if let value = dict["ExternalId"] as? String {
                     self.externalId = value
@@ -63800,6 +63888,10 @@ public class ReportGenerationTargetResponse : Tea.TeaModel {
 public class RetryChannelPublishRequest : Tea.TeaModel {
     public var draftId: String?
 
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var websiteId: String?
+
     public override init() {
         super.init()
     }
@@ -63817,6 +63909,12 @@ public class RetryChannelPublishRequest : Tea.TeaModel {
         if self.draftId != nil {
             map["DraftId"] = self.draftId!
         }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
+        }
         return map
     }
 
@@ -63824,6 +63922,12 @@ public class RetryChannelPublishRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["DraftId"] as? String {
             self.draftId = value
+        }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
         }
     }
 }
@@ -64192,7 +64296,11 @@ public class RevokeRbacUserRoleResponse : Tea.TeaModel {
 public class RewriteChannelTitleRequest : Tea.TeaModel {
     public var draftId: String?
 
+    public var expectedWebsiteDraftVersion: Int64?
+
     public var userRequirement: String?
+
+    public var websiteId: String?
 
     public override init() {
         super.init()
@@ -64211,8 +64319,14 @@ public class RewriteChannelTitleRequest : Tea.TeaModel {
         if self.draftId != nil {
             map["DraftId"] = self.draftId!
         }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
         if self.userRequirement != nil {
             map["UserRequirement"] = self.userRequirement!
+        }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
         }
         return map
     }
@@ -64222,8 +64336,14 @@ public class RewriteChannelTitleRequest : Tea.TeaModel {
         if let value = dict["DraftId"] as? String {
             self.draftId = value
         }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
         if let value = dict["UserRequirement"] as? String {
             self.userRequirement = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
         }
     }
 }
@@ -64296,6 +64416,8 @@ public class RewriteChannelTitleResponseBody : Tea.TeaModel {
 
         public var draftId: String?
 
+        public var draftVersion: Int64?
+
         public var externalId: String?
 
         public var externalUrl: String?
@@ -64355,6 +64477,9 @@ public class RewriteChannelTitleResponseBody : Tea.TeaModel {
             }
             if self.draftId != nil {
                 map["DraftId"] = self.draftId!
+            }
+            if self.draftVersion != nil {
+                map["DraftVersion"] = self.draftVersion!
             }
             if self.externalId != nil {
                 map["ExternalId"] = self.externalId!
@@ -64418,6 +64543,9 @@ public class RewriteChannelTitleResponseBody : Tea.TeaModel {
             }
             if let value = dict["DraftId"] as? String {
                 self.draftId = value
+            }
+            if let value = dict["DraftVersion"] as? Int64 {
+                self.draftVersion = value
             }
             if let value = dict["ExternalId"] as? String {
                 self.externalId = value
@@ -66162,9 +66290,15 @@ public class SaveChannelDraftRequest : Tea.TeaModel {
 
     public var channelAccountName: String?
 
+    public var clearCoverImages: Bool?
+
     public var coverImages: [SaveChannelDraftRequest.CoverImages]?
 
     public var draftId: String?
+
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var websiteId: String?
 
     public var websiteNavName: String?
 
@@ -66191,6 +66325,9 @@ public class SaveChannelDraftRequest : Tea.TeaModel {
         if self.channelAccountName != nil {
             map["ChannelAccountName"] = self.channelAccountName!
         }
+        if self.clearCoverImages != nil {
+            map["ClearCoverImages"] = self.clearCoverImages!
+        }
         if self.coverImages != nil {
             var tmp : [Any] = []
             for k in self.coverImages! {
@@ -66200,6 +66337,12 @@ public class SaveChannelDraftRequest : Tea.TeaModel {
         }
         if self.draftId != nil {
             map["DraftId"] = self.draftId!
+        }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
         }
         if self.websiteNavName != nil {
             map["WebsiteNavName"] = self.websiteNavName!
@@ -66217,6 +66360,9 @@ public class SaveChannelDraftRequest : Tea.TeaModel {
         }
         if let value = dict["ChannelAccountName"] as? String {
             self.channelAccountName = value
+        }
+        if let value = dict["ClearCoverImages"] as? Bool {
+            self.clearCoverImages = value
         }
         if let value = dict["CoverImages"] as? [Any?] {
             var tmp : [SaveChannelDraftRequest.CoverImages] = []
@@ -66234,6 +66380,12 @@ public class SaveChannelDraftRequest : Tea.TeaModel {
         if let value = dict["DraftId"] as? String {
             self.draftId = value
         }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
+        }
         if let value = dict["WebsiteNavName"] as? String {
             self.websiteNavName = value
         }
@@ -66247,9 +66399,15 @@ public class SaveChannelDraftShrinkRequest : Tea.TeaModel {
 
     public var channelAccountName: String?
 
+    public var clearCoverImages: Bool?
+
     public var coverImagesShrink: String?
 
     public var draftId: String?
+
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var websiteId: String?
 
     public var websiteNavName: String?
 
@@ -66276,11 +66434,20 @@ public class SaveChannelDraftShrinkRequest : Tea.TeaModel {
         if self.channelAccountName != nil {
             map["ChannelAccountName"] = self.channelAccountName!
         }
+        if self.clearCoverImages != nil {
+            map["ClearCoverImages"] = self.clearCoverImages!
+        }
         if self.coverImagesShrink != nil {
             map["CoverImages"] = self.coverImagesShrink!
         }
         if self.draftId != nil {
             map["DraftId"] = self.draftId!
+        }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
         }
         if self.websiteNavName != nil {
             map["WebsiteNavName"] = self.websiteNavName!
@@ -66299,11 +66466,20 @@ public class SaveChannelDraftShrinkRequest : Tea.TeaModel {
         if let value = dict["ChannelAccountName"] as? String {
             self.channelAccountName = value
         }
+        if let value = dict["ClearCoverImages"] as? Bool {
+            self.clearCoverImages = value
+        }
         if let value = dict["CoverImages"] as? String {
             self.coverImagesShrink = value
         }
         if let value = dict["DraftId"] as? String {
             self.draftId = value
+        }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
         }
         if let value = dict["WebsiteNavName"] as? String {
             self.websiteNavName = value
@@ -69562,6 +69738,10 @@ public class SyncAppInstanceForPartnerResponse : Tea.TeaModel {
 public class TranslateChannelDraftRequest : Tea.TeaModel {
     public var draftId: String?
 
+    public var expectedWebsiteDraftVersion: Int64?
+
+    public var websiteId: String?
+
     public override init() {
         super.init()
     }
@@ -69579,6 +69759,12 @@ public class TranslateChannelDraftRequest : Tea.TeaModel {
         if self.draftId != nil {
             map["DraftId"] = self.draftId!
         }
+        if self.expectedWebsiteDraftVersion != nil {
+            map["ExpectedWebsiteDraftVersion"] = self.expectedWebsiteDraftVersion!
+        }
+        if self.websiteId != nil {
+            map["WebsiteId"] = self.websiteId!
+        }
         return map
     }
 
@@ -69586,6 +69772,12 @@ public class TranslateChannelDraftRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["DraftId"] as? String {
             self.draftId = value
+        }
+        if let value = dict["ExpectedWebsiteDraftVersion"] as? Int64 {
+            self.expectedWebsiteDraftVersion = value
+        }
+        if let value = dict["WebsiteId"] as? String {
+            self.websiteId = value
         }
     }
 }
@@ -69658,6 +69850,8 @@ public class TranslateChannelDraftResponseBody : Tea.TeaModel {
 
         public var draftId: String?
 
+        public var draftVersion: Int64?
+
         public var externalId: String?
 
         public var externalUrl: String?
@@ -69717,6 +69911,9 @@ public class TranslateChannelDraftResponseBody : Tea.TeaModel {
             }
             if self.draftId != nil {
                 map["DraftId"] = self.draftId!
+            }
+            if self.draftVersion != nil {
+                map["DraftVersion"] = self.draftVersion!
             }
             if self.externalId != nil {
                 map["ExternalId"] = self.externalId!
@@ -69780,6 +69977,9 @@ public class TranslateChannelDraftResponseBody : Tea.TeaModel {
             }
             if let value = dict["DraftId"] as? String {
                 self.draftId = value
+            }
+            if let value = dict["DraftVersion"] as? Int64 {
+                self.draftVersion = value
             }
             if let value = dict["ExternalId"] as? String {
                 self.externalId = value

@@ -762,6 +762,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createAIStaffConversationWithOptions(_ request: CreateAIStaffConversationRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateAIStaffConversationResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.knowledgeBaseId)) {
+            body["KnowledgeBaseId"] = request.knowledgeBaseId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.text)) {
             body["Text"] = request.text ?? "";
         }
@@ -878,6 +881,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.messages)) {
             body["Messages"] = request.messages ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.metaData)) {
+            body["MetaData"] = request.metaData ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.siteId)) {
             body["SiteId"] = request.siteId ?? "";
@@ -1329,6 +1335,15 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.channelsShrink)) {
             query["Channels"] = request.channelsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.takeOverWebsite)) {
+            query["TakeOverWebsite"] = request.takeOverWebsite!;
         }
         if (!TeaUtils.Client.isUnset(request.websiteId)) {
             query["WebsiteId"] = request.websiteId ?? "";
@@ -7083,6 +7098,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.draftId)) {
             query["DraftId"] = request.draftId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -7148,8 +7169,14 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.draftId)) {
             query["DraftId"] = request.draftId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion!;
+        }
         if (!TeaUtils.Client.isUnset(request.userRequirement)) {
             query["UserRequirement"] = request.userRequirement ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -7439,11 +7466,20 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.channelAccountName)) {
             query["ChannelAccountName"] = request.channelAccountName ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.clearCoverImages)) {
+            query["ClearCoverImages"] = request.clearCoverImages!;
+        }
         if (!TeaUtils.Client.isUnset(request.coverImagesShrink)) {
             query["CoverImages"] = request.coverImagesShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.draftId)) {
             query["DraftId"] = request.draftId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.websiteNavName)) {
             query["WebsiteNavName"] = request.websiteNavName ?? "";
@@ -7898,6 +7934,12 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.draftId)) {
             query["DraftId"] = request.draftId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedWebsiteDraftVersion)) {
+            query["ExpectedWebsiteDraftVersion"] = request.expectedWebsiteDraftVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.websiteId)) {
+            query["WebsiteId"] = request.websiteId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
