@@ -17746,6 +17746,8 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
 
         public var imageRegionList: [String]?
 
+        public var imageSource: String?
+
         public var imageType: String?
 
         public var imageVersion: String?
@@ -17755,6 +17757,12 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
         public var releaseTime: String?
 
         public var renderingType: String?
+
+        public var snapshotAssociated: Bool?
+
+        public var snapshotId: String?
+
+        public var snapshotSizeGb: Int32?
 
         public var status: String?
 
@@ -17809,6 +17817,9 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
             if self.imageRegionList != nil {
                 map["ImageRegionList"] = self.imageRegionList!
             }
+            if self.imageSource != nil {
+                map["ImageSource"] = self.imageSource!
+            }
             if self.imageType != nil {
                 map["ImageType"] = self.imageType!
             }
@@ -17823,6 +17834,15 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
             }
             if self.renderingType != nil {
                 map["RenderingType"] = self.renderingType!
+            }
+            if self.snapshotAssociated != nil {
+                map["SnapshotAssociated"] = self.snapshotAssociated!
+            }
+            if self.snapshotId != nil {
+                map["SnapshotId"] = self.snapshotId!
+            }
+            if self.snapshotSizeGb != nil {
+                map["SnapshotSizeGb"] = self.snapshotSizeGb!
             }
             if self.status != nil {
                 map["Status"] = self.status!
@@ -17880,6 +17900,9 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
             if let value = dict["ImageRegionList"] as? [String] {
                 self.imageRegionList = value
             }
+            if let value = dict["ImageSource"] as? String {
+                self.imageSource = value
+            }
             if let value = dict["ImageType"] as? String {
                 self.imageType = value
             }
@@ -17894,6 +17917,15 @@ public class DescribeImageListResponseBody : Tea.TeaModel {
             }
             if let value = dict["RenderingType"] as? String {
                 self.renderingType = value
+            }
+            if let value = dict["SnapshotAssociated"] as? Bool {
+                self.snapshotAssociated = value
+            }
+            if let value = dict["SnapshotId"] as? String {
+                self.snapshotId = value
+            }
+            if let value = dict["SnapshotSizeGb"] as? Int32 {
+                self.snapshotSizeGb = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
