@@ -1879,9 +1879,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createLoadBalancerHTTPListenerWithOptions(_ request: CreateLoadBalancerHTTPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerHTTPListenerResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createLoadBalancerHTTPListenerWithOptions(_ tmpReq: CreateLoadBalancerHTTPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerHTTPListenerResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateLoadBalancerHTTPListenerShrinkRequest = CreateLoadBalancerHTTPListenerShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }
@@ -1967,9 +1981,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createLoadBalancerHTTPSListenerWithOptions(_ request: CreateLoadBalancerHTTPSListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerHTTPSListenerResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createLoadBalancerHTTPSListenerWithOptions(_ tmpReq: CreateLoadBalancerHTTPSListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerHTTPSListenerResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateLoadBalancerHTTPSListenerShrinkRequest = CreateLoadBalancerHTTPSListenerShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }
@@ -2064,9 +2092,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createLoadBalancerTCPListenerWithOptions(_ request: CreateLoadBalancerTCPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerTCPListenerResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createLoadBalancerTCPListenerWithOptions(_ tmpReq: CreateLoadBalancerTCPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerTCPListenerResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateLoadBalancerTCPListenerShrinkRequest = CreateLoadBalancerTCPListenerShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }
@@ -2143,9 +2185,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func createLoadBalancerUDPListenerWithOptions(_ request: CreateLoadBalancerUDPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerUDPListenerResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func createLoadBalancerUDPListenerWithOptions(_ tmpReq: CreateLoadBalancerUDPListenerRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateLoadBalancerUDPListenerResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: CreateLoadBalancerUDPListenerShrinkRequest = CreateLoadBalancerUDPListenerShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }
@@ -12407,9 +12463,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func setLoadBalancerHTTPListenerAttributeWithOptions(_ request: SetLoadBalancerHTTPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerHTTPListenerAttributeResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func setLoadBalancerHTTPListenerAttributeWithOptions(_ tmpReq: SetLoadBalancerHTTPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerHTTPListenerAttributeResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: SetLoadBalancerHTTPListenerAttributeShrinkRequest = SetLoadBalancerHTTPListenerAttributeShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
         }
@@ -12486,9 +12556,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func setLoadBalancerHTTPSListenerAttributeWithOptions(_ request: SetLoadBalancerHTTPSListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerHTTPSListenerAttributeResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func setLoadBalancerHTTPSListenerAttributeWithOptions(_ tmpReq: SetLoadBalancerHTTPSListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerHTTPSListenerAttributeResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: SetLoadBalancerHTTPSListenerAttributeShrinkRequest = SetLoadBalancerHTTPSListenerAttributeShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
         }
@@ -12599,9 +12683,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func setLoadBalancerTCPListenerAttributeWithOptions(_ request: SetLoadBalancerTCPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerTCPListenerAttributeResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func setLoadBalancerTCPListenerAttributeWithOptions(_ tmpReq: SetLoadBalancerTCPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerTCPListenerAttributeResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: SetLoadBalancerTCPListenerAttributeShrinkRequest = SetLoadBalancerTCPListenerAttributeShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }
@@ -12678,9 +12776,23 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func setLoadBalancerUDPListenerAttributeWithOptions(_ request: SetLoadBalancerUDPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerUDPListenerAttributeResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func setLoadBalancerUDPListenerAttributeWithOptions(_ tmpReq: SetLoadBalancerUDPListenerAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SetLoadBalancerUDPListenerAttributeResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: SetLoadBalancerUDPListenerAttributeShrinkRequest = SetLoadBalancerUDPListenerAttributeShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json")
+        }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.aclIdsShrink)) {
+            query["AclIds"] = request.aclIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclStatus)) {
+            query["AclStatus"] = request.aclStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.aclType)) {
+            query["AclType"] = request.aclType ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.backendServerPort)) {
             query["BackendServerPort"] = request.backendServerPort!;
         }

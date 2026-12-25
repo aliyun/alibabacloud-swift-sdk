@@ -10375,6 +10375,12 @@ public class CreateLoadBalancerResponse : Tea.TeaModel {
 }
 
 public class CreateLoadBalancerHTTPListenerRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var description_: String?
@@ -10429,6 +10435,15 @@ public class CreateLoadBalancerHTTPListenerRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -10494,6 +10509,222 @@ public class CreateLoadBalancerHTTPListenerRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["ForwardPort"] as? Int32 {
+            self.forwardPort = value
+        }
+        if let value = dict["HealthCheck"] as? String {
+            self.healthCheck = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckMethod"] as? String {
+            self.healthCheckMethod = value
+        }
+        if let value = dict["HealthCheckTimeout"] as? Int32 {
+            self.healthCheckTimeout = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["IdleTimeout"] as? Int32 {
+            self.idleTimeout = value
+        }
+        if let value = dict["ListenerForward"] as? String {
+            self.listenerForward = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["RequestTimeout"] as? Int32 {
+            self.requestTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+        if let value = dict["XForwardedFor"] as? String {
+            self.XForwardedFor = value
+        }
+    }
+}
+
+public class CreateLoadBalancerHTTPListenerShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var description_: String?
+
+    public var forwardPort: Int32?
+
+    public var healthCheck: String?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckMethod: String?
+
+    public var healthCheckTimeout: Int32?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var idleTimeout: Int32?
+
+    public var listenerForward: String?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var requestTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public var XForwardedFor: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.forwardPort != nil {
+            map["ForwardPort"] = self.forwardPort!
+        }
+        if self.healthCheck != nil {
+            map["HealthCheck"] = self.healthCheck!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckMethod != nil {
+            map["HealthCheckMethod"] = self.healthCheckMethod!
+        }
+        if self.healthCheckTimeout != nil {
+            map["HealthCheckTimeout"] = self.healthCheckTimeout!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.idleTimeout != nil {
+            map["IdleTimeout"] = self.idleTimeout!
+        }
+        if self.listenerForward != nil {
+            map["ListenerForward"] = self.listenerForward!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.requestTimeout != nil {
+            map["RequestTimeout"] = self.requestTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        if self.XForwardedFor != nil {
+            map["XForwardedFor"] = self.XForwardedFor!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -10639,6 +10870,12 @@ public class CreateLoadBalancerHTTPListenerResponse : Tea.TeaModel {
 }
 
 public class CreateLoadBalancerHTTPSListenerRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var cookie: String?
@@ -10699,6 +10936,15 @@ public class CreateLoadBalancerHTTPSListenerRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -10773,6 +11019,246 @@ public class CreateLoadBalancerHTTPSListenerRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Cookie"] as? String {
+            self.cookie = value
+        }
+        if let value = dict["CookieTimeout"] as? Int32 {
+            self.cookieTimeout = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["ForwardPort"] as? Int32 {
+            self.forwardPort = value
+        }
+        if let value = dict["HealthCheck"] as? String {
+            self.healthCheck = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckMethod"] as? String {
+            self.healthCheckMethod = value
+        }
+        if let value = dict["HealthCheckTimeout"] as? Int32 {
+            self.healthCheckTimeout = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["IdleTimeout"] as? Int32 {
+            self.idleTimeout = value
+        }
+        if let value = dict["ListenerForward"] as? String {
+            self.listenerForward = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["RequestTimeout"] as? Int32 {
+            self.requestTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["ServerCertificateId"] as? String {
+            self.serverCertificateId = value
+        }
+        if let value = dict["StickySessionType"] as? String {
+            self.stickySessionType = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class CreateLoadBalancerHTTPSListenerShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var cookie: String?
+
+    public var cookieTimeout: Int32?
+
+    public var description_: String?
+
+    public var forwardPort: Int32?
+
+    public var healthCheck: String?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckMethod: String?
+
+    public var healthCheckTimeout: Int32?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var idleTimeout: Int32?
+
+    public var listenerForward: String?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var requestTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var serverCertificateId: String?
+
+    public var stickySessionType: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.cookie != nil {
+            map["Cookie"] = self.cookie!
+        }
+        if self.cookieTimeout != nil {
+            map["CookieTimeout"] = self.cookieTimeout!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.forwardPort != nil {
+            map["ForwardPort"] = self.forwardPort!
+        }
+        if self.healthCheck != nil {
+            map["HealthCheck"] = self.healthCheck!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckMethod != nil {
+            map["HealthCheckMethod"] = self.healthCheckMethod!
+        }
+        if self.healthCheckTimeout != nil {
+            map["HealthCheckTimeout"] = self.healthCheckTimeout!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.idleTimeout != nil {
+            map["IdleTimeout"] = self.idleTimeout!
+        }
+        if self.listenerForward != nil {
+            map["ListenerForward"] = self.listenerForward!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.requestTimeout != nil {
+            map["RequestTimeout"] = self.requestTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.serverCertificateId != nil {
+            map["ServerCertificateId"] = self.serverCertificateId!
+        }
+        if self.stickySessionType != nil {
+            map["StickySessionType"] = self.stickySessionType!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -10927,6 +11413,12 @@ public class CreateLoadBalancerHTTPSListenerResponse : Tea.TeaModel {
 }
 
 public class CreateLoadBalancerTCPListenerRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var description_: String?
@@ -10975,6 +11467,15 @@ public class CreateLoadBalancerTCPListenerRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -11031,6 +11532,198 @@ public class CreateLoadBalancerTCPListenerRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EipTransmit"] as? String {
+            self.eipTransmit = value
+        }
+        if let value = dict["EstablishedTimeout"] as? Int32 {
+            self.establishedTimeout = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckConnectTimeout"] as? Int32 {
+            self.healthCheckConnectTimeout = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckType"] as? String {
+            self.healthCheckType = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["PersistenceTimeout"] as? Int32 {
+            self.persistenceTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class CreateLoadBalancerTCPListenerShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var description_: String?
+
+    public var eipTransmit: String?
+
+    public var establishedTimeout: Int32?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckConnectTimeout: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckType: String?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var persistenceTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.eipTransmit != nil {
+            map["EipTransmit"] = self.eipTransmit!
+        }
+        if self.establishedTimeout != nil {
+            map["EstablishedTimeout"] = self.establishedTimeout!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckConnectTimeout != nil {
+            map["HealthCheckConnectTimeout"] = self.healthCheckConnectTimeout!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckType != nil {
+            map["HealthCheckType"] = self.healthCheckType!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.persistenceTimeout != nil {
+            map["PersistenceTimeout"] = self.persistenceTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -11167,6 +11860,12 @@ public class CreateLoadBalancerTCPListenerResponse : Tea.TeaModel {
 }
 
 public class CreateLoadBalancerUDPListenerRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var description_: String?
@@ -11209,6 +11908,15 @@ public class CreateLoadBalancerUDPListenerRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -11256,6 +11964,174 @@ public class CreateLoadBalancerUDPListenerRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EipTransmit"] as? String {
+            self.eipTransmit = value
+        }
+        if let value = dict["EstablishedTimeout"] as? Int32 {
+            self.establishedTimeout = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckConnectTimeout"] as? Int32 {
+            self.healthCheckConnectTimeout = value
+        }
+        if let value = dict["HealthCheckExp"] as? String {
+            self.healthCheckExp = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckReq"] as? String {
+            self.healthCheckReq = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class CreateLoadBalancerUDPListenerShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var description_: String?
+
+    public var eipTransmit: String?
+
+    public var establishedTimeout: Int32?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckConnectTimeout: Int32?
+
+    public var healthCheckExp: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckReq: String?
+
+    public var healthyThreshold: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.eipTransmit != nil {
+            map["EipTransmit"] = self.eipTransmit!
+        }
+        if self.establishedTimeout != nil {
+            map["EstablishedTimeout"] = self.establishedTimeout!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckConnectTimeout != nil {
+            map["HealthCheckConnectTimeout"] = self.healthCheckConnectTimeout!
+        }
+        if self.healthCheckExp != nil {
+            map["HealthCheckExp"] = self.healthCheckExp!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckReq != nil {
+            map["HealthCheckReq"] = self.healthCheckReq!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -43665,6 +44541,14 @@ public class DescribeLoadBalancerHTTPListenerAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeLoadBalancerHTTPListenerAttributeResponseBody : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclOpStatus: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var bandwidth: Int32?
@@ -43725,6 +44609,18 @@ public class DescribeLoadBalancerHTTPListenerAttributeResponseBody : Tea.TeaMode
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclOpStatus != nil {
+            map["AclOpStatus"] = self.aclOpStatus!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -43799,6 +44695,18 @@ public class DescribeLoadBalancerHTTPListenerAttributeResponseBody : Tea.TeaMode
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclOpStatus"] as? String {
+            self.aclOpStatus = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -43961,6 +44869,14 @@ public class DescribeLoadBalancerHTTPSListenerAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclOpStatus: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var bandwidth: Int32?
@@ -44019,6 +44935,18 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody : Tea.TeaMod
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclOpStatus != nil {
+            map["AclOpStatus"] = self.aclOpStatus!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -44090,6 +45018,18 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody : Tea.TeaMod
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclOpStatus"] as? String {
+            self.aclOpStatus = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -44631,6 +45571,44 @@ public class DescribeLoadBalancerListenersRequest : Tea.TeaModel {
 public class DescribeLoadBalancerListenersResponseBody : Tea.TeaModel {
     public class Listeners : Tea.TeaModel {
         public class Listener : Tea.TeaModel {
+            public class AclIds : Tea.TeaModel {
+                public var aclId: [String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.aclId != nil {
+                        map["AclId"] = self.aclId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AclId"] as? [String] {
+                        self.aclId = value
+                    }
+                }
+            }
+            public var aclIds: DescribeLoadBalancerListenersResponseBody.Listeners.Listener.AclIds?
+
+            public var aclOpStatus: String?
+
+            public var aclStatus: String?
+
+            public var aclType: String?
+
             public var backendServerPort: Int32?
 
             public var createTime: String?
@@ -44659,10 +45637,23 @@ public class DescribeLoadBalancerListenersResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.aclIds?.validate()
             }
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.aclIds != nil {
+                    map["AclIds"] = self.aclIds?.toMap()
+                }
+                if self.aclOpStatus != nil {
+                    map["AclOpStatus"] = self.aclOpStatus!
+                }
+                if self.aclStatus != nil {
+                    map["AclStatus"] = self.aclStatus!
+                }
+                if self.aclType != nil {
+                    map["AclType"] = self.aclType!
+                }
                 if self.backendServerPort != nil {
                     map["BackendServerPort"] = self.backendServerPort!
                 }
@@ -44695,6 +45686,20 @@ public class DescribeLoadBalancerListenersResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["AclIds"] as? [String: Any?] {
+                    var model = DescribeLoadBalancerListenersResponseBody.Listeners.Listener.AclIds()
+                    model.fromMap(value)
+                    self.aclIds = model
+                }
+                if let value = dict["AclOpStatus"] as? String {
+                    self.aclOpStatus = value
+                }
+                if let value = dict["AclStatus"] as? String {
+                    self.aclStatus = value
+                }
+                if let value = dict["AclType"] as? String {
+                    self.aclType = value
+                }
                 if let value = dict["BackendServerPort"] as? Int32 {
                     self.backendServerPort = value
                 }
@@ -45118,6 +46123,14 @@ public class DescribeLoadBalancerTCPListenerAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeLoadBalancerTCPListenerAttributeResponseBody : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclOpStatus: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var bandwidth: Int32?
@@ -45172,6 +46185,18 @@ public class DescribeLoadBalancerTCPListenerAttributeResponseBody : Tea.TeaModel
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclOpStatus != nil {
+            map["AclOpStatus"] = self.aclOpStatus!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -45237,6 +46262,18 @@ public class DescribeLoadBalancerTCPListenerAttributeResponseBody : Tea.TeaModel
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclOpStatus"] as? String {
+            self.aclOpStatus = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -45390,6 +46427,14 @@ public class DescribeLoadBalancerUDPListenerAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeLoadBalancerUDPListenerAttributeResponseBody : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclOpStatus: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var bandwidth: Int32?
@@ -45438,6 +46483,18 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody : Tea.TeaModel
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclOpStatus != nil {
+            map["AclOpStatus"] = self.aclOpStatus!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -45494,6 +46551,18 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody : Tea.TeaModel
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclOpStatus"] as? String {
+            self.aclOpStatus = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -81782,6 +82851,12 @@ public class SetBackendServersResponse : Tea.TeaModel {
 }
 
 public class SetLoadBalancerHTTPListenerAttributeRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var description_: String?
 
     public var healthCheck: String?
@@ -81830,6 +82905,15 @@ public class SetLoadBalancerHTTPListenerAttributeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
@@ -81886,6 +82970,198 @@ public class SetLoadBalancerHTTPListenerAttributeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["HealthCheck"] as? String {
+            self.healthCheck = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckMethod"] as? String {
+            self.healthCheckMethod = value
+        }
+        if let value = dict["HealthCheckTimeout"] as? Int32 {
+            self.healthCheckTimeout = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["IdleTimeout"] as? Int32 {
+            self.idleTimeout = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["RequestTimeout"] as? Int32 {
+            self.requestTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+        if let value = dict["XForwardedFor"] as? String {
+            self.XForwardedFor = value
+        }
+    }
+}
+
+public class SetLoadBalancerHTTPListenerAttributeShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var description_: String?
+
+    public var healthCheck: String?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckMethod: String?
+
+    public var healthCheckTimeout: Int32?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var idleTimeout: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var requestTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public var XForwardedFor: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.healthCheck != nil {
+            map["HealthCheck"] = self.healthCheck!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckMethod != nil {
+            map["HealthCheckMethod"] = self.healthCheckMethod!
+        }
+        if self.healthCheckTimeout != nil {
+            map["HealthCheckTimeout"] = self.healthCheckTimeout!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.idleTimeout != nil {
+            map["IdleTimeout"] = self.idleTimeout!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.requestTimeout != nil {
+            map["RequestTimeout"] = self.requestTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        if self.XForwardedFor != nil {
+            map["XForwardedFor"] = self.XForwardedFor!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
         }
@@ -82022,6 +83298,12 @@ public class SetLoadBalancerHTTPListenerAttributeResponse : Tea.TeaModel {
 }
 
 public class SetLoadBalancerHTTPSListenerAttributeRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var description_: String?
 
     public var healthCheck: String?
@@ -82070,6 +83352,15 @@ public class SetLoadBalancerHTTPSListenerAttributeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
@@ -82126,6 +83417,198 @@ public class SetLoadBalancerHTTPSListenerAttributeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["HealthCheck"] as? String {
+            self.healthCheck = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckMethod"] as? String {
+            self.healthCheckMethod = value
+        }
+        if let value = dict["HealthCheckTimeout"] as? Int32 {
+            self.healthCheckTimeout = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["IdleTimeout"] as? Int32 {
+            self.idleTimeout = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["RequestTimeout"] as? Int32 {
+            self.requestTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["ServerCertificateId"] as? String {
+            self.serverCertificateId = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class SetLoadBalancerHTTPSListenerAttributeShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var description_: String?
+
+    public var healthCheck: String?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckMethod: String?
+
+    public var healthCheckTimeout: Int32?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var idleTimeout: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var requestTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var serverCertificateId: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.healthCheck != nil {
+            map["HealthCheck"] = self.healthCheck!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckMethod != nil {
+            map["HealthCheckMethod"] = self.healthCheckMethod!
+        }
+        if self.healthCheckTimeout != nil {
+            map["HealthCheckTimeout"] = self.healthCheckTimeout!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.idleTimeout != nil {
+            map["IdleTimeout"] = self.idleTimeout!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.requestTimeout != nil {
+            map["RequestTimeout"] = self.requestTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.serverCertificateId != nil {
+            map["ServerCertificateId"] = self.serverCertificateId!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
         }
@@ -82382,6 +83865,12 @@ public class SetLoadBalancerStatusResponse : Tea.TeaModel {
 }
 
 public class SetLoadBalancerTCPListenerAttributeRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var description_: String?
@@ -82430,6 +83919,15 @@ public class SetLoadBalancerTCPListenerAttributeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -82486,6 +83984,198 @@ public class SetLoadBalancerTCPListenerAttributeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EipTransmit"] as? String {
+            self.eipTransmit = value
+        }
+        if let value = dict["EstablishedTimeout"] as? Int32 {
+            self.establishedTimeout = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckConnectTimeout"] as? Int32 {
+            self.healthCheckConnectTimeout = value
+        }
+        if let value = dict["HealthCheckDomain"] as? String {
+            self.healthCheckDomain = value
+        }
+        if let value = dict["HealthCheckHttpCode"] as? String {
+            self.healthCheckHttpCode = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckType"] as? String {
+            self.healthCheckType = value
+        }
+        if let value = dict["HealthCheckURI"] as? String {
+            self.healthCheckURI = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["PersistenceTimeout"] as? Int32 {
+            self.persistenceTimeout = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class SetLoadBalancerTCPListenerAttributeShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var description_: String?
+
+    public var eipTransmit: String?
+
+    public var establishedTimeout: Int32?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckConnectTimeout: Int32?
+
+    public var healthCheckDomain: String?
+
+    public var healthCheckHttpCode: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckType: String?
+
+    public var healthCheckURI: String?
+
+    public var healthyThreshold: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var persistenceTimeout: Int32?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.eipTransmit != nil {
+            map["EipTransmit"] = self.eipTransmit!
+        }
+        if self.establishedTimeout != nil {
+            map["EstablishedTimeout"] = self.establishedTimeout!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckConnectTimeout != nil {
+            map["HealthCheckConnectTimeout"] = self.healthCheckConnectTimeout!
+        }
+        if self.healthCheckDomain != nil {
+            map["HealthCheckDomain"] = self.healthCheckDomain!
+        }
+        if self.healthCheckHttpCode != nil {
+            map["HealthCheckHttpCode"] = self.healthCheckHttpCode!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckType != nil {
+            map["HealthCheckType"] = self.healthCheckType!
+        }
+        if self.healthCheckURI != nil {
+            map["HealthCheckURI"] = self.healthCheckURI!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.persistenceTimeout != nil {
+            map["PersistenceTimeout"] = self.persistenceTimeout!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
@@ -82622,6 +84312,12 @@ public class SetLoadBalancerTCPListenerAttributeResponse : Tea.TeaModel {
 }
 
 public class SetLoadBalancerUDPListenerAttributeRequest : Tea.TeaModel {
+    public var aclIds: [String]?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
     public var backendServerPort: Int32?
 
     public var description_: String?
@@ -82664,6 +84360,15 @@ public class SetLoadBalancerUDPListenerAttributeRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.aclIds != nil {
+            map["AclIds"] = self.aclIds!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
         if self.backendServerPort != nil {
             map["BackendServerPort"] = self.backendServerPort!
         }
@@ -82711,6 +84416,174 @@ public class SetLoadBalancerUDPListenerAttributeRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AclIds"] as? [String] {
+            self.aclIds = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
+        if let value = dict["BackendServerPort"] as? Int32 {
+            self.backendServerPort = value
+        }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["EipTransmit"] as? String {
+            self.eipTransmit = value
+        }
+        if let value = dict["EstablishedTimeout"] as? Int32 {
+            self.establishedTimeout = value
+        }
+        if let value = dict["HealthCheckConnectPort"] as? Int32 {
+            self.healthCheckConnectPort = value
+        }
+        if let value = dict["HealthCheckConnectTimeout"] as? Int32 {
+            self.healthCheckConnectTimeout = value
+        }
+        if let value = dict["HealthCheckExp"] as? String {
+            self.healthCheckExp = value
+        }
+        if let value = dict["HealthCheckInterval"] as? Int32 {
+            self.healthCheckInterval = value
+        }
+        if let value = dict["HealthCheckReq"] as? String {
+            self.healthCheckReq = value
+        }
+        if let value = dict["HealthyThreshold"] as? Int32 {
+            self.healthyThreshold = value
+        }
+        if let value = dict["ListenerPort"] as? Int32 {
+            self.listenerPort = value
+        }
+        if let value = dict["LoadBalancerId"] as? String {
+            self.loadBalancerId = value
+        }
+        if let value = dict["Scheduler"] as? String {
+            self.scheduler = value
+        }
+        if let value = dict["UnhealthyThreshold"] as? Int32 {
+            self.unhealthyThreshold = value
+        }
+    }
+}
+
+public class SetLoadBalancerUDPListenerAttributeShrinkRequest : Tea.TeaModel {
+    public var aclIdsShrink: String?
+
+    public var aclStatus: String?
+
+    public var aclType: String?
+
+    public var backendServerPort: Int32?
+
+    public var description_: String?
+
+    public var eipTransmit: String?
+
+    public var establishedTimeout: Int32?
+
+    public var healthCheckConnectPort: Int32?
+
+    public var healthCheckConnectTimeout: Int32?
+
+    public var healthCheckExp: String?
+
+    public var healthCheckInterval: Int32?
+
+    public var healthCheckReq: String?
+
+    public var healthyThreshold: Int32?
+
+    public var listenerPort: Int32?
+
+    public var loadBalancerId: String?
+
+    public var scheduler: String?
+
+    public var unhealthyThreshold: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.aclIdsShrink != nil {
+            map["AclIds"] = self.aclIdsShrink!
+        }
+        if self.aclStatus != nil {
+            map["AclStatus"] = self.aclStatus!
+        }
+        if self.aclType != nil {
+            map["AclType"] = self.aclType!
+        }
+        if self.backendServerPort != nil {
+            map["BackendServerPort"] = self.backendServerPort!
+        }
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.eipTransmit != nil {
+            map["EipTransmit"] = self.eipTransmit!
+        }
+        if self.establishedTimeout != nil {
+            map["EstablishedTimeout"] = self.establishedTimeout!
+        }
+        if self.healthCheckConnectPort != nil {
+            map["HealthCheckConnectPort"] = self.healthCheckConnectPort!
+        }
+        if self.healthCheckConnectTimeout != nil {
+            map["HealthCheckConnectTimeout"] = self.healthCheckConnectTimeout!
+        }
+        if self.healthCheckExp != nil {
+            map["HealthCheckExp"] = self.healthCheckExp!
+        }
+        if self.healthCheckInterval != nil {
+            map["HealthCheckInterval"] = self.healthCheckInterval!
+        }
+        if self.healthCheckReq != nil {
+            map["HealthCheckReq"] = self.healthCheckReq!
+        }
+        if self.healthyThreshold != nil {
+            map["HealthyThreshold"] = self.healthyThreshold!
+        }
+        if self.listenerPort != nil {
+            map["ListenerPort"] = self.listenerPort!
+        }
+        if self.loadBalancerId != nil {
+            map["LoadBalancerId"] = self.loadBalancerId!
+        }
+        if self.scheduler != nil {
+            map["Scheduler"] = self.scheduler!
+        }
+        if self.unhealthyThreshold != nil {
+            map["UnhealthyThreshold"] = self.unhealthyThreshold!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AclIds"] as? String {
+            self.aclIdsShrink = value
+        }
+        if let value = dict["AclStatus"] as? String {
+            self.aclStatus = value
+        }
+        if let value = dict["AclType"] as? String {
+            self.aclType = value
+        }
         if let value = dict["BackendServerPort"] as? Int32 {
             self.backendServerPort = value
         }
