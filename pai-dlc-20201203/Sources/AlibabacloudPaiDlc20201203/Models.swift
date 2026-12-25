@@ -3167,6 +3167,8 @@ public class JobItem : Tea.TeaModel {
 
     public var retryCount: Int32?
 
+    public var runningDuration: Double?
+
     public var schedulingStrategy: String?
 
     public var settings: JobSettings?
@@ -3368,6 +3370,9 @@ public class JobItem : Tea.TeaModel {
         }
         if self.retryCount != nil {
             map["RetryCount"] = self.retryCount!
+        }
+        if self.runningDuration != nil {
+            map["RunningDuration"] = self.runningDuration!
         }
         if self.schedulingStrategy != nil {
             map["SchedulingStrategy"] = self.schedulingStrategy!
@@ -3612,6 +3617,9 @@ public class JobItem : Tea.TeaModel {
         }
         if let value = dict["RetryCount"] as? Int32 {
             self.retryCount = value
+        }
+        if let value = dict["RunningDuration"] as? Double {
+            self.runningDuration = value
         }
         if let value = dict["SchedulingStrategy"] as? String {
             self.schedulingStrategy = value
@@ -4937,6 +4945,10 @@ public class NodeMetric : Tea.TeaModel {
 }
 
 public class PaiDashboard : Tea.TeaModel {
+    public var creationTime: String?
+
+    public var creatorId: String?
+
     public var dashboardId: String?
 
     public var displayName: String?
@@ -4954,6 +4966,8 @@ public class PaiDashboard : Tea.TeaModel {
     public var importMounts: [PaiDashboardImportMount]?
 
     public var importStatus: String?
+
+    public var modifiedTime: String?
 
     public var nasDataSourceId: String?
 
@@ -5027,6 +5041,12 @@ public class PaiDashboard : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.creationTime != nil {
+            map["CreationTime"] = self.creationTime!
+        }
+        if self.creatorId != nil {
+            map["CreatorId"] = self.creatorId!
+        }
         if self.dashboardId != nil {
             map["DashboardId"] = self.dashboardId!
         }
@@ -5057,6 +5077,9 @@ public class PaiDashboard : Tea.TeaModel {
         }
         if self.importStatus != nil {
             map["ImportStatus"] = self.importStatus!
+        }
+        if self.modifiedTime != nil {
+            map["ModifiedTime"] = self.modifiedTime!
         }
         if self.nasDataSourceId != nil {
             map["NasDataSourceId"] = self.nasDataSourceId!
@@ -5147,6 +5170,12 @@ public class PaiDashboard : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["CreationTime"] as? String {
+            self.creationTime = value
+        }
+        if let value = dict["CreatorId"] as? String {
+            self.creatorId = value
+        }
         if let value = dict["DashboardId"] as? String {
             self.dashboardId = value
         }
@@ -5185,6 +5214,9 @@ public class PaiDashboard : Tea.TeaModel {
         }
         if let value = dict["ImportStatus"] as? String {
             self.importStatus = value
+        }
+        if let value = dict["ModifiedTime"] as? String {
+            self.modifiedTime = value
         }
         if let value = dict["NasDataSourceId"] as? String {
             self.nasDataSourceId = value
