@@ -1719,6 +1719,403 @@ public class DeleteDataMaskingRuleResponse : Tea.TeaModel {
     }
 }
 
+public class DetectOssObjectRequest : Tea.TeaModel {
+    public var bucketName: String?
+
+    public var bucketRegionId: String?
+
+    public var lang: String?
+
+    public var objectKey: String?
+
+    public var resultId: String?
+
+    public var templateId: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.bucketName != nil {
+            map["BucketName"] = self.bucketName!
+        }
+        if self.bucketRegionId != nil {
+            map["BucketRegionId"] = self.bucketRegionId!
+        }
+        if self.lang != nil {
+            map["Lang"] = self.lang!
+        }
+        if self.objectKey != nil {
+            map["ObjectKey"] = self.objectKey!
+        }
+        if self.resultId != nil {
+            map["ResultId"] = self.resultId!
+        }
+        if self.templateId != nil {
+            map["TemplateId"] = self.templateId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["BucketName"] as? String {
+            self.bucketName = value
+        }
+        if let value = dict["BucketRegionId"] as? String {
+            self.bucketRegionId = value
+        }
+        if let value = dict["Lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["ObjectKey"] as? String {
+            self.objectKey = value
+        }
+        if let value = dict["ResultId"] as? String {
+            self.resultId = value
+        }
+        if let value = dict["TemplateId"] as? Int64 {
+            self.templateId = value
+        }
+    }
+}
+
+public class DetectOssObjectResponseBody : Tea.TeaModel {
+    public class Result : Tea.TeaModel {
+        public class SensitiveData : Tea.TeaModel {
+            public var category: String?
+
+            public var count: Int64?
+
+            public var data: [String]?
+
+            public var description_: String?
+
+            public var id: Int64?
+
+            public var sensitiveLevel: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.category != nil {
+                    map["Category"] = self.category!
+                }
+                if self.count != nil {
+                    map["Count"] = self.count!
+                }
+                if self.data != nil {
+                    map["Data"] = self.data!
+                }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.sensitiveLevel != nil {
+                    map["SensitiveLevel"] = self.sensitiveLevel!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Category"] as? String {
+                    self.category = value
+                }
+                if let value = dict["Count"] as? Int64 {
+                    self.count = value
+                }
+                if let value = dict["Data"] as? [String] {
+                    self.data = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["SensitiveLevel"] as? Int64 {
+                    self.sensitiveLevel = value
+                }
+            }
+        }
+        public var bucketName: String?
+
+        public var category: Int64?
+
+        public var fileCategoryCode: Int64?
+
+        public var fileMd5: String?
+
+        public var isSensitive: Bool?
+
+        public var mimeType: String?
+
+        public var objectKey: String?
+
+        public var riskLevelId: Int64?
+
+        public var ruleCount: Int32?
+
+        public var sensitiveCount: Int32?
+
+        public var sensitiveData: [DetectOssObjectResponseBody.Result.SensitiveData]?
+
+        public var size: Int64?
+
+        public var templateId: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.bucketName != nil {
+                map["BucketName"] = self.bucketName!
+            }
+            if self.category != nil {
+                map["Category"] = self.category!
+            }
+            if self.fileCategoryCode != nil {
+                map["FileCategoryCode"] = self.fileCategoryCode!
+            }
+            if self.fileMd5 != nil {
+                map["FileMd5"] = self.fileMd5!
+            }
+            if self.isSensitive != nil {
+                map["IsSensitive"] = self.isSensitive!
+            }
+            if self.mimeType != nil {
+                map["MimeType"] = self.mimeType!
+            }
+            if self.objectKey != nil {
+                map["ObjectKey"] = self.objectKey!
+            }
+            if self.riskLevelId != nil {
+                map["RiskLevelId"] = self.riskLevelId!
+            }
+            if self.ruleCount != nil {
+                map["RuleCount"] = self.ruleCount!
+            }
+            if self.sensitiveCount != nil {
+                map["SensitiveCount"] = self.sensitiveCount!
+            }
+            if self.sensitiveData != nil {
+                var tmp : [Any] = []
+                for k in self.sensitiveData! {
+                    tmp.append(k.toMap())
+                }
+                map["SensitiveData"] = tmp
+            }
+            if self.size != nil {
+                map["Size"] = self.size!
+            }
+            if self.templateId != nil {
+                map["TemplateId"] = self.templateId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["BucketName"] as? String {
+                self.bucketName = value
+            }
+            if let value = dict["Category"] as? Int64 {
+                self.category = value
+            }
+            if let value = dict["FileCategoryCode"] as? Int64 {
+                self.fileCategoryCode = value
+            }
+            if let value = dict["FileMd5"] as? String {
+                self.fileMd5 = value
+            }
+            if let value = dict["IsSensitive"] as? Bool {
+                self.isSensitive = value
+            }
+            if let value = dict["MimeType"] as? String {
+                self.mimeType = value
+            }
+            if let value = dict["ObjectKey"] as? String {
+                self.objectKey = value
+            }
+            if let value = dict["RiskLevelId"] as? Int64 {
+                self.riskLevelId = value
+            }
+            if let value = dict["RuleCount"] as? Int32 {
+                self.ruleCount = value
+            }
+            if let value = dict["SensitiveCount"] as? Int32 {
+                self.sensitiveCount = value
+            }
+            if let value = dict["SensitiveData"] as? [Any?] {
+                var tmp : [DetectOssObjectResponseBody.Result.SensitiveData] = []
+                for v in value {
+                    if v != nil {
+                        var model = DetectOssObjectResponseBody.Result.SensitiveData()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.sensitiveData = tmp
+            }
+            if let value = dict["Size"] as? Int64 {
+                self.size = value
+            }
+            if let value = dict["TemplateId"] as? Int64 {
+                self.templateId = value
+            }
+        }
+    }
+    public var errorMessage: String?
+
+    public var requestId: String?
+
+    public var result: DetectOssObjectResponseBody.Result?
+
+    public var resultId: String?
+
+    public var state: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.result?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.errorMessage != nil {
+            map["ErrorMessage"] = self.errorMessage!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.result != nil {
+            map["Result"] = self.result?.toMap()
+        }
+        if self.resultId != nil {
+            map["ResultId"] = self.resultId!
+        }
+        if self.state != nil {
+            map["State"] = self.state!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ErrorMessage"] as? String {
+            self.errorMessage = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Result"] as? [String: Any?] {
+            var model = DetectOssObjectResponseBody.Result()
+            model.fromMap(value)
+            self.result = model
+        }
+        if let value = dict["ResultId"] as? String {
+            self.resultId = value
+        }
+        if let value = dict["State"] as? String {
+            self.state = value
+        }
+    }
+}
+
+public class DetectOssObjectResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DetectOssObjectResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DetectOssObjectResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetDataMaskingAccountCountRequest : Tea.TeaModel {
     public var lang: String?
 
