@@ -15713,7 +15713,11 @@ public class ProductHotspotDetectionResponse : Tea.TeaModel {
 public class ProductVideoGenerationRequest : Tea.TeaModel {
     public var aspectRatio: String?
 
+    public var audioMode: String?
+
     public var duration: Int64?
+
+    public var model: String?
 
     public var productImages: [String]?
 
@@ -15740,8 +15744,14 @@ public class ProductVideoGenerationRequest : Tea.TeaModel {
         if self.aspectRatio != nil {
             map["aspect_ratio"] = self.aspectRatio!
         }
+        if self.audioMode != nil {
+            map["audio_mode"] = self.audioMode!
+        }
         if self.duration != nil {
             map["duration"] = self.duration!
+        }
+        if self.model != nil {
+            map["model"] = self.model!
         }
         if self.productImages != nil {
             map["product_images"] = self.productImages!
@@ -15763,8 +15773,14 @@ public class ProductVideoGenerationRequest : Tea.TeaModel {
         if let value = dict["aspect_ratio"] as? String {
             self.aspectRatio = value
         }
+        if let value = dict["audio_mode"] as? String {
+            self.audioMode = value
+        }
         if let value = dict["duration"] as? Int64 {
             self.duration = value
+        }
+        if let value = dict["model"] as? String {
+            self.model = value
         }
         if let value = dict["product_images"] as? [String] {
             self.productImages = value
@@ -15784,7 +15800,11 @@ public class ProductVideoGenerationRequest : Tea.TeaModel {
 public class ProductVideoGenerationShrinkRequest : Tea.TeaModel {
     public var aspectRatio: String?
 
+    public var audioMode: String?
+
     public var duration: Int64?
+
+    public var model: String?
 
     public var productImagesShrink: String?
 
@@ -15811,8 +15831,14 @@ public class ProductVideoGenerationShrinkRequest : Tea.TeaModel {
         if self.aspectRatio != nil {
             map["aspect_ratio"] = self.aspectRatio!
         }
+        if self.audioMode != nil {
+            map["audio_mode"] = self.audioMode!
+        }
         if self.duration != nil {
             map["duration"] = self.duration!
+        }
+        if self.model != nil {
+            map["model"] = self.model!
         }
         if self.productImagesShrink != nil {
             map["product_images"] = self.productImagesShrink!
@@ -15834,8 +15860,14 @@ public class ProductVideoGenerationShrinkRequest : Tea.TeaModel {
         if let value = dict["aspect_ratio"] as? String {
             self.aspectRatio = value
         }
+        if let value = dict["audio_mode"] as? String {
+            self.audioMode = value
+        }
         if let value = dict["duration"] as? Int64 {
             self.duration = value
+        }
+        if let value = dict["model"] as? String {
+            self.model = value
         }
         if let value = dict["product_images"] as? String {
             self.productImagesShrink = value

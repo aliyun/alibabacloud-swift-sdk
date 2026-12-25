@@ -2142,8 +2142,14 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.aspectRatio)) {
             query["aspect_ratio"] = request.aspectRatio ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.audioMode)) {
+            query["audio_mode"] = request.audioMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.duration)) {
             query["duration"] = request.duration!;
+        }
+        if (!TeaUtils.Client.isUnset(request.model)) {
+            query["model"] = request.model ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.productImagesShrink)) {
             query["product_images"] = request.productImagesShrink ?? "";
