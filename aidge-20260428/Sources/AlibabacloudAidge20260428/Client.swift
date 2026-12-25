@@ -88,6 +88,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.poseTemplateUrl)) {
             query["PoseTemplateUrl"] = request.poseTemplateUrl ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.quality)) {
+            query["Quality"] = request.quality ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.ratio)) {
             query["Ratio"] = request.ratio ?? "";
         }
@@ -974,6 +977,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.imageUrl)) {
             query["ImageUrl"] = request.imageUrl ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.mode)) {
+            query["Mode"] = request.mode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.prompt)) {
+            query["Prompt"] = request.prompt ?? "";
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -1007,6 +1016,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.imageUrl)) {
             query["ImageUrl"] = request.imageUrl ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mode)) {
+            query["Mode"] = request.mode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.prompt)) {
+            query["Prompt"] = request.prompt ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -1162,9 +1177,61 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func imageTranslationGenerativeAsyncWithOptions(_ request: ImageTranslationGenerativeAsyncRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ImageTranslationGenerativeAsyncResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.domainHint)) {
+            query["DomainHint"] = request.domainHint ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.glossary)) {
+            query["Glossary"] = request.glossary ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.imageUrl)) {
+            query["ImageUrl"] = request.imageUrl ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.includingProductArea)) {
+            query["IncludingProductArea"] = request.includingProductArea!;
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceLanguage)) {
+            query["SourceLanguage"] = request.sourceLanguage ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetLanguage)) {
+            query["TargetLanguage"] = request.targetLanguage ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.translatingBrandInTheProduct)) {
+            query["TranslatingBrandInTheProduct"] = request.translatingBrandInTheProduct!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ImageTranslationGenerativeAsync",
+            "version": "2026-04-28",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ImageTranslationGenerativeAsyncResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func imageTranslationGenerativeAsync(_ request: ImageTranslationGenerativeAsyncRequest) async throws -> ImageTranslationGenerativeAsyncResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await imageTranslationGenerativeAsyncWithOptions(request as! ImageTranslationGenerativeAsyncRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func imageTranslationPlusWithOptions(_ request: ImageTranslationPlusRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ImageTranslationPlusResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.domainHint)) {
+            body["DomainHint"] = request.domainHint ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.glossary)) {
             body["Glossary"] = request.glossary ?? "";
         }
@@ -1216,6 +1283,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.bizId)) {
             query["BizId"] = request.bizId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.domainHint)) {
+            query["DomainHint"] = request.domainHint ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.glossary)) {
             query["Glossary"] = request.glossary ?? "";
@@ -1536,6 +1606,75 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listingImagesGenerationWithOptions(_ tmpReq: ListingImagesGenerationRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListingImagesGenerationResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ListingImagesGenerationShrinkRequest = ListingImagesGenerationShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.imageUrl)) {
+            request.imageUrlShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.imageUrl, "ImageUrl", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.referenceImageUrl)) {
+            request.referenceImageUrlShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.referenceImageUrl, "ReferenceImageUrl", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.firstImageWhiteBackground)) {
+            query["FirstImageWhiteBackground"] = request.firstImageWhiteBackground!;
+        }
+        if (!TeaUtils.Client.isUnset(request.imageUrlShrink)) {
+            query["ImageUrl"] = request.imageUrlShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mode)) {
+            query["Mode"] = request.mode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productDescription)) {
+            query["ProductDescription"] = request.productDescription ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.productTitle)) {
+            query["ProductTitle"] = request.productTitle ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ratio)) {
+            query["Ratio"] = request.ratio ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.referenceImageUrlShrink)) {
+            query["ReferenceImageUrl"] = request.referenceImageUrlShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.requestedImageCount)) {
+            query["RequestedImageCount"] = request.requestedImageCount!;
+        }
+        if (!TeaUtils.Client.isUnset(request.resolution)) {
+            query["Resolution"] = request.resolution ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.suiteType)) {
+            query["SuiteType"] = request.suiteType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.targetLanguage)) {
+            query["TargetLanguage"] = request.targetLanguage ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListingImagesGeneration",
+            "version": "2026-04-28",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListingImagesGenerationResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listingImagesGeneration(_ request: ListingImagesGenerationRequest) async throws -> ListingImagesGenerationResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listingImagesGenerationWithOptions(request as! ListingImagesGenerationRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func materialInspectionWithOptions(_ request: MaterialInspectionRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> MaterialInspectionResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1659,8 +1798,14 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.imageUrl)) {
             query["ImageUrl"] = request.imageUrl ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.ragId)) {
+            query["RagId"] = request.ragId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.rule)) {
             query["Rule"] = request.rule ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.topK)) {
+            query["TopK"] = request.topK!;
         }
         if (!TeaUtils.Client.isUnset(request.type)) {
             query["Type"] = request.type ?? "";
@@ -2566,6 +2711,40 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func vacancyDetectionSyncWithOptions(_ request: VacancyDetectionSyncRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> VacancyDetectionSyncResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.image)) {
+            body["Image"] = request.image ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.type)) {
+            body["Type"] = request.type ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "VacancyDetectionSync",
+            "version": "2026-04-28",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(VacancyDetectionSyncResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func vacancyDetectionSync(_ request: VacancyDetectionSyncRequest) async throws -> VacancyDetectionSyncResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await vacancyDetectionSyncWithOptions(request as! VacancyDetectionSyncRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func videoGenerationWithOptions(_ tmpReq: VideoGenerationRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> VideoGenerationResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: VideoGenerationShrinkRequest = VideoGenerationShrinkRequest([:])
@@ -2622,6 +2801,15 @@ open class Client : AlibabacloudOpenApi.Client {
             request.capabilitiesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.capabilities, "Capabilities", "json")
         }
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bizCode)) {
+            query["BizCode"] = request.bizCode ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.enableLipSync)) {
+            query["EnableLipSync"] = request.enableLipSync!;
+        }
+        if (!TeaUtils.Client.isUnset(request.enhanceSpeechClarity)) {
+            query["EnhanceSpeechClarity"] = request.enhanceSpeechClarity!;
+        }
         if (!TeaUtils.Client.isUnset(request.eraseOnly)) {
             query["EraseOnly"] = request.eraseOnly!;
         }
