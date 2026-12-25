@@ -46856,6 +46856,10 @@ public class GetAgentSessionArtifactMetaRequest : Tea.TeaModel {
     public class Params : Tea.TeaModel {
         public var artifactPath: String?
 
+        public var includeContent: Bool?
+
+        public var includeDownloadUrl: Bool?
+
         public var sessionId: String?
 
         public override init() {
@@ -46875,6 +46879,12 @@ public class GetAgentSessionArtifactMetaRequest : Tea.TeaModel {
             if self.artifactPath != nil {
                 map["ArtifactPath"] = self.artifactPath!
             }
+            if self.includeContent != nil {
+                map["IncludeContent"] = self.includeContent!
+            }
+            if self.includeDownloadUrl != nil {
+                map["IncludeDownloadUrl"] = self.includeDownloadUrl!
+            }
             if self.sessionId != nil {
                 map["SessionId"] = self.sessionId!
             }
@@ -46885,6 +46895,12 @@ public class GetAgentSessionArtifactMetaRequest : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["ArtifactPath"] as? String {
                 self.artifactPath = value
+            }
+            if let value = dict["IncludeContent"] as? Bool {
+                self.includeContent = value
+            }
+            if let value = dict["IncludeDownloadUrl"] as? Bool {
+                self.includeDownloadUrl = value
             }
             if let value = dict["SessionId"] as? String {
                 self.sessionId = value
@@ -46992,9 +47008,19 @@ public class GetAgentSessionArtifactMetaResponseBody : Tea.TeaModel {
         public class Result : Tea.TeaModel {
             public var artifactContent: String?
 
+            public var artifactId: String?
+
             public var artifactName: String?
 
             public var artifactPath: String?
+
+            public var artifactType: String?
+
+            public var downloadUrl: String?
+
+            public var downloadUrlExpireTime: String?
+
+            public var fileSize: Int64?
 
             public override init() {
                 super.init()
@@ -47013,11 +47039,26 @@ public class GetAgentSessionArtifactMetaResponseBody : Tea.TeaModel {
                 if self.artifactContent != nil {
                     map["ArtifactContent"] = self.artifactContent!
                 }
+                if self.artifactId != nil {
+                    map["ArtifactId"] = self.artifactId!
+                }
                 if self.artifactName != nil {
                     map["ArtifactName"] = self.artifactName!
                 }
                 if self.artifactPath != nil {
                     map["ArtifactPath"] = self.artifactPath!
+                }
+                if self.artifactType != nil {
+                    map["ArtifactType"] = self.artifactType!
+                }
+                if self.downloadUrl != nil {
+                    map["DownloadUrl"] = self.downloadUrl!
+                }
+                if self.downloadUrlExpireTime != nil {
+                    map["DownloadUrlExpireTime"] = self.downloadUrlExpireTime!
+                }
+                if self.fileSize != nil {
+                    map["FileSize"] = self.fileSize!
                 }
                 return map
             }
@@ -47027,11 +47068,26 @@ public class GetAgentSessionArtifactMetaResponseBody : Tea.TeaModel {
                 if let value = dict["ArtifactContent"] as? String {
                     self.artifactContent = value
                 }
+                if let value = dict["ArtifactId"] as? String {
+                    self.artifactId = value
+                }
                 if let value = dict["ArtifactName"] as? String {
                     self.artifactName = value
                 }
                 if let value = dict["ArtifactPath"] as? String {
                     self.artifactPath = value
+                }
+                if let value = dict["ArtifactType"] as? String {
+                    self.artifactType = value
+                }
+                if let value = dict["DownloadUrl"] as? String {
+                    self.downloadUrl = value
+                }
+                if let value = dict["DownloadUrlExpireTime"] as? String {
+                    self.downloadUrlExpireTime = value
+                }
+                if let value = dict["FileSize"] as? Int64 {
+                    self.fileSize = value
                 }
             }
         }
@@ -82555,11 +82611,15 @@ public class ListAgentSessionArtifactsResponseBody : Tea.TeaModel {
     public class JsonRpcResponse : Tea.TeaModel {
         public class Result : Tea.TeaModel {
             public class Artifacts : Tea.TeaModel {
+                public var artifactId: String?
+
                 public var artifactName: String?
 
                 public var artifactPath: String?
 
                 public var artifactType: String?
+
+                public var fileSize: Int64?
 
                 public override init() {
                     super.init()
@@ -82575,6 +82635,9 @@ public class ListAgentSessionArtifactsResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.artifactId != nil {
+                        map["ArtifactId"] = self.artifactId!
+                    }
                     if self.artifactName != nil {
                         map["ArtifactName"] = self.artifactName!
                     }
@@ -82584,11 +82647,17 @@ public class ListAgentSessionArtifactsResponseBody : Tea.TeaModel {
                     if self.artifactType != nil {
                         map["ArtifactType"] = self.artifactType!
                     }
+                    if self.fileSize != nil {
+                        map["FileSize"] = self.fileSize!
+                    }
                     return map
                 }
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["ArtifactId"] as? String {
+                        self.artifactId = value
+                    }
                     if let value = dict["ArtifactName"] as? String {
                         self.artifactName = value
                     }
@@ -82597,6 +82666,9 @@ public class ListAgentSessionArtifactsResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["ArtifactType"] as? String {
                         self.artifactType = value
+                    }
+                    if let value = dict["FileSize"] as? Int64 {
+                        self.fileSize = value
                     }
                 }
             }
@@ -139140,6 +139212,8 @@ public class LoadAgentSessionRequest : Tea.TeaModel {
         public class Meta : Tea.TeaModel {
             public var beginLogOffset: Int64?
 
+            public var includePendingInteractions: Bool?
+
             public var isReload: Bool?
 
             public override init() {
@@ -139159,6 +139233,9 @@ public class LoadAgentSessionRequest : Tea.TeaModel {
                 if self.beginLogOffset != nil {
                     map["BeginLogOffset"] = self.beginLogOffset!
                 }
+                if self.includePendingInteractions != nil {
+                    map["IncludePendingInteractions"] = self.includePendingInteractions!
+                }
                 if self.isReload != nil {
                     map["IsReload"] = self.isReload!
                 }
@@ -139169,6 +139246,9 @@ public class LoadAgentSessionRequest : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["BeginLogOffset"] as? Int64 {
                     self.beginLogOffset = value
+                }
+                if let value = dict["IncludePendingInteractions"] as? Bool {
+                    self.includePendingInteractions = value
                 }
                 if let value = dict["IsReload"] as? Bool {
                     self.isReload = value
