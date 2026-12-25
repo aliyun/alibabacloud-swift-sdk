@@ -903,6 +903,8 @@ public class ExperimentPlanData : Tea.TeaModel {
 
     public var datasetId: String?
 
+    public var datasetVersion: String?
+
     public var description_: String?
 
     public var experimentCount: Int32?
@@ -944,6 +946,9 @@ public class ExperimentPlanData : Tea.TeaModel {
         if self.datasetId != nil {
             map["datasetId"] = self.datasetId!
         }
+        if self.datasetVersion != nil {
+            map["datasetVersion"] = self.datasetVersion!
+        }
         if self.description_ != nil {
             map["description"] = self.description_!
         }
@@ -984,6 +989,9 @@ public class ExperimentPlanData : Tea.TeaModel {
         }
         if let value = dict["datasetId"] as? String {
             self.datasetId = value
+        }
+        if let value = dict["datasetVersion"] as? String {
+            self.datasetVersion = value
         }
         if let value = dict["description"] as? String {
             self.description_ = value
@@ -1027,6 +1035,8 @@ public class ExperimentRecord : Tea.TeaModel {
     public var datasetId: String?
 
     public var datasetProject: String?
+
+    public var datasetVersion: String?
 
     public var errorMessage: String?
 
@@ -1093,6 +1103,9 @@ public class ExperimentRecord : Tea.TeaModel {
         }
         if self.datasetProject != nil {
             map["datasetProject"] = self.datasetProject!
+        }
+        if self.datasetVersion != nil {
+            map["datasetVersion"] = self.datasetVersion!
         }
         if self.errorMessage != nil {
             map["errorMessage"] = self.errorMessage!
@@ -1175,6 +1188,9 @@ public class ExperimentRecord : Tea.TeaModel {
         }
         if let value = dict["datasetProject"] as? String {
             self.datasetProject = value
+        }
+        if let value = dict["datasetVersion"] as? String {
+            self.datasetVersion = value
         }
         if let value = dict["errorMessage"] as? String {
             self.errorMessage = value
@@ -6132,6 +6148,8 @@ public class CreateExperimentPlanRequest : Tea.TeaModel {
 
     public var datasetId: String?
 
+    public var datasetVersion: String?
+
     public var description_: String?
 
     public var evaluators: [Evaluator]?
@@ -6169,6 +6187,9 @@ public class CreateExperimentPlanRequest : Tea.TeaModel {
         }
         if self.datasetId != nil {
             map["datasetId"] = self.datasetId!
+        }
+        if self.datasetVersion != nil {
+            map["datasetVersion"] = self.datasetVersion!
         }
         if self.description_ != nil {
             map["description"] = self.description_!
@@ -6215,6 +6236,9 @@ public class CreateExperimentPlanRequest : Tea.TeaModel {
         }
         if let value = dict["datasetId"] as? String {
             self.datasetId = value
+        }
+        if let value = dict["datasetVersion"] as? String {
+            self.datasetVersion = value
         }
         if let value = dict["description"] as? String {
             self.description_ = value
@@ -15399,6 +15423,8 @@ public class GetExperimentPlanResponseBody : Tea.TeaModel {
 
     public var datasetId: String?
 
+    public var datasetVersion: String?
+
     public var description_: String?
 
     public var evaluators: [Evaluator]?
@@ -15447,6 +15473,9 @@ public class GetExperimentPlanResponseBody : Tea.TeaModel {
         }
         if self.datasetId != nil {
             map["datasetId"] = self.datasetId!
+        }
+        if self.datasetVersion != nil {
+            map["datasetVersion"] = self.datasetVersion!
         }
         if self.description_ != nil {
             map["description"] = self.description_!
@@ -15508,6 +15537,9 @@ public class GetExperimentPlanResponseBody : Tea.TeaModel {
         }
         if let value = dict["datasetId"] as? String {
             self.datasetId = value
+        }
+        if let value = dict["datasetVersion"] as? String {
+            self.datasetVersion = value
         }
         if let value = dict["description"] as? String {
             self.description_ = value
@@ -32073,6 +32105,8 @@ public class UpdateExperimentPlanRequest : Tea.TeaModel {
 
     public var datasetProject: String?
 
+    public var datasetVersion: String?
+
     public var description_: String?
 
     public var evaluators: [Evaluator]?
@@ -32113,6 +32147,9 @@ public class UpdateExperimentPlanRequest : Tea.TeaModel {
         }
         if self.datasetProject != nil {
             map["datasetProject"] = self.datasetProject!
+        }
+        if self.datasetVersion != nil {
+            map["datasetVersion"] = self.datasetVersion!
         }
         if self.description_ != nil {
             map["description"] = self.description_!
@@ -32162,6 +32199,9 @@ public class UpdateExperimentPlanRequest : Tea.TeaModel {
         }
         if let value = dict["datasetProject"] as? String {
             self.datasetProject = value
+        }
+        if let value = dict["datasetVersion"] as? String {
+            self.datasetVersion = value
         }
         if let value = dict["description"] as? String {
             self.description_ = value

@@ -597,6 +597,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.datasetId)) {
             body["datasetId"] = request.datasetId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.datasetVersion)) {
+            body["datasetVersion"] = request.datasetVersion ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             body["description"] = request.description_ ?? "";
         }
@@ -4217,6 +4220,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.datasetProject)) {
             body["datasetProject"] = request.datasetProject ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.datasetVersion)) {
+            body["datasetVersion"] = request.datasetVersion ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.description_)) {
             body["description"] = request.description_ ?? "";
