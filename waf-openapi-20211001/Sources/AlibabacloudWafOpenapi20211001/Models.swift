@@ -18310,6 +18310,8 @@ public class DescribeApisecUserOperationsResponse : Tea.TeaModel {
 }
 
 public class DescribeBaseRuleChangeLogRequest : Tea.TeaModel {
+    public var category: String?
+
     public var instanceId: String?
 
     public var lang: String?
@@ -18336,6 +18338,9 @@ public class DescribeBaseRuleChangeLogRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.category != nil {
+            map["Category"] = self.category!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -18359,6 +18364,9 @@ public class DescribeBaseRuleChangeLogRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Category"] as? String {
+            self.category = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -18554,6 +18562,8 @@ public class DescribeBaseRuleChangeLogResponse : Tea.TeaModel {
 }
 
 public class DescribeBaseSystemRulesRequest : Tea.TeaModel {
+    public var category: String?
+
     public var detectType: String?
 
     public var instanceId: String?
@@ -18596,6 +18606,9 @@ public class DescribeBaseSystemRulesRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.category != nil {
+            map["Category"] = self.category!
+        }
         if self.detectType != nil {
             map["DetectType"] = self.detectType!
         }
@@ -18643,6 +18656,9 @@ public class DescribeBaseSystemRulesRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Category"] as? String {
+            self.category = value
+        }
         if let value = dict["DetectType"] as? String {
             self.detectType = value
         }
@@ -18690,6 +18706,8 @@ public class DescribeBaseSystemRulesRequest : Tea.TeaModel {
 
 public class DescribeBaseSystemRulesResponseBody : Tea.TeaModel {
     public class Rules : Tea.TeaModel {
+        public var category: String?
+
         public var cveId: String?
 
         public var description_: String?
@@ -18722,6 +18740,9 @@ public class DescribeBaseSystemRulesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.category != nil {
+                map["Category"] = self.category!
+            }
             if self.cveId != nil {
                 map["CveId"] = self.cveId!
             }
@@ -18754,6 +18775,9 @@ public class DescribeBaseSystemRulesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["Category"] as? String {
+                self.category = value
+            }
             if let value = dict["CveId"] as? String {
                 self.cveId = value
             }
@@ -36539,6 +36563,166 @@ public class DescribeIpAbroadCountryInfosResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DescribeIpAbroadCountryInfosResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DescribeLogAutoScalePolicyRequest : Tea.TeaModel {
+    public var instanceId: String?
+
+    public var regionId: String?
+
+    public var resourceManagerResourceGroupId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceManagerResourceGroupId != nil {
+            map["ResourceManagerResourceGroupId"] = self.resourceManagerResourceGroupId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceManagerResourceGroupId"] as? String {
+            self.resourceManagerResourceGroupId = value
+        }
+    }
+}
+
+public class DescribeLogAutoScalePolicyResponseBody : Tea.TeaModel {
+    public var expandEnabled: Bool?
+
+    public var expandMaxCapacityTB: Double?
+
+    public var expandStepTB: Double?
+
+    public var expandThresholdPercent: Int32?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.expandEnabled != nil {
+            map["ExpandEnabled"] = self.expandEnabled!
+        }
+        if self.expandMaxCapacityTB != nil {
+            map["ExpandMaxCapacityTB"] = self.expandMaxCapacityTB!
+        }
+        if self.expandStepTB != nil {
+            map["ExpandStepTB"] = self.expandStepTB!
+        }
+        if self.expandThresholdPercent != nil {
+            map["ExpandThresholdPercent"] = self.expandThresholdPercent!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ExpandEnabled"] as? Bool {
+            self.expandEnabled = value
+        }
+        if let value = dict["ExpandMaxCapacityTB"] as? Double {
+            self.expandMaxCapacityTB = value
+        }
+        if let value = dict["ExpandStepTB"] as? Double {
+            self.expandStepTB = value
+        }
+        if let value = dict["ExpandThresholdPercent"] as? Int32 {
+            self.expandThresholdPercent = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DescribeLogAutoScalePolicyResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DescribeLogAutoScalePolicyResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DescribeLogAutoScalePolicyResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -59973,6 +60157,166 @@ public class ModifyHybridCloudServerResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ModifyHybridCloudServerResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class ModifyLogAutoScalePolicyRequest : Tea.TeaModel {
+    public var expandEnabled: Bool?
+
+    public var expandMaxCapacityTB: Double?
+
+    public var expandStepTB: Double?
+
+    public var expandThresholdPercent: Int32?
+
+    public var instanceId: String?
+
+    public var regionId: String?
+
+    public var resourceManagerResourceGroupId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.expandEnabled != nil {
+            map["ExpandEnabled"] = self.expandEnabled!
+        }
+        if self.expandMaxCapacityTB != nil {
+            map["ExpandMaxCapacityTB"] = self.expandMaxCapacityTB!
+        }
+        if self.expandStepTB != nil {
+            map["ExpandStepTB"] = self.expandStepTB!
+        }
+        if self.expandThresholdPercent != nil {
+            map["ExpandThresholdPercent"] = self.expandThresholdPercent!
+        }
+        if self.instanceId != nil {
+            map["InstanceId"] = self.instanceId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceManagerResourceGroupId != nil {
+            map["ResourceManagerResourceGroupId"] = self.resourceManagerResourceGroupId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ExpandEnabled"] as? Bool {
+            self.expandEnabled = value
+        }
+        if let value = dict["ExpandMaxCapacityTB"] as? Double {
+            self.expandMaxCapacityTB = value
+        }
+        if let value = dict["ExpandStepTB"] as? Double {
+            self.expandStepTB = value
+        }
+        if let value = dict["ExpandThresholdPercent"] as? Int32 {
+            self.expandThresholdPercent = value
+        }
+        if let value = dict["InstanceId"] as? String {
+            self.instanceId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceManagerResourceGroupId"] as? String {
+            self.resourceManagerResourceGroupId = value
+        }
+    }
+}
+
+public class ModifyLogAutoScalePolicyResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ModifyLogAutoScalePolicyResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyLogAutoScalePolicyResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyLogAutoScalePolicyResponseBody()
             model.fromMap(value)
             self.body = model
         }

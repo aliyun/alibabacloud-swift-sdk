@@ -3720,6 +3720,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeBaseRuleChangeLogWithOptions(_ request: DescribeBaseRuleChangeLogRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeBaseRuleChangeLogResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.category)) {
+            query["Category"] = request.category ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.instanceId)) {
             query["InstanceId"] = request.instanceId ?? "";
         }
@@ -3766,6 +3769,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeBaseSystemRulesWithOptions(_ request: DescribeBaseSystemRulesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeBaseSystemRulesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.category)) {
+            query["Category"] = request.category ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.detectType)) {
             query["DetectType"] = request.detectType ?? "";
         }
@@ -6639,6 +6645,43 @@ open class Client : AlibabacloudOpenApi.Client {
     public func describeIpAbroadCountryInfos(_ request: DescribeIpAbroadCountryInfosRequest) async throws -> DescribeIpAbroadCountryInfosResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await describeIpAbroadCountryInfosWithOptions(request as! DescribeIpAbroadCountryInfosRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeLogAutoScalePolicyWithOptions(_ request: DescribeLogAutoScalePolicyRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DescribeLogAutoScalePolicyResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceManagerResourceGroupId)) {
+            query["ResourceManagerResourceGroupId"] = request.resourceManagerResourceGroupId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DescribeLogAutoScalePolicy",
+            "version": "2021-10-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DescribeLogAutoScalePolicyResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func describeLogAutoScalePolicy(_ request: DescribeLogAutoScalePolicyRequest) async throws -> DescribeLogAutoScalePolicyResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await describeLogAutoScalePolicyWithOptions(request as! DescribeLogAutoScalePolicyRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -11343,6 +11386,55 @@ open class Client : AlibabacloudOpenApi.Client {
     public func modifyHybridCloudServer(_ request: ModifyHybridCloudServerRequest) async throws -> ModifyHybridCloudServerResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await modifyHybridCloudServerWithOptions(request as! ModifyHybridCloudServerRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyLogAutoScalePolicyWithOptions(_ request: ModifyLogAutoScalePolicyRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyLogAutoScalePolicyResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.expandEnabled)) {
+            query["ExpandEnabled"] = request.expandEnabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expandMaxCapacityTB)) {
+            query["ExpandMaxCapacityTB"] = request.expandMaxCapacityTB!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expandStepTB)) {
+            query["ExpandStepTB"] = request.expandStepTB!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expandThresholdPercent)) {
+            query["ExpandThresholdPercent"] = request.expandThresholdPercent!;
+        }
+        if (!TeaUtils.Client.isUnset(request.instanceId)) {
+            query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            query["RegionId"] = request.regionId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.resourceManagerResourceGroupId)) {
+            query["ResourceManagerResourceGroupId"] = request.resourceManagerResourceGroupId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ModifyLogAutoScalePolicy",
+            "version": "2021-10-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ModifyLogAutoScalePolicyResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyLogAutoScalePolicy(_ request: ModifyLogAutoScalePolicyRequest) async throws -> ModifyLogAutoScalePolicyResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await modifyLogAutoScalePolicyWithOptions(request as! ModifyLogAutoScalePolicyRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
