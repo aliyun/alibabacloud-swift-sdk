@@ -5564,6 +5564,10 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var roleMaxSessionDurationSeconds: Int32?
+
+    public var stsTokenDefaultDurationSeconds: Int32?
+
     public override init() {
         super.init()
     }
@@ -5613,6 +5617,12 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.roleMaxSessionDurationSeconds != nil {
+            map["RoleMaxSessionDurationSeconds"] = self.roleMaxSessionDurationSeconds!
+        }
+        if self.stsTokenDefaultDurationSeconds != nil {
+            map["StsTokenDefaultDurationSeconds"] = self.stsTokenDefaultDurationSeconds!
+        }
         return map
     }
 
@@ -5659,6 +5669,12 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["RoleMaxSessionDurationSeconds"] as? Int32 {
+            self.roleMaxSessionDurationSeconds = value
+        }
+        if let value = dict["StsTokenDefaultDurationSeconds"] as? Int32 {
+            self.stsTokenDefaultDurationSeconds = value
         }
     }
 }
@@ -30495,7 +30511,11 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
 
         public var permissionEntityType: String?
 
+        public var roleMaxSessionDurationSeconds: Int32?
+
         public var status: String?
+
+        public var stsTokenDefaultDurationSeconds: Int32?
 
         public var updateTime: Int64?
 
@@ -30570,8 +30590,14 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
             if self.permissionEntityType != nil {
                 map["PermissionEntityType"] = self.permissionEntityType!
             }
+            if self.roleMaxSessionDurationSeconds != nil {
+                map["RoleMaxSessionDurationSeconds"] = self.roleMaxSessionDurationSeconds!
+            }
             if self.status != nil {
                 map["Status"] = self.status!
+            }
+            if self.stsTokenDefaultDurationSeconds != nil {
+                map["StsTokenDefaultDurationSeconds"] = self.stsTokenDefaultDurationSeconds!
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
@@ -30641,8 +30667,14 @@ public class GetCloudPermissionTemplateResponseBody : Tea.TeaModel {
             if let value = dict["PermissionEntityType"] as? String {
                 self.permissionEntityType = value
             }
+            if let value = dict["RoleMaxSessionDurationSeconds"] as? Int32 {
+                self.roleMaxSessionDurationSeconds = value
+            }
             if let value = dict["Status"] as? String {
                 self.status = value
+            }
+            if let value = dict["StsTokenDefaultDurationSeconds"] as? Int32 {
+                self.stsTokenDefaultDurationSeconds = value
             }
             if let value = dict["UpdateTime"] as? Int64 {
                 self.updateTime = value
@@ -54392,7 +54424,11 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
 
         public var permissionEntityType: String?
 
+        public var roleMaxSessionDurationSeconds: Int32?
+
         public var status: String?
+
+        public var stsTokenDefaultDurationSeconds: Int32?
 
         public var updateTime: Int64?
 
@@ -54467,8 +54503,14 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
             if self.permissionEntityType != nil {
                 map["PermissionEntityType"] = self.permissionEntityType!
             }
+            if self.roleMaxSessionDurationSeconds != nil {
+                map["RoleMaxSessionDurationSeconds"] = self.roleMaxSessionDurationSeconds!
+            }
             if self.status != nil {
                 map["Status"] = self.status!
+            }
+            if self.stsTokenDefaultDurationSeconds != nil {
+                map["StsTokenDefaultDurationSeconds"] = self.stsTokenDefaultDurationSeconds!
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
@@ -54538,8 +54580,14 @@ public class ListCloudPermissionTemplatesResponseBody : Tea.TeaModel {
             if let value = dict["PermissionEntityType"] as? String {
                 self.permissionEntityType = value
             }
+            if let value = dict["RoleMaxSessionDurationSeconds"] as? Int32 {
+                self.roleMaxSessionDurationSeconds = value
+            }
             if let value = dict["Status"] as? String {
                 self.status = value
+            }
+            if let value = dict["StsTokenDefaultDurationSeconds"] as? Int32 {
+                self.stsTokenDefaultDurationSeconds = value
             }
             if let value = dict["UpdateTime"] as? Int64 {
                 self.updateTime = value
@@ -83560,6 +83608,10 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var roleMaxSessionDurationSeconds: Int32?
+
+    public var stsTokenDefaultDurationSeconds: Int32?
+
     public override init() {
         super.init()
     }
@@ -83609,6 +83661,12 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.roleMaxSessionDurationSeconds != nil {
+            map["RoleMaxSessionDurationSeconds"] = self.roleMaxSessionDurationSeconds!
+        }
+        if self.stsTokenDefaultDurationSeconds != nil {
+            map["StsTokenDefaultDurationSeconds"] = self.stsTokenDefaultDurationSeconds!
+        }
         return map
     }
 
@@ -83655,6 +83713,12 @@ public class UpdateCloudPermissionTemplateRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["RoleMaxSessionDurationSeconds"] as? Int32 {
+            self.roleMaxSessionDurationSeconds = value
+        }
+        if let value = dict["StsTokenDefaultDurationSeconds"] as? Int32 {
+            self.stsTokenDefaultDurationSeconds = value
         }
     }
 }

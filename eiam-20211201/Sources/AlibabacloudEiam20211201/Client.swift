@@ -1392,6 +1392,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.instanceId)) {
             query["InstanceId"] = request.instanceId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.roleMaxSessionDurationSeconds)) {
+            query["RoleMaxSessionDurationSeconds"] = request.roleMaxSessionDurationSeconds!;
+        }
+        if (!TeaUtils.Client.isUnset(request.stsTokenDefaultDurationSeconds)) {
+            query["StsTokenDefaultDurationSeconds"] = request.stsTokenDefaultDurationSeconds!;
+        }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
@@ -13729,6 +13735,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.instanceId)) {
             query["InstanceId"] = request.instanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.roleMaxSessionDurationSeconds)) {
+            query["RoleMaxSessionDurationSeconds"] = request.roleMaxSessionDurationSeconds!;
+        }
+        if (!TeaUtils.Client.isUnset(request.stsTokenDefaultDurationSeconds)) {
+            query["StsTokenDefaultDurationSeconds"] = request.stsTokenDefaultDurationSeconds!;
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
