@@ -25898,6 +25898,8 @@ public class ListResponseRuleFieldsRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var responseTriggerType: String?
+
     public var roleFor: Int64?
 
     public var roleType: Int32?
@@ -25928,6 +25930,9 @@ public class ListResponseRuleFieldsRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
+        if self.responseTriggerType != nil {
+            map["ResponseTriggerType"] = self.responseTriggerType!
+        }
         if self.roleFor != nil {
             map["RoleFor"] = self.roleFor!
         }
@@ -25950,6 +25955,9 @@ public class ListResponseRuleFieldsRequest : Tea.TeaModel {
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["ResponseTriggerType"] as? String {
+            self.responseTriggerType = value
         }
         if let value = dict["RoleFor"] as? Int64 {
             self.roleFor = value
