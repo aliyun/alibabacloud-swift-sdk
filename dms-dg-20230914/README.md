@@ -17,7 +17,7 @@ English | [简体中文](README-CN.md)
 To integrate `AlibabacloudDmsDg20230914` into your Xcode project using [Carthage](https://github.com/Carthage/Carthage), specify it in your `Cartfile`:
 
 ```ogdl
-github "alibabacloud-sdk-swift/dms-dg-20230914" "1.0.0"
+github "alibabacloud-sdk-swift/dms-dg-20230914" "1.0.1"
 ```
 
 ### Swift Package Manager
@@ -26,7 +26,7 @@ To integrate `AlibabacloudDmsDg20230914` into your Xcode project using [Swift Pa
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/alibabacloud-sdk-swift/dms-dg-20230914.git", from: "1.0.0")
+    .package(url: "https://github.com/alibabacloud-sdk-swift/dms-dg-20230914.git", from: "1.0.1")
 ]
 ```
 
