@@ -15011,6 +15011,8 @@ public class GetJobResponseBody : Tea.TeaModel {
 
     public var roleSystemEnvs: [String: [String: Any]]?
 
+    public var runningDuration: Double?
+
     public var schedulingStrategy: String?
 
     public var settings: JobSettings?
@@ -15204,6 +15206,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if self.roleSystemEnvs != nil {
             map["RoleSystemEnvs"] = self.roleSystemEnvs!
+        }
+        if self.runningDuration != nil {
+            map["RunningDuration"] = self.runningDuration!
         }
         if self.schedulingStrategy != nil {
             map["SchedulingStrategy"] = self.schedulingStrategy!
@@ -15446,6 +15451,9 @@ public class GetJobResponseBody : Tea.TeaModel {
         }
         if let value = dict["RoleSystemEnvs"] as? [String: [String: Any]] {
             self.roleSystemEnvs = value
+        }
+        if let value = dict["RunningDuration"] as? Double {
+            self.runningDuration = value
         }
         if let value = dict["SchedulingStrategy"] as? String {
             self.schedulingStrategy = value
