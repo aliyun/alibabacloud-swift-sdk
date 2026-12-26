@@ -835,6 +835,12 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.credit)) {
             body["credit"] = request.credit!;
         }
+        if (!TeaUtils.Client.isUnset(request.endpointSchemaVersion)) {
+            body["endpointSchemaVersion"] = request.endpointSchemaVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedEndpointBasis)) {
+            body["expectedEndpointBasis"] = request.expectedEndpointBasis ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.features)) {
             body["features"] = request.features ?? [:];
         }
@@ -8846,6 +8852,57 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func previewAiModelSourceModelEndpointsWithOptions(_ request: PreviewAiModelSourceModelEndpointsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> PreviewAiModelSourceModelEndpointsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.address)) {
+            body["address"] = request.address ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.gatewayId)) {
+            body["gatewayId"] = request.gatewayId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.modelCardIds)) {
+            body["modelCardIds"] = request.modelCardIds ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.modelNames)) {
+            body["modelNames"] = request.modelNames ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.modelSourceId)) {
+            body["modelSourceId"] = request.modelSourceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.provider)) {
+            body["provider"] = request.provider ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.serviceId)) {
+            body["serviceId"] = request.serviceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "PreviewAiModelSourceModelEndpoints",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/ai-model-source-models/preview-endpoints",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(PreviewAiModelSourceModelEndpointsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func previewAiModelSourceModelEndpoints(_ request: PreviewAiModelSourceModelEndpointsRequest) async throws -> PreviewAiModelSourceModelEndpointsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await previewAiModelSourceModelEndpointsWithOptions(request as! PreviewAiModelSourceModelEndpointsRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func previewLogicalModelUpdateWithOptions(_ logicalModelId: String, _ request: PreviewLogicalModelUpdateRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> PreviewLogicalModelUpdateResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
@@ -9705,6 +9762,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.credit)) {
             body["credit"] = request.credit!;
+        }
+        if (!TeaUtils.Client.isUnset(request.endpointSchemaVersion)) {
+            body["endpointSchemaVersion"] = request.endpointSchemaVersion!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expectedEndpointBasis)) {
+            body["expectedEndpointBasis"] = request.expectedEndpointBasis ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.expectedVersion)) {
             body["expectedVersion"] = request.expectedVersion!;

@@ -12572,7 +12572,11 @@ public class ModelApiApiInfo : Tea.TeaModel {
         public class Endpoints : Tea.TeaModel {
             public class Entries : Tea.TeaModel {
                 public class Fallbacks : Tea.TeaModel {
+                    public var convertTo: String?
+
                     public var name: String?
+
+                    public var protocolMode: String?
 
                     public var source: String?
 
@@ -12590,8 +12594,14 @@ public class ModelApiApiInfo : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.convertTo != nil {
+                            map["convertTo"] = self.convertTo!
+                        }
                         if self.name != nil {
                             map["name"] = self.name!
+                        }
+                        if self.protocolMode != nil {
+                            map["protocolMode"] = self.protocolMode!
                         }
                         if self.source != nil {
                             map["source"] = self.source!
@@ -12601,8 +12611,14 @@ public class ModelApiApiInfo : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["convertTo"] as? String {
+                            self.convertTo = value
+                        }
                         if let value = dict["name"] as? String {
                             self.name = value
+                        }
+                        if let value = dict["protocolMode"] as? String {
+                            self.protocolMode = value
                         }
                         if let value = dict["source"] as? String {
                             self.source = value
@@ -12610,7 +12626,11 @@ public class ModelApiApiInfo : Tea.TeaModel {
                     }
                 }
                 public class PrimaryTargets : Tea.TeaModel {
+                    public var convertTo: String?
+
                     public var name: String?
+
+                    public var protocolMode: String?
 
                     public var slot: String?
 
@@ -12630,8 +12650,14 @@ public class ModelApiApiInfo : Tea.TeaModel {
 
                     public override func toMap() -> [String : Any] {
                         var map = super.toMap()
+                        if self.convertTo != nil {
+                            map["convertTo"] = self.convertTo!
+                        }
                         if self.name != nil {
                             map["name"] = self.name!
+                        }
+                        if self.protocolMode != nil {
+                            map["protocolMode"] = self.protocolMode!
                         }
                         if self.slot != nil {
                             map["slot"] = self.slot!
@@ -12644,8 +12670,14 @@ public class ModelApiApiInfo : Tea.TeaModel {
 
                     public override func fromMap(_ dict: [String: Any?]?) -> Void {
                         guard let dict else { return }
+                        if let value = dict["convertTo"] as? String {
+                            self.convertTo = value
+                        }
                         if let value = dict["name"] as? String {
                             self.name = value
+                        }
+                        if let value = dict["protocolMode"] as? String {
+                            self.protocolMode = value
                         }
                         if let value = dict["slot"] as? String {
                             self.slot = value
@@ -22456,6 +22488,8 @@ public class CreateAiModelSourceResponse : Tea.TeaModel {
 
 public class CreateAiModelSourceModelRequest : Tea.TeaModel {
     public class AvailablePaths : Tea.TeaModel {
+        public var convertTo: String?
+
         public var path: String?
 
         public var type: String?
@@ -22474,6 +22508,9 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.convertTo != nil {
+                map["convertTo"] = self.convertTo!
+            }
             if self.path != nil {
                 map["path"] = self.path!
             }
@@ -22485,6 +22522,9 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["convertTo"] as? String {
+                self.convertTo = value
+            }
             if let value = dict["path"] as? String {
                 self.path = value
             }
@@ -22613,6 +22653,10 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
 
     public var credit: CreateAiModelSourceModelRequest.Credit?
 
+    public var endpointSchemaVersion: Int32?
+
+    public var expectedEndpointBasis: String?
+
     public var features: [String: Any]?
 
     public var meta: CreateAiModelSourceModelRequest.Meta?
@@ -22648,6 +22692,12 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
         }
         if self.credit != nil {
             map["credit"] = self.credit?.toMap()
+        }
+        if self.endpointSchemaVersion != nil {
+            map["endpointSchemaVersion"] = self.endpointSchemaVersion!
+        }
+        if self.expectedEndpointBasis != nil {
+            map["expectedEndpointBasis"] = self.expectedEndpointBasis!
         }
         if self.features != nil {
             map["features"] = self.features!
@@ -22687,6 +22737,12 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
             model.fromMap(value)
             self.credit = model
         }
+        if let value = dict["endpointSchemaVersion"] as? Int32 {
+            self.endpointSchemaVersion = value
+        }
+        if let value = dict["expectedEndpointBasis"] as? String {
+            self.expectedEndpointBasis = value
+        }
         if let value = dict["features"] as? [String: Any] {
             self.features = value
         }
@@ -22710,6 +22766,8 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
 public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -22728,6 +22786,9 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -22739,6 +22800,9 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -22869,6 +22933,8 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
 
         public var credit: CreateAiModelSourceModelResponseBody.Data.Credit?
 
+        public var endpointSchemaVersion: Int32?
+
         public var features: [String: Any]?
 
         public var gatewayId: String?
@@ -22925,6 +22991,9 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
             if self.credit != nil {
                 map["credit"] = self.credit?.toMap()
+            }
+            if self.endpointSchemaVersion != nil {
+                map["endpointSchemaVersion"] = self.endpointSchemaVersion!
             }
             if self.features != nil {
                 map["features"] = self.features!
@@ -22993,6 +23062,9 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
                 var model = CreateAiModelSourceModelResponseBody.Data.Credit()
                 model.fromMap(value)
                 self.credit = model
+            }
+            if let value = dict["endpointSchemaVersion"] as? Int32 {
+                self.endpointSchemaVersion = value
             }
             if let value = dict["features"] as? [String: Any] {
                 self.features = value
@@ -27660,6 +27732,8 @@ public class CreateLogicalModelRequest : Tea.TeaModel {
 public class CreateLogicalModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -27678,6 +27752,9 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -27689,6 +27766,9 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -40250,6 +40330,8 @@ public class GetAiModelSourceModelRequest : Tea.TeaModel {
 public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -40268,6 +40350,9 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -40279,6 +40364,9 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -40409,6 +40497,8 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
 
         public var credit: GetAiModelSourceModelResponseBody.Data.Credit?
 
+        public var endpointSchemaVersion: Int32?
+
         public var features: [String: Any]?
 
         public var gatewayId: String?
@@ -40465,6 +40555,9 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
             }
             if self.credit != nil {
                 map["credit"] = self.credit?.toMap()
+            }
+            if self.endpointSchemaVersion != nil {
+                map["endpointSchemaVersion"] = self.endpointSchemaVersion!
             }
             if self.features != nil {
                 map["features"] = self.features!
@@ -40533,6 +40626,9 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
                 var model = GetAiModelSourceModelResponseBody.Data.Credit()
                 model.fromMap(value)
                 self.credit = model
+            }
+            if let value = dict["endpointSchemaVersion"] as? Int32 {
+                self.endpointSchemaVersion = value
             }
             if let value = dict["features"] as? [String: Any] {
                 self.features = value
@@ -51454,6 +51550,8 @@ public class GetLogicalModelRequest : Tea.TeaModel {
 public class GetLogicalModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -51472,6 +51570,9 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -51483,6 +51584,9 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -61607,6 +61711,8 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Items : Tea.TeaModel {
             public class AvailablePaths : Tea.TeaModel {
+                public var convertTo: String?
+
                 public var path: String?
 
                 public var type: String?
@@ -61625,6 +61731,9 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.convertTo != nil {
+                        map["convertTo"] = self.convertTo!
+                    }
                     if self.path != nil {
                         map["path"] = self.path!
                     }
@@ -61636,6 +61745,9 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["convertTo"] as? String {
+                        self.convertTo = value
+                    }
                     if let value = dict["path"] as? String {
                         self.path = value
                     }
@@ -61766,6 +61878,8 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
 
             public var credit: ListAiModelSourceModelsResponseBody.Data.Items.Credit?
 
+            public var endpointSchemaVersion: Int32?
+
             public var features: [String: Any]?
 
             public var gatewayId: String?
@@ -61822,6 +61936,9 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                 }
                 if self.credit != nil {
                     map["credit"] = self.credit?.toMap()
+                }
+                if self.endpointSchemaVersion != nil {
+                    map["endpointSchemaVersion"] = self.endpointSchemaVersion!
                 }
                 if self.features != nil {
                     map["features"] = self.features!
@@ -61890,6 +62007,9 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                     var model = ListAiModelSourceModelsResponseBody.Data.Items.Credit()
                     model.fromMap(value)
                     self.credit = model
+                }
+                if let value = dict["endpointSchemaVersion"] as? Int32 {
+                    self.endpointSchemaVersion = value
                 }
                 if let value = dict["features"] as? [String: Any] {
                     self.features = value
@@ -74338,6 +74458,8 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Items : Tea.TeaModel {
             public class AvailablePaths : Tea.TeaModel {
+                public var convertTo: String?
+
                 public var path: String?
 
                 public var type: String?
@@ -74356,6 +74478,9 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.convertTo != nil {
+                        map["convertTo"] = self.convertTo!
+                    }
                     if self.path != nil {
                         map["path"] = self.path!
                     }
@@ -74367,6 +74492,9 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["convertTo"] as? String {
+                        self.convertTo = value
+                    }
                     if let value = dict["path"] as? String {
                         self.path = value
                     }
@@ -76826,6 +76954,8 @@ public class ListModelCardsRequest : Tea.TeaModel {
 public class ListModelCardsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -76844,6 +76974,9 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -76855,6 +76988,9 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -76895,6 +77031,8 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
         }
         public var availablePaths: [ListModelCardsResponseBody.Data.AvailablePaths]?
 
+        public var endpointSchemaVersion: Int32?
+
         public var features: [String: Any]?
 
         public var meta: ListModelCardsResponseBody.Data.Meta?
@@ -76932,6 +77070,9 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["availablePaths"] = tmp
+            }
+            if self.endpointSchemaVersion != nil {
+                map["endpointSchemaVersion"] = self.endpointSchemaVersion!
             }
             if self.features != nil {
                 map["features"] = self.features!
@@ -76978,6 +77119,9 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
                     }
                 }
                 self.availablePaths = tmp
+            }
+            if let value = dict["endpointSchemaVersion"] as? Int32 {
+                self.endpointSchemaVersion = value
             }
             if let value = dict["features"] as? [String: Any] {
                 self.features = value
@@ -85461,6 +85605,651 @@ public class LogoutDeveloperResponse : Tea.TeaModel {
     }
 }
 
+public class PreviewAiModelSourceModelEndpointsRequest : Tea.TeaModel {
+    public var address: String?
+
+    public var gatewayId: String?
+
+    public var modelCardIds: [String]?
+
+    public var modelNames: [String]?
+
+    public var modelSourceId: String?
+
+    public var provider: String?
+
+    public var serviceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.address != nil {
+            map["address"] = self.address!
+        }
+        if self.gatewayId != nil {
+            map["gatewayId"] = self.gatewayId!
+        }
+        if self.modelCardIds != nil {
+            map["modelCardIds"] = self.modelCardIds!
+        }
+        if self.modelNames != nil {
+            map["modelNames"] = self.modelNames!
+        }
+        if self.modelSourceId != nil {
+            map["modelSourceId"] = self.modelSourceId!
+        }
+        if self.provider != nil {
+            map["provider"] = self.provider!
+        }
+        if self.serviceId != nil {
+            map["serviceId"] = self.serviceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["address"] as? String {
+            self.address = value
+        }
+        if let value = dict["gatewayId"] as? String {
+            self.gatewayId = value
+        }
+        if let value = dict["modelCardIds"] as? [String] {
+            self.modelCardIds = value
+        }
+        if let value = dict["modelNames"] as? [String] {
+            self.modelNames = value
+        }
+        if let value = dict["modelSourceId"] as? String {
+            self.modelSourceId = value
+        }
+        if let value = dict["provider"] as? String {
+            self.provider = value
+        }
+        if let value = dict["serviceId"] as? String {
+            self.serviceId = value
+        }
+    }
+}
+
+public class PreviewAiModelSourceModelEndpointsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class Items : Tea.TeaModel {
+            public class Added : Tea.TeaModel {
+                public var convertTo: String?
+
+                public var path: String?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.convertTo != nil {
+                        map["convertTo"] = self.convertTo!
+                    }
+                    if self.path != nil {
+                        map["path"] = self.path!
+                    }
+                    if self.type != nil {
+                        map["type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["convertTo"] as? String {
+                        self.convertTo = value
+                    }
+                    if let value = dict["path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class AvailablePaths : Tea.TeaModel {
+                public var convertTo: String?
+
+                public var path: String?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.convertTo != nil {
+                        map["convertTo"] = self.convertTo!
+                    }
+                    if self.path != nil {
+                        map["path"] = self.path!
+                    }
+                    if self.type != nil {
+                        map["type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["convertTo"] as? String {
+                        self.convertTo = value
+                    }
+                    if let value = dict["path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class References : Tea.TeaModel {
+                public var apiId: String?
+
+                public var logicalModelId: String?
+
+                public var modelCardId: String?
+
+                public var objectId: String?
+
+                public var objectType: String?
+
+                public var role: String?
+
+                public var routeId: String?
+
+                public var serviceId: String?
+
+                public var state: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.apiId != nil {
+                        map["apiId"] = self.apiId!
+                    }
+                    if self.logicalModelId != nil {
+                        map["logicalModelId"] = self.logicalModelId!
+                    }
+                    if self.modelCardId != nil {
+                        map["modelCardId"] = self.modelCardId!
+                    }
+                    if self.objectId != nil {
+                        map["objectId"] = self.objectId!
+                    }
+                    if self.objectType != nil {
+                        map["objectType"] = self.objectType!
+                    }
+                    if self.role != nil {
+                        map["role"] = self.role!
+                    }
+                    if self.routeId != nil {
+                        map["routeId"] = self.routeId!
+                    }
+                    if self.serviceId != nil {
+                        map["serviceId"] = self.serviceId!
+                    }
+                    if self.state != nil {
+                        map["state"] = self.state!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["apiId"] as? String {
+                        self.apiId = value
+                    }
+                    if let value = dict["logicalModelId"] as? String {
+                        self.logicalModelId = value
+                    }
+                    if let value = dict["modelCardId"] as? String {
+                        self.modelCardId = value
+                    }
+                    if let value = dict["objectId"] as? String {
+                        self.objectId = value
+                    }
+                    if let value = dict["objectType"] as? String {
+                        self.objectType = value
+                    }
+                    if let value = dict["role"] as? String {
+                        self.role = value
+                    }
+                    if let value = dict["routeId"] as? String {
+                        self.routeId = value
+                    }
+                    if let value = dict["serviceId"] as? String {
+                        self.serviceId = value
+                    }
+                    if let value = dict["state"] as? String {
+                        self.state = value
+                    }
+                }
+            }
+            public class Removed : Tea.TeaModel {
+                public var convertTo: String?
+
+                public var path: String?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.convertTo != nil {
+                        map["convertTo"] = self.convertTo!
+                    }
+                    if self.path != nil {
+                        map["path"] = self.path!
+                    }
+                    if self.type != nil {
+                        map["type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["convertTo"] as? String {
+                        self.convertTo = value
+                    }
+                    if let value = dict["path"] as? String {
+                        self.path = value
+                    }
+                    if let value = dict["type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var added: [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Added]?
+
+            public var availablePaths: [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.AvailablePaths]?
+
+            public var endpointBasis: String?
+
+            public var endpointSchemaVersion: Int32?
+
+            public var messagesMode: String?
+
+            public var messagesModeChanged: Bool?
+
+            public var messagesReason: String?
+
+            public var modelCardId: String?
+
+            public var modelName: String?
+
+            public var references: [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.References]?
+
+            public var removed: [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Removed]?
+
+            public var version: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.added != nil {
+                    var tmp : [Any] = []
+                    for k in self.added! {
+                        tmp.append(k.toMap())
+                    }
+                    map["added"] = tmp
+                }
+                if self.availablePaths != nil {
+                    var tmp : [Any] = []
+                    for k in self.availablePaths! {
+                        tmp.append(k.toMap())
+                    }
+                    map["availablePaths"] = tmp
+                }
+                if self.endpointBasis != nil {
+                    map["endpointBasis"] = self.endpointBasis!
+                }
+                if self.endpointSchemaVersion != nil {
+                    map["endpointSchemaVersion"] = self.endpointSchemaVersion!
+                }
+                if self.messagesMode != nil {
+                    map["messagesMode"] = self.messagesMode!
+                }
+                if self.messagesModeChanged != nil {
+                    map["messagesModeChanged"] = self.messagesModeChanged!
+                }
+                if self.messagesReason != nil {
+                    map["messagesReason"] = self.messagesReason!
+                }
+                if self.modelCardId != nil {
+                    map["modelCardId"] = self.modelCardId!
+                }
+                if self.modelName != nil {
+                    map["modelName"] = self.modelName!
+                }
+                if self.references != nil {
+                    var tmp : [Any] = []
+                    for k in self.references! {
+                        tmp.append(k.toMap())
+                    }
+                    map["references"] = tmp
+                }
+                if self.removed != nil {
+                    var tmp : [Any] = []
+                    for k in self.removed! {
+                        tmp.append(k.toMap())
+                    }
+                    map["removed"] = tmp
+                }
+                if self.version != nil {
+                    map["version"] = self.version!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["added"] as? [Any?] {
+                    var tmp : [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Added] = []
+                    for v in value {
+                        if v != nil {
+                            var model = PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Added()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.added = tmp
+                }
+                if let value = dict["availablePaths"] as? [Any?] {
+                    var tmp : [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.AvailablePaths] = []
+                    for v in value {
+                        if v != nil {
+                            var model = PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.AvailablePaths()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.availablePaths = tmp
+                }
+                if let value = dict["endpointBasis"] as? String {
+                    self.endpointBasis = value
+                }
+                if let value = dict["endpointSchemaVersion"] as? Int32 {
+                    self.endpointSchemaVersion = value
+                }
+                if let value = dict["messagesMode"] as? String {
+                    self.messagesMode = value
+                }
+                if let value = dict["messagesModeChanged"] as? Bool {
+                    self.messagesModeChanged = value
+                }
+                if let value = dict["messagesReason"] as? String {
+                    self.messagesReason = value
+                }
+                if let value = dict["modelCardId"] as? String {
+                    self.modelCardId = value
+                }
+                if let value = dict["modelName"] as? String {
+                    self.modelName = value
+                }
+                if let value = dict["references"] as? [Any?] {
+                    var tmp : [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.References] = []
+                    for v in value {
+                        if v != nil {
+                            var model = PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.References()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.references = tmp
+                }
+                if let value = dict["removed"] as? [Any?] {
+                    var tmp : [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Removed] = []
+                    for v in value {
+                        if v != nil {
+                            var model = PreviewAiModelSourceModelEndpointsResponseBody.Data.Items.Removed()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.removed = tmp
+                }
+                if let value = dict["version"] as? Int64 {
+                    self.version = value
+                }
+            }
+        }
+        public var draft: Bool?
+
+        public var items: [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.draft != nil {
+                map["draft"] = self.draft!
+            }
+            if self.items != nil {
+                var tmp : [Any] = []
+                for k in self.items! {
+                    tmp.append(k.toMap())
+                }
+                map["items"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["draft"] as? Bool {
+                self.draft = value
+            }
+            if let value = dict["items"] as? [Any?] {
+                var tmp : [PreviewAiModelSourceModelEndpointsResponseBody.Data.Items] = []
+                for v in value {
+                    if v != nil {
+                        var model = PreviewAiModelSourceModelEndpointsResponseBody.Data.Items()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.items = tmp
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: PreviewAiModelSourceModelEndpointsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = PreviewAiModelSourceModelEndpointsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class PreviewAiModelSourceModelEndpointsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: PreviewAiModelSourceModelEndpointsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = PreviewAiModelSourceModelEndpointsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class PreviewLogicalModelUpdateRequest : Tea.TeaModel {
     public class FallbackTargets : Tea.TeaModel {
         public var modelCardId: String?
@@ -91371,6 +92160,8 @@ public class UpdateAiModelSourceResponse : Tea.TeaModel {
 
 public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
     public class AvailablePaths : Tea.TeaModel {
+        public var convertTo: String?
+
         public var path: String?
 
         public var type: String?
@@ -91389,6 +92180,9 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.convertTo != nil {
+                map["convertTo"] = self.convertTo!
+            }
             if self.path != nil {
                 map["path"] = self.path!
             }
@@ -91400,6 +92194,9 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["convertTo"] as? String {
+                self.convertTo = value
+            }
             if let value = dict["path"] as? String {
                 self.path = value
             }
@@ -91528,6 +92325,10 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
 
     public var credit: UpdateAiModelSourceModelRequest.Credit?
 
+    public var endpointSchemaVersion: Int32?
+
+    public var expectedEndpointBasis: String?
+
     public var expectedVersion: Int64?
 
     public var features: [String: Any]?
@@ -91561,6 +92362,12 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
         }
         if self.credit != nil {
             map["credit"] = self.credit?.toMap()
+        }
+        if self.endpointSchemaVersion != nil {
+            map["endpointSchemaVersion"] = self.endpointSchemaVersion!
+        }
+        if self.expectedEndpointBasis != nil {
+            map["expectedEndpointBasis"] = self.expectedEndpointBasis!
         }
         if self.expectedVersion != nil {
             map["expectedVersion"] = self.expectedVersion!
@@ -91597,6 +92404,12 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
             model.fromMap(value)
             self.credit = model
         }
+        if let value = dict["endpointSchemaVersion"] as? Int32 {
+            self.endpointSchemaVersion = value
+        }
+        if let value = dict["expectedEndpointBasis"] as? String {
+            self.expectedEndpointBasis = value
+        }
         if let value = dict["expectedVersion"] as? Int64 {
             self.expectedVersion = value
         }
@@ -91617,6 +92430,8 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
 public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -91635,6 +92450,9 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -91646,6 +92464,9 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
@@ -91776,6 +92597,8 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
 
         public var credit: UpdateAiModelSourceModelResponseBody.Data.Credit?
 
+        public var endpointSchemaVersion: Int32?
+
         public var features: [String: Any]?
 
         public var gatewayId: String?
@@ -91832,6 +92655,9 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
             if self.credit != nil {
                 map["credit"] = self.credit?.toMap()
+            }
+            if self.endpointSchemaVersion != nil {
+                map["endpointSchemaVersion"] = self.endpointSchemaVersion!
             }
             if self.features != nil {
                 map["features"] = self.features!
@@ -91900,6 +92726,9 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
                 var model = UpdateAiModelSourceModelResponseBody.Data.Credit()
                 model.fromMap(value)
                 self.credit = model
+            }
+            if let value = dict["endpointSchemaVersion"] as? Int32 {
+                self.endpointSchemaVersion = value
             }
             if let value = dict["features"] as? [String: Any] {
                 self.features = value
@@ -96680,6 +97509,8 @@ public class UpdateLogicalModelRequest : Tea.TeaModel {
 public class UpdateLogicalModelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class AvailablePaths : Tea.TeaModel {
+            public var convertTo: String?
+
             public var path: String?
 
             public var type: String?
@@ -96698,6 +97529,9 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.convertTo != nil {
+                    map["convertTo"] = self.convertTo!
+                }
                 if self.path != nil {
                     map["path"] = self.path!
                 }
@@ -96709,6 +97543,9 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["convertTo"] as? String {
+                    self.convertTo = value
+                }
                 if let value = dict["path"] as? String {
                     self.path = value
                 }
