@@ -17444,6 +17444,10 @@ public class GetScanResultResponseBody : Tea.TeaModel {
 
             public var content: String?
 
+            public var coverLabels: String?
+
+            public var coverRiskLevel: String?
+
             public var dataId: String?
 
             public var endTime: String?
@@ -17532,6 +17536,10 @@ public class GetScanResultResponseBody : Tea.TeaModel {
 
             public var timeStamp: String?
 
+            public var titleLabels: String?
+
+            public var titleRiskLevel: String?
+
             public var url: String?
 
             public var voiceLabels: [[String: Any]]?
@@ -17583,6 +17591,12 @@ public class GetScanResultResponseBody : Tea.TeaModel {
                 }
                 if self.content != nil {
                     map["Content"] = self.content!
+                }
+                if self.coverLabels != nil {
+                    map["CoverLabels"] = self.coverLabels!
+                }
+                if self.coverRiskLevel != nil {
+                    map["CoverRiskLevel"] = self.coverRiskLevel!
                 }
                 if self.dataId != nil {
                     map["DataId"] = self.dataId!
@@ -17720,6 +17734,12 @@ public class GetScanResultResponseBody : Tea.TeaModel {
                 if self.timeStamp != nil {
                     map["TimeStamp"] = self.timeStamp!
                 }
+                if self.titleLabels != nil {
+                    map["TitleLabels"] = self.titleLabels!
+                }
+                if self.titleRiskLevel != nil {
+                    map["TitleRiskLevel"] = self.titleRiskLevel!
+                }
                 if self.url != nil {
                     map["Url"] = self.url!
                 }
@@ -17766,6 +17786,12 @@ public class GetScanResultResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Content"] as? String {
                     self.content = value
+                }
+                if let value = dict["CoverLabels"] as? String {
+                    self.coverLabels = value
+                }
+                if let value = dict["CoverRiskLevel"] as? String {
+                    self.coverRiskLevel = value
                 }
                 if let value = dict["DataId"] as? String {
                     self.dataId = value
@@ -17908,6 +17934,12 @@ public class GetScanResultResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["TimeStamp"] as? String {
                     self.timeStamp = value
+                }
+                if let value = dict["TitleLabels"] as? String {
+                    self.titleLabels = value
+                }
+                if let value = dict["TitleRiskLevel"] as? String {
+                    self.titleRiskLevel = value
                 }
                 if let value = dict["Url"] as? String {
                     self.url = value
