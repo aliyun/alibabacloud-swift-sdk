@@ -33067,6 +33067,8 @@ public class DescribeOpenSearchInfoResponseBody : Tea.TeaModel {
 
             public var regionId: String?
 
+            public var resourceGroupId: String?
+
             public var status: String?
 
             public var updateTime: String?
@@ -33119,6 +33121,9 @@ public class DescribeOpenSearchInfoResponseBody : Tea.TeaModel {
                 if self.regionId != nil {
                     map["RegionId"] = self.regionId!
                 }
+                if self.resourceGroupId != nil {
+                    map["ResourceGroupId"] = self.resourceGroupId!
+                }
                 if self.status != nil {
                     map["Status"] = self.status!
                 }
@@ -33165,6 +33170,9 @@ public class DescribeOpenSearchInfoResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["RegionId"] as? String {
                     self.regionId = value
+                }
+                if let value = dict["ResourceGroupId"] as? String {
+                    self.resourceGroupId = value
                 }
                 if let value = dict["Status"] as? String {
                     self.status = value
@@ -34604,7 +34612,11 @@ public class DescribeOpenSearchResourceUsageResponse : Tea.TeaModel {
 public class DescribeOpenSearchTopologyRequest : Tea.TeaModel {
     public var DBInstanceName: String?
 
+    public var endTime: String?
+
     public var regionId: String?
+
+    public var startTime: String?
 
     public override init() {
         super.init()
@@ -34623,8 +34635,14 @@ public class DescribeOpenSearchTopologyRequest : Tea.TeaModel {
         if self.DBInstanceName != nil {
             map["DBInstanceName"] = self.DBInstanceName!
         }
+        if self.endTime != nil {
+            map["EndTime"] = self.endTime!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
+        }
+        if self.startTime != nil {
+            map["StartTime"] = self.startTime!
         }
         return map
     }
@@ -34634,8 +34652,14 @@ public class DescribeOpenSearchTopologyRequest : Tea.TeaModel {
         if let value = dict["DBInstanceName"] as? String {
             self.DBInstanceName = value
         }
+        if let value = dict["EndTime"] as? String {
+            self.endTime = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["StartTime"] as? String {
+            self.startTime = value
         }
     }
 }
@@ -34720,6 +34744,52 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
         }
     }
     public class Data : Tea.TeaModel {
+        public class HistoryNodes : Tea.TeaModel {
+            public var availabilityZone: String?
+
+            public var nodeId: String?
+
+            public var role: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.availabilityZone != nil {
+                    map["AvailabilityZone"] = self.availabilityZone!
+                }
+                if self.nodeId != nil {
+                    map["NodeId"] = self.nodeId!
+                }
+                if self.role != nil {
+                    map["Role"] = self.role!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AvailabilityZone"] as? String {
+                    self.availabilityZone = value
+                }
+                if let value = dict["NodeId"] as? String {
+                    self.nodeId = value
+                }
+                if let value = dict["Role"] as? String {
+                    self.role = value
+                }
+            }
+        }
         public class Nodes : Tea.TeaModel {
             public var availabilityZone: String?
 
@@ -34732,6 +34802,8 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
             public var memoryGB: Int32?
 
             public var nodeId: String?
+
+            public var phyInstanceName: String?
 
             public var role: String?
 
@@ -34769,6 +34841,9 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
                 if self.nodeId != nil {
                     map["NodeId"] = self.nodeId!
                 }
+                if self.phyInstanceName != nil {
+                    map["PhyInstanceName"] = self.phyInstanceName!
+                }
                 if self.role != nil {
                     map["Role"] = self.role!
                 }
@@ -34797,6 +34872,9 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["NodeId"] as? String {
                     self.nodeId = value
+                }
+                if let value = dict["PhyInstanceName"] as? String {
+                    self.phyInstanceName = value
                 }
                 if let value = dict["Role"] as? String {
                     self.role = value
@@ -34852,6 +34930,8 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var historyNodes: [DescribeOpenSearchTopologyResponseBody.Data.HistoryNodes]?
+
         public var nodes: [DescribeOpenSearchTopologyResponseBody.Data.Nodes]?
 
         public var storage: DescribeOpenSearchTopologyResponseBody.Data.Storage?
@@ -34871,6 +34951,13 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.historyNodes != nil {
+                var tmp : [Any] = []
+                for k in self.historyNodes! {
+                    tmp.append(k.toMap())
+                }
+                map["HistoryNodes"] = tmp
+            }
             if self.nodes != nil {
                 var tmp : [Any] = []
                 for k in self.nodes! {
@@ -34886,6 +34973,19 @@ public class DescribeOpenSearchTopologyResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["HistoryNodes"] as? [Any?] {
+                var tmp : [DescribeOpenSearchTopologyResponseBody.Data.HistoryNodes] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeOpenSearchTopologyResponseBody.Data.HistoryNodes()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.historyNodes = tmp
+            }
             if let value = dict["Nodes"] as? [Any?] {
                 var tmp : [DescribeOpenSearchTopologyResponseBody.Data.Nodes] = []
                 for v in value {
