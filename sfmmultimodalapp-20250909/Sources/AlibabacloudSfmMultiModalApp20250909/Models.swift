@@ -1,9 +1,88 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
+
+public class ModelConfigFunctionCallingFunctionParametersPropertiesValue : Tea.TeaModel {
+    public var description_: String?
+
+    public var type: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+    }
+}
+
+public class AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue : Tea.TeaModel {
+    public var description_: String?
+
+    public var type: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.description_ != nil {
+            map["Description"] = self.description_!
+        }
+        if self.type != nil {
+            map["Type"] = self.type!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Description"] as? String {
+            self.description_ = value
+        }
+        if let value = dict["Type"] as? String {
+            self.type = value
+        }
+    }
+}
 
 public class BindingConfigAgentsIntentFewShotConfigValue : Tea.TeaModel {
     public var query: String?
@@ -40,6 +119,592 @@ public class BindingConfigAgentsIntentFewShotConfigValue : Tea.TeaModel {
         }
         if let value = dict["Parameters"] as? [String: Any] {
             self.parameters = value
+        }
+    }
+}
+
+public class CreateAudioAppRequest : Tea.TeaModel {
+    public class ModelConfig : Tea.TeaModel {
+        public class FunctionCalling : Tea.TeaModel {
+            public class Function : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var properties: [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue]?
+
+                    public var required_: [String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.properties != nil {
+                            var tmp : [String: Any] = [:]
+                            for (k, v) in self.properties! {
+                                tmp[k] = v.toMap()
+                            }
+                            map["Properties"] = tmp
+                        }
+                        if self.required_ != nil {
+                            map["Required"] = self.required_!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Properties"] as? [String: Any?] {
+                            var tmp : [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue] = [:]
+                            for (k, v) in value {
+                                if v != nil {
+                                    var model = ModelConfigFunctionCallingFunctionParametersPropertiesValue()
+                                    model.fromMap(v as? [String: Any?])
+                                    tmp[k] = model
+                                }
+                            }
+                            self.properties = tmp
+                        }
+                        if let value = dict["Required"] as? [String] {
+                            self.required_ = value
+                        }
+                    }
+                }
+                public var description_: String?
+
+                public var name: String?
+
+                public var parameters: CreateAudioAppRequest.ModelConfig.FunctionCalling.Function.Parameters?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = CreateAudioAppRequest.ModelConfig.FunctionCalling.Function.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                }
+            }
+            public var function: CreateAudioAppRequest.ModelConfig.FunctionCalling.Function?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.function?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.function != nil {
+                    map["Function"] = self.function?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Function"] as? [String: Any?] {
+                    var model = CreateAudioAppRequest.ModelConfig.FunctionCalling.Function()
+                    model.fromMap(value)
+                    self.function = model
+                }
+            }
+        }
+        public class McpServers : Tea.TeaModel {
+            public var allowedTools: [String]?
+
+            public var authorization: String?
+
+            public var headers: [String: String]?
+
+            public var serverLabel: String?
+
+            public var serverUrl: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedTools != nil {
+                    map["AllowedTools"] = self.allowedTools!
+                }
+                if self.authorization != nil {
+                    map["Authorization"] = self.authorization!
+                }
+                if self.headers != nil {
+                    map["Headers"] = self.headers!
+                }
+                if self.serverLabel != nil {
+                    map["ServerLabel"] = self.serverLabel!
+                }
+                if self.serverUrl != nil {
+                    map["ServerUrl"] = self.serverUrl!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedTools"] as? [String] {
+                    self.allowedTools = value
+                }
+                if let value = dict["Authorization"] as? String {
+                    self.authorization = value
+                }
+                if let value = dict["Headers"] as? [String: String] {
+                    self.headers = value
+                }
+                if let value = dict["ServerLabel"] as? String {
+                    self.serverLabel = value
+                }
+                if let value = dict["ServerUrl"] as? String {
+                    self.serverUrl = value
+                }
+            }
+        }
+        public class UserPromptParams : Tea.TeaModel {
+            public var defaultValue: String?
+
+            public var description_: String?
+
+            public var name: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.defaultValue != nil {
+                    map["DefaultValue"] = self.defaultValue!
+                }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DefaultValue"] as? String {
+                    self.defaultValue = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public var audioModel: String?
+
+        public var functionCalling: [CreateAudioAppRequest.ModelConfig.FunctionCalling]?
+
+        public var historyLimit: Int32?
+
+        public var language: String?
+
+        public var mcpServers: [CreateAudioAppRequest.ModelConfig.McpServers]?
+
+        public var openFunctionCalling: Bool?
+
+        public var openMcp: Bool?
+
+        public var openWebSearch: Bool?
+
+        public var userPromptParams: [CreateAudioAppRequest.ModelConfig.UserPromptParams]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.audioModel != nil {
+                map["AudioModel"] = self.audioModel!
+            }
+            if self.functionCalling != nil {
+                var tmp : [Any] = []
+                for k in self.functionCalling! {
+                    tmp.append(k.toMap())
+                }
+                map["FunctionCalling"] = tmp
+            }
+            if self.historyLimit != nil {
+                map["HistoryLimit"] = self.historyLimit!
+            }
+            if self.language != nil {
+                map["Language"] = self.language!
+            }
+            if self.mcpServers != nil {
+                var tmp : [Any] = []
+                for k in self.mcpServers! {
+                    tmp.append(k.toMap())
+                }
+                map["McpServers"] = tmp
+            }
+            if self.openFunctionCalling != nil {
+                map["OpenFunctionCalling"] = self.openFunctionCalling!
+            }
+            if self.openMcp != nil {
+                map["OpenMcp"] = self.openMcp!
+            }
+            if self.openWebSearch != nil {
+                map["OpenWebSearch"] = self.openWebSearch!
+            }
+            if self.userPromptParams != nil {
+                var tmp : [Any] = []
+                for k in self.userPromptParams! {
+                    tmp.append(k.toMap())
+                }
+                map["UserPromptParams"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AudioModel"] as? String {
+                self.audioModel = value
+            }
+            if let value = dict["FunctionCalling"] as? [Any?] {
+                var tmp : [CreateAudioAppRequest.ModelConfig.FunctionCalling] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateAudioAppRequest.ModelConfig.FunctionCalling()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.functionCalling = tmp
+            }
+            if let value = dict["HistoryLimit"] as? Int32 {
+                self.historyLimit = value
+            }
+            if let value = dict["Language"] as? String {
+                self.language = value
+            }
+            if let value = dict["McpServers"] as? [Any?] {
+                var tmp : [CreateAudioAppRequest.ModelConfig.McpServers] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateAudioAppRequest.ModelConfig.McpServers()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.mcpServers = tmp
+            }
+            if let value = dict["OpenFunctionCalling"] as? Bool {
+                self.openFunctionCalling = value
+            }
+            if let value = dict["OpenMcp"] as? Bool {
+                self.openMcp = value
+            }
+            if let value = dict["OpenWebSearch"] as? Bool {
+                self.openWebSearch = value
+            }
+            if let value = dict["UserPromptParams"] as? [Any?] {
+                var tmp : [CreateAudioAppRequest.ModelConfig.UserPromptParams] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateAudioAppRequest.ModelConfig.UserPromptParams()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.userPromptParams = tmp
+            }
+        }
+    }
+    public var appName: String?
+
+    public var modelConfig: CreateAudioAppRequest.ModelConfig?
+
+    public var prompt: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.modelConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.modelConfig != nil {
+            map["ModelConfig"] = self.modelConfig?.toMap()
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["ModelConfig"] as? [String: Any?] {
+            var model = CreateAudioAppRequest.ModelConfig()
+            model.fromMap(value)
+            self.modelConfig = model
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class CreateAudioAppShrinkRequest : Tea.TeaModel {
+    public var appName: String?
+
+    public var modelConfigShrink: String?
+
+    public var prompt: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.modelConfigShrink != nil {
+            map["ModelConfig"] = self.modelConfigShrink!
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["ModelConfig"] as? String {
+            self.modelConfigShrink = value
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class CreateAudioAppResponseBody : Tea.TeaModel {
+    public var appId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appId != nil {
+            map["AppId"] = self.appId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppId"] as? String {
+            self.appId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateAudioAppResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateAudioAppResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateAudioAppResponseBody()
+            model.fromMap(value)
+            self.body = model
         }
     }
 }
@@ -3195,15 +3860,359 @@ public class DescribeMmAppResponseBody : Tea.TeaModel {
         }
     }
     public class ModelConfig : Tea.TeaModel {
+        public class FunctionCalling : Tea.TeaModel {
+            public class Function : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var properties: [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue]?
+
+                    public var required_: [String]?
+
+                    public var type: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.properties != nil {
+                            var tmp : [String: Any] = [:]
+                            for (k, v) in self.properties! {
+                                tmp[k] = v.toMap()
+                            }
+                            map["Properties"] = tmp
+                        }
+                        if self.required_ != nil {
+                            map["Required"] = self.required_!
+                        }
+                        if self.type != nil {
+                            map["Type"] = self.type!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Properties"] as? [String: Any?] {
+                            var tmp : [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue] = [:]
+                            for (k, v) in value {
+                                if v != nil {
+                                    var model = ModelConfigFunctionCallingFunctionParametersPropertiesValue()
+                                    model.fromMap(v as? [String: Any?])
+                                    tmp[k] = model
+                                }
+                            }
+                            self.properties = tmp
+                        }
+                        if let value = dict["Required"] as? [String] {
+                            self.required_ = value
+                        }
+                        if let value = dict["Type"] as? String {
+                            self.type = value
+                        }
+                    }
+                }
+                public var description_: String?
+
+                public var name: String?
+
+                public var parameters: DescribeMmAppResponseBody.ModelConfig.FunctionCalling.Function.Parameters?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = DescribeMmAppResponseBody.ModelConfig.FunctionCalling.Function.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                }
+            }
+            public var function: DescribeMmAppResponseBody.ModelConfig.FunctionCalling.Function?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.function?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.function != nil {
+                    map["Function"] = self.function?.toMap()
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Function"] as? [String: Any?] {
+                    var model = DescribeMmAppResponseBody.ModelConfig.FunctionCalling.Function()
+                    model.fromMap(value)
+                    self.function = model
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class McpServers : Tea.TeaModel {
+            public var allowedTools: [String]?
+
+            public var authorization: String?
+
+            public var headers: [String: String]?
+
+            public var serverLabel: String?
+
+            public var serverUrl: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedTools != nil {
+                    map["AllowedTools"] = self.allowedTools!
+                }
+                if self.authorization != nil {
+                    map["Authorization"] = self.authorization!
+                }
+                if self.headers != nil {
+                    map["Headers"] = self.headers!
+                }
+                if self.serverLabel != nil {
+                    map["ServerLabel"] = self.serverLabel!
+                }
+                if self.serverUrl != nil {
+                    map["ServerUrl"] = self.serverUrl!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedTools"] as? [String] {
+                    self.allowedTools = value
+                }
+                if let value = dict["Authorization"] as? String {
+                    self.authorization = value
+                }
+                if let value = dict["Headers"] as? [String: String] {
+                    self.headers = value
+                }
+                if let value = dict["ServerLabel"] as? String {
+                    self.serverLabel = value
+                }
+                if let value = dict["ServerUrl"] as? String {
+                    self.serverUrl = value
+                }
+            }
+        }
+        public class UserPromptParams : Tea.TeaModel {
+            public var defaultValue: String?
+
+            public var description_: String?
+
+            public var name: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.defaultValue != nil {
+                    map["DefaultValue"] = self.defaultValue!
+                }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DefaultValue"] as? String {
+                    self.defaultValue = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class UserQueryParams : Tea.TeaModel {
+            public var defaultValue: String?
+
+            public var description_: String?
+
+            public var name: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.defaultValue != nil {
+                    map["DefaultValue"] = self.defaultValue!
+                }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DefaultValue"] as? String {
+                    self.defaultValue = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public var audioModel: String?
+
+        public var enableIntentRecognize: Bool?
+
+        public var enableTransition: Bool?
+
+        public var functionCalling: [DescribeMmAppResponseBody.ModelConfig.FunctionCalling]?
+
         public var historyLimit: Int32?
 
+        public var intentOnlySwitch: Bool?
+
+        public var language: String?
+
+        public var mcpServers: [DescribeMmAppResponseBody.ModelConfig.McpServers]?
+
         public var modelType: String?
+
+        public var openFunctionCalling: Bool?
+
+        public var openMcp: Bool?
 
         public var openMemory: Bool?
 
         public var openWebSearch: Bool?
 
+        public var searchModel: String?
+
+        public var searchStrategy: String?
+
         public var textModal: String?
+
+        public var userPromptParams: [DescribeMmAppResponseBody.ModelConfig.UserPromptParams]?
+
+        public var userQueryParams: [DescribeMmAppResponseBody.ModelConfig.UserQueryParams]?
 
         public override init() {
             super.init()
@@ -3219,11 +4228,46 @@ public class DescribeMmAppResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.audioModel != nil {
+                map["AudioModel"] = self.audioModel!
+            }
+            if self.enableIntentRecognize != nil {
+                map["EnableIntentRecognize"] = self.enableIntentRecognize!
+            }
+            if self.enableTransition != nil {
+                map["EnableTransition"] = self.enableTransition!
+            }
+            if self.functionCalling != nil {
+                var tmp : [Any] = []
+                for k in self.functionCalling! {
+                    tmp.append(k.toMap())
+                }
+                map["FunctionCalling"] = tmp
+            }
             if self.historyLimit != nil {
                 map["HistoryLimit"] = self.historyLimit!
             }
+            if self.intentOnlySwitch != nil {
+                map["IntentOnlySwitch"] = self.intentOnlySwitch!
+            }
+            if self.language != nil {
+                map["Language"] = self.language!
+            }
+            if self.mcpServers != nil {
+                var tmp : [Any] = []
+                for k in self.mcpServers! {
+                    tmp.append(k.toMap())
+                }
+                map["McpServers"] = tmp
+            }
             if self.modelType != nil {
                 map["ModelType"] = self.modelType!
+            }
+            if self.openFunctionCalling != nil {
+                map["OpenFunctionCalling"] = self.openFunctionCalling!
+            }
+            if self.openMcp != nil {
+                map["OpenMcp"] = self.openMcp!
             }
             if self.openMemory != nil {
                 map["OpenMemory"] = self.openMemory!
@@ -3231,19 +4275,86 @@ public class DescribeMmAppResponseBody : Tea.TeaModel {
             if self.openWebSearch != nil {
                 map["OpenWebSearch"] = self.openWebSearch!
             }
+            if self.searchModel != nil {
+                map["SearchModel"] = self.searchModel!
+            }
+            if self.searchStrategy != nil {
+                map["SearchStrategy"] = self.searchStrategy!
+            }
             if self.textModal != nil {
                 map["TextModal"] = self.textModal!
+            }
+            if self.userPromptParams != nil {
+                var tmp : [Any] = []
+                for k in self.userPromptParams! {
+                    tmp.append(k.toMap())
+                }
+                map["UserPromptParams"] = tmp
+            }
+            if self.userQueryParams != nil {
+                var tmp : [Any] = []
+                for k in self.userQueryParams! {
+                    tmp.append(k.toMap())
+                }
+                map["UserQueryParams"] = tmp
             }
             return map
         }
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AudioModel"] as? String {
+                self.audioModel = value
+            }
+            if let value = dict["EnableIntentRecognize"] as? Bool {
+                self.enableIntentRecognize = value
+            }
+            if let value = dict["EnableTransition"] as? Bool {
+                self.enableTransition = value
+            }
+            if let value = dict["FunctionCalling"] as? [Any?] {
+                var tmp : [DescribeMmAppResponseBody.ModelConfig.FunctionCalling] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeMmAppResponseBody.ModelConfig.FunctionCalling()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.functionCalling = tmp
+            }
             if let value = dict["HistoryLimit"] as? Int32 {
                 self.historyLimit = value
             }
+            if let value = dict["IntentOnlySwitch"] as? Bool {
+                self.intentOnlySwitch = value
+            }
+            if let value = dict["Language"] as? String {
+                self.language = value
+            }
+            if let value = dict["McpServers"] as? [Any?] {
+                var tmp : [DescribeMmAppResponseBody.ModelConfig.McpServers] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeMmAppResponseBody.ModelConfig.McpServers()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.mcpServers = tmp
+            }
             if let value = dict["ModelType"] as? String {
                 self.modelType = value
+            }
+            if let value = dict["OpenFunctionCalling"] as? Bool {
+                self.openFunctionCalling = value
+            }
+            if let value = dict["OpenMcp"] as? Bool {
+                self.openMcp = value
             }
             if let value = dict["OpenMemory"] as? Bool {
                 self.openMemory = value
@@ -3251,8 +4362,40 @@ public class DescribeMmAppResponseBody : Tea.TeaModel {
             if let value = dict["OpenWebSearch"] as? Bool {
                 self.openWebSearch = value
             }
+            if let value = dict["SearchModel"] as? String {
+                self.searchModel = value
+            }
+            if let value = dict["SearchStrategy"] as? String {
+                self.searchStrategy = value
+            }
             if let value = dict["TextModal"] as? String {
                 self.textModal = value
+            }
+            if let value = dict["UserPromptParams"] as? [Any?] {
+                var tmp : [DescribeMmAppResponseBody.ModelConfig.UserPromptParams] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeMmAppResponseBody.ModelConfig.UserPromptParams()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.userPromptParams = tmp
+            }
+            if let value = dict["UserQueryParams"] as? [Any?] {
+                var tmp : [DescribeMmAppResponseBody.ModelConfig.UserQueryParams] = []
+                for v in value {
+                    if v != nil {
+                        var model = DescribeMmAppResponseBody.ModelConfig.UserQueryParams()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.userQueryParams = tmp
             }
         }
     }
@@ -3477,6 +4620,8 @@ public class DevicePageRequest : Tea.TeaModel {
 
     public var pageSize: Int32?
 
+    public var workspaceId: String?
+
     public override init() {
         super.init()
     }
@@ -3503,6 +4648,9 @@ public class DevicePageRequest : Tea.TeaModel {
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
         return map
     }
 
@@ -3519,6 +4667,9 @@ public class DevicePageRequest : Tea.TeaModel {
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
         }
     }
 }
@@ -5036,13 +6187,359 @@ public class ListMmAppResponseBody : Tea.TeaModel {
             }
         }
         public class ModelConfig : Tea.TeaModel {
+            public class FunctionCalling : Tea.TeaModel {
+                public class Function : Tea.TeaModel {
+                    public class Parameters : Tea.TeaModel {
+                        public var properties: [String: AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue]?
+
+                        public var required_: String?
+
+                        public var type: String?
+
+                        public override init() {
+                            super.init()
+                        }
+
+                        public init(_ dict: [String: Any]) {
+                            super.init()
+                            self.fromMap(dict)
+                        }
+
+                        public override func validate() throws -> Void {
+                        }
+
+                        public override func toMap() -> [String : Any] {
+                            var map = super.toMap()
+                            if self.properties != nil {
+                                var tmp : [String: Any] = [:]
+                                for (k, v) in self.properties! {
+                                    tmp[k] = v.toMap()
+                                }
+                                map["Properties"] = tmp
+                            }
+                            if self.required_ != nil {
+                                map["Required"] = self.required_!
+                            }
+                            if self.type != nil {
+                                map["Type"] = self.type!
+                            }
+                            return map
+                        }
+
+                        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                            guard let dict else { return }
+                            if let value = dict["Properties"] as? [String: Any?] {
+                                var tmp : [String: AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue] = [:]
+                                for (k, v) in value {
+                                    if v != nil {
+                                        var model = AppInfoListModelConfigFunctionCallingFunctionParametersPropertiesValue()
+                                        model.fromMap(v as? [String: Any?])
+                                        tmp[k] = model
+                                    }
+                                }
+                                self.properties = tmp
+                            }
+                            if let value = dict["Required"] as? String {
+                                self.required_ = value
+                            }
+                            if let value = dict["Type"] as? String {
+                                self.type = value
+                            }
+                        }
+                    }
+                    public var description_: String?
+
+                    public var name: String?
+
+                    public var parameters: ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling.Function.Parameters?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                        try self.parameters?.validate()
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.description_ != nil {
+                            map["Description"] = self.description_!
+                        }
+                        if self.name != nil {
+                            map["Name"] = self.name!
+                        }
+                        if self.parameters != nil {
+                            map["Parameters"] = self.parameters?.toMap()
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Description"] as? String {
+                            self.description_ = value
+                        }
+                        if let value = dict["Name"] as? String {
+                            self.name = value
+                        }
+                        if let value = dict["Parameters"] as? [String: Any?] {
+                            var model = ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling.Function.Parameters()
+                            model.fromMap(value)
+                            self.parameters = model
+                        }
+                    }
+                }
+                public var function: ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling.Function?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.function?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.function != nil {
+                        map["Function"] = self.function?.toMap()
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Function"] as? [String: Any?] {
+                        var model = ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling.Function()
+                        model.fromMap(value)
+                        self.function = model
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class McpServers : Tea.TeaModel {
+                public var allowedTools: [String]?
+
+                public var authorization: String?
+
+                public var headers: [String: String]?
+
+                public var serverLabel: String?
+
+                public var serverUrl: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.allowedTools != nil {
+                        map["AllowedTools"] = self.allowedTools!
+                    }
+                    if self.authorization != nil {
+                        map["Authorization"] = self.authorization!
+                    }
+                    if self.headers != nil {
+                        map["Headers"] = self.headers!
+                    }
+                    if self.serverLabel != nil {
+                        map["ServerLabel"] = self.serverLabel!
+                    }
+                    if self.serverUrl != nil {
+                        map["ServerUrl"] = self.serverUrl!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AllowedTools"] as? [String] {
+                        self.allowedTools = value
+                    }
+                    if let value = dict["Authorization"] as? String {
+                        self.authorization = value
+                    }
+                    if let value = dict["Headers"] as? [String: String] {
+                        self.headers = value
+                    }
+                    if let value = dict["ServerLabel"] as? String {
+                        self.serverLabel = value
+                    }
+                    if let value = dict["ServerUrl"] as? String {
+                        self.serverUrl = value
+                    }
+                }
+            }
+            public class UserPromptParams : Tea.TeaModel {
+                public var defaultValue: String?
+
+                public var description_: String?
+
+                public var name: String?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.defaultValue != nil {
+                        map["DefaultValue"] = self.defaultValue!
+                    }
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DefaultValue"] as? String {
+                        self.defaultValue = value
+                    }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public class UserQueryParams : Tea.TeaModel {
+                public var defaultValue: String?
+
+                public var description_: String?
+
+                public var name: String?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.defaultValue != nil {
+                        map["DefaultValue"] = self.defaultValue!
+                    }
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DefaultValue"] as? String {
+                        self.defaultValue = value
+                    }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
+            public var audioModel: String?
+
+            public var enableIntentRecognize: Bool?
+
+            public var enableTransition: Bool?
+
+            public var functionCalling: [ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling]?
+
             public var historyLimit: String?
+
+            public var intentOnlySwitch: Bool?
+
+            public var language: String?
+
+            public var mcpServers: [ListMmAppResponseBody.AppInfoList.ModelConfig.McpServers]?
 
             public var modelType: String?
 
+            public var openFunctionCalling: Bool?
+
+            public var openMcp: Bool?
+
+            public var openMemory: Bool?
+
             public var openWebSearch: Bool?
 
+            public var searchModel: String?
+
+            public var searchStrategy: String?
+
             public var textModal: String?
+
+            public var userPromptParams: [ListMmAppResponseBody.AppInfoList.ModelConfig.UserPromptParams]?
+
+            public var userQueryParams: [ListMmAppResponseBody.AppInfoList.ModelConfig.UserQueryParams]?
 
             public override init() {
                 super.init()
@@ -5058,34 +6555,174 @@ public class ListMmAppResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.audioModel != nil {
+                    map["AudioModel"] = self.audioModel!
+                }
+                if self.enableIntentRecognize != nil {
+                    map["EnableIntentRecognize"] = self.enableIntentRecognize!
+                }
+                if self.enableTransition != nil {
+                    map["EnableTransition"] = self.enableTransition!
+                }
+                if self.functionCalling != nil {
+                    var tmp : [Any] = []
+                    for k in self.functionCalling! {
+                        tmp.append(k.toMap())
+                    }
+                    map["FunctionCalling"] = tmp
+                }
                 if self.historyLimit != nil {
                     map["HistoryLimit"] = self.historyLimit!
+                }
+                if self.intentOnlySwitch != nil {
+                    map["IntentOnlySwitch"] = self.intentOnlySwitch!
+                }
+                if self.language != nil {
+                    map["Language"] = self.language!
+                }
+                if self.mcpServers != nil {
+                    var tmp : [Any] = []
+                    for k in self.mcpServers! {
+                        tmp.append(k.toMap())
+                    }
+                    map["McpServers"] = tmp
                 }
                 if self.modelType != nil {
                     map["ModelType"] = self.modelType!
                 }
+                if self.openFunctionCalling != nil {
+                    map["OpenFunctionCalling"] = self.openFunctionCalling!
+                }
+                if self.openMcp != nil {
+                    map["OpenMcp"] = self.openMcp!
+                }
+                if self.openMemory != nil {
+                    map["OpenMemory"] = self.openMemory!
+                }
                 if self.openWebSearch != nil {
                     map["OpenWebSearch"] = self.openWebSearch!
                 }
+                if self.searchModel != nil {
+                    map["SearchModel"] = self.searchModel!
+                }
+                if self.searchStrategy != nil {
+                    map["SearchStrategy"] = self.searchStrategy!
+                }
                 if self.textModal != nil {
                     map["TextModal"] = self.textModal!
+                }
+                if self.userPromptParams != nil {
+                    var tmp : [Any] = []
+                    for k in self.userPromptParams! {
+                        tmp.append(k.toMap())
+                    }
+                    map["UserPromptParams"] = tmp
+                }
+                if self.userQueryParams != nil {
+                    var tmp : [Any] = []
+                    for k in self.userQueryParams! {
+                        tmp.append(k.toMap())
+                    }
+                    map["UserQueryParams"] = tmp
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["AudioModel"] as? String {
+                    self.audioModel = value
+                }
+                if let value = dict["EnableIntentRecognize"] as? Bool {
+                    self.enableIntentRecognize = value
+                }
+                if let value = dict["EnableTransition"] as? Bool {
+                    self.enableTransition = value
+                }
+                if let value = dict["FunctionCalling"] as? [Any?] {
+                    var tmp : [ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListMmAppResponseBody.AppInfoList.ModelConfig.FunctionCalling()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.functionCalling = tmp
+                }
                 if let value = dict["HistoryLimit"] as? String {
                     self.historyLimit = value
+                }
+                if let value = dict["IntentOnlySwitch"] as? Bool {
+                    self.intentOnlySwitch = value
+                }
+                if let value = dict["Language"] as? String {
+                    self.language = value
+                }
+                if let value = dict["McpServers"] as? [Any?] {
+                    var tmp : [ListMmAppResponseBody.AppInfoList.ModelConfig.McpServers] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListMmAppResponseBody.AppInfoList.ModelConfig.McpServers()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.mcpServers = tmp
                 }
                 if let value = dict["ModelType"] as? String {
                     self.modelType = value
                 }
+                if let value = dict["OpenFunctionCalling"] as? Bool {
+                    self.openFunctionCalling = value
+                }
+                if let value = dict["OpenMcp"] as? Bool {
+                    self.openMcp = value
+                }
+                if let value = dict["OpenMemory"] as? Bool {
+                    self.openMemory = value
+                }
                 if let value = dict["OpenWebSearch"] as? Bool {
                     self.openWebSearch = value
                 }
+                if let value = dict["SearchModel"] as? String {
+                    self.searchModel = value
+                }
+                if let value = dict["SearchStrategy"] as? String {
+                    self.searchStrategy = value
+                }
                 if let value = dict["TextModal"] as? String {
                     self.textModal = value
+                }
+                if let value = dict["UserPromptParams"] as? [Any?] {
+                    var tmp : [ListMmAppResponseBody.AppInfoList.ModelConfig.UserPromptParams] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListMmAppResponseBody.AppInfoList.ModelConfig.UserPromptParams()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.userPromptParams = tmp
+                }
+                if let value = dict["UserQueryParams"] as? [Any?] {
+                    var tmp : [ListMmAppResponseBody.AppInfoList.ModelConfig.UserQueryParams] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListMmAppResponseBody.AppInfoList.ModelConfig.UserQueryParams()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.userQueryParams = tmp
                 }
             }
         }
@@ -8473,6 +10110,608 @@ public class QueryUserProfileResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = QueryUserProfileResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateAudioAppAndBindingRequest : Tea.TeaModel {
+    public class ModelConfig : Tea.TeaModel {
+        public class FunctionCalling : Tea.TeaModel {
+            public class Function : Tea.TeaModel {
+                public class Parameters : Tea.TeaModel {
+                    public var properties: [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue]?
+
+                    public var required_: [String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.properties != nil {
+                            var tmp : [String: Any] = [:]
+                            for (k, v) in self.properties! {
+                                tmp[k] = v.toMap()
+                            }
+                            map["Properties"] = tmp
+                        }
+                        if self.required_ != nil {
+                            map["Required"] = self.required_!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Properties"] as? [String: Any?] {
+                            var tmp : [String: ModelConfigFunctionCallingFunctionParametersPropertiesValue] = [:]
+                            for (k, v) in value {
+                                if v != nil {
+                                    var model = ModelConfigFunctionCallingFunctionParametersPropertiesValue()
+                                    model.fromMap(v as? [String: Any?])
+                                    tmp[k] = model
+                                }
+                            }
+                            self.properties = tmp
+                        }
+                        if let value = dict["Required"] as? [String] {
+                            self.required_ = value
+                        }
+                    }
+                }
+                public var description_: String?
+
+                public var name: String?
+
+                public var parameters: UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling.Function.Parameters?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.parameters?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.parameters != nil {
+                        map["Parameters"] = self.parameters?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Parameters"] as? [String: Any?] {
+                        var model = UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling.Function.Parameters()
+                        model.fromMap(value)
+                        self.parameters = model
+                    }
+                }
+            }
+            public var function: UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling.Function?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.function?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.function != nil {
+                    map["Function"] = self.function?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Function"] as? [String: Any?] {
+                    var model = UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling.Function()
+                    model.fromMap(value)
+                    self.function = model
+                }
+            }
+        }
+        public class McpServers : Tea.TeaModel {
+            public var allowedTools: [String]?
+
+            public var authorization: String?
+
+            public var headers: [String: String]?
+
+            public var serverLabel: String?
+
+            public var serverUrl: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedTools != nil {
+                    map["AllowedTools"] = self.allowedTools!
+                }
+                if self.authorization != nil {
+                    map["Authorization"] = self.authorization!
+                }
+                if self.headers != nil {
+                    map["Headers"] = self.headers!
+                }
+                if self.serverLabel != nil {
+                    map["ServerLabel"] = self.serverLabel!
+                }
+                if self.serverUrl != nil {
+                    map["ServerUrl"] = self.serverUrl!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedTools"] as? [String] {
+                    self.allowedTools = value
+                }
+                if let value = dict["Authorization"] as? String {
+                    self.authorization = value
+                }
+                if let value = dict["Headers"] as? [String: String] {
+                    self.headers = value
+                }
+                if let value = dict["ServerLabel"] as? String {
+                    self.serverLabel = value
+                }
+                if let value = dict["ServerUrl"] as? String {
+                    self.serverUrl = value
+                }
+            }
+        }
+        public class UserPromptParams : Tea.TeaModel {
+            public var defaultValue: String?
+
+            public var description_: String?
+
+            public var name: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.defaultValue != nil {
+                    map["DefaultValue"] = self.defaultValue!
+                }
+                if self.description_ != nil {
+                    map["Description"] = self.description_!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DefaultValue"] as? String {
+                    self.defaultValue = value
+                }
+                if let value = dict["Description"] as? String {
+                    self.description_ = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public var audioModel: String?
+
+        public var functionCalling: [UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling]?
+
+        public var historyLimit: Int32?
+
+        public var language: String?
+
+        public var mcpServers: [UpdateAudioAppAndBindingRequest.ModelConfig.McpServers]?
+
+        public var openFunctionCalling: Bool?
+
+        public var openMcp: Bool?
+
+        public var openWebSearch: Bool?
+
+        public var userPromptParams: [UpdateAudioAppAndBindingRequest.ModelConfig.UserPromptParams]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.audioModel != nil {
+                map["AudioModel"] = self.audioModel!
+            }
+            if self.functionCalling != nil {
+                var tmp : [Any] = []
+                for k in self.functionCalling! {
+                    tmp.append(k.toMap())
+                }
+                map["FunctionCalling"] = tmp
+            }
+            if self.historyLimit != nil {
+                map["HistoryLimit"] = self.historyLimit!
+            }
+            if self.language != nil {
+                map["Language"] = self.language!
+            }
+            if self.mcpServers != nil {
+                var tmp : [Any] = []
+                for k in self.mcpServers! {
+                    tmp.append(k.toMap())
+                }
+                map["McpServers"] = tmp
+            }
+            if self.openFunctionCalling != nil {
+                map["OpenFunctionCalling"] = self.openFunctionCalling!
+            }
+            if self.openMcp != nil {
+                map["OpenMcp"] = self.openMcp!
+            }
+            if self.openWebSearch != nil {
+                map["OpenWebSearch"] = self.openWebSearch!
+            }
+            if self.userPromptParams != nil {
+                var tmp : [Any] = []
+                for k in self.userPromptParams! {
+                    tmp.append(k.toMap())
+                }
+                map["UserPromptParams"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AudioModel"] as? String {
+                self.audioModel = value
+            }
+            if let value = dict["FunctionCalling"] as? [Any?] {
+                var tmp : [UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateAudioAppAndBindingRequest.ModelConfig.FunctionCalling()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.functionCalling = tmp
+            }
+            if let value = dict["HistoryLimit"] as? Int32 {
+                self.historyLimit = value
+            }
+            if let value = dict["Language"] as? String {
+                self.language = value
+            }
+            if let value = dict["McpServers"] as? [Any?] {
+                var tmp : [UpdateAudioAppAndBindingRequest.ModelConfig.McpServers] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateAudioAppAndBindingRequest.ModelConfig.McpServers()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.mcpServers = tmp
+            }
+            if let value = dict["OpenFunctionCalling"] as? Bool {
+                self.openFunctionCalling = value
+            }
+            if let value = dict["OpenMcp"] as? Bool {
+                self.openMcp = value
+            }
+            if let value = dict["OpenWebSearch"] as? Bool {
+                self.openWebSearch = value
+            }
+            if let value = dict["UserPromptParams"] as? [Any?] {
+                var tmp : [UpdateAudioAppAndBindingRequest.ModelConfig.UserPromptParams] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateAudioAppAndBindingRequest.ModelConfig.UserPromptParams()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.userPromptParams = tmp
+            }
+        }
+    }
+    public var appId: String?
+
+    public var appName: String?
+
+    public var modelConfig: UpdateAudioAppAndBindingRequest.ModelConfig?
+
+    public var prompt: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.modelConfig?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appId != nil {
+            map["AppId"] = self.appId!
+        }
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.modelConfig != nil {
+            map["ModelConfig"] = self.modelConfig?.toMap()
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppId"] as? String {
+            self.appId = value
+        }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["ModelConfig"] as? [String: Any?] {
+            var model = UpdateAudioAppAndBindingRequest.ModelConfig()
+            model.fromMap(value)
+            self.modelConfig = model
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class UpdateAudioAppAndBindingShrinkRequest : Tea.TeaModel {
+    public var appId: String?
+
+    public var appName: String?
+
+    public var modelConfigShrink: String?
+
+    public var prompt: String?
+
+    public var workspaceId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.appId != nil {
+            map["AppId"] = self.appId!
+        }
+        if self.appName != nil {
+            map["AppName"] = self.appName!
+        }
+        if self.modelConfigShrink != nil {
+            map["ModelConfig"] = self.modelConfigShrink!
+        }
+        if self.prompt != nil {
+            map["Prompt"] = self.prompt!
+        }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AppId"] as? String {
+            self.appId = value
+        }
+        if let value = dict["AppName"] as? String {
+            self.appName = value
+        }
+        if let value = dict["ModelConfig"] as? String {
+            self.modelConfigShrink = value
+        }
+        if let value = dict["Prompt"] as? String {
+            self.prompt = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
+        }
+    }
+}
+
+public class UpdateAudioAppAndBindingResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class UpdateAudioAppAndBindingResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateAudioAppAndBindingResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateAudioAppAndBindingResponseBody()
             model.fromMap(value)
             self.body = model
         }
