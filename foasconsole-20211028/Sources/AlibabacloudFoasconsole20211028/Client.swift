@@ -908,12 +908,12 @@ open class Client : AlibabacloudOpenApi.Client {
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getFlinkAiServiceWithOptions(_ request: GetFlinkAiServiceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetFlinkAiServiceResponse {
         try TeaUtils.Client.validateModel(request)
-        var body: [String: Any] = [:]
+        var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.region)) {
-            body["Region"] = request.region ?? "";
+            query["Region"] = request.region ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "GetFlinkAiService",
@@ -1528,12 +1528,15 @@ open class Client : AlibabacloudOpenApi.Client {
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func openFlinkAiServiceWithOptions(_ request: OpenFlinkAiServiceRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> OpenFlinkAiServiceResponse {
         try TeaUtils.Client.validateModel(request)
-        var body: [String: Any] = [:]
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.billingMode)) {
+            query["BillingMode"] = request.billingMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.region)) {
-            body["Region"] = request.region ?? "";
+            query["Region"] = request.region ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
-            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
         ])
         var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
             "action": "OpenFlinkAiService",

@@ -8143,6 +8143,8 @@ public class GetFlinkAiServiceRequest : Tea.TeaModel {
 
 public class GetFlinkAiServiceResponseBody : Tea.TeaModel {
     public class FlinkAiServiceDTO : Tea.TeaModel {
+        public var billingMode: String?
+
         public var deletionProtection: Bool?
 
         public var flinkAiInstanceStatus: String?
@@ -8167,6 +8169,9 @@ public class GetFlinkAiServiceResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.billingMode != nil {
+                map["BillingMode"] = self.billingMode!
+            }
             if self.deletionProtection != nil {
                 map["DeletionProtection"] = self.deletionProtection!
             }
@@ -8187,6 +8192,9 @@ public class GetFlinkAiServiceResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["BillingMode"] as? String {
+                self.billingMode = value
+            }
             if let value = dict["DeletionProtection"] as? Bool {
                 self.deletionProtection = value
             }
@@ -11388,6 +11396,8 @@ public class ModifyPrepayNamespaceSpecResponse : Tea.TeaModel {
 }
 
 public class OpenFlinkAiServiceRequest : Tea.TeaModel {
+    public var billingMode: String?
+
     public var region: String?
 
     public override init() {
@@ -11404,6 +11414,9 @@ public class OpenFlinkAiServiceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.billingMode != nil {
+            map["BillingMode"] = self.billingMode!
+        }
         if self.region != nil {
             map["Region"] = self.region!
         }
@@ -11412,6 +11425,9 @@ public class OpenFlinkAiServiceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["BillingMode"] as? String {
+            self.billingMode = value
+        }
         if let value = dict["Region"] as? String {
             self.region = value
         }
