@@ -4282,6 +4282,8 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var migrationId: Int64?
 
         public var operationId: Int64?
@@ -4299,6 +4301,8 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
         public var stageType: String?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public override init() {
             super.init()
@@ -4321,6 +4325,9 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
             }
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.migrationId != nil {
                 map["migrationId"] = self.migrationId!
@@ -4349,6 +4356,9 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -4359,6 +4369,9 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
             }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["migrationId"] as? Int64 {
                 self.migrationId = value
@@ -4390,6 +4403,9 @@ public class ExecuteMigrationOperationResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -4972,6 +4988,8 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var deliveryOrderType: String?
 
         public var exclusive: Bool?
@@ -4991,6 +5009,8 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
         public var topicName: String?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public override init() {
             super.init()
@@ -5015,6 +5035,9 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
             }
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.deliveryOrderType != nil {
                 map["deliveryOrderType"] = self.deliveryOrderType!
@@ -5046,6 +5069,9 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -5061,6 +5087,9 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
             }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["deliveryOrderType"] as? String {
                 self.deliveryOrderType = value
@@ -5091,6 +5120,9 @@ public class GetConsumerGroupResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -6257,6 +6289,8 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
         }
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var extInfo: [String: String]?
 
         public var itemId: Int64?
@@ -6268,6 +6302,8 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
         public var topics: [GetDisasterRecoveryItemResponseBody.Data.Topics]?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public override init() {
             super.init()
@@ -6285,6 +6321,9 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.extInfo != nil {
                 map["extInfo"] = self.extInfo!
@@ -6308,6 +6347,9 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -6315,6 +6357,9 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["extInfo"] as? [String: String] {
                 self.extInfo = value
@@ -6343,6 +6388,9 @@ public class GetDisasterRecoveryItemResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -6674,6 +6722,8 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var extInfo: [String: String]?
 
         public var instances: [GetDisasterRecoveryPlanResponseBody.Data.Instances]?
@@ -6691,6 +6741,8 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
         public var syncCheckpointEnabled: Bool?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public override init() {
             super.init()
@@ -6711,6 +6763,9 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
             }
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.extInfo != nil {
                 map["extInfo"] = self.extInfo!
@@ -6743,6 +6798,9 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -6753,6 +6811,9 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
             }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["extInfo"] as? [String: String] {
                 self.extInfo = value
@@ -6790,6 +6851,9 @@ public class GetDisasterRecoveryPlanResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -7678,9 +7742,17 @@ public class GetInstanceResponseBody : Tea.TeaModel {
 
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var expireTime: String?
 
+        public var expireTimestamp: Int64?
+
         public var extConfig: GetInstanceResponseBody.Data.ExtConfig?
+
+        public var gmtEndTimestamp: Int64?
+
+        public var gmtStartTimestamp: Int64?
 
         public var groupCount: Int64?
 
@@ -7700,6 +7772,8 @@ public class GetInstanceResponseBody : Tea.TeaModel {
 
         public var releaseTime: String?
 
+        public var releaseTimestamp: Int64?
+
         public var remark: String?
 
         public var resourceGroupId: String?
@@ -7712,6 +7786,8 @@ public class GetInstanceResponseBody : Tea.TeaModel {
 
         public var startTime: String?
 
+        public var startTimestamp: Int64?
+
         public var status: String?
 
         public var subSeriesCode: String?
@@ -7721,6 +7797,8 @@ public class GetInstanceResponseBody : Tea.TeaModel {
         public var topicCount: Int64?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public var userId: String?
 
@@ -7765,11 +7843,23 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
             }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
+            }
             if self.expireTime != nil {
                 map["expireTime"] = self.expireTime!
             }
+            if self.expireTimestamp != nil {
+                map["expireTimestamp"] = self.expireTimestamp!
+            }
             if self.extConfig != nil {
                 map["extConfig"] = self.extConfig?.toMap()
+            }
+            if self.gmtEndTimestamp != nil {
+                map["gmtEndTimestamp"] = self.gmtEndTimestamp!
+            }
+            if self.gmtStartTimestamp != nil {
+                map["gmtStartTimestamp"] = self.gmtStartTimestamp!
             }
             if self.groupCount != nil {
                 map["groupCount"] = self.groupCount!
@@ -7802,6 +7892,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             if self.releaseTime != nil {
                 map["releaseTime"] = self.releaseTime!
             }
+            if self.releaseTimestamp != nil {
+                map["releaseTimestamp"] = self.releaseTimestamp!
+            }
             if self.remark != nil {
                 map["remark"] = self.remark!
             }
@@ -7819,6 +7912,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             }
             if self.startTime != nil {
                 map["startTime"] = self.startTime!
+            }
+            if self.startTimestamp != nil {
+                map["startTimestamp"] = self.startTimestamp!
             }
             if self.status != nil {
                 map["status"] = self.status!
@@ -7838,6 +7934,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             }
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
+            }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
             }
             if self.userId != nil {
                 map["userId"] = self.userId!
@@ -7872,13 +7971,25 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             if let value = dict["createTime"] as? String {
                 self.createTime = value
             }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
+            }
             if let value = dict["expireTime"] as? String {
                 self.expireTime = value
+            }
+            if let value = dict["expireTimestamp"] as? Int64 {
+                self.expireTimestamp = value
             }
             if let value = dict["extConfig"] as? [String: Any?] {
                 var model = GetInstanceResponseBody.Data.ExtConfig()
                 model.fromMap(value)
                 self.extConfig = model
+            }
+            if let value = dict["gmtEndTimestamp"] as? Int64 {
+                self.gmtEndTimestamp = value
+            }
+            if let value = dict["gmtStartTimestamp"] as? Int64 {
+                self.gmtStartTimestamp = value
             }
             if let value = dict["groupCount"] as? Int64 {
                 self.groupCount = value
@@ -7921,6 +8032,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             if let value = dict["releaseTime"] as? String {
                 self.releaseTime = value
             }
+            if let value = dict["releaseTimestamp"] as? Int64 {
+                self.releaseTimestamp = value
+            }
             if let value = dict["remark"] as? String {
                 self.remark = value
             }
@@ -7940,6 +8054,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             }
             if let value = dict["startTime"] as? String {
                 self.startTime = value
+            }
+            if let value = dict["startTimestamp"] as? Int64 {
+                self.startTimestamp = value
             }
             if let value = dict["status"] as? String {
                 self.status = value
@@ -7965,6 +8082,9 @@ public class GetInstanceResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
             if let value = dict["userId"] as? String {
                 self.userId = value
@@ -8866,6 +8986,8 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
 
         public var bornTime: String?
 
+        public var bornTimestamp: Int64?
+
         public var instanceId: String?
 
         public var liteTopicName: String?
@@ -8887,6 +9009,8 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
         public var storeHost: String?
 
         public var storeTime: String?
+
+        public var storeTimestamp: Int64?
 
         public var systemProperties: [String: String]?
 
@@ -8919,6 +9043,9 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
             }
             if self.bornTime != nil {
                 map["bornTime"] = self.bornTime!
+            }
+            if self.bornTimestamp != nil {
+                map["bornTimestamp"] = self.bornTimestamp!
             }
             if self.instanceId != nil {
                 map["instanceId"] = self.instanceId!
@@ -8953,6 +9080,9 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
             if self.storeTime != nil {
                 map["storeTime"] = self.storeTime!
             }
+            if self.storeTimestamp != nil {
+                map["storeTimestamp"] = self.storeTimestamp!
+            }
             if self.systemProperties != nil {
                 map["systemProperties"] = self.systemProperties!
             }
@@ -8978,6 +9108,9 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
             }
             if let value = dict["bornTime"] as? String {
                 self.bornTime = value
+            }
+            if let value = dict["bornTimestamp"] as? Int64 {
+                self.bornTimestamp = value
             }
             if let value = dict["instanceId"] as? String {
                 self.instanceId = value
@@ -9011,6 +9144,9 @@ public class GetMessageDetailResponseBody : Tea.TeaModel {
             }
             if let value = dict["storeTime"] as? String {
                 self.storeTime = value
+            }
+            if let value = dict["storeTimestamp"] as? Int64 {
+                self.storeTimestamp = value
             }
             if let value = dict["systemProperties"] as? [String: String] {
                 self.systemProperties = value
@@ -9166,6 +9302,8 @@ public class GetTopicResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var instanceId: String?
 
         public var liteTopicExpiration: Int64?
@@ -9186,6 +9324,8 @@ public class GetTopicResponseBody : Tea.TeaModel {
 
         public var updateTime: String?
 
+        public var updateTimestamp: Int64?
+
         public override init() {
             super.init()
         }
@@ -9202,6 +9342,9 @@ public class GetTopicResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.instanceId != nil {
                 map["instanceId"] = self.instanceId!
@@ -9233,6 +9376,9 @@ public class GetTopicResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -9240,6 +9386,9 @@ public class GetTopicResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["instanceId"] as? String {
                 self.instanceId = value
@@ -9270,6 +9419,9 @@ public class GetTopicResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -9457,6 +9609,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
             public class Operations : Tea.TeaModel {
                 public var operateTime: String?
 
+                public var operateTimestamp: Int64?
+
                 public var operateType: String?
 
                 public override init() {
@@ -9476,6 +9630,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if self.operateTime != nil {
                         map["operateTime"] = self.operateTime!
                     }
+                    if self.operateTimestamp != nil {
+                        map["operateTimestamp"] = self.operateTimestamp!
+                    }
                     if self.operateType != nil {
                         map["operateType"] = self.operateType!
                     }
@@ -9487,6 +9644,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if let value = dict["operateTime"] as? String {
                         self.operateTime = value
                     }
+                    if let value = dict["operateTimestamp"] as? Int64 {
+                        self.operateTimestamp = value
+                    }
                     if let value = dict["operateType"] as? String {
                         self.operateType = value
                     }
@@ -9497,6 +9657,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
             public var operations: [GetTraceResponseBody.Data.BrokerInfo.Operations]?
 
             public var presetDelayTime: String?
+
+            public var presetDelayTimestamp: Int64?
 
             public var recallResult: String?
 
@@ -9527,6 +9689,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 if self.presetDelayTime != nil {
                     map["presetDelayTime"] = self.presetDelayTime!
                 }
+                if self.presetDelayTimestamp != nil {
+                    map["presetDelayTimestamp"] = self.presetDelayTimestamp!
+                }
                 if self.recallResult != nil {
                     map["recallResult"] = self.recallResult!
                 }
@@ -9554,6 +9719,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 if let value = dict["presetDelayTime"] as? String {
                     self.presetDelayTime = value
                 }
+                if let value = dict["presetDelayTimestamp"] as? Int64 {
+                    self.presetDelayTimestamp = value
+                }
                 if let value = dict["recallResult"] as? String {
                     self.recallResult = value
                 }
@@ -9564,6 +9732,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 public var messageId: String?
 
                 public var toDlqTime: String?
+
+                public var toDlqTimestamp: Int64?
 
                 public var topicName: String?
 
@@ -9587,6 +9757,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if self.toDlqTime != nil {
                         map["toDlqTime"] = self.toDlqTime!
                     }
+                    if self.toDlqTimestamp != nil {
+                        map["toDlqTimestamp"] = self.toDlqTimestamp!
+                    }
                     if self.topicName != nil {
                         map["topicName"] = self.topicName!
                     }
@@ -9601,6 +9774,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if let value = dict["toDlqTime"] as? String {
                         self.toDlqTime = value
                     }
+                    if let value = dict["toDlqTimestamp"] as? Int64 {
+                        self.toDlqTimestamp = value
+                    }
                     if let value = dict["topicName"] as? String {
                         self.topicName = value
                     }
@@ -9613,6 +9789,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     public var invisibleTime: Int64?
 
                     public var operateTime: String?
+
+                    public var operateTimestamp: Int64?
 
                     public var operateType: String?
 
@@ -9639,6 +9817,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                         if self.operateTime != nil {
                             map["operateTime"] = self.operateTime!
                         }
+                        if self.operateTimestamp != nil {
+                            map["operateTimestamp"] = self.operateTimestamp!
+                        }
                         if self.operateType != nil {
                             map["operateType"] = self.operateType!
                         }
@@ -9655,6 +9836,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                         }
                         if let value = dict["operateTime"] as? String {
                             self.operateTime = value
+                        }
+                        if let value = dict["operateTimestamp"] as? Int64 {
+                            self.operateTimestamp = value
                         }
                         if let value = dict["operateType"] as? String {
                             self.operateType = value
@@ -9829,6 +10013,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
 
             public var bornTime: String?
 
+            public var bornTimestamp: Int64?
+
             public var instanceId: String?
 
             public var liteTopicName: String?
@@ -9848,6 +10034,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
             public var storeHost: String?
 
             public var storeTime: String?
+
+            public var storeTimestamp: Int64?
 
             public var topicName: String?
 
@@ -9877,6 +10065,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 }
                 if self.bornTime != nil {
                     map["bornTime"] = self.bornTime!
+                }
+                if self.bornTimestamp != nil {
+                    map["bornTimestamp"] = self.bornTimestamp!
                 }
                 if self.instanceId != nil {
                     map["instanceId"] = self.instanceId!
@@ -9908,6 +10099,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 if self.storeTime != nil {
                     map["storeTime"] = self.storeTime!
                 }
+                if self.storeTimestamp != nil {
+                    map["storeTimestamp"] = self.storeTimestamp!
+                }
                 if self.topicName != nil {
                     map["topicName"] = self.topicName!
                 }
@@ -9930,6 +10124,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["bornTime"] as? String {
                     self.bornTime = value
+                }
+                if let value = dict["bornTimestamp"] as? Int64 {
+                    self.bornTimestamp = value
                 }
                 if let value = dict["instanceId"] as? String {
                     self.instanceId = value
@@ -9961,6 +10158,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                 if let value = dict["storeTime"] as? String {
                     self.storeTime = value
                 }
+                if let value = dict["storeTimestamp"] as? Int64 {
+                    self.storeTimestamp = value
+                }
                 if let value = dict["topicName"] as? String {
                     self.topicName = value
                 }
@@ -9976,6 +10176,8 @@ public class GetTraceResponseBody : Tea.TeaModel {
             public class Records : Tea.TeaModel {
                 public var arriveTime: String?
 
+                public var arriveTimestamp: Int64?
+
                 public var clientHost: String?
 
                 public var dlqOriginMessageId: String?
@@ -9990,7 +10192,11 @@ public class GetTraceResponseBody : Tea.TeaModel {
 
                 public var produceTime: String?
 
+                public var produceTimestamp: Int64?
+
                 public var recallTime: String?
+
+                public var recallTimestamp: Int64?
 
                 public var userName: String?
 
@@ -10010,6 +10216,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     var map = super.toMap()
                     if self.arriveTime != nil {
                         map["arriveTime"] = self.arriveTime!
+                    }
+                    if self.arriveTimestamp != nil {
+                        map["arriveTimestamp"] = self.arriveTimestamp!
                     }
                     if self.clientHost != nil {
                         map["clientHost"] = self.clientHost!
@@ -10032,8 +10241,14 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if self.produceTime != nil {
                         map["produceTime"] = self.produceTime!
                     }
+                    if self.produceTimestamp != nil {
+                        map["produceTimestamp"] = self.produceTimestamp!
+                    }
                     if self.recallTime != nil {
                         map["recallTime"] = self.recallTime!
+                    }
+                    if self.recallTimestamp != nil {
+                        map["recallTimestamp"] = self.recallTimestamp!
                     }
                     if self.userName != nil {
                         map["userName"] = self.userName!
@@ -10045,6 +10260,9 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     guard let dict else { return }
                     if let value = dict["arriveTime"] as? String {
                         self.arriveTime = value
+                    }
+                    if let value = dict["arriveTimestamp"] as? Int64 {
+                        self.arriveTimestamp = value
                     }
                     if let value = dict["clientHost"] as? String {
                         self.clientHost = value
@@ -10067,8 +10285,14 @@ public class GetTraceResponseBody : Tea.TeaModel {
                     if let value = dict["produceTime"] as? String {
                         self.produceTime = value
                     }
+                    if let value = dict["produceTimestamp"] as? Int64 {
+                        self.produceTimestamp = value
+                    }
                     if let value = dict["recallTime"] as? String {
                         self.recallTime = value
+                    }
+                    if let value = dict["recallTimestamp"] as? Int64 {
+                        self.recallTimestamp = value
                     }
                     if let value = dict["userName"] as? String {
                         self.userName = value
@@ -10361,7 +10585,11 @@ public class ListAvailableZonesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public var zoneId: String?
 
@@ -10384,8 +10612,14 @@ public class ListAvailableZonesResponseBody : Tea.TeaModel {
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
             }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
+            }
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
+            }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
             }
             if self.zoneId != nil {
                 map["zoneId"] = self.zoneId!
@@ -10401,8 +10635,14 @@ public class ListAvailableZonesResponseBody : Tea.TeaModel {
             if let value = dict["createTime"] as? String {
                 self.createTime = value
             }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
+            }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
             if let value = dict["zoneId"] as? String {
                 self.zoneId = value
@@ -11201,6 +11441,8 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
 
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var instanceId: String?
 
             public var maxReceiveTps: Int64?
@@ -11216,6 +11458,8 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
             public var topicName: String?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public override init() {
                 super.init()
@@ -11236,6 +11480,9 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
                 }
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.instanceId != nil {
                     map["instanceId"] = self.instanceId!
@@ -11261,6 +11508,9 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -11271,6 +11521,9 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["instanceId"] as? String {
                     self.instanceId = value
@@ -11295,6 +11548,9 @@ public class ListConsumerGroupsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -11786,6 +12042,8 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
             }
             public var checkpointId: Int64?
 
+            public var createTimestamp: Int64?
+
             public var itemId: Int64?
 
             public var lastSyncTime: Int64?
@@ -11795,6 +12053,8 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
             public var sourceProgress: ListDisasterRecoveryCheckpointsResponseBody.Data.List.SourceProgress?
 
             public var targetProgress: ListDisasterRecoveryCheckpointsResponseBody.Data.List.TargetProgress?
+
+            public var updateTimestamp: Int64?
 
             public override init() {
                 super.init()
@@ -11815,6 +12075,9 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
                 if self.checkpointId != nil {
                     map["checkpointId"] = self.checkpointId!
                 }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
+                }
                 if self.itemId != nil {
                     map["itemId"] = self.itemId!
                 }
@@ -11830,6 +12093,9 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
                 if self.targetProgress != nil {
                     map["targetProgress"] = self.targetProgress?.toMap()
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -11837,6 +12103,9 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["checkpointId"] as? Int64 {
                     self.checkpointId = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["itemId"] as? Int64 {
                     self.itemId = value
@@ -11856,6 +12125,9 @@ public class ListDisasterRecoveryCheckpointsResponseBody : Tea.TeaModel {
                     var model = ListDisasterRecoveryCheckpointsResponseBody.Data.List.TargetProgress()
                     model.fromMap(value)
                     self.targetProgress = model
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -12195,6 +12467,8 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
             }
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var extInfo: [String: String]?
 
             public var itemId: Int64?
@@ -12206,6 +12480,8 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
             public var topics: [ListDisasterRecoveryItemsResponseBody.Data.List.Topics]?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public override init() {
                 super.init()
@@ -12223,6 +12499,9 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.extInfo != nil {
                     map["extInfo"] = self.extInfo!
@@ -12246,6 +12525,9 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -12253,6 +12535,9 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["extInfo"] as? [String: String] {
                     self.extInfo = value
@@ -12281,6 +12566,9 @@ public class ListDisasterRecoveryItemsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -12743,6 +13031,8 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
 
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var extInfo: [String: String]?
 
             public var instances: [ListDisasterRecoveryPlansResponseBody.Data.List.Instances]?
@@ -12760,6 +13050,8 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
             public var syncCheckpointEnabled: Bool?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public override init() {
                 super.init()
@@ -12780,6 +13072,9 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
                 }
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.extInfo != nil {
                     map["extInfo"] = self.extInfo!
@@ -12812,6 +13107,9 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -12822,6 +13120,9 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["extInfo"] as? [String: String] {
                     self.extInfo = value
@@ -12859,6 +13160,9 @@ public class ListDisasterRecoveryPlansResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -14280,7 +14584,15 @@ public class ListInstancesResponseBody : Tea.TeaModel {
 
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var expireTime: String?
+
+            public var expireTimestamp: Int64?
+
+            public var gmtEndTimestamp: Int64?
+
+            public var gmtStartTimestamp: Int64?
 
             public var groupCount: Int64?
 
@@ -14296,6 +14608,8 @@ public class ListInstancesResponseBody : Tea.TeaModel {
 
             public var releaseTime: String?
 
+            public var releaseTimestamp: Int64?
+
             public var remark: String?
 
             public var resourceGroupId: String?
@@ -14306,6 +14620,8 @@ public class ListInstancesResponseBody : Tea.TeaModel {
 
             public var startTime: String?
 
+            public var startTimestamp: Int64?
+
             public var status: String?
 
             public var subSeriesCode: String?
@@ -14315,6 +14631,8 @@ public class ListInstancesResponseBody : Tea.TeaModel {
             public var topicCount: Int64?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public var userId: String?
 
@@ -14339,8 +14657,20 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
                 }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
+                }
                 if self.expireTime != nil {
                     map["expireTime"] = self.expireTime!
+                }
+                if self.expireTimestamp != nil {
+                    map["expireTimestamp"] = self.expireTimestamp!
+                }
+                if self.gmtEndTimestamp != nil {
+                    map["gmtEndTimestamp"] = self.gmtEndTimestamp!
+                }
+                if self.gmtStartTimestamp != nil {
+                    map["gmtStartTimestamp"] = self.gmtStartTimestamp!
                 }
                 if self.groupCount != nil {
                     map["groupCount"] = self.groupCount!
@@ -14363,6 +14693,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 if self.releaseTime != nil {
                     map["releaseTime"] = self.releaseTime!
                 }
+                if self.releaseTimestamp != nil {
+                    map["releaseTimestamp"] = self.releaseTimestamp!
+                }
                 if self.remark != nil {
                     map["remark"] = self.remark!
                 }
@@ -14377,6 +14710,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 }
                 if self.startTime != nil {
                     map["startTime"] = self.startTime!
+                }
+                if self.startTimestamp != nil {
+                    map["startTimestamp"] = self.startTimestamp!
                 }
                 if self.status != nil {
                     map["status"] = self.status!
@@ -14397,6 +14733,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 if self.userId != nil {
                     map["userId"] = self.userId!
                 }
@@ -14411,8 +14750,20 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
                 }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
+                }
                 if let value = dict["expireTime"] as? String {
                     self.expireTime = value
+                }
+                if let value = dict["expireTimestamp"] as? Int64 {
+                    self.expireTimestamp = value
+                }
+                if let value = dict["gmtEndTimestamp"] as? Int64 {
+                    self.gmtEndTimestamp = value
+                }
+                if let value = dict["gmtStartTimestamp"] as? Int64 {
+                    self.gmtStartTimestamp = value
                 }
                 if let value = dict["groupCount"] as? Int64 {
                     self.groupCount = value
@@ -14437,6 +14788,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 if let value = dict["releaseTime"] as? String {
                     self.releaseTime = value
                 }
+                if let value = dict["releaseTimestamp"] as? Int64 {
+                    self.releaseTimestamp = value
+                }
                 if let value = dict["remark"] as? String {
                     self.remark = value
                 }
@@ -14451,6 +14805,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["startTime"] as? String {
                     self.startTime = value
+                }
+                if let value = dict["startTimestamp"] as? Int64 {
+                    self.startTimestamp = value
                 }
                 if let value = dict["status"] as? String {
                     self.status = value
@@ -14476,6 +14833,9 @@ public class ListInstancesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
                 if let value = dict["userId"] as? String {
                     self.userId = value
@@ -14786,6 +15146,8 @@ public class ListMessagesResponseBody : Tea.TeaModel {
 
             public var bornTime: String?
 
+            public var bornTimestamp: Int64?
+
             public var instanceId: String?
 
             public var liteTopicName: String?
@@ -14805,6 +15167,8 @@ public class ListMessagesResponseBody : Tea.TeaModel {
             public var storeHost: String?
 
             public var storeTime: String?
+
+            public var storeTimestamp: Int64?
 
             public var topicName: String?
 
@@ -14836,6 +15200,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                 if self.bornTime != nil {
                     map["bornTime"] = self.bornTime!
                 }
+                if self.bornTimestamp != nil {
+                    map["bornTimestamp"] = self.bornTimestamp!
+                }
                 if self.instanceId != nil {
                     map["instanceId"] = self.instanceId!
                 }
@@ -14866,6 +15233,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                 if self.storeTime != nil {
                     map["storeTime"] = self.storeTime!
                 }
+                if self.storeTimestamp != nil {
+                    map["storeTimestamp"] = self.storeTimestamp!
+                }
                 if self.topicName != nil {
                     map["topicName"] = self.topicName!
                 }
@@ -14888,6 +15258,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["bornTime"] as? String {
                     self.bornTime = value
+                }
+                if let value = dict["bornTimestamp"] as? Int64 {
+                    self.bornTimestamp = value
                 }
                 if let value = dict["instanceId"] as? String {
                     self.instanceId = value
@@ -14918,6 +15291,9 @@ public class ListMessagesResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["storeTime"] as? String {
                     self.storeTime = value
+                }
+                if let value = dict["storeTimestamp"] as? Int64 {
+                    self.storeTimestamp = value
                 }
                 if let value = dict["topicName"] as? String {
                     self.topicName = value
@@ -15659,6 +16035,8 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
 
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var migrationId: Int64?
 
             public var operationId: Int64?
@@ -15676,6 +16054,8 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
             public var stageType: String?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public override init() {
                 super.init()
@@ -15698,6 +16078,9 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
                 }
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.migrationId != nil {
                     map["migrationId"] = self.migrationId!
@@ -15726,6 +16109,9 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -15736,6 +16122,9 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["migrationId"] as? Int64 {
                     self.migrationId = value
@@ -15767,6 +16156,9 @@ public class ListMigrationOperationsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -16166,6 +16558,8 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
             }
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var currentStage: ListMigrationsResponseBody.Data.List.CurrentStage?
 
             public var migrationId: Int64?
@@ -16181,6 +16575,8 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
             public var migrationType: String?
 
             public var updateTime: String?
+
+            public var updateTimestamp: Int64?
 
             public var userId: String?
 
@@ -16203,6 +16599,9 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.currentStage != nil {
                     map["currentStage"] = self.currentStage?.toMap()
@@ -16228,6 +16627,9 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 if self.userId != nil {
                     map["userId"] = self.userId!
                 }
@@ -16238,6 +16640,9 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["currentStage"] as? [String: Any?] {
                     var model = ListMigrationsResponseBody.Data.List.CurrentStage()
@@ -16268,6 +16673,9 @@ public class ListMigrationsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
                 if let value = dict["userId"] as? String {
                     self.userId = value
@@ -16522,6 +16930,8 @@ public class ListRegionsResponseBody : Tea.TeaModel {
         }
         public var createTime: String?
 
+        public var createTimestamp: Int64?
+
         public var regionId: String?
 
         public var regionName: String?
@@ -16533,6 +16943,8 @@ public class ListRegionsResponseBody : Tea.TeaModel {
         public var tags: [ListRegionsResponseBody.Data.Tags]?
 
         public var updateTime: String?
+
+        public var updateTimestamp: Int64?
 
         public override init() {
             super.init()
@@ -16550,6 +16962,9 @@ public class ListRegionsResponseBody : Tea.TeaModel {
             var map = super.toMap()
             if self.createTime != nil {
                 map["createTime"] = self.createTime!
+            }
+            if self.createTimestamp != nil {
+                map["createTimestamp"] = self.createTimestamp!
             }
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
@@ -16573,6 +16988,9 @@ public class ListRegionsResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.updateTimestamp != nil {
+                map["updateTimestamp"] = self.updateTimestamp!
+            }
             return map
         }
 
@@ -16580,6 +16998,9 @@ public class ListRegionsResponseBody : Tea.TeaModel {
             guard let dict else { return }
             if let value = dict["createTime"] as? String {
                 self.createTime = value
+            }
+            if let value = dict["createTimestamp"] as? Int64 {
+                self.createTimestamp = value
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
@@ -16608,6 +17029,9 @@ public class ListRegionsResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["updateTimestamp"] as? Int64 {
+                self.updateTimestamp = value
             }
         }
     }
@@ -17454,6 +17878,8 @@ public class ListTopicsResponseBody : Tea.TeaModel {
         public class List : Tea.TeaModel {
             public var createTime: String?
 
+            public var createTimestamp: Int64?
+
             public var instanceId: String?
 
             public var liteTopicExpiration: Int64?
@@ -17472,6 +17898,8 @@ public class ListTopicsResponseBody : Tea.TeaModel {
 
             public var updateTime: String?
 
+            public var updateTimestamp: Int64?
+
             public override init() {
                 super.init()
             }
@@ -17488,6 +17916,9 @@ public class ListTopicsResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.createTime != nil {
                     map["createTime"] = self.createTime!
+                }
+                if self.createTimestamp != nil {
+                    map["createTimestamp"] = self.createTimestamp!
                 }
                 if self.instanceId != nil {
                     map["instanceId"] = self.instanceId!
@@ -17516,6 +17947,9 @@ public class ListTopicsResponseBody : Tea.TeaModel {
                 if self.updateTime != nil {
                     map["updateTime"] = self.updateTime!
                 }
+                if self.updateTimestamp != nil {
+                    map["updateTimestamp"] = self.updateTimestamp!
+                }
                 return map
             }
 
@@ -17523,6 +17957,9 @@ public class ListTopicsResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["createTime"] as? String {
                     self.createTime = value
+                }
+                if let value = dict["createTimestamp"] as? Int64 {
+                    self.createTimestamp = value
                 }
                 if let value = dict["instanceId"] as? String {
                     self.instanceId = value
@@ -17550,6 +17987,9 @@ public class ListTopicsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["updateTime"] as? String {
                     self.updateTime = value
+                }
+                if let value = dict["updateTimestamp"] as? Int64 {
+                    self.updateTimestamp = value
                 }
             }
         }
@@ -17851,6 +18291,8 @@ public class ListTracesResponseBody : Tea.TeaModel {
         public class List : Tea.TeaModel {
             public var bornTime: String?
 
+            public var bornTimestamp: Int64?
+
             public var instanceId: String?
 
             public var messageId: String?
@@ -17880,6 +18322,9 @@ public class ListTracesResponseBody : Tea.TeaModel {
                 if self.bornTime != nil {
                     map["bornTime"] = self.bornTime!
                 }
+                if self.bornTimestamp != nil {
+                    map["bornTimestamp"] = self.bornTimestamp!
+                }
                 if self.instanceId != nil {
                     map["instanceId"] = self.instanceId!
                 }
@@ -17905,6 +18350,9 @@ public class ListTracesResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["bornTime"] as? String {
                     self.bornTime = value
+                }
+                if let value = dict["bornTimestamp"] as? Int64 {
+                    self.bornTimestamp = value
                 }
                 if let value = dict["instanceId"] as? String {
                     self.instanceId = value
