@@ -3291,6 +3291,8 @@ public class DataAgentApplication : Tea.TeaModel {
 
     public var vSwitchId: String?
 
+    public var versionNo: String?
+
     public var vpcId: String?
 
     public var workspaceId: String?
@@ -3382,6 +3384,9 @@ public class DataAgentApplication : Tea.TeaModel {
         if self.vSwitchId != nil {
             map["VSwitchId"] = self.vSwitchId!
         }
+        if self.versionNo != nil {
+            map["VersionNo"] = self.versionNo!
+        }
         if self.vpcId != nil {
             map["VpcId"] = self.vpcId!
         }
@@ -3466,6 +3471,9 @@ public class DataAgentApplication : Tea.TeaModel {
         }
         if let value = dict["VSwitchId"] as? String {
             self.vSwitchId = value
+        }
+        if let value = dict["VersionNo"] as? String {
+            self.versionNo = value
         }
         if let value = dict["VpcId"] as? String {
             self.vpcId = value
@@ -29128,6 +29136,8 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var executionStatus: String?
 
+        public var networkType: String?
+
         public var originalSql: String?
 
         public var queryId: String?
@@ -29201,6 +29211,9 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             if self.executionStatus != nil {
                 map["ExecutionStatus"] = self.executionStatus!
             }
+            if self.networkType != nil {
+                map["NetworkType"] = self.networkType!
+            }
             if self.originalSql != nil {
                 map["OriginalSql"] = self.originalSql!
             }
@@ -29271,6 +29284,9 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["ExecutionStatus"] as? String {
                 self.executionStatus = value
+            }
+            if let value = dict["NetworkType"] as? String {
+                self.networkType = value
             }
             if let value = dict["OriginalSql"] as? String {
                 self.originalSql = value
@@ -29880,6 +29896,8 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var executionStatus: String?
 
+        public var networkType: String?
+
         public var originalSql: String?
 
         public var queryId: String?
@@ -29953,6 +29971,9 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             if self.executionStatus != nil {
                 map["ExecutionStatus"] = self.executionStatus!
             }
+            if self.networkType != nil {
+                map["NetworkType"] = self.networkType!
+            }
             if self.originalSql != nil {
                 map["OriginalSql"] = self.originalSql!
             }
@@ -30023,6 +30044,9 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["ExecutionStatus"] as? String {
                 self.executionStatus = value
+            }
+            if let value = dict["NetworkType"] as? String {
+                self.networkType = value
             }
             if let value = dict["OriginalSql"] as? String {
                 self.originalSql = value
