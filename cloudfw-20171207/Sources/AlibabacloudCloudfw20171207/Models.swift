@@ -5116,11 +5116,15 @@ public class CreateTlsInspectRuleRequest : Tea.TeaModel {
 
     public var domains: [String]?
 
+    public var echAction: String?
+
     public var excludeBuiltInDomains: Bool?
 
     public var handshakeFailBypassTtl: String?
 
     public var handshakeFailPolicy: String?
+
+    public var inspectMode: String?
 
     public var sniVerifyMode: String?
 
@@ -5154,6 +5158,9 @@ public class CreateTlsInspectRuleRequest : Tea.TeaModel {
         if self.domains != nil {
             map["Domains"] = self.domains!
         }
+        if self.echAction != nil {
+            map["EchAction"] = self.echAction!
+        }
         if self.excludeBuiltInDomains != nil {
             map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
         }
@@ -5162,6 +5169,9 @@ public class CreateTlsInspectRuleRequest : Tea.TeaModel {
         }
         if self.handshakeFailPolicy != nil {
             map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+        }
+        if self.inspectMode != nil {
+            map["InspectMode"] = self.inspectMode!
         }
         if self.sniVerifyMode != nil {
             map["SniVerifyMode"] = self.sniVerifyMode!
@@ -5189,6 +5199,9 @@ public class CreateTlsInspectRuleRequest : Tea.TeaModel {
         if let value = dict["Domains"] as? [String] {
             self.domains = value
         }
+        if let value = dict["EchAction"] as? String {
+            self.echAction = value
+        }
         if let value = dict["ExcludeBuiltInDomains"] as? Bool {
             self.excludeBuiltInDomains = value
         }
@@ -5197,6 +5210,9 @@ public class CreateTlsInspectRuleRequest : Tea.TeaModel {
         }
         if let value = dict["HandshakeFailPolicy"] as? String {
             self.handshakeFailPolicy = value
+        }
+        if let value = dict["InspectMode"] as? String {
+            self.inspectMode = value
         }
         if let value = dict["SniVerifyMode"] as? String {
             self.sniVerifyMode = value
@@ -21832,6 +21848,8 @@ public class DescribeEventLogRequest : Tea.TeaModel {
 
     public var firewallType: String?
 
+    public var handleRes: String?
+
     public var lang: String?
 
     public var logType: String?
@@ -21880,6 +21898,9 @@ public class DescribeEventLogRequest : Tea.TeaModel {
         }
         if self.firewallType != nil {
             map["FirewallType"] = self.firewallType!
+        }
+        if self.handleRes != nil {
+            map["HandleRes"] = self.handleRes!
         }
         if self.lang != nil {
             map["Lang"] = self.lang!
@@ -21931,6 +21952,9 @@ public class DescribeEventLogRequest : Tea.TeaModel {
         if let value = dict["FirewallType"] as? String {
             self.firewallType = value
         }
+        if let value = dict["HandleRes"] as? String {
+            self.handleRes = value
+        }
         if let value = dict["Lang"] as? String {
             self.lang = value
         }
@@ -21977,6 +22001,12 @@ public class DescribeEventLogResponseBody : Tea.TeaModel {
         public var dstIP: String?
 
         public var dstPort: Int32?
+
+        public var handleMsg: String?
+
+        public var handleRes: String?
+
+        public var handshakeMsg: String?
 
         public var hitContent: String?
 
@@ -22047,6 +22077,15 @@ public class DescribeEventLogResponseBody : Tea.TeaModel {
             }
             if self.dstPort != nil {
                 map["DstPort"] = self.dstPort!
+            }
+            if self.handleMsg != nil {
+                map["HandleMsg"] = self.handleMsg!
+            }
+            if self.handleRes != nil {
+                map["HandleRes"] = self.handleRes!
+            }
+            if self.handshakeMsg != nil {
+                map["HandshakeMsg"] = self.handshakeMsg!
             }
             if self.hitContent != nil {
                 map["HitContent"] = self.hitContent!
@@ -22127,6 +22166,15 @@ public class DescribeEventLogResponseBody : Tea.TeaModel {
             }
             if let value = dict["DstPort"] as? Int32 {
                 self.dstPort = value
+            }
+            if let value = dict["HandleMsg"] as? String {
+                self.handleMsg = value
+            }
+            if let value = dict["HandleRes"] as? String {
+                self.handleRes = value
+            }
+            if let value = dict["HandshakeMsg"] as? String {
+                self.handshakeMsg = value
             }
             if let value = dict["HitContent"] as? String {
                 self.hitContent = value
@@ -67485,6 +67533,8 @@ public class ListTlsInspectRulesRequest : Tea.TeaModel {
 
     public var currentPage: Int32?
 
+    public var inspectMode: String?
+
     public var pageSize: Int32?
 
     public var source: String?
@@ -67519,6 +67569,9 @@ public class ListTlsInspectRulesRequest : Tea.TeaModel {
         if self.currentPage != nil {
             map["CurrentPage"] = self.currentPage!
         }
+        if self.inspectMode != nil {
+            map["InspectMode"] = self.inspectMode!
+        }
         if self.pageSize != nil {
             map["PageSize"] = self.pageSize!
         }
@@ -67550,6 +67603,9 @@ public class ListTlsInspectRulesRequest : Tea.TeaModel {
         }
         if let value = dict["CurrentPage"] as? Int32 {
             self.currentPage = value
+        }
+        if let value = dict["InspectMode"] as? String {
+            self.inspectMode = value
         }
         if let value = dict["PageSize"] as? Int32 {
             self.pageSize = value
@@ -67627,11 +67683,15 @@ public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
 
         public var domains: [String]?
 
+        public var echAction: String?
+
         public var excludeBuiltInDomains: Bool?
 
         public var handshakeFailBypassTtl: Int64?
 
         public var handshakeFailPolicy: String?
+
+        public var inspectMode: String?
 
         public var modifyTime: Int64?
 
@@ -67687,6 +67747,9 @@ public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
             if self.domains != nil {
                 map["Domains"] = self.domains!
             }
+            if self.echAction != nil {
+                map["EchAction"] = self.echAction!
+            }
             if self.excludeBuiltInDomains != nil {
                 map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
             }
@@ -67695,6 +67758,9 @@ public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
             }
             if self.handshakeFailPolicy != nil {
                 map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+            }
+            if self.inspectMode != nil {
+                map["InspectMode"] = self.inspectMode!
             }
             if self.modifyTime != nil {
                 map["ModifyTime"] = self.modifyTime!
@@ -67756,6 +67822,9 @@ public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
             if let value = dict["Domains"] as? [String] {
                 self.domains = value
             }
+            if let value = dict["EchAction"] as? String {
+                self.echAction = value
+            }
             if let value = dict["ExcludeBuiltInDomains"] as? Bool {
                 self.excludeBuiltInDomains = value
             }
@@ -67764,6 +67833,9 @@ public class ListTlsInspectRulesResponseBody : Tea.TeaModel {
             }
             if let value = dict["HandshakeFailPolicy"] as? String {
                 self.handshakeFailPolicy = value
+            }
+            if let value = dict["InspectMode"] as? String {
+                self.inspectMode = value
             }
             if let value = dict["ModifyTime"] as? Int64 {
                 self.modifyTime = value
@@ -79537,11 +79609,15 @@ public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
 
     public var domains: [String]?
 
+    public var echAction: String?
+
     public var excludeBuiltInDomains: Bool?
 
     public var handshakeFailBypassTtl: String?
 
     public var handshakeFailPolicy: String?
+
+    public var inspectMode: String?
 
     public var sniVerifyMode: String?
 
@@ -79582,6 +79658,9 @@ public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
         if self.domains != nil {
             map["Domains"] = self.domains!
         }
+        if self.echAction != nil {
+            map["EchAction"] = self.echAction!
+        }
         if self.excludeBuiltInDomains != nil {
             map["ExcludeBuiltInDomains"] = self.excludeBuiltInDomains!
         }
@@ -79590,6 +79669,9 @@ public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
         }
         if self.handshakeFailPolicy != nil {
             map["HandshakeFailPolicy"] = self.handshakeFailPolicy!
+        }
+        if self.inspectMode != nil {
+            map["InspectMode"] = self.inspectMode!
         }
         if self.sniVerifyMode != nil {
             map["SniVerifyMode"] = self.sniVerifyMode!
@@ -79626,6 +79708,9 @@ public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
         if let value = dict["Domains"] as? [String] {
             self.domains = value
         }
+        if let value = dict["EchAction"] as? String {
+            self.echAction = value
+        }
         if let value = dict["ExcludeBuiltInDomains"] as? Bool {
             self.excludeBuiltInDomains = value
         }
@@ -79634,6 +79719,9 @@ public class UpdateTlsInspectRuleRequest : Tea.TeaModel {
         }
         if let value = dict["HandshakeFailPolicy"] as? String {
             self.handshakeFailPolicy = value
+        }
+        if let value = dict["InspectMode"] as? String {
+            self.inspectMode = value
         }
         if let value = dict["SniVerifyMode"] as? String {
             self.sniVerifyMode = value
