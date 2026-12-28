@@ -28,6 +28,51 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func batchSaveDataPermissionCustomerIdentitiesWithOptions(_ tmpReq: BatchSaveDataPermissionCustomerIdentitiesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> BatchSaveDataPermissionCustomerIdentitiesResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: BatchSaveDataPermissionCustomerIdentitiesShrinkRequest = BatchSaveDataPermissionCustomerIdentitiesShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.bindings)) {
+            request.bindingsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.bindings, "Bindings", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bindingsShrink)) {
+            body["Bindings"] = request.bindingsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.connectorId)) {
+            body["ConnectorId"] = request.connectorId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.integrationId)) {
+            body["IntegrationId"] = request.integrationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userSourceId)) {
+            body["UserSourceId"] = request.userSourceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "BatchSaveDataPermissionCustomerIdentities",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(BatchSaveDataPermissionCustomerIdentitiesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func batchSaveDataPermissionCustomerIdentities(_ request: BatchSaveDataPermissionCustomerIdentitiesRequest) async throws -> BatchSaveDataPermissionCustomerIdentitiesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await batchSaveDataPermissionCustomerIdentitiesWithOptions(request as! BatchSaveDataPermissionCustomerIdentitiesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func cancelAgentSessionWithOptions(_ tmpReq: CancelAgentSessionRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CancelAgentSessionResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: CancelAgentSessionShrinkRequest = CancelAgentSessionShrinkRequest([:])
@@ -499,6 +544,54 @@ open class Client : AlibabacloudOpenApi.Client {
     public func deleteDashboard(_ request: DeleteDashboardRequest) async throws -> DeleteDashboardResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await deleteDashboardWithOptions(request as! DeleteDashboardRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteDataPermissionGranularityRowsWithOptions(_ tmpReq: DeleteDataPermissionGranularityRowsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> DeleteDataPermissionGranularityRowsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: DeleteDataPermissionGranularityRowsShrinkRequest = DeleteDataPermissionGranularityRowsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.customerUserIds)) {
+            request.customerUserIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.customerUserIds, "CustomerUserIds", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.rows)) {
+            request.rowsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rows, "Rows", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.customerUserIdsShrink)) {
+            body["CustomerUserIds"] = request.customerUserIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.granularityId)) {
+            body["GranularityId"] = request.granularityId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.integrationId)) {
+            body["IntegrationId"] = request.integrationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rowsShrink)) {
+            body["Rows"] = request.rowsShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "DeleteDataPermissionGranularityRows",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(DeleteDataPermissionGranularityRowsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func deleteDataPermissionGranularityRows(_ request: DeleteDataPermissionGranularityRowsRequest) async throws -> DeleteDataPermissionGranularityRowsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await deleteDataPermissionGranularityRowsWithOptions(request as! DeleteDataPermissionGranularityRowsRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1126,6 +1219,101 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listDataPermissionCustomerIdentitiesWithOptions(_ request: ListDataPermissionCustomerIdentitiesRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListDataPermissionCustomerIdentitiesResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.connectorId)) {
+            query["ConnectorId"] = request.connectorId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.groupId)) {
+            query["GroupId"] = request.groupId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.integrationId)) {
+            query["IntegrationId"] = request.integrationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.keyword)) {
+            query["Keyword"] = request.keyword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.mappingStatus)) {
+            query["MappingStatus"] = request.mappingStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.userSourceId)) {
+            query["UserSourceId"] = request.userSourceId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListDataPermissionCustomerIdentities",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListDataPermissionCustomerIdentitiesResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listDataPermissionCustomerIdentities(_ request: ListDataPermissionCustomerIdentitiesRequest) async throws -> ListDataPermissionCustomerIdentitiesResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listDataPermissionCustomerIdentitiesWithOptions(request as! ListDataPermissionCustomerIdentitiesRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listDataPermissionGranularityRowsWithOptions(_ request: ListDataPermissionGranularityRowsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListDataPermissionGranularityRowsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.customerUserId)) {
+            query["CustomerUserId"] = request.customerUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.granularityId)) {
+            query["GranularityId"] = request.granularityId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.keyword)) {
+            query["Keyword"] = request.keyword ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.maxResults)) {
+            query["MaxResults"] = request.maxResults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.nextToken)) {
+            query["NextToken"] = request.nextToken ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListDataPermissionGranularityRows",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListDataPermissionGranularityRowsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listDataPermissionGranularityRows(_ request: ListDataPermissionGranularityRowsRequest) async throws -> ListDataPermissionGranularityRowsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await listDataPermissionGranularityRowsWithOptions(request as! ListDataPermissionGranularityRowsRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listEmbodiedOperatorTasksWithOptions(_ request: ListEmbodiedOperatorTasksRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ListEmbodiedOperatorTasksResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1382,6 +1570,51 @@ open class Client : AlibabacloudOpenApi.Client {
     public func publishDashboardVersion(_ request: PublishDashboardVersionRequest) async throws -> PublishDashboardVersionResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await publishDashboardVersionWithOptions(request as! PublishDashboardVersionRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func replaceDataPermissionUserGranularityRowsWithOptions(_ tmpReq: ReplaceDataPermissionUserGranularityRowsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ReplaceDataPermissionUserGranularityRowsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: ReplaceDataPermissionUserGranularityRowsShrinkRequest = ReplaceDataPermissionUserGranularityRowsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.rows)) {
+            request.rowsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rows, "Rows", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.customerUserId)) {
+            body["CustomerUserId"] = request.customerUserId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.granularityId)) {
+            body["GranularityId"] = request.granularityId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.integrationId)) {
+            body["IntegrationId"] = request.integrationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rowsShrink)) {
+            body["Rows"] = request.rowsShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ReplaceDataPermissionUserGranularityRows",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ReplaceDataPermissionUserGranularityRowsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func replaceDataPermissionUserGranularityRows(_ request: ReplaceDataPermissionUserGranularityRowsRequest) async throws -> ReplaceDataPermissionUserGranularityRowsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await replaceDataPermissionUserGranularityRowsWithOptions(request as! ReplaceDataPermissionUserGranularityRowsRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1757,5 +1990,47 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateSkill(_ request: UpdateSkillRequest) async throws -> UpdateSkillResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await updateSkillWithOptions(request as! UpdateSkillRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func upsertDataPermissionGranularityRowsWithOptions(_ tmpReq: UpsertDataPermissionGranularityRowsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpsertDataPermissionGranularityRowsResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpsertDataPermissionGranularityRowsShrinkRequest = UpsertDataPermissionGranularityRowsShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.rows)) {
+            request.rowsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rows, "Rows", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.granularityId)) {
+            body["GranularityId"] = request.granularityId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.integrationId)) {
+            body["IntegrationId"] = request.integrationId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rowsShrink)) {
+            body["Rows"] = request.rowsShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpsertDataPermissionGranularityRows",
+            "version": "2026-07-01",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpsertDataPermissionGranularityRowsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func upsertDataPermissionGranularityRows(_ request: UpsertDataPermissionGranularityRowsRequest) async throws -> UpsertDataPermissionGranularityRowsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await upsertDataPermissionGranularityRowsWithOptions(request as! UpsertDataPermissionGranularityRowsRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 }
