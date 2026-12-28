@@ -17740,6 +17740,44 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -18002,6 +18040,10 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
             }
             public var assetTypes: [String]?
 
+            public var audio: CreateKnowledgeBaseRequest.Body.Multimodal.Audio?
+
+            public var enabled: Bool?
+
             public var image: CreateKnowledgeBaseRequest.Body.Multimodal.Image?
 
             public var text: CreateKnowledgeBaseRequest.Body.Multimodal.Text?
@@ -18018,6 +18060,7 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -18027,6 +18070,12 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                 var map = super.toMap()
                 if self.assetTypes != nil {
                     map["assetTypes"] = self.assetTypes!
+                }
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
                 }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
@@ -18044,6 +18093,14 @@ public class CreateKnowledgeBaseRequest : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["assetTypes"] as? [String] {
                     self.assetTypes = value
+                }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseRequest.Body.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
                 }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = CreateKnowledgeBaseRequest.Body.Multimodal.Image()
@@ -18631,6 +18688,44 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -18893,6 +18988,10 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
             public var assetTypes: [String]?
 
+            public var audio: CreateKnowledgeBaseResponseBody.Data.Multimodal.Audio?
+
+            public var enabled: Bool?
+
             public var image: CreateKnowledgeBaseResponseBody.Data.Multimodal.Image?
 
             public var text: CreateKnowledgeBaseResponseBody.Data.Multimodal.Text?
@@ -18909,6 +19008,7 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -18918,6 +19018,12 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.assetTypes != nil {
                     map["assetTypes"] = self.assetTypes!
+                }
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
                 }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
@@ -18935,6 +19041,14 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["assetTypes"] as? [String] {
                     self.assetTypes = value
+                }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
                 }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = CreateKnowledgeBaseResponseBody.Data.Multimodal.Image()
@@ -23688,6 +23802,8 @@ public class CreateMcpRequest : Tea.TeaModel {
                     }
                 }
             }
+            public var authenticationType: String?
+
             public var codePackage: CreateMcpRequest.Body.Auth.CodePackage?
 
             public var directProxy: CreateMcpRequest.Body.Auth.DirectProxy?
@@ -23695,6 +23811,8 @@ public class CreateMcpRequest : Tea.TeaModel {
             public var enabled: Bool?
 
             public var httpToMcp: [CreateMcpRequest.Body.Auth.HttpToMcp]?
+
+            public var oauth2CredentialId: String?
 
             public override init() {
                 super.init()
@@ -23712,6 +23830,9 @@ public class CreateMcpRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.authenticationType != nil {
+                    map["authenticationType"] = self.authenticationType!
+                }
                 if self.codePackage != nil {
                     map["codePackage"] = self.codePackage?.toMap()
                 }
@@ -23728,11 +23849,17 @@ public class CreateMcpRequest : Tea.TeaModel {
                     }
                     map["httpToMcp"] = tmp
                 }
+                if self.oauth2CredentialId != nil {
+                    map["oauth2CredentialId"] = self.oauth2CredentialId!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["authenticationType"] as? String {
+                    self.authenticationType = value
+                }
                 if let value = dict["codePackage"] as? [String: Any?] {
                     var model = CreateMcpRequest.Body.Auth.CodePackage()
                     model.fromMap(value)
@@ -23758,6 +23885,9 @@ public class CreateMcpRequest : Tea.TeaModel {
                         }
                     }
                     self.httpToMcp = tmp
+                }
+                if let value = dict["oauth2CredentialId"] as? String {
+                    self.oauth2CredentialId = value
                 }
             }
         }
@@ -25044,6 +25174,44 @@ public class CreateMcpRequest : Tea.TeaModel {
                 }
             }
         }
+        public class HeaderPassthrough : Tea.TeaModel {
+            public var enabled: Bool?
+
+            public var headerNames: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.headerNames != nil {
+                    map["headerNames"] = self.headerNames!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["headerNames"] as? [String] {
+                    self.headerNames = value
+                }
+            }
+        }
         public class VirtualConfig : Tea.TeaModel {
             public class Sources : Tea.TeaModel {
                 public class Tools : Tea.TeaModel {
@@ -25190,6 +25358,8 @@ public class CreateMcpRequest : Tea.TeaModel {
 
         public var description_: String?
 
+        public var headerPassthrough: CreateMcpRequest.Body.HeaderPassthrough?
+
         public var name: String?
 
         public var originProtocolVersion: String?
@@ -25216,6 +25386,7 @@ public class CreateMcpRequest : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.auth?.validate()
             try self.deploymentConfig?.validate()
+            try self.headerPassthrough?.validate()
             try self.virtualConfig?.validate()
         }
 
@@ -25238,6 +25409,9 @@ public class CreateMcpRequest : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
+            }
+            if self.headerPassthrough != nil {
+                map["headerPassthrough"] = self.headerPassthrough?.toMap()
             }
             if self.name != nil {
                 map["name"] = self.name!
@@ -25286,6 +25460,11 @@ public class CreateMcpRequest : Tea.TeaModel {
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["headerPassthrough"] as? [String: Any?] {
+                var model = CreateMcpRequest.Body.HeaderPassthrough()
+                model.fromMap(value)
+                self.headerPassthrough = model
             }
             if let value = dict["name"] as? String {
                 self.name = value
@@ -25667,6 +25846,8 @@ public class CreateMcpResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var authenticationType: String?
+
             public var codePackage: CreateMcpResponseBody.Data.Auth.CodePackage?
 
             public var directProxy: CreateMcpResponseBody.Data.Auth.DirectProxy?
@@ -25674,6 +25855,8 @@ public class CreateMcpResponseBody : Tea.TeaModel {
             public var enabled: Bool?
 
             public var httpToMcp: [CreateMcpResponseBody.Data.Auth.HttpToMcp]?
+
+            public var oauth2CredentialId: String?
 
             public override init() {
                 super.init()
@@ -25691,6 +25874,9 @@ public class CreateMcpResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.authenticationType != nil {
+                    map["authenticationType"] = self.authenticationType!
+                }
                 if self.codePackage != nil {
                     map["codePackage"] = self.codePackage?.toMap()
                 }
@@ -25707,11 +25893,17 @@ public class CreateMcpResponseBody : Tea.TeaModel {
                     }
                     map["httpToMcp"] = tmp
                 }
+                if self.oauth2CredentialId != nil {
+                    map["oauth2CredentialId"] = self.oauth2CredentialId!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["authenticationType"] as? String {
+                    self.authenticationType = value
+                }
                 if let value = dict["codePackage"] as? [String: Any?] {
                     var model = CreateMcpResponseBody.Data.Auth.CodePackage()
                     model.fromMap(value)
@@ -25737,6 +25929,9 @@ public class CreateMcpResponseBody : Tea.TeaModel {
                         }
                     }
                     self.httpToMcp = tmp
+                }
+                if let value = dict["oauth2CredentialId"] as? String {
+                    self.oauth2CredentialId = value
                 }
             }
         }
@@ -27015,6 +27210,44 @@ public class CreateMcpResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class HeaderPassthrough : Tea.TeaModel {
+            public var enabled: Bool?
+
+            public var headerNames: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.headerNames != nil {
+                    map["headerNames"] = self.headerNames!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["headerNames"] as? [String] {
+                    self.headerNames = value
+                }
+            }
+        }
         public class MarketSource : Tea.TeaModel {
             public var marketItemId: String?
 
@@ -27613,6 +27846,8 @@ public class CreateMcpResponseBody : Tea.TeaModel {
 
         public var functionName: String?
 
+        public var headerPassthrough: CreateMcpResponseBody.Data.HeaderPassthrough?
+
         public var marketSource: CreateMcpResponseBody.Data.MarketSource?
 
         public var mcpServerConfig: String?
@@ -27672,6 +27907,7 @@ public class CreateMcpResponseBody : Tea.TeaModel {
             try self.appliedVirtualConfig?.validate()
             try self.auth?.validate()
             try self.deploymentConfig?.validate()
+            try self.headerPassthrough?.validate()
             try self.marketSource?.validate()
             try self.operation?.validate()
             try self.originProbe?.validate()
@@ -27710,6 +27946,9 @@ public class CreateMcpResponseBody : Tea.TeaModel {
             }
             if self.functionName != nil {
                 map["functionName"] = self.functionName!
+            }
+            if self.headerPassthrough != nil {
+                map["headerPassthrough"] = self.headerPassthrough?.toMap()
             }
             if self.marketSource != nil {
                 map["marketSource"] = self.marketSource?.toMap()
@@ -27820,6 +28059,11 @@ public class CreateMcpResponseBody : Tea.TeaModel {
             }
             if let value = dict["functionName"] as? String {
                 self.functionName = value
+            }
+            if let value = dict["headerPassthrough"] as? [String: Any?] {
+                var model = CreateMcpResponseBody.Data.HeaderPassthrough()
+                model.fromMap(value)
+                self.headerPassthrough = model
             }
             if let value = dict["marketSource"] as? [String: Any?] {
                 var model = CreateMcpResponseBody.Data.MarketSource()
@@ -36522,9 +36766,71 @@ public class DeleteCredentialRequest : Tea.TeaModel {
 
 public class DeleteCredentialResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ResourceRefs : Tea.TeaModel {
+            public var resourceId: String?
+
+            public var resourceName: String?
+
+            public var resourceType: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.resourceId != nil {
+                    map["resourceId"] = self.resourceId!
+                }
+                if self.resourceName != nil {
+                    map["resourceName"] = self.resourceName!
+                }
+                if self.resourceType != nil {
+                    map["resourceType"] = self.resourceType!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["resourceId"] as? String {
+                    self.resourceId = value
+                }
+                if let value = dict["resourceName"] as? String {
+                    self.resourceName = value
+                }
+                if let value = dict["resourceType"] as? String {
+                    self.resourceType = value
+                }
+            }
+        }
+        public var createdAt: String?
+
         public var credentialId: String?
 
+        public var credentialMetadata: String?
+
+        public var credentialType: String?
+
+        public var description_: String?
+
         public var name: String?
+
+        public var regionId: String?
+
+        public var resourceRefs: [DeleteCredentialResponseBody.Data.ResourceRefs]?
+
+        public var resourceScope: String?
+
+        public var updatedAt: String?
 
         public var workspaceId: String?
 
@@ -36542,11 +36848,39 @@ public class DeleteCredentialResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.createdAt != nil {
+                map["createdAt"] = self.createdAt!
+            }
             if self.credentialId != nil {
                 map["credentialId"] = self.credentialId!
             }
+            if self.credentialMetadata != nil {
+                map["credentialMetadata"] = self.credentialMetadata!
+            }
+            if self.credentialType != nil {
+                map["credentialType"] = self.credentialType!
+            }
+            if self.description_ != nil {
+                map["description"] = self.description_!
+            }
             if self.name != nil {
                 map["name"] = self.name!
+            }
+            if self.regionId != nil {
+                map["regionId"] = self.regionId!
+            }
+            if self.resourceRefs != nil {
+                var tmp : [Any] = []
+                for k in self.resourceRefs! {
+                    tmp.append(k.toMap())
+                }
+                map["resourceRefs"] = tmp
+            }
+            if self.resourceScope != nil {
+                map["resourceScope"] = self.resourceScope!
+            }
+            if self.updatedAt != nil {
+                map["updatedAt"] = self.updatedAt!
             }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
@@ -36556,11 +36890,45 @@ public class DeleteCredentialResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["createdAt"] as? String {
+                self.createdAt = value
+            }
             if let value = dict["credentialId"] as? String {
                 self.credentialId = value
             }
+            if let value = dict["credentialMetadata"] as? String {
+                self.credentialMetadata = value
+            }
+            if let value = dict["credentialType"] as? String {
+                self.credentialType = value
+            }
+            if let value = dict["description"] as? String {
+                self.description_ = value
+            }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["regionId"] as? String {
+                self.regionId = value
+            }
+            if let value = dict["resourceRefs"] as? [Any?] {
+                var tmp : [DeleteCredentialResponseBody.Data.ResourceRefs] = []
+                for v in value {
+                    if v != nil {
+                        var model = DeleteCredentialResponseBody.Data.ResourceRefs()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.resourceRefs = tmp
+            }
+            if let value = dict["resourceScope"] as? String {
+                self.resourceScope = value
+            }
+            if let value = dict["updatedAt"] as? String {
+                self.updatedAt = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -54718,6 +55086,44 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -54980,6 +55386,10 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
             }
             public var assetTypes: [String]?
 
+            public var audio: GetKnowledgeBaseResponseBody.Data.Multimodal.Audio?
+
+            public var enabled: Bool?
+
             public var image: GetKnowledgeBaseResponseBody.Data.Multimodal.Image?
 
             public var text: GetKnowledgeBaseResponseBody.Data.Multimodal.Text?
@@ -54996,6 +55406,7 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -55005,6 +55416,12 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.assetTypes != nil {
                     map["assetTypes"] = self.assetTypes!
+                }
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
                 }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
@@ -55022,6 +55439,14 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["assetTypes"] as? [String] {
                     self.assetTypes = value
+                }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
                 }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = GetKnowledgeBaseResponseBody.Data.Multimodal.Image()
@@ -57919,6 +58344,8 @@ public class GetMcpResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var authenticationType: String?
+
             public var codePackage: GetMcpResponseBody.Data.Auth.CodePackage?
 
             public var directProxy: GetMcpResponseBody.Data.Auth.DirectProxy?
@@ -57926,6 +58353,8 @@ public class GetMcpResponseBody : Tea.TeaModel {
             public var enabled: Bool?
 
             public var httpToMcp: [GetMcpResponseBody.Data.Auth.HttpToMcp]?
+
+            public var oauth2CredentialId: String?
 
             public override init() {
                 super.init()
@@ -57943,6 +58372,9 @@ public class GetMcpResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.authenticationType != nil {
+                    map["authenticationType"] = self.authenticationType!
+                }
                 if self.codePackage != nil {
                     map["codePackage"] = self.codePackage?.toMap()
                 }
@@ -57959,11 +58391,17 @@ public class GetMcpResponseBody : Tea.TeaModel {
                     }
                     map["httpToMcp"] = tmp
                 }
+                if self.oauth2CredentialId != nil {
+                    map["oauth2CredentialId"] = self.oauth2CredentialId!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["authenticationType"] as? String {
+                    self.authenticationType = value
+                }
                 if let value = dict["codePackage"] as? [String: Any?] {
                     var model = GetMcpResponseBody.Data.Auth.CodePackage()
                     model.fromMap(value)
@@ -57989,6 +58427,9 @@ public class GetMcpResponseBody : Tea.TeaModel {
                         }
                     }
                     self.httpToMcp = tmp
+                }
+                if let value = dict["oauth2CredentialId"] as? String {
+                    self.oauth2CredentialId = value
                 }
             }
         }
@@ -59267,6 +59708,44 @@ public class GetMcpResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class HeaderPassthrough : Tea.TeaModel {
+            public var enabled: Bool?
+
+            public var headerNames: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.headerNames != nil {
+                    map["headerNames"] = self.headerNames!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["headerNames"] as? [String] {
+                    self.headerNames = value
+                }
+            }
+        }
         public class LastValidation : Tea.TeaModel {
             public class Items : Tea.TeaModel {
                 public class Sources : Tea.TeaModel {
@@ -60222,6 +60701,8 @@ public class GetMcpResponseBody : Tea.TeaModel {
 
         public var functionName: String?
 
+        public var headerPassthrough: GetMcpResponseBody.Data.HeaderPassthrough?
+
         public var lastValidation: GetMcpResponseBody.Data.LastValidation?
 
         public var lastValidationId: String?
@@ -60289,6 +60770,7 @@ public class GetMcpResponseBody : Tea.TeaModel {
             try self.appliedVirtualConfig?.validate()
             try self.auth?.validate()
             try self.deploymentConfig?.validate()
+            try self.headerPassthrough?.validate()
             try self.lastValidation?.validate()
             try self.marketSource?.validate()
             try self.operation?.validate()
@@ -60331,6 +60813,9 @@ public class GetMcpResponseBody : Tea.TeaModel {
             }
             if self.functionName != nil {
                 map["functionName"] = self.functionName!
+            }
+            if self.headerPassthrough != nil {
+                map["headerPassthrough"] = self.headerPassthrough?.toMap()
             }
             if self.lastValidation != nil {
                 map["lastValidation"] = self.lastValidation?.toMap()
@@ -60456,6 +60941,11 @@ public class GetMcpResponseBody : Tea.TeaModel {
             }
             if let value = dict["functionName"] as? String {
                 self.functionName = value
+            }
+            if let value = dict["headerPassthrough"] as? [String: Any?] {
+                var model = GetMcpResponseBody.Data.HeaderPassthrough()
+                model.fromMap(value)
+                self.headerPassthrough = model
             }
             if let value = dict["lastValidation"] as? [String: Any?] {
                 var model = GetMcpResponseBody.Data.LastValidation()
@@ -76502,6 +76992,8 @@ public class ListCredentialsRequest : Tea.TeaModel {
 
     public var nextToken: String?
 
+    public var skip: Int32?
+
     public override init() {
         super.init()
     }
@@ -76531,6 +77023,9 @@ public class ListCredentialsRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["nextToken"] = self.nextToken!
         }
+        if self.skip != nil {
+            map["skip"] = self.skip!
+        }
         return map
     }
 
@@ -76550,6 +77045,9 @@ public class ListCredentialsRequest : Tea.TeaModel {
         }
         if let value = dict["nextToken"] as? String {
             self.nextToken = value
+        }
+        if let value = dict["skip"] as? Int32 {
+            self.skip = value
         }
     }
 }
@@ -80476,6 +80974,44 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -80738,6 +81274,10 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
             }
             public var assetTypes: [String]?
 
+            public var audio: ListKnowledgeBasesResponseBody.Items.Multimodal.Audio?
+
+            public var enabled: Bool?
+
             public var image: ListKnowledgeBasesResponseBody.Items.Multimodal.Image?
 
             public var text: ListKnowledgeBasesResponseBody.Items.Multimodal.Text?
@@ -80754,6 +81294,7 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -80763,6 +81304,12 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.assetTypes != nil {
                     map["assetTypes"] = self.assetTypes!
+                }
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
                 }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
@@ -80780,6 +81327,14 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["assetTypes"] as? [String] {
                     self.assetTypes = value
+                }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
                 }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = ListKnowledgeBasesResponseBody.Items.Multimodal.Image()
@@ -82924,6 +83479,8 @@ public class ListMcpsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public var authenticationType: String?
+
             public var codePackage: ListMcpsResponseBody.Items.Auth.CodePackage?
 
             public var directProxy: ListMcpsResponseBody.Items.Auth.DirectProxy?
@@ -82931,6 +83488,8 @@ public class ListMcpsResponseBody : Tea.TeaModel {
             public var enabled: Bool?
 
             public var httpToMcp: [ListMcpsResponseBody.Items.Auth.HttpToMcp]?
+
+            public var oauth2CredentialId: String?
 
             public override init() {
                 super.init()
@@ -82948,6 +83507,9 @@ public class ListMcpsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.authenticationType != nil {
+                    map["authenticationType"] = self.authenticationType!
+                }
                 if self.codePackage != nil {
                     map["codePackage"] = self.codePackage?.toMap()
                 }
@@ -82964,11 +83526,17 @@ public class ListMcpsResponseBody : Tea.TeaModel {
                     }
                     map["httpToMcp"] = tmp
                 }
+                if self.oauth2CredentialId != nil {
+                    map["oauth2CredentialId"] = self.oauth2CredentialId!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["authenticationType"] as? String {
+                    self.authenticationType = value
+                }
                 if let value = dict["codePackage"] as? [String: Any?] {
                     var model = ListMcpsResponseBody.Items.Auth.CodePackage()
                     model.fromMap(value)
@@ -82994,6 +83562,9 @@ public class ListMcpsResponseBody : Tea.TeaModel {
                         }
                     }
                     self.httpToMcp = tmp
+                }
+                if let value = dict["oauth2CredentialId"] as? String {
+                    self.oauth2CredentialId = value
                 }
             }
         }
@@ -84272,6 +84843,44 @@ public class ListMcpsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class HeaderPassthrough : Tea.TeaModel {
+            public var enabled: Bool?
+
+            public var headerNames: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.headerNames != nil {
+                    map["headerNames"] = self.headerNames!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["headerNames"] as? [String] {
+                    self.headerNames = value
+                }
+            }
+        }
         public class MarketSource : Tea.TeaModel {
             public var marketItemId: String?
 
@@ -84810,6 +85419,8 @@ public class ListMcpsResponseBody : Tea.TeaModel {
 
         public var functionName: String?
 
+        public var headerPassthrough: ListMcpsResponseBody.Items.HeaderPassthrough?
+
         public var lastValidationId: String?
 
         public var lastValidationStatus: String?
@@ -84871,6 +85482,7 @@ public class ListMcpsResponseBody : Tea.TeaModel {
             try self.appliedVirtualConfig?.validate()
             try self.auth?.validate()
             try self.deploymentConfig?.validate()
+            try self.headerPassthrough?.validate()
             try self.marketSource?.validate()
             try self.operation?.validate()
             try self.originProbe?.validate()
@@ -84911,6 +85523,9 @@ public class ListMcpsResponseBody : Tea.TeaModel {
             }
             if self.functionName != nil {
                 map["functionName"] = self.functionName!
+            }
+            if self.headerPassthrough != nil {
+                map["headerPassthrough"] = self.headerPassthrough?.toMap()
             }
             if self.lastValidationId != nil {
                 map["lastValidationId"] = self.lastValidationId!
@@ -85027,6 +85642,11 @@ public class ListMcpsResponseBody : Tea.TeaModel {
             }
             if let value = dict["functionName"] as? String {
                 self.functionName = value
+            }
+            if let value = dict["headerPassthrough"] as? [String: Any?] {
+                var model = ListMcpsResponseBody.Items.HeaderPassthrough()
+                model.fromMap(value)
+                self.headerPassthrough = model
             }
             if let value = dict["lastValidationId"] as? String {
                 self.lastValidationId = value
@@ -110823,6 +111443,44 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -111035,6 +111693,8 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
                     }
                 }
             }
+            public var audio: UpdateKnowledgeBaseRequest.Body.Multimodal.Audio?
+
             public var image: UpdateKnowledgeBaseRequest.Body.Multimodal.Image?
 
             public var text: UpdateKnowledgeBaseRequest.Body.Multimodal.Text?
@@ -111051,6 +111711,7 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -111058,6 +111719,9 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
                 }
@@ -111072,6 +111736,11 @@ public class UpdateKnowledgeBaseRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = UpdateKnowledgeBaseRequest.Body.Multimodal.Image()
                     model.fromMap(value)
@@ -111601,6 +112270,44 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
         }
         public class Multimodal : Tea.TeaModel {
+            public class Audio : Tea.TeaModel {
+                public var chunkStrategy: String?
+
+                public var segmentSeconds: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.chunkStrategy != nil {
+                        map["chunkStrategy"] = self.chunkStrategy!
+                    }
+                    if self.segmentSeconds != nil {
+                        map["segmentSeconds"] = self.segmentSeconds!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["chunkStrategy"] as? String {
+                        self.chunkStrategy = value
+                    }
+                    if let value = dict["segmentSeconds"] as? Int32 {
+                        self.segmentSeconds = value
+                    }
+                }
+            }
             public class Image : Tea.TeaModel {
                 public var chunkStrategy: String?
 
@@ -111863,6 +112570,10 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
             public var assetTypes: [String]?
 
+            public var audio: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Audio?
+
+            public var enabled: Bool?
+
             public var image: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Image?
 
             public var text: UpdateKnowledgeBaseResponseBody.Data.Multimodal.Text?
@@ -111879,6 +112590,7 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.audio?.validate()
                 try self.image?.validate()
                 try self.text?.validate()
                 try self.video?.validate()
@@ -111888,6 +112600,12 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 var map = super.toMap()
                 if self.assetTypes != nil {
                     map["assetTypes"] = self.assetTypes!
+                }
+                if self.audio != nil {
+                    map["audio"] = self.audio?.toMap()
+                }
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
                 }
                 if self.image != nil {
                     map["image"] = self.image?.toMap()
@@ -111905,6 +112623,14 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["assetTypes"] as? [String] {
                     self.assetTypes = value
+                }
+                if let value = dict["audio"] as? [String: Any?] {
+                    var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Audio()
+                    model.fromMap(value)
+                    self.audio = model
+                }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
                 }
                 if let value = dict["image"] as? [String: Any?] {
                     var model = UpdateKnowledgeBaseResponseBody.Data.Multimodal.Image()
@@ -116360,6 +117086,8 @@ public class UpdateMcpRequest : Tea.TeaModel {
                     }
                 }
             }
+            public var authenticationType: String?
+
             public var codePackage: UpdateMcpRequest.Body.Auth.CodePackage?
 
             public var directProxy: UpdateMcpRequest.Body.Auth.DirectProxy?
@@ -116367,6 +117095,8 @@ public class UpdateMcpRequest : Tea.TeaModel {
             public var enabled: Bool?
 
             public var httpToMcp: [UpdateMcpRequest.Body.Auth.HttpToMcp]?
+
+            public var oauth2CredentialId: String?
 
             public override init() {
                 super.init()
@@ -116384,6 +117114,9 @@ public class UpdateMcpRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.authenticationType != nil {
+                    map["authenticationType"] = self.authenticationType!
+                }
                 if self.codePackage != nil {
                     map["codePackage"] = self.codePackage?.toMap()
                 }
@@ -116400,11 +117133,17 @@ public class UpdateMcpRequest : Tea.TeaModel {
                     }
                     map["httpToMcp"] = tmp
                 }
+                if self.oauth2CredentialId != nil {
+                    map["oauth2CredentialId"] = self.oauth2CredentialId!
+                }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["authenticationType"] as? String {
+                    self.authenticationType = value
+                }
                 if let value = dict["codePackage"] as? [String: Any?] {
                     var model = UpdateMcpRequest.Body.Auth.CodePackage()
                     model.fromMap(value)
@@ -116430,6 +117169,9 @@ public class UpdateMcpRequest : Tea.TeaModel {
                         }
                     }
                     self.httpToMcp = tmp
+                }
+                if let value = dict["oauth2CredentialId"] as? String {
+                    self.oauth2CredentialId = value
                 }
             }
         }
@@ -117708,6 +118450,44 @@ public class UpdateMcpRequest : Tea.TeaModel {
                 }
             }
         }
+        public class HeaderPassthrough : Tea.TeaModel {
+            public var enabled: Bool?
+
+            public var headerNames: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.enabled != nil {
+                    map["enabled"] = self.enabled!
+                }
+                if self.headerNames != nil {
+                    map["headerNames"] = self.headerNames!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["enabled"] as? Bool {
+                    self.enabled = value
+                }
+                if let value = dict["headerNames"] as? [String] {
+                    self.headerNames = value
+                }
+            }
+        }
         public class VirtualConfig : Tea.TeaModel {
             public class Sources : Tea.TeaModel {
                 public class Tools : Tea.TeaModel {
@@ -117856,6 +118636,8 @@ public class UpdateMcpRequest : Tea.TeaModel {
 
         public var expectedRevision: Int64?
 
+        public var headerPassthrough: UpdateMcpRequest.Body.HeaderPassthrough?
+
         public var originProtocolVersion: String?
 
         public var permissionMode: String?
@@ -117878,6 +118660,7 @@ public class UpdateMcpRequest : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.auth?.validate()
             try self.deploymentConfig?.validate()
+            try self.headerPassthrough?.validate()
             try self.virtualConfig?.validate()
         }
 
@@ -117903,6 +118686,9 @@ public class UpdateMcpRequest : Tea.TeaModel {
             }
             if self.expectedRevision != nil {
                 map["expectedRevision"] = self.expectedRevision!
+            }
+            if self.headerPassthrough != nil {
+                map["headerPassthrough"] = self.headerPassthrough?.toMap()
             }
             if self.originProtocolVersion != nil {
                 map["originProtocolVersion"] = self.originProtocolVersion!
@@ -117948,6 +118734,11 @@ public class UpdateMcpRequest : Tea.TeaModel {
             }
             if let value = dict["expectedRevision"] as? Int64 {
                 self.expectedRevision = value
+            }
+            if let value = dict["headerPassthrough"] as? [String: Any?] {
+                var model = UpdateMcpRequest.Body.HeaderPassthrough()
+                model.fromMap(value)
+                self.headerPassthrough = model
             }
             if let value = dict["originProtocolVersion"] as? String {
                 self.originProtocolVersion = value
