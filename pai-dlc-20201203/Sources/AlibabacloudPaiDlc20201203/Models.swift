@@ -11399,6 +11399,8 @@ public class TokenSettings : Tea.TeaModel {
 
     public var enableLogDownloadJob: Bool?
 
+    public var shareType: String?
+
     public override init() {
         super.init()
     }
@@ -11419,6 +11421,9 @@ public class TokenSettings : Tea.TeaModel {
         if self.enableLogDownloadJob != nil {
             map["EnableLogDownloadJob"] = self.enableLogDownloadJob!
         }
+        if self.shareType != nil {
+            map["ShareType"] = self.shareType!
+        }
         return map
     }
 
@@ -11429,6 +11434,9 @@ public class TokenSettings : Tea.TeaModel {
         }
         if let value = dict["EnableLogDownloadJob"] as? Bool {
             self.enableLogDownloadJob = value
+        }
+        if let value = dict["ShareType"] as? String {
+            self.shareType = value
         }
     }
 }
@@ -18430,6 +18438,8 @@ public class GetRLFlowAnalysisRequest : Tea.TeaModel {
 
     public var startTime: String?
 
+    public var trajectoryKind: String?
+
     public override init() {
         super.init()
     }
@@ -18450,6 +18460,9 @@ public class GetRLFlowAnalysisRequest : Tea.TeaModel {
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
+        if self.trajectoryKind != nil {
+            map["TrajectoryKind"] = self.trajectoryKind!
+        }
         return map
     }
 
@@ -18461,10 +18474,15 @@ public class GetRLFlowAnalysisRequest : Tea.TeaModel {
         if let value = dict["StartTime"] as? String {
             self.startTime = value
         }
+        if let value = dict["TrajectoryKind"] as? String {
+            self.trajectoryKind = value
+        }
     }
 }
 
 public class GetRLFlowAnalysisResponseBody : Tea.TeaModel {
+    public var evalOnly: Bool?
+
     public var found: Bool?
 
     public var funnel: [RLFlowFunnelStage]?
@@ -18513,6 +18531,9 @@ public class GetRLFlowAnalysisResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.evalOnly != nil {
+            map["EvalOnly"] = self.evalOnly!
+        }
         if self.found != nil {
             map["Found"] = self.found!
         }
@@ -18583,6 +18604,9 @@ public class GetRLFlowAnalysisResponseBody : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["EvalOnly"] as? Bool {
+            self.evalOnly = value
+        }
         if let value = dict["Found"] as? Bool {
             self.found = value
         }
@@ -22106,6 +22130,8 @@ public class ListRLSamplesRequest : Tea.TeaModel {
 
     public var startTime: String?
 
+    public var trajectoryKind: String?
+
     public override init() {
         super.init()
     }
@@ -22132,6 +22158,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
         }
+        if self.trajectoryKind != nil {
+            map["TrajectoryKind"] = self.trajectoryKind!
+        }
         return map
     }
 
@@ -22148,6 +22177,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         }
         if let value = dict["StartTime"] as? String {
             self.startTime = value
+        }
+        if let value = dict["TrajectoryKind"] as? String {
+            self.trajectoryKind = value
         }
     }
 }
@@ -23533,6 +23565,134 @@ public class ListTensorboardsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = ListTensorboardsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class RestartJobRequest : Tea.TeaModel {
+    public var jobId: String?
+
+    public var reason: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        if self.reason != nil {
+            map["Reason"] = self.reason!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+        if let value = dict["Reason"] as? String {
+            self.reason = value
+        }
+    }
+}
+
+public class RestartJobResponseBody : Tea.TeaModel {
+    public var jobId: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RestartJobResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RestartJobResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RestartJobResponseBody()
             model.fromMap(value)
             self.body = model
         }
