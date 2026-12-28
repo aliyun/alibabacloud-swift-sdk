@@ -37552,6 +37552,338 @@ public class ListTransitRoutersResponse : Tea.TeaModel {
     }
 }
 
+public class ListVpcRelatedTransitRouterAttachmentsRequest : Tea.TeaModel {
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var ownerAccount: String?
+
+    public var ownerId: Int64?
+
+    public var regionId: String?
+
+    public var resourceId: String?
+
+    public var resourceOwnerAccount: String?
+
+    public var resourceOwnerId: Int64?
+
+    public var status: String?
+
+    public var trInstanceId: String?
+
+    public var transitRouterAttachmentId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.ownerAccount != nil {
+            map["OwnerAccount"] = self.ownerAccount!
+        }
+        if self.ownerId != nil {
+            map["OwnerId"] = self.ownerId!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        if self.resourceId != nil {
+            map["ResourceId"] = self.resourceId!
+        }
+        if self.resourceOwnerAccount != nil {
+            map["ResourceOwnerAccount"] = self.resourceOwnerAccount!
+        }
+        if self.resourceOwnerId != nil {
+            map["ResourceOwnerId"] = self.resourceOwnerId!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.trInstanceId != nil {
+            map["TrInstanceId"] = self.trInstanceId!
+        }
+        if self.transitRouterAttachmentId != nil {
+            map["TransitRouterAttachmentId"] = self.transitRouterAttachmentId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["OwnerAccount"] as? String {
+            self.ownerAccount = value
+        }
+        if let value = dict["OwnerId"] as? Int64 {
+            self.ownerId = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+        if let value = dict["ResourceId"] as? String {
+            self.resourceId = value
+        }
+        if let value = dict["ResourceOwnerAccount"] as? String {
+            self.resourceOwnerAccount = value
+        }
+        if let value = dict["ResourceOwnerId"] as? Int64 {
+            self.resourceOwnerId = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["TrInstanceId"] as? String {
+            self.trInstanceId = value
+        }
+        if let value = dict["TransitRouterAttachmentId"] as? String {
+            self.transitRouterAttachmentId = value
+        }
+    }
+}
+
+public class ListVpcRelatedTransitRouterAttachmentsResponseBody : Tea.TeaModel {
+    public class RelatedTransitRouterAttachments : Tea.TeaModel {
+        public var cenId: String?
+
+        public var cenOwnerId: Int64?
+
+        public var creationTime: String?
+
+        public var resourceType: String?
+
+        public var status: String?
+
+        public var transitRouterAttachmentDescription: String?
+
+        public var transitRouterAttachmentId: String?
+
+        public var transitRouterAttachmentName: String?
+
+        public var transitRouterId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cenId != nil {
+                map["CenId"] = self.cenId!
+            }
+            if self.cenOwnerId != nil {
+                map["CenOwnerId"] = self.cenOwnerId!
+            }
+            if self.creationTime != nil {
+                map["CreationTime"] = self.creationTime!
+            }
+            if self.resourceType != nil {
+                map["ResourceType"] = self.resourceType!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.transitRouterAttachmentDescription != nil {
+                map["TransitRouterAttachmentDescription"] = self.transitRouterAttachmentDescription!
+            }
+            if self.transitRouterAttachmentId != nil {
+                map["TransitRouterAttachmentId"] = self.transitRouterAttachmentId!
+            }
+            if self.transitRouterAttachmentName != nil {
+                map["TransitRouterAttachmentName"] = self.transitRouterAttachmentName!
+            }
+            if self.transitRouterId != nil {
+                map["TransitRouterId"] = self.transitRouterId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CenId"] as? String {
+                self.cenId = value
+            }
+            if let value = dict["CenOwnerId"] as? Int64 {
+                self.cenOwnerId = value
+            }
+            if let value = dict["CreationTime"] as? String {
+                self.creationTime = value
+            }
+            if let value = dict["ResourceType"] as? String {
+                self.resourceType = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["TransitRouterAttachmentDescription"] as? String {
+                self.transitRouterAttachmentDescription = value
+            }
+            if let value = dict["TransitRouterAttachmentId"] as? String {
+                self.transitRouterAttachmentId = value
+            }
+            if let value = dict["TransitRouterAttachmentName"] as? String {
+                self.transitRouterAttachmentName = value
+            }
+            if let value = dict["TransitRouterId"] as? String {
+                self.transitRouterId = value
+            }
+        }
+    }
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var relatedTransitRouterAttachments: [ListVpcRelatedTransitRouterAttachmentsResponseBody.RelatedTransitRouterAttachments]?
+
+    public var requestId: String?
+
+    public var totalCount: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.maxResults != nil {
+            map["MaxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["NextToken"] = self.nextToken!
+        }
+        if self.relatedTransitRouterAttachments != nil {
+            var tmp : [Any] = []
+            for k in self.relatedTransitRouterAttachments! {
+                tmp.append(k.toMap())
+            }
+            map["RelatedTransitRouterAttachments"] = tmp
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.totalCount != nil {
+            map["TotalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["MaxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["NextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["RelatedTransitRouterAttachments"] as? [Any?] {
+            var tmp : [ListVpcRelatedTransitRouterAttachmentsResponseBody.RelatedTransitRouterAttachments] = []
+            for v in value {
+                if v != nil {
+                    var model = ListVpcRelatedTransitRouterAttachmentsResponseBody.RelatedTransitRouterAttachments()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.relatedTransitRouterAttachments = tmp
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["TotalCount"] as? Int32 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListVpcRelatedTransitRouterAttachmentsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListVpcRelatedTransitRouterAttachmentsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListVpcRelatedTransitRouterAttachmentsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ModifyCenAttributeRequest : Tea.TeaModel {
     public var cenId: String?
 
