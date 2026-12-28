@@ -6197,6 +6197,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.sortBy)) {
             query["SortBy"] = request.sortBy ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.tunnelStatuses)) {
+            query["TunnelStatuses"] = request.tunnelStatuses ?? [];
+        }
         if (!TeaUtils.Client.isUnset(request.username)) {
             query["Username"] = request.username ?? "";
         }

@@ -31500,6 +31500,60 @@ public class GetUserDeviceRequest : Tea.TeaModel {
 
 public class GetUserDeviceResponseBody : Tea.TeaModel {
     public class Device : Tea.TeaModel {
+        public class GraphicsAdapterInfo : Tea.TeaModel {
+            public var driverVersion: String?
+
+            public var memory: String?
+
+            public var name: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.driverVersion != nil {
+                    map["DriverVersion"] = self.driverVersion!
+                }
+                if self.memory != nil {
+                    map["Memory"] = self.memory!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["DriverVersion"] as? String {
+                    self.driverVersion = value
+                }
+                if let value = dict["Memory"] as? String {
+                    self.memory = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public class HistoryUsers : Tea.TeaModel {
             public var saseUserId: String?
 
@@ -31539,9 +31593,21 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
             }
         }
         public class NetInterfaceInfo : Tea.TeaModel {
+            public var IP: String?
+
+            public var interfaceName: String?
+
+            public var isPrimary: Bool?
+
             public var mac: String?
 
+            public var model: String?
+
             public var name: String?
+
+            public var status: String?
+
+            public var type: String?
 
             public override init() {
                 super.init()
@@ -31557,22 +31623,58 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.IP != nil {
+                    map["IP"] = self.IP!
+                }
+                if self.interfaceName != nil {
+                    map["InterfaceName"] = self.interfaceName!
+                }
+                if self.isPrimary != nil {
+                    map["IsPrimary"] = self.isPrimary!
+                }
                 if self.mac != nil {
                     map["Mac"] = self.mac!
                 }
+                if self.model != nil {
+                    map["Model"] = self.model!
+                }
                 if self.name != nil {
                     map["Name"] = self.name!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["IP"] as? String {
+                    self.IP = value
+                }
+                if let value = dict["InterfaceName"] as? String {
+                    self.interfaceName = value
+                }
+                if let value = dict["IsPrimary"] as? Bool {
+                    self.isPrimary = value
+                }
                 if let value = dict["Mac"] as? String {
                     self.mac = value
                 }
+                if let value = dict["Model"] as? String {
+                    self.model = value
+                }
                 if let value = dict["Name"] as? String {
                     self.name = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
                 }
             }
         }
@@ -31690,6 +31792,8 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
 
         public var edrStatus: String?
 
+        public var graphicsAdapterInfo: [GetUserDeviceResponseBody.Device.GraphicsAdapterInfo]?
+
         public var historyUsers: [GetUserDeviceResponseBody.Device.HistoryUsers]?
 
         public var hostname: String?
@@ -31737,6 +31841,10 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
         public var srcIP: String?
 
         public var terminalInfoCollectTime: Int64?
+
+        public var tunnelDisabledUntil: Int64?
+
+        public var tunnelStatus: String?
 
         public var updateTime: String?
 
@@ -31848,6 +31956,13 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
             if self.edrStatus != nil {
                 map["EdrStatus"] = self.edrStatus!
             }
+            if self.graphicsAdapterInfo != nil {
+                var tmp : [Any] = []
+                for k in self.graphicsAdapterInfo! {
+                    tmp.append(k.toMap())
+                }
+                map["GraphicsAdapterInfo"] = tmp
+            }
             if self.historyUsers != nil {
                 var tmp : [Any] = []
                 for k in self.historyUsers! {
@@ -31931,6 +32046,12 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
             }
             if self.terminalInfoCollectTime != nil {
                 map["TerminalInfoCollectTime"] = self.terminalInfoCollectTime!
+            }
+            if self.tunnelDisabledUntil != nil {
+                map["TunnelDisabledUntil"] = self.tunnelDisabledUntil!
+            }
+            if self.tunnelStatus != nil {
+                map["TunnelStatus"] = self.tunnelStatus!
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
@@ -32036,6 +32157,19 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
             if let value = dict["EdrStatus"] as? String {
                 self.edrStatus = value
             }
+            if let value = dict["GraphicsAdapterInfo"] as? [Any?] {
+                var tmp : [GetUserDeviceResponseBody.Device.GraphicsAdapterInfo] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetUserDeviceResponseBody.Device.GraphicsAdapterInfo()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.graphicsAdapterInfo = tmp
+            }
             if let value = dict["HistoryUsers"] as? [Any?] {
                 var tmp : [GetUserDeviceResponseBody.Device.HistoryUsers] = []
                 for v in value {
@@ -32137,6 +32271,12 @@ public class GetUserDeviceResponseBody : Tea.TeaModel {
             }
             if let value = dict["TerminalInfoCollectTime"] as? Int64 {
                 self.terminalInfoCollectTime = value
+            }
+            if let value = dict["TunnelDisabledUntil"] as? Int64 {
+                self.tunnelDisabledUntil = value
+            }
+            if let value = dict["TunnelStatus"] as? String {
+                self.tunnelStatus = value
             }
             if let value = dict["UpdateTime"] as? String {
                 self.updateTime = value
@@ -53544,6 +53684,8 @@ public class ListUserDevicesRequest : Tea.TeaModel {
 
     public var sortBy: String?
 
+    public var tunnelStatuses: [String]?
+
     public var username: String?
 
     public var workshop: String?
@@ -53634,6 +53776,9 @@ public class ListUserDevicesRequest : Tea.TeaModel {
         if self.sortBy != nil {
             map["SortBy"] = self.sortBy!
         }
+        if self.tunnelStatuses != nil {
+            map["TunnelStatuses"] = self.tunnelStatuses!
+        }
         if self.username != nil {
             map["Username"] = self.username!
         }
@@ -53717,6 +53862,9 @@ public class ListUserDevicesRequest : Tea.TeaModel {
         if let value = dict["SortBy"] as? String {
             self.sortBy = value
         }
+        if let value = dict["TunnelStatuses"] as? [String] {
+            self.tunnelStatuses = value
+        }
         if let value = dict["Username"] as? String {
             self.username = value
         }
@@ -53728,10 +53876,14 @@ public class ListUserDevicesRequest : Tea.TeaModel {
 
 public class ListUserDevicesResponseBody : Tea.TeaModel {
     public class Devices : Tea.TeaModel {
-        public class NetInterfaceInfo : Tea.TeaModel {
-            public var mac: String?
+        public class GraphicsAdapterInfo : Tea.TeaModel {
+            public var driverVersion: String?
+
+            public var memory: String?
 
             public var name: String?
+
+            public var type: String?
 
             public override init() {
                 super.init()
@@ -53747,22 +53899,120 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
-                if self.mac != nil {
-                    map["Mac"] = self.mac!
+                if self.driverVersion != nil {
+                    map["DriverVersion"] = self.driverVersion!
+                }
+                if self.memory != nil {
+                    map["Memory"] = self.memory!
                 }
                 if self.name != nil {
                     map["Name"] = self.name!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
                 }
                 return map
             }
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
-                if let value = dict["Mac"] as? String {
-                    self.mac = value
+                if let value = dict["DriverVersion"] as? String {
+                    self.driverVersion = value
+                }
+                if let value = dict["Memory"] as? String {
+                    self.memory = value
                 }
                 if let value = dict["Name"] as? String {
                     self.name = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class NetInterfaceInfo : Tea.TeaModel {
+            public var IP: String?
+
+            public var interfaceName: String?
+
+            public var isPrimary: Bool?
+
+            public var mac: String?
+
+            public var model: String?
+
+            public var name: String?
+
+            public var status: String?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.IP != nil {
+                    map["IP"] = self.IP!
+                }
+                if self.interfaceName != nil {
+                    map["InterfaceName"] = self.interfaceName!
+                }
+                if self.isPrimary != nil {
+                    map["IsPrimary"] = self.isPrimary!
+                }
+                if self.mac != nil {
+                    map["Mac"] = self.mac!
+                }
+                if self.model != nil {
+                    map["Model"] = self.model!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                if self.type != nil {
+                    map["Type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["IP"] as? String {
+                    self.IP = value
+                }
+                if let value = dict["InterfaceName"] as? String {
+                    self.interfaceName = value
+                }
+                if let value = dict["IsPrimary"] as? Bool {
+                    self.isPrimary = value
+                }
+                if let value = dict["Mac"] as? String {
+                    self.mac = value
+                }
+                if let value = dict["Model"] as? String {
+                    self.model = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["Type"] as? String {
+                    self.type = value
                 }
             }
         }
@@ -53820,6 +54070,8 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
 
         public var fullDepartment: [String]?
 
+        public var graphicsAdapterInfo: [ListUserDevicesResponseBody.Devices.GraphicsAdapterInfo]?
+
         public var hostname: String?
 
         public var iaStatus: String?
@@ -53861,6 +54113,10 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
         public var snSystem: String?
 
         public var srcIP: String?
+
+        public var tunnelDisabledUntil: Int64?
+
+        public var tunnelStatus: String?
 
         public var updateTime: String?
 
@@ -53963,6 +54219,13 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
             if self.fullDepartment != nil {
                 map["FullDepartment"] = self.fullDepartment!
             }
+            if self.graphicsAdapterInfo != nil {
+                var tmp : [Any] = []
+                for k in self.graphicsAdapterInfo! {
+                    tmp.append(k.toMap())
+                }
+                map["GraphicsAdapterInfo"] = tmp
+            }
             if self.hostname != nil {
                 map["Hostname"] = self.hostname!
             }
@@ -54029,6 +54292,12 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
             }
             if self.srcIP != nil {
                 map["SrcIP"] = self.srcIP!
+            }
+            if self.tunnelDisabledUntil != nil {
+                map["TunnelDisabledUntil"] = self.tunnelDisabledUntil!
+            }
+            if self.tunnelStatus != nil {
+                map["TunnelStatus"] = self.tunnelStatus!
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
@@ -54125,6 +54394,19 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
             if let value = dict["FullDepartment"] as? [String] {
                 self.fullDepartment = value
             }
+            if let value = dict["GraphicsAdapterInfo"] as? [Any?] {
+                var tmp : [ListUserDevicesResponseBody.Devices.GraphicsAdapterInfo] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListUserDevicesResponseBody.Devices.GraphicsAdapterInfo()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.graphicsAdapterInfo = tmp
+            }
             if let value = dict["Hostname"] as? String {
                 self.hostname = value
             }
@@ -54197,6 +54479,12 @@ public class ListUserDevicesResponseBody : Tea.TeaModel {
             }
             if let value = dict["SrcIP"] as? String {
                 self.srcIP = value
+            }
+            if let value = dict["TunnelDisabledUntil"] as? Int64 {
+                self.tunnelDisabledUntil = value
+            }
+            if let value = dict["TunnelStatus"] as? String {
+                self.tunnelStatus = value
             }
             if let value = dict["UpdateTime"] as? String {
                 self.updateTime = value
