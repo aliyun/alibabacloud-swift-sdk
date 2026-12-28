@@ -79338,6 +79338,8 @@ public class SetWebAuthnConfigurationResponse : Tea.TeaModel {
 public class UnbindTotpAuthenticatorRequest : Tea.TeaModel {
     public var instanceId: String?
 
+    public var totpAuthenticatorId: String?
+
     public var userId: String?
 
     public override init() {
@@ -79357,6 +79359,9 @@ public class UnbindTotpAuthenticatorRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.totpAuthenticatorId != nil {
+            map["TotpAuthenticatorId"] = self.totpAuthenticatorId!
+        }
         if self.userId != nil {
             map["UserId"] = self.userId!
         }
@@ -79367,6 +79372,9 @@ public class UnbindTotpAuthenticatorRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["TotpAuthenticatorId"] as? String {
+            self.totpAuthenticatorId = value
         }
         if let value = dict["UserId"] as? String {
             self.userId = value
