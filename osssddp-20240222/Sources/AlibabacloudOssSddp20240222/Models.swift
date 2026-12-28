@@ -1488,6 +1488,8 @@ public class SddpGetBucketInfoResponse : Tea.TeaModel {
 }
 
 public class SddpGetBucketStatisticsRequest : Tea.TeaModel {
+    public var asyncQuery: Bool?
+
     public var bucketName: String?
 
     public var bucketRegionId: String?
@@ -1508,6 +1510,9 @@ public class SddpGetBucketStatisticsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.asyncQuery != nil {
+            map["AsyncQuery"] = self.asyncQuery!
+        }
         if self.bucketName != nil {
             map["BucketName"] = self.bucketName!
         }
@@ -1522,6 +1527,9 @@ public class SddpGetBucketStatisticsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AsyncQuery"] as? Bool {
+            self.asyncQuery = value
+        }
         if let value = dict["BucketName"] as? String {
             self.bucketName = value
         }
@@ -1734,6 +1742,8 @@ public class SddpGetBucketStatisticsResponseBody : Tea.TeaModel {
 
     public var stat: SddpGetBucketStatisticsResponseBody.Stat?
 
+    public var syncStatus: String?
+
     public var usageStatistics: String?
 
     public override init() {
@@ -1764,6 +1774,9 @@ public class SddpGetBucketStatisticsResponseBody : Tea.TeaModel {
         if self.stat != nil {
             map["Stat"] = self.stat?.toMap()
         }
+        if self.syncStatus != nil {
+            map["SyncStatus"] = self.syncStatus!
+        }
         if self.usageStatistics != nil {
             map["UsageStatistics"] = self.usageStatistics!
         }
@@ -1792,6 +1805,9 @@ public class SddpGetBucketStatisticsResponseBody : Tea.TeaModel {
             var model = SddpGetBucketStatisticsResponseBody.Stat()
             model.fromMap(value)
             self.stat = model
+        }
+        if let value = dict["SyncStatus"] as? String {
+            self.syncStatus = value
         }
         if let value = dict["UsageStatistics"] as? String {
             self.usageStatistics = value
@@ -1850,6 +1866,8 @@ public class SddpGetBucketStatisticsResponse : Tea.TeaModel {
 }
 
 public class SddpGetDataDashboardRequest : Tea.TeaModel {
+    public var asyncQuery: Bool?
+
     public var bucketName: String?
 
     public var bucketRegionId: String?
@@ -1870,6 +1888,9 @@ public class SddpGetDataDashboardRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.asyncQuery != nil {
+            map["AsyncQuery"] = self.asyncQuery!
+        }
         if self.bucketName != nil {
             map["BucketName"] = self.bucketName!
         }
@@ -1884,6 +1905,9 @@ public class SddpGetDataDashboardRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AsyncQuery"] as? Bool {
+            self.asyncQuery = value
+        }
         if let value = dict["BucketName"] as? String {
             self.bucketName = value
         }
@@ -1939,6 +1963,8 @@ public class SddpGetDataDashboardResponseBody : Tea.TeaModel {
 
     public var requestId: String?
 
+    public var syncStatus: String?
+
     public override init() {
         super.init()
     }
@@ -1963,6 +1989,9 @@ public class SddpGetDataDashboardResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.syncStatus != nil {
+            map["SyncStatus"] = self.syncStatus!
+        }
         return map
     }
 
@@ -1983,6 +2012,9 @@ public class SddpGetDataDashboardResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["SyncStatus"] as? String {
+            self.syncStatus = value
         }
     }
 }
@@ -3136,6 +3168,8 @@ public class SddpListBucketStatusResponse : Tea.TeaModel {
 }
 
 public class SddpListDashboardBucketsRequest : Tea.TeaModel {
+    public var asyncQuery: Bool?
+
     public var bucketName: String?
 
     public var bucketRegionId: String?
@@ -3166,6 +3200,9 @@ public class SddpListDashboardBucketsRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.asyncQuery != nil {
+            map["AsyncQuery"] = self.asyncQuery!
+        }
         if self.bucketName != nil {
             map["BucketName"] = self.bucketName!
         }
@@ -3195,6 +3232,9 @@ public class SddpListDashboardBucketsRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AsyncQuery"] as? Bool {
+            self.asyncQuery = value
+        }
         if let value = dict["BucketName"] as? String {
             self.bucketName = value
         }
@@ -3401,6 +3441,8 @@ public class SddpListDashboardBucketsResponseBody : Tea.TeaModel {
 
     public var requestId: String?
 
+    public var syncStatus: String?
+
     public var totalCount: Int64?
 
     public override init() {
@@ -3433,6 +3475,9 @@ public class SddpListDashboardBucketsResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.syncStatus != nil {
+            map["SyncStatus"] = self.syncStatus!
+        }
         if self.totalCount != nil {
             map["TotalCount"] = self.totalCount!
         }
@@ -3462,6 +3507,9 @@ public class SddpListDashboardBucketsResponseBody : Tea.TeaModel {
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["SyncStatus"] as? String {
+            self.syncStatus = value
         }
         if let value = dict["TotalCount"] as? Int64 {
             self.totalCount = value

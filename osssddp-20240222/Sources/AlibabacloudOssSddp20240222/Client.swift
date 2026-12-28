@@ -348,6 +348,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func sddpGetBucketStatisticsWithOptions(_ request: SddpGetBucketStatisticsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SddpGetBucketStatisticsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.asyncQuery)) {
+            query["AsyncQuery"] = request.asyncQuery!;
+        }
         if (!TeaUtils.Client.isUnset(request.bucketName)) {
             query["BucketName"] = request.bucketName ?? "";
         }
@@ -385,6 +388,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func sddpGetDataDashboardWithOptions(_ request: SddpGetDataDashboardRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SddpGetDataDashboardResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.asyncQuery)) {
+            query["AsyncQuery"] = request.asyncQuery!;
+        }
         if (!TeaUtils.Client.isUnset(request.bucketName)) {
             query["BucketName"] = request.bucketName ?? "";
         }
@@ -579,6 +585,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func sddpListDashboardBucketsWithOptions(_ request: SddpListDashboardBucketsRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SddpListDashboardBucketsResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.asyncQuery)) {
+            query["AsyncQuery"] = request.asyncQuery!;
+        }
         if (!TeaUtils.Client.isUnset(request.bucketName)) {
             query["BucketName"] = request.bucketName ?? "";
         }
