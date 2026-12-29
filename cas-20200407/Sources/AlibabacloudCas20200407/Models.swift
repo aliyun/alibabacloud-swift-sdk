@@ -135,6 +135,8 @@ public class AddCloudAccessResponse : Tea.TeaModel {
 }
 
 public class ApplyCertificateRequest : Tea.TeaModel {
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public override init() {
@@ -151,6 +153,9 @@ public class ApplyCertificateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -159,6 +164,9 @@ public class ApplyCertificateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -615,6 +623,8 @@ public class CancelOrderRequestResponse : Tea.TeaModel {
 }
 
 public class CancelPendingCertificateRequest : Tea.TeaModel {
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public override init() {
@@ -631,6 +641,9 @@ public class CancelPendingCertificateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -639,6 +652,9 @@ public class CancelPendingCertificateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -3509,6 +3525,8 @@ public class DeleteDeploymentJobResponse : Tea.TeaModel {
 public class DeleteInstanceRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public override init() {
@@ -3528,6 +3546,9 @@ public class DeleteInstanceRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -3538,6 +3559,9 @@ public class DeleteInstanceRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -3743,6 +3767,8 @@ public class DeleteUserCertificateRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var dryRun: Bool?
+
     public override init() {
         super.init()
     }
@@ -3763,6 +3789,9 @@ public class DeleteUserCertificateRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         return map
     }
 
@@ -3773,6 +3802,9 @@ public class DeleteUserCertificateRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
     }
 }
@@ -16066,6 +16098,8 @@ public class MoveResourceGroupResponse : Tea.TeaModel {
 }
 
 public class RefundInstanceRequest : Tea.TeaModel {
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public override init() {
@@ -16082,6 +16116,9 @@ public class RefundInstanceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -16090,6 +16127,9 @@ public class RefundInstanceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
         }
@@ -16368,6 +16408,8 @@ public class RenewCertificateOrderForPackageRequestResponse : Tea.TeaModel {
 public class RevokeCertificateRequest : Tea.TeaModel {
     public var certificateId: Int64?
 
+    public var dryRun: Bool?
+
     public var instanceId: String?
 
     public override init() {
@@ -16387,6 +16429,9 @@ public class RevokeCertificateRequest : Tea.TeaModel {
         if self.certificateId != nil {
             map["CertificateId"] = self.certificateId!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
@@ -16397,6 +16442,9 @@ public class RevokeCertificateRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["CertificateId"] as? Int64 {
             self.certificateId = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
@@ -18042,6 +18090,8 @@ public class UpdateInstanceRequest : Tea.TeaModel {
 
     public var domain: String?
 
+    public var dryRun: Bool?
+
     public var generateCsrMethod: String?
 
     public var instanceId: String?
@@ -18096,6 +18146,9 @@ public class UpdateInstanceRequest : Tea.TeaModel {
         }
         if self.domain != nil {
             map["Domain"] = self.domain!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.generateCsrMethod != nil {
             map["GenerateCsrMethod"] = self.generateCsrMethod!
@@ -18153,6 +18206,9 @@ public class UpdateInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["Domain"] as? String {
             self.domain = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["GenerateCsrMethod"] as? String {
             self.generateCsrMethod = value
@@ -18904,6 +18960,8 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
 
     public var clientToken: String?
 
+    public var dryRun: Bool?
+
     public var encryptCert: String?
 
     public var encryptPrivateKey: String?
@@ -18941,6 +18999,9 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
         }
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
+        }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
         }
         if self.encryptCert != nil {
             map["EncryptCert"] = self.encryptCert!
@@ -18983,6 +19044,9 @@ public class UploadUserCertificateRequest : Tea.TeaModel {
         }
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["EncryptCert"] as? String {
             self.encryptCert = value
