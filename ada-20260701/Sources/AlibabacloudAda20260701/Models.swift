@@ -3247,6 +3247,8 @@ public class GetAgentResponseBody : Tea.TeaModel {
 
     public var systemPrompt: String?
 
+    public var tags: [String]?
+
     public var tools: Any?
 
     public var updatedAt: Int64?
@@ -3315,6 +3317,9 @@ public class GetAgentResponseBody : Tea.TeaModel {
         if self.systemPrompt != nil {
             map["SystemPrompt"] = self.systemPrompt!
         }
+        if self.tags != nil {
+            map["Tags"] = self.tags!
+        }
         if self.tools != nil {
             map["Tools"] = self.tools!
         }
@@ -3376,6 +3381,9 @@ public class GetAgentResponseBody : Tea.TeaModel {
         }
         if let value = dict["SystemPrompt"] as? String {
             self.systemPrompt = value
+        }
+        if let value = dict["Tags"] as? [String] {
+            self.tags = value
         }
         if let value = dict["Tools"] as? Any {
             self.tools = value
@@ -6150,6 +6158,8 @@ public class ListAgentsRequest : Tea.TeaModel {
 
     public var scope: String?
 
+    public var tag: String?
+
     public var visibility: String?
 
     public override init() {
@@ -6190,6 +6200,9 @@ public class ListAgentsRequest : Tea.TeaModel {
         if self.scope != nil {
             map["Scope"] = self.scope!
         }
+        if self.tag != nil {
+            map["Tag"] = self.tag!
+        }
         if self.visibility != nil {
             map["Visibility"] = self.visibility!
         }
@@ -6221,6 +6234,9 @@ public class ListAgentsRequest : Tea.TeaModel {
         }
         if let value = dict["Scope"] as? String {
             self.scope = value
+        }
+        if let value = dict["Tag"] as? String {
+            self.tag = value
         }
         if let value = dict["Visibility"] as? String {
             self.visibility = value
