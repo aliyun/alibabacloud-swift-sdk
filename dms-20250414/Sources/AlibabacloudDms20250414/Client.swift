@@ -3273,6 +3273,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.page)) {
             query["Page"] = request.page!;
         }
+        if (!TeaUtils.Client.isUnset(request.protectedObjectInvolved)) {
+            query["ProtectedObjectInvolved"] = request.protectedObjectInvolved!;
+        }
         if (!TeaUtils.Client.isUnset(request.scenario)) {
             query["Scenario"] = request.scenario ?? "";
         }
@@ -3376,6 +3379,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.page)) {
             query["Page"] = request.page!;
+        }
+        if (!TeaUtils.Client.isUnset(request.protectedObjectInvolved)) {
+            query["ProtectedObjectInvolved"] = request.protectedObjectInvolved!;
         }
         if (!TeaUtils.Client.isUnset(request.scenario)) {
             query["Scenario"] = request.scenario ?? "";

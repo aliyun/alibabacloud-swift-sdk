@@ -29000,6 +29000,8 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest : Tea.TeaModel {
 
     public var page: Int32?
 
+    public var protectedObjectInvolved: Bool?
+
     public var scenario: String?
 
     public var size: Int32?
@@ -29045,6 +29047,9 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest : Tea.TeaModel {
         if self.page != nil {
             map["Page"] = self.page!
         }
+        if self.protectedObjectInvolved != nil {
+            map["ProtectedObjectInvolved"] = self.protectedObjectInvolved!
+        }
         if self.scenario != nil {
             map["Scenario"] = self.scenario!
         }
@@ -29086,6 +29091,9 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest : Tea.TeaModel {
         if let value = dict["Page"] as? Int32 {
             self.page = value
         }
+        if let value = dict["ProtectedObjectInvolved"] as? Bool {
+            self.protectedObjectInvolved = value
+        }
         if let value = dict["Scenario"] as? String {
             self.scenario = value
         }
@@ -29106,6 +29114,300 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest : Tea.TeaModel {
 
 public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ProtectedObjects : Tea.TeaModel {
+            public class Columns : Tea.TeaModel {
+                public var appliedMaskAlgoId: String?
+
+                public var appliedMaskAlgoName: String?
+
+                public var appliedMaskFuncParams: [String: Any]?
+
+                public var appliedMode: String?
+
+                public var appliedReason: String?
+
+                public var catalogUuid: String?
+
+                public var columnName: String?
+
+                public var databaseUuid: String?
+
+                public var hasWritePermission: Bool?
+
+                public var tableName: String?
+
+                public var unauthorizedMaskAlgoId: String?
+
+                public var unauthorizedMaskAlgoName: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.appliedMaskAlgoId != nil {
+                        map["AppliedMaskAlgoId"] = self.appliedMaskAlgoId!
+                    }
+                    if self.appliedMaskAlgoName != nil {
+                        map["AppliedMaskAlgoName"] = self.appliedMaskAlgoName!
+                    }
+                    if self.appliedMaskFuncParams != nil {
+                        map["AppliedMaskFuncParams"] = self.appliedMaskFuncParams!
+                    }
+                    if self.appliedMode != nil {
+                        map["AppliedMode"] = self.appliedMode!
+                    }
+                    if self.appliedReason != nil {
+                        map["AppliedReason"] = self.appliedReason!
+                    }
+                    if self.catalogUuid != nil {
+                        map["CatalogUuid"] = self.catalogUuid!
+                    }
+                    if self.columnName != nil {
+                        map["ColumnName"] = self.columnName!
+                    }
+                    if self.databaseUuid != nil {
+                        map["DatabaseUuid"] = self.databaseUuid!
+                    }
+                    if self.hasWritePermission != nil {
+                        map["HasWritePermission"] = self.hasWritePermission!
+                    }
+                    if self.tableName != nil {
+                        map["TableName"] = self.tableName!
+                    }
+                    if self.unauthorizedMaskAlgoId != nil {
+                        map["UnauthorizedMaskAlgoId"] = self.unauthorizedMaskAlgoId!
+                    }
+                    if self.unauthorizedMaskAlgoName != nil {
+                        map["UnauthorizedMaskAlgoName"] = self.unauthorizedMaskAlgoName!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AppliedMaskAlgoId"] as? String {
+                        self.appliedMaskAlgoId = value
+                    }
+                    if let value = dict["AppliedMaskAlgoName"] as? String {
+                        self.appliedMaskAlgoName = value
+                    }
+                    if let value = dict["AppliedMaskFuncParams"] as? [String: Any] {
+                        self.appliedMaskFuncParams = value
+                    }
+                    if let value = dict["AppliedMode"] as? String {
+                        self.appliedMode = value
+                    }
+                    if let value = dict["AppliedReason"] as? String {
+                        self.appliedReason = value
+                    }
+                    if let value = dict["CatalogUuid"] as? String {
+                        self.catalogUuid = value
+                    }
+                    if let value = dict["ColumnName"] as? String {
+                        self.columnName = value
+                    }
+                    if let value = dict["DatabaseUuid"] as? String {
+                        self.databaseUuid = value
+                    }
+                    if let value = dict["HasWritePermission"] as? Bool {
+                        self.hasWritePermission = value
+                    }
+                    if let value = dict["TableName"] as? String {
+                        self.tableName = value
+                    }
+                    if let value = dict["UnauthorizedMaskAlgoId"] as? String {
+                        self.unauthorizedMaskAlgoId = value
+                    }
+                    if let value = dict["UnauthorizedMaskAlgoName"] as? String {
+                        self.unauthorizedMaskAlgoName = value
+                    }
+                }
+            }
+            public class Rows : Tea.TeaModel {
+                public var catalogUuid: String?
+
+                public var database: String?
+
+                public var databaseUuid: String?
+
+                public var filterApplied: Bool?
+
+                public var injectedPredicate: String?
+
+                public var matchType: String?
+
+                public var permissionStatus: String?
+
+                public var rowRuleId: String?
+
+                public var ruleName: String?
+
+                public var tableName: String?
+
+                public var unAuthorizedPredicate: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.catalogUuid != nil {
+                        map["CatalogUuid"] = self.catalogUuid!
+                    }
+                    if self.database != nil {
+                        map["Database"] = self.database!
+                    }
+                    if self.databaseUuid != nil {
+                        map["DatabaseUuid"] = self.databaseUuid!
+                    }
+                    if self.filterApplied != nil {
+                        map["FilterApplied"] = self.filterApplied!
+                    }
+                    if self.injectedPredicate != nil {
+                        map["InjectedPredicate"] = self.injectedPredicate!
+                    }
+                    if self.matchType != nil {
+                        map["MatchType"] = self.matchType!
+                    }
+                    if self.permissionStatus != nil {
+                        map["PermissionStatus"] = self.permissionStatus!
+                    }
+                    if self.rowRuleId != nil {
+                        map["RowRuleId"] = self.rowRuleId!
+                    }
+                    if self.ruleName != nil {
+                        map["RuleName"] = self.ruleName!
+                    }
+                    if self.tableName != nil {
+                        map["TableName"] = self.tableName!
+                    }
+                    if self.unAuthorizedPredicate != nil {
+                        map["UnAuthorizedPredicate"] = self.unAuthorizedPredicate!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CatalogUuid"] as? String {
+                        self.catalogUuid = value
+                    }
+                    if let value = dict["Database"] as? String {
+                        self.database = value
+                    }
+                    if let value = dict["DatabaseUuid"] as? String {
+                        self.databaseUuid = value
+                    }
+                    if let value = dict["FilterApplied"] as? Bool {
+                        self.filterApplied = value
+                    }
+                    if let value = dict["InjectedPredicate"] as? String {
+                        self.injectedPredicate = value
+                    }
+                    if let value = dict["MatchType"] as? String {
+                        self.matchType = value
+                    }
+                    if let value = dict["PermissionStatus"] as? String {
+                        self.permissionStatus = value
+                    }
+                    if let value = dict["RowRuleId"] as? String {
+                        self.rowRuleId = value
+                    }
+                    if let value = dict["RuleName"] as? String {
+                        self.ruleName = value
+                    }
+                    if let value = dict["TableName"] as? String {
+                        self.tableName = value
+                    }
+                    if let value = dict["UnAuthorizedPredicate"] as? String {
+                        self.unAuthorizedPredicate = value
+                    }
+                }
+            }
+            public var columns: [ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns]?
+
+            public var rows: [ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.columns != nil {
+                    var tmp : [Any] = []
+                    for k in self.columns! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Columns"] = tmp
+                }
+                if self.rows != nil {
+                    var tmp : [Any] = []
+                    for k in self.rows! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Rows"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Columns"] as? [Any?] {
+                    var tmp : [ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.columns = tmp
+                }
+                if let value = dict["Rows"] as? [Any?] {
+                    var tmp : [ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.rows = tmp
+                }
+            }
+        }
         public var actorId: String?
 
         public var actorName: String?
@@ -29140,6 +29442,10 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var originalSql: String?
 
+        public var protectedObjectInvolved: Bool?
+
+        public var protectedObjects: ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects?
+
         public var queryId: String?
 
         public var returnedRows: Int64?
@@ -29162,6 +29468,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.protectedObjects?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -29216,6 +29523,12 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if self.originalSql != nil {
                 map["OriginalSql"] = self.originalSql!
+            }
+            if self.protectedObjectInvolved != nil {
+                map["ProtectedObjectInvolved"] = self.protectedObjectInvolved!
+            }
+            if self.protectedObjects != nil {
+                map["ProtectedObjects"] = self.protectedObjects?.toMap()
             }
             if self.queryId != nil {
                 map["QueryId"] = self.queryId!
@@ -29290,6 +29603,14 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["OriginalSql"] as? String {
                 self.originalSql = value
+            }
+            if let value = dict["ProtectedObjectInvolved"] as? Bool {
+                self.protectedObjectInvolved = value
+            }
+            if let value = dict["ProtectedObjects"] as? [String: Any?] {
+                var model = ListAgenticGlobalSqlExecutionHistoriesResponseBody.Data.ProtectedObjects()
+                model.fromMap(value)
+                self.protectedObjects = model
             }
             if let value = dict["QueryId"] as? String {
                 self.queryId = value
@@ -29760,6 +30081,8 @@ public class ListAgenticSqlExecutionHistoriesRequest : Tea.TeaModel {
 
     public var page: Int32?
 
+    public var protectedObjectInvolved: Bool?
+
     public var scenario: String?
 
     public var size: Int32?
@@ -29805,6 +30128,9 @@ public class ListAgenticSqlExecutionHistoriesRequest : Tea.TeaModel {
         if self.page != nil {
             map["Page"] = self.page!
         }
+        if self.protectedObjectInvolved != nil {
+            map["ProtectedObjectInvolved"] = self.protectedObjectInvolved!
+        }
         if self.scenario != nil {
             map["Scenario"] = self.scenario!
         }
@@ -29846,6 +30172,9 @@ public class ListAgenticSqlExecutionHistoriesRequest : Tea.TeaModel {
         if let value = dict["Page"] as? Int32 {
             self.page = value
         }
+        if let value = dict["ProtectedObjectInvolved"] as? Bool {
+            self.protectedObjectInvolved = value
+        }
         if let value = dict["Scenario"] as? String {
             self.scenario = value
         }
@@ -29866,6 +30195,300 @@ public class ListAgenticSqlExecutionHistoriesRequest : Tea.TeaModel {
 
 public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public class ProtectedObjects : Tea.TeaModel {
+            public class Columns : Tea.TeaModel {
+                public var appliedMaskAlgoId: String?
+
+                public var appliedMaskAlgoName: String?
+
+                public var appliedMaskFuncParams: [String: Any]?
+
+                public var appliedMode: String?
+
+                public var appliedReason: String?
+
+                public var catalogUuid: String?
+
+                public var columnName: String?
+
+                public var databaseUuid: String?
+
+                public var hasWritePermission: Bool?
+
+                public var tableName: String?
+
+                public var unauthorizedMaskAlgoId: String?
+
+                public var unauthorizedMaskAlgoName: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.appliedMaskAlgoId != nil {
+                        map["AppliedMaskAlgoId"] = self.appliedMaskAlgoId!
+                    }
+                    if self.appliedMaskAlgoName != nil {
+                        map["AppliedMaskAlgoName"] = self.appliedMaskAlgoName!
+                    }
+                    if self.appliedMaskFuncParams != nil {
+                        map["AppliedMaskFuncParams"] = self.appliedMaskFuncParams!
+                    }
+                    if self.appliedMode != nil {
+                        map["AppliedMode"] = self.appliedMode!
+                    }
+                    if self.appliedReason != nil {
+                        map["AppliedReason"] = self.appliedReason!
+                    }
+                    if self.catalogUuid != nil {
+                        map["CatalogUuid"] = self.catalogUuid!
+                    }
+                    if self.columnName != nil {
+                        map["ColumnName"] = self.columnName!
+                    }
+                    if self.databaseUuid != nil {
+                        map["DatabaseUuid"] = self.databaseUuid!
+                    }
+                    if self.hasWritePermission != nil {
+                        map["HasWritePermission"] = self.hasWritePermission!
+                    }
+                    if self.tableName != nil {
+                        map["TableName"] = self.tableName!
+                    }
+                    if self.unauthorizedMaskAlgoId != nil {
+                        map["UnauthorizedMaskAlgoId"] = self.unauthorizedMaskAlgoId!
+                    }
+                    if self.unauthorizedMaskAlgoName != nil {
+                        map["UnauthorizedMaskAlgoName"] = self.unauthorizedMaskAlgoName!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AppliedMaskAlgoId"] as? String {
+                        self.appliedMaskAlgoId = value
+                    }
+                    if let value = dict["AppliedMaskAlgoName"] as? String {
+                        self.appliedMaskAlgoName = value
+                    }
+                    if let value = dict["AppliedMaskFuncParams"] as? [String: Any] {
+                        self.appliedMaskFuncParams = value
+                    }
+                    if let value = dict["AppliedMode"] as? String {
+                        self.appliedMode = value
+                    }
+                    if let value = dict["AppliedReason"] as? String {
+                        self.appliedReason = value
+                    }
+                    if let value = dict["CatalogUuid"] as? String {
+                        self.catalogUuid = value
+                    }
+                    if let value = dict["ColumnName"] as? String {
+                        self.columnName = value
+                    }
+                    if let value = dict["DatabaseUuid"] as? String {
+                        self.databaseUuid = value
+                    }
+                    if let value = dict["HasWritePermission"] as? Bool {
+                        self.hasWritePermission = value
+                    }
+                    if let value = dict["TableName"] as? String {
+                        self.tableName = value
+                    }
+                    if let value = dict["UnauthorizedMaskAlgoId"] as? String {
+                        self.unauthorizedMaskAlgoId = value
+                    }
+                    if let value = dict["UnauthorizedMaskAlgoName"] as? String {
+                        self.unauthorizedMaskAlgoName = value
+                    }
+                }
+            }
+            public class Rows : Tea.TeaModel {
+                public var catalogUuid: String?
+
+                public var database: String?
+
+                public var databaseUuid: String?
+
+                public var filterApplied: Bool?
+
+                public var injectedPredicate: String?
+
+                public var matchType: String?
+
+                public var permissionStatus: String?
+
+                public var rowRuleId: String?
+
+                public var ruleName: String?
+
+                public var tableName: String?
+
+                public var unAuthorizedPredicate: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.catalogUuid != nil {
+                        map["CatalogUuid"] = self.catalogUuid!
+                    }
+                    if self.database != nil {
+                        map["Database"] = self.database!
+                    }
+                    if self.databaseUuid != nil {
+                        map["DatabaseUuid"] = self.databaseUuid!
+                    }
+                    if self.filterApplied != nil {
+                        map["FilterApplied"] = self.filterApplied!
+                    }
+                    if self.injectedPredicate != nil {
+                        map["InjectedPredicate"] = self.injectedPredicate!
+                    }
+                    if self.matchType != nil {
+                        map["MatchType"] = self.matchType!
+                    }
+                    if self.permissionStatus != nil {
+                        map["PermissionStatus"] = self.permissionStatus!
+                    }
+                    if self.rowRuleId != nil {
+                        map["RowRuleId"] = self.rowRuleId!
+                    }
+                    if self.ruleName != nil {
+                        map["RuleName"] = self.ruleName!
+                    }
+                    if self.tableName != nil {
+                        map["TableName"] = self.tableName!
+                    }
+                    if self.unAuthorizedPredicate != nil {
+                        map["UnAuthorizedPredicate"] = self.unAuthorizedPredicate!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CatalogUuid"] as? String {
+                        self.catalogUuid = value
+                    }
+                    if let value = dict["Database"] as? String {
+                        self.database = value
+                    }
+                    if let value = dict["DatabaseUuid"] as? String {
+                        self.databaseUuid = value
+                    }
+                    if let value = dict["FilterApplied"] as? Bool {
+                        self.filterApplied = value
+                    }
+                    if let value = dict["InjectedPredicate"] as? String {
+                        self.injectedPredicate = value
+                    }
+                    if let value = dict["MatchType"] as? String {
+                        self.matchType = value
+                    }
+                    if let value = dict["PermissionStatus"] as? String {
+                        self.permissionStatus = value
+                    }
+                    if let value = dict["RowRuleId"] as? String {
+                        self.rowRuleId = value
+                    }
+                    if let value = dict["RuleName"] as? String {
+                        self.ruleName = value
+                    }
+                    if let value = dict["TableName"] as? String {
+                        self.tableName = value
+                    }
+                    if let value = dict["UnAuthorizedPredicate"] as? String {
+                        self.unAuthorizedPredicate = value
+                    }
+                }
+            }
+            public var columns: [ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns]?
+
+            public var rows: [ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.columns != nil {
+                    var tmp : [Any] = []
+                    for k in self.columns! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Columns"] = tmp
+                }
+                if self.rows != nil {
+                    var tmp : [Any] = []
+                    for k in self.rows! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Rows"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Columns"] as? [Any?] {
+                    var tmp : [ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Columns()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.columns = tmp
+                }
+                if let value = dict["Rows"] as? [Any?] {
+                    var tmp : [ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects.Rows()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.rows = tmp
+                }
+            }
+        }
         public var actorId: String?
 
         public var actorName: String?
@@ -29900,6 +30523,10 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
 
         public var originalSql: String?
 
+        public var protectedObjectInvolved: Bool?
+
+        public var protectedObjects: ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects?
+
         public var queryId: String?
 
         public var returnedRows: Int64?
@@ -29922,6 +30549,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.protectedObjects?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -29976,6 +30604,12 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if self.originalSql != nil {
                 map["OriginalSql"] = self.originalSql!
+            }
+            if self.protectedObjectInvolved != nil {
+                map["ProtectedObjectInvolved"] = self.protectedObjectInvolved!
+            }
+            if self.protectedObjects != nil {
+                map["ProtectedObjects"] = self.protectedObjects?.toMap()
             }
             if self.queryId != nil {
                 map["QueryId"] = self.queryId!
@@ -30050,6 +30684,14 @@ public class ListAgenticSqlExecutionHistoriesResponseBody : Tea.TeaModel {
             }
             if let value = dict["OriginalSql"] as? String {
                 self.originalSql = value
+            }
+            if let value = dict["ProtectedObjectInvolved"] as? Bool {
+                self.protectedObjectInvolved = value
+            }
+            if let value = dict["ProtectedObjects"] as? [String: Any?] {
+                var model = ListAgenticSqlExecutionHistoriesResponseBody.Data.ProtectedObjects()
+                model.fromMap(value)
+                self.protectedObjects = model
             }
             if let value = dict["QueryId"] as? String {
                 self.queryId = value
