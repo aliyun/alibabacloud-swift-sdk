@@ -59014,6 +59014,77 @@ public class DescribeInstanceAttributeRequest : Tea.TeaModel {
 }
 
 public class DescribeInstanceAttributeResponseBody : Tea.TeaModel {
+    public class CpuOptions : Tea.TeaModel {
+        public class AllowedCpuPlatforms : Tea.TeaModel {
+            public var allowedCpuPlatform: [String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.allowedCpuPlatform != nil {
+                    map["AllowedCpuPlatform"] = self.allowedCpuPlatform!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["AllowedCpuPlatform"] as? [String] {
+                    self.allowedCpuPlatform = value
+                }
+            }
+        }
+        public var allowedCpuPlatforms: DescribeInstanceAttributeResponseBody.CpuOptions.AllowedCpuPlatforms?
+
+        public var cpuPlatform: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.allowedCpuPlatforms?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.allowedCpuPlatforms != nil {
+                map["AllowedCpuPlatforms"] = self.allowedCpuPlatforms?.toMap()
+            }
+            if self.cpuPlatform != nil {
+                map["CpuPlatform"] = self.cpuPlatform!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AllowedCpuPlatforms"] as? [String: Any?] {
+                var model = DescribeInstanceAttributeResponseBody.CpuOptions.AllowedCpuPlatforms()
+                model.fromMap(value)
+                self.allowedCpuPlatforms = model
+            }
+            if let value = dict["CpuPlatform"] as? String {
+                self.cpuPlatform = value
+            }
+        }
+    }
     public class DedicatedHostAttribute : Tea.TeaModel {
         public var dedicatedHostId: String?
 
@@ -59437,6 +59508,8 @@ public class DescribeInstanceAttributeResponseBody : Tea.TeaModel {
 
     public var cpu: Int32?
 
+    public var cpuOptions: DescribeInstanceAttributeResponseBody.CpuOptions?
+
     public var creationTime: String?
 
     public var creditSpecification: String?
@@ -59515,6 +59588,7 @@ public class DescribeInstanceAttributeResponseBody : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.cpuOptions?.validate()
         try self.dedicatedHostAttribute?.validate()
         try self.eipAddress?.validate()
         try self.innerIpAddress?.validate()
@@ -59533,6 +59607,9 @@ public class DescribeInstanceAttributeResponseBody : Tea.TeaModel {
         }
         if self.cpu != nil {
             map["Cpu"] = self.cpu!
+        }
+        if self.cpuOptions != nil {
+            map["CpuOptions"] = self.cpuOptions?.toMap()
         }
         if self.creationTime != nil {
             map["CreationTime"] = self.creationTime!
@@ -59646,6 +59723,11 @@ public class DescribeInstanceAttributeResponseBody : Tea.TeaModel {
         }
         if let value = dict["Cpu"] as? Int32 {
             self.cpu = value
+        }
+        if let value = dict["CpuOptions"] as? [String: Any?] {
+            var model = DescribeInstanceAttributeResponseBody.CpuOptions()
+            model.fromMap(value)
+            self.cpuOptions = model
         }
         if let value = dict["CreationTime"] as? String {
             self.creationTime = value
@@ -66174,7 +66256,41 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
                 }
             }
             public class CpuOptions : Tea.TeaModel {
+                public class AllowedCpuPlatforms : Tea.TeaModel {
+                    public var allowedCpuPlatform: [String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.allowedCpuPlatform != nil {
+                            map["AllowedCpuPlatform"] = self.allowedCpuPlatform!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["AllowedCpuPlatform"] as? [String] {
+                            self.allowedCpuPlatform = value
+                        }
+                    }
+                }
+                public var allowedCpuPlatforms: DescribeInstancesResponseBody.Instances.Instance.CpuOptions.AllowedCpuPlatforms?
+
                 public var coreCount: Int32?
+
+                public var cpuPlatform: String?
 
                 public var enableVISST: Bool?
 
@@ -66200,12 +66316,19 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.allowedCpuPlatforms?.validate()
                 }
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.allowedCpuPlatforms != nil {
+                        map["AllowedCpuPlatforms"] = self.allowedCpuPlatforms?.toMap()
+                    }
                     if self.coreCount != nil {
                         map["CoreCount"] = self.coreCount!
+                    }
+                    if self.cpuPlatform != nil {
+                        map["CpuPlatform"] = self.cpuPlatform!
                     }
                     if self.enableVISST != nil {
                         map["EnableVISST"] = self.enableVISST!
@@ -66233,8 +66356,16 @@ public class DescribeInstancesResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["AllowedCpuPlatforms"] as? [String: Any?] {
+                        var model = DescribeInstancesResponseBody.Instances.Instance.CpuOptions.AllowedCpuPlatforms()
+                        model.fromMap(value)
+                        self.allowedCpuPlatforms = model
+                    }
                     if let value = dict["CoreCount"] as? Int32 {
                         self.coreCount = value
+                    }
+                    if let value = dict["CpuPlatform"] as? String {
+                        self.cpuPlatform = value
                     }
                     if let value = dict["EnableVISST"] as? Bool {
                         self.enableVISST = value
@@ -113357,6 +113488,8 @@ public class ModifyInstanceAttributeRequest : Tea.TeaModel {
 
         public var topologyType: String?
 
+        public var allowedCpuPlatforms: [String]?
+
         public var nestedVirtualization: String?
 
         public override init() {
@@ -113382,6 +113515,9 @@ public class ModifyInstanceAttributeRequest : Tea.TeaModel {
             if self.topologyType != nil {
                 map["TopologyType"] = self.topologyType!
             }
+            if self.allowedCpuPlatforms != nil {
+                map["AllowedCpuPlatforms"] = self.allowedCpuPlatforms!
+            }
             if self.nestedVirtualization != nil {
                 map["NestedVirtualization"] = self.nestedVirtualization!
             }
@@ -113398,6 +113534,9 @@ public class ModifyInstanceAttributeRequest : Tea.TeaModel {
             }
             if let value = dict["TopologyType"] as? String {
                 self.topologyType = value
+            }
+            if let value = dict["AllowedCpuPlatforms"] as? [String] {
+                self.allowedCpuPlatforms = value
             }
             if let value = dict["NestedVirtualization"] as? String {
                 self.nestedVirtualization = value
@@ -130352,6 +130491,8 @@ public class RunInstancesRequest : Tea.TeaModel {
 
         public var topologyType: String?
 
+        public var allowedCpuPlatforms: [String]?
+
         public var nestedVirtualization: String?
 
         public override init() {
@@ -130380,6 +130521,9 @@ public class RunInstancesRequest : Tea.TeaModel {
             if self.topologyType != nil {
                 map["TopologyType"] = self.topologyType!
             }
+            if self.allowedCpuPlatforms != nil {
+                map["AllowedCpuPlatforms"] = self.allowedCpuPlatforms!
+            }
             if self.nestedVirtualization != nil {
                 map["NestedVirtualization"] = self.nestedVirtualization!
             }
@@ -130399,6 +130543,9 @@ public class RunInstancesRequest : Tea.TeaModel {
             }
             if let value = dict["TopologyType"] as? String {
                 self.topologyType = value
+            }
+            if let value = dict["AllowedCpuPlatforms"] as? [String] {
+                self.allowedCpuPlatforms = value
             }
             if let value = dict["NestedVirtualization"] as? String {
                 self.nestedVirtualization = value
