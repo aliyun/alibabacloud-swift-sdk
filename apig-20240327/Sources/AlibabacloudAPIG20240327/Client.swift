@@ -6777,6 +6777,42 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listGatewayQuotaRuleSubjectPackageOperationsWithOptions(_ gatewayId: String, _ ruleId: String, _ subjectId: String, _ request: ListGatewayQuotaRuleSubjectPackageOperationsRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListGatewayQuotaRuleSubjectPackageOperationsResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.pageNumber)) {
+            query["pageNumber"] = request.pageNumber!;
+        }
+        if (!TeaUtils.Client.isUnset(request.pageSize)) {
+            query["pageSize"] = request.pageSize!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ListGatewayQuotaRuleSubjectPackageOperations",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/quota-rules/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(ruleId)) + "/subjects/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(subjectId)) + "/package-operations",
+            "method": "GET",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ListGatewayQuotaRuleSubjectPackageOperationsResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func listGatewayQuotaRuleSubjectPackageOperations(_ gatewayId: String, _ ruleId: String, _ subjectId: String, _ request: ListGatewayQuotaRuleSubjectPackageOperationsRequest) async throws -> ListGatewayQuotaRuleSubjectPackageOperationsResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await listGatewayQuotaRuleSubjectPackageOperationsWithOptions(gatewayId as! String, ruleId as! String, subjectId as! String, request as! ListGatewayQuotaRuleSubjectPackageOperationsRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func listGatewayQuotaRulesWithOptions(_ gatewayId: String, _ request: ListGatewayQuotaRulesRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ListGatewayQuotaRulesResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -9059,6 +9095,48 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await queryConsumerAuthorizationRulesWithOptions(request as! QueryConsumerAuthorizationRulesRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func rechargeGatewayQuotaRuleSubjectPackageWithOptions(_ gatewayId: String, _ ruleId: String, _ subjectId: String, _ request: RechargeGatewayQuotaRuleSubjectPackageRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> RechargeGatewayQuotaRuleSubjectPackageResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.amount)) {
+            body["amount"] = request.amount ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            body["clientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rechargeContext)) {
+            body["rechargeContext"] = request.rechargeContext ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.remark)) {
+            body["remark"] = request.remark ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "RechargeGatewayQuotaRuleSubjectPackage",
+            "version": "2024-03-27",
+            "protocol": "HTTPS",
+            "pathname": "/v1/gateways/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(gatewayId)) + "/quota-rules/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(ruleId)) + "/subjects/" + (AlibabaCloudOpenApiUtil.Client.getEncodeParam(subjectId)) + "/package-recharges",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(RechargeGatewayQuotaRuleSubjectPackageResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func rechargeGatewayQuotaRuleSubjectPackage(_ gatewayId: String, _ ruleId: String, _ subjectId: String, _ request: RechargeGatewayQuotaRuleSubjectPackageRequest) async throws -> RechargeGatewayQuotaRuleSubjectPackageResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await rechargeGatewayQuotaRuleSubjectPackageWithOptions(gatewayId as! String, ruleId as! String, subjectId as! String, request as! RechargeGatewayQuotaRuleSubjectPackageRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)

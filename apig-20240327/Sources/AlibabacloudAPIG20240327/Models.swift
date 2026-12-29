@@ -8490,6 +8490,8 @@ public class HttpApiDeployConfig : Tea.TeaModel {
 
     public var systemModelTiers: [String]?
 
+    public var taskDifficultyRouting: TaskDifficultyRouting?
+
     public var taskScenarioRouting: TaskScenarioRouting?
 
     public override init() {
@@ -8506,6 +8508,7 @@ public class HttpApiDeployConfig : Tea.TeaModel {
         try self.gatewayInfo?.validate()
         try self.mock?.validate()
         try self.routeBackend?.validate()
+        try self.taskDifficultyRouting?.validate()
         try self.taskScenarioRouting?.validate()
     }
 
@@ -8593,6 +8596,9 @@ public class HttpApiDeployConfig : Tea.TeaModel {
         }
         if self.systemModelTiers != nil {
             map["systemModelTiers"] = self.systemModelTiers!
+        }
+        if self.taskDifficultyRouting != nil {
+            map["taskDifficultyRouting"] = self.taskDifficultyRouting?.toMap()
         }
         if self.taskScenarioRouting != nil {
             map["taskScenarioRouting"] = self.taskScenarioRouting?.toMap()
@@ -8722,6 +8728,11 @@ public class HttpApiDeployConfig : Tea.TeaModel {
         }
         if let value = dict["systemModelTiers"] as? [String] {
             self.systemModelTiers = value
+        }
+        if let value = dict["taskDifficultyRouting"] as? [String: Any?] {
+            var model = TaskDifficultyRouting()
+            model.fromMap(value)
+            self.taskDifficultyRouting = model
         }
         if let value = dict["taskScenarioRouting"] as? [String: Any?] {
             var model = TaskScenarioRouting()
@@ -16762,6 +16773,86 @@ public class SubDomainInfo : Tea.TeaModel {
         }
         if let value = dict["protocol"] as? String {
             self.protocol_ = value
+        }
+    }
+}
+
+public class TaskDifficultyRouting : Tea.TeaModel {
+    public class TierShares : Tea.TeaModel {
+        public var economy: Int32?
+
+        public var premium: Int32?
+
+        public var standard: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.economy != nil {
+                map["economy"] = self.economy!
+            }
+            if self.premium != nil {
+                map["premium"] = self.premium!
+            }
+            if self.standard != nil {
+                map["standard"] = self.standard!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["economy"] as? Int32 {
+                self.economy = value
+            }
+            if let value = dict["premium"] as? Int32 {
+                self.premium = value
+            }
+            if let value = dict["standard"] as? Int32 {
+                self.standard = value
+            }
+        }
+    }
+    public var tierShares: TaskDifficultyRouting.TierShares?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.tierShares?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.tierShares != nil {
+            map["tierShares"] = self.tierShares?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["tierShares"] as? [String: Any?] {
+            var model = TaskDifficultyRouting.TierShares()
+            model.fromMap(value)
+            self.tierShares = model
         }
     }
 }
@@ -49768,6 +49859,270 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class PeriodCredit : Tea.TeaModel {
+            public class Base : Tea.TeaModel {
+                public var overage: String?
+
+                public var quota: String?
+
+                public var remaining: String?
+
+                public var used: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.overage != nil {
+                        map["overage"] = self.overage!
+                    }
+                    if self.quota != nil {
+                        map["quota"] = self.quota!
+                    }
+                    if self.remaining != nil {
+                        map["remaining"] = self.remaining!
+                    }
+                    if self.used != nil {
+                        map["used"] = self.used!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["overage"] as? String {
+                        self.overage = value
+                    }
+                    if let value = dict["quota"] as? String {
+                        self.quota = value
+                    }
+                    if let value = dict["remaining"] as? String {
+                        self.remaining = value
+                    }
+                    if let value = dict["used"] as? String {
+                        self.used = value
+                    }
+                }
+            }
+            public class Package : Tea.TeaModel {
+                public var configuredQuota: String?
+
+                public var overage: String?
+
+                public var quota: String?
+
+                public var remaining: String?
+
+                public var startTime: Int64?
+
+                public var status: String?
+
+                public var used: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.configuredQuota != nil {
+                        map["configuredQuota"] = self.configuredQuota!
+                    }
+                    if self.overage != nil {
+                        map["overage"] = self.overage!
+                    }
+                    if self.quota != nil {
+                        map["quota"] = self.quota!
+                    }
+                    if self.remaining != nil {
+                        map["remaining"] = self.remaining!
+                    }
+                    if self.startTime != nil {
+                        map["startTime"] = self.startTime!
+                    }
+                    if self.status != nil {
+                        map["status"] = self.status!
+                    }
+                    if self.used != nil {
+                        map["used"] = self.used!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["configuredQuota"] as? String {
+                        self.configuredQuota = value
+                    }
+                    if let value = dict["overage"] as? String {
+                        self.overage = value
+                    }
+                    if let value = dict["quota"] as? String {
+                        self.quota = value
+                    }
+                    if let value = dict["remaining"] as? String {
+                        self.remaining = value
+                    }
+                    if let value = dict["startTime"] as? Int64 {
+                        self.startTime = value
+                    }
+                    if let value = dict["status"] as? String {
+                        self.status = value
+                    }
+                    if let value = dict["used"] as? String {
+                        self.used = value
+                    }
+                }
+            }
+            public var available: String?
+
+            public var base: GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Base?
+
+            public var canRecharge: Bool?
+
+            public var package: GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Package?
+
+            public var pendingRecharge: Bool?
+
+            public var periodType: String?
+
+            public var rechargeContext: String?
+
+            public var timezone: String?
+
+            public var totalUsed: String?
+
+            public var usageStatus: String?
+
+            public var windowAlignment: String?
+
+            public var windowEnd: Int64?
+
+            public var windowStart: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.base?.validate()
+                try self.package?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.available != nil {
+                    map["available"] = self.available!
+                }
+                if self.base != nil {
+                    map["base"] = self.base?.toMap()
+                }
+                if self.canRecharge != nil {
+                    map["canRecharge"] = self.canRecharge!
+                }
+                if self.package != nil {
+                    map["package"] = self.package?.toMap()
+                }
+                if self.pendingRecharge != nil {
+                    map["pendingRecharge"] = self.pendingRecharge!
+                }
+                if self.periodType != nil {
+                    map["periodType"] = self.periodType!
+                }
+                if self.rechargeContext != nil {
+                    map["rechargeContext"] = self.rechargeContext!
+                }
+                if self.timezone != nil {
+                    map["timezone"] = self.timezone!
+                }
+                if self.totalUsed != nil {
+                    map["totalUsed"] = self.totalUsed!
+                }
+                if self.usageStatus != nil {
+                    map["usageStatus"] = self.usageStatus!
+                }
+                if self.windowAlignment != nil {
+                    map["windowAlignment"] = self.windowAlignment!
+                }
+                if self.windowEnd != nil {
+                    map["windowEnd"] = self.windowEnd!
+                }
+                if self.windowStart != nil {
+                    map["windowStart"] = self.windowStart!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["available"] as? String {
+                    self.available = value
+                }
+                if let value = dict["base"] as? [String: Any?] {
+                    var model = GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Base()
+                    model.fromMap(value)
+                    self.base = model
+                }
+                if let value = dict["canRecharge"] as? Bool {
+                    self.canRecharge = value
+                }
+                if let value = dict["package"] as? [String: Any?] {
+                    var model = GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Package()
+                    model.fromMap(value)
+                    self.package = model
+                }
+                if let value = dict["pendingRecharge"] as? Bool {
+                    self.pendingRecharge = value
+                }
+                if let value = dict["periodType"] as? String {
+                    self.periodType = value
+                }
+                if let value = dict["rechargeContext"] as? String {
+                    self.rechargeContext = value
+                }
+                if let value = dict["timezone"] as? String {
+                    self.timezone = value
+                }
+                if let value = dict["totalUsed"] as? String {
+                    self.totalUsed = value
+                }
+                if let value = dict["usageStatus"] as? String {
+                    self.usageStatus = value
+                }
+                if let value = dict["windowAlignment"] as? String {
+                    self.windowAlignment = value
+                }
+                if let value = dict["windowEnd"] as? Int64 {
+                    self.windowEnd = value
+                }
+                if let value = dict["windowStart"] as? Int64 {
+                    self.windowStart = value
+                }
+            }
+        }
         public var cachedAmount: Int64?
 
         public var cachedAmountDecimal: Double?
@@ -49783,6 +50138,8 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
         public var outputAmountDecimal: Double?
 
         public var overLimit: Bool?
+
+        public var periodCredit: GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit?
 
         public var quotaDimension: String?
 
@@ -49805,6 +50162,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.details?.validate()
+            try self.periodCredit?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -49832,6 +50190,9 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
             }
             if self.overLimit != nil {
                 map["overLimit"] = self.overLimit!
+            }
+            if self.periodCredit != nil {
+                map["periodCredit"] = self.periodCredit?.toMap()
             }
             if self.quotaDimension != nil {
                 map["quotaDimension"] = self.quotaDimension!
@@ -49878,6 +50239,11 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
             }
             if let value = dict["overLimit"] as? Bool {
                 self.overLimit = value
+            }
+            if let value = dict["periodCredit"] as? [String: Any?] {
+                var model = GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit()
+                model.fromMap(value)
+                self.periodCredit = model
             }
             if let value = dict["quotaDimension"] as? String {
                 self.quotaDimension = value
@@ -70006,6 +70372,371 @@ public class ListGatewayLoadBalancersResponse : Tea.TeaModel {
     }
 }
 
+public class ListGatewayQuotaRuleSubjectPackageOperationsRequest : Tea.TeaModel {
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.pageNumber != nil {
+            map["pageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["pageSize"] = self.pageSize!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["pageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["pageSize"] as? Int32 {
+            self.pageSize = value
+        }
+    }
+}
+
+public class ListGatewayQuotaRuleSubjectPackageOperationsResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public class Items : Tea.TeaModel {
+            public var afterQuota: String?
+
+            public var beforeQuota: String?
+
+            public var delta: String?
+
+            public var operationId: String?
+
+            public var operationTime: Int64?
+
+            public var operationType: String?
+
+            public var operator_: String?
+
+            public var periodType: String?
+
+            public var previousPeriodType: String?
+
+            public var previousWindowEnd: Int64?
+
+            public var previousWindowStart: Int64?
+
+            public var remark: String?
+
+            public var resetReason: String?
+
+            public var status: String?
+
+            public var windowEnd: Int64?
+
+            public var windowStart: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.afterQuota != nil {
+                    map["afterQuota"] = self.afterQuota!
+                }
+                if self.beforeQuota != nil {
+                    map["beforeQuota"] = self.beforeQuota!
+                }
+                if self.delta != nil {
+                    map["delta"] = self.delta!
+                }
+                if self.operationId != nil {
+                    map["operationId"] = self.operationId!
+                }
+                if self.operationTime != nil {
+                    map["operationTime"] = self.operationTime!
+                }
+                if self.operationType != nil {
+                    map["operationType"] = self.operationType!
+                }
+                if self.operator_ != nil {
+                    map["operator"] = self.operator_!
+                }
+                if self.periodType != nil {
+                    map["periodType"] = self.periodType!
+                }
+                if self.previousPeriodType != nil {
+                    map["previousPeriodType"] = self.previousPeriodType!
+                }
+                if self.previousWindowEnd != nil {
+                    map["previousWindowEnd"] = self.previousWindowEnd!
+                }
+                if self.previousWindowStart != nil {
+                    map["previousWindowStart"] = self.previousWindowStart!
+                }
+                if self.remark != nil {
+                    map["remark"] = self.remark!
+                }
+                if self.resetReason != nil {
+                    map["resetReason"] = self.resetReason!
+                }
+                if self.status != nil {
+                    map["status"] = self.status!
+                }
+                if self.windowEnd != nil {
+                    map["windowEnd"] = self.windowEnd!
+                }
+                if self.windowStart != nil {
+                    map["windowStart"] = self.windowStart!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["afterQuota"] as? String {
+                    self.afterQuota = value
+                }
+                if let value = dict["beforeQuota"] as? String {
+                    self.beforeQuota = value
+                }
+                if let value = dict["delta"] as? String {
+                    self.delta = value
+                }
+                if let value = dict["operationId"] as? String {
+                    self.operationId = value
+                }
+                if let value = dict["operationTime"] as? Int64 {
+                    self.operationTime = value
+                }
+                if let value = dict["operationType"] as? String {
+                    self.operationType = value
+                }
+                if let value = dict["operator"] as? String {
+                    self.operator_ = value
+                }
+                if let value = dict["periodType"] as? String {
+                    self.periodType = value
+                }
+                if let value = dict["previousPeriodType"] as? String {
+                    self.previousPeriodType = value
+                }
+                if let value = dict["previousWindowEnd"] as? Int64 {
+                    self.previousWindowEnd = value
+                }
+                if let value = dict["previousWindowStart"] as? Int64 {
+                    self.previousWindowStart = value
+                }
+                if let value = dict["remark"] as? String {
+                    self.remark = value
+                }
+                if let value = dict["resetReason"] as? String {
+                    self.resetReason = value
+                }
+                if let value = dict["status"] as? String {
+                    self.status = value
+                }
+                if let value = dict["windowEnd"] as? Int64 {
+                    self.windowEnd = value
+                }
+                if let value = dict["windowStart"] as? Int64 {
+                    self.windowStart = value
+                }
+            }
+        }
+        public var items: [ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.Data.Items]?
+
+        public var pageNumber: Int32?
+
+        public var pageSize: Int32?
+
+        public var totalSize: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.items != nil {
+                var tmp : [Any] = []
+                for k in self.items! {
+                    tmp.append(k.toMap())
+                }
+                map["items"] = tmp
+            }
+            if self.pageNumber != nil {
+                map["pageNumber"] = self.pageNumber!
+            }
+            if self.pageSize != nil {
+                map["pageSize"] = self.pageSize!
+            }
+            if self.totalSize != nil {
+                map["totalSize"] = self.totalSize!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["items"] as? [Any?] {
+                var tmp : [ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.Data.Items] = []
+                for v in value {
+                    if v != nil {
+                        var model = ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.Data.Items()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.items = tmp
+            }
+            if let value = dict["pageNumber"] as? Int32 {
+                self.pageNumber = value
+            }
+            if let value = dict["pageSize"] as? Int32 {
+                self.pageSize = value
+            }
+            if let value = dict["totalSize"] as? Int64 {
+                self.totalSize = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = ListGatewayQuotaRuleSubjectPackageOperationsResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ListGatewayQuotaRuleSubjectPackageOperationsResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListGatewayQuotaRuleSubjectPackageOperationsResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListGatewayQuotaRuleSubjectPackageOperationsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListGatewayQuotaRulesRequest : Tea.TeaModel {
     public var keyword: String?
 
@@ -87554,6 +88285,319 @@ public class QueryConsumerAuthorizationRulesResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = QueryConsumerAuthorizationRulesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class RechargeGatewayQuotaRuleSubjectPackageRequest : Tea.TeaModel {
+    public var amount: String?
+
+    public var clientToken: String?
+
+    public var rechargeContext: String?
+
+    public var remark: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.amount != nil {
+            map["amount"] = self.amount!
+        }
+        if self.clientToken != nil {
+            map["clientToken"] = self.clientToken!
+        }
+        if self.rechargeContext != nil {
+            map["rechargeContext"] = self.rechargeContext!
+        }
+        if self.remark != nil {
+            map["remark"] = self.remark!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["amount"] as? String {
+            self.amount = value
+        }
+        if let value = dict["clientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["rechargeContext"] as? String {
+            self.rechargeContext = value
+        }
+        if let value = dict["remark"] as? String {
+            self.remark = value
+        }
+    }
+}
+
+public class RechargeGatewayQuotaRuleSubjectPackageResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var afterQuota: String?
+
+        public var beforeQuota: String?
+
+        public var delta: String?
+
+        public var operationId: String?
+
+        public var operationTime: Int64?
+
+        public var operationType: String?
+
+        public var operator_: String?
+
+        public var periodType: String?
+
+        public var previousPeriodType: String?
+
+        public var previousWindowEnd: Int64?
+
+        public var previousWindowStart: Int64?
+
+        public var remark: String?
+
+        public var resetReason: String?
+
+        public var status: String?
+
+        public var windowEnd: Int64?
+
+        public var windowStart: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.afterQuota != nil {
+                map["afterQuota"] = self.afterQuota!
+            }
+            if self.beforeQuota != nil {
+                map["beforeQuota"] = self.beforeQuota!
+            }
+            if self.delta != nil {
+                map["delta"] = self.delta!
+            }
+            if self.operationId != nil {
+                map["operationId"] = self.operationId!
+            }
+            if self.operationTime != nil {
+                map["operationTime"] = self.operationTime!
+            }
+            if self.operationType != nil {
+                map["operationType"] = self.operationType!
+            }
+            if self.operator_ != nil {
+                map["operator"] = self.operator_!
+            }
+            if self.periodType != nil {
+                map["periodType"] = self.periodType!
+            }
+            if self.previousPeriodType != nil {
+                map["previousPeriodType"] = self.previousPeriodType!
+            }
+            if self.previousWindowEnd != nil {
+                map["previousWindowEnd"] = self.previousWindowEnd!
+            }
+            if self.previousWindowStart != nil {
+                map["previousWindowStart"] = self.previousWindowStart!
+            }
+            if self.remark != nil {
+                map["remark"] = self.remark!
+            }
+            if self.resetReason != nil {
+                map["resetReason"] = self.resetReason!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            if self.windowEnd != nil {
+                map["windowEnd"] = self.windowEnd!
+            }
+            if self.windowStart != nil {
+                map["windowStart"] = self.windowStart!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["afterQuota"] as? String {
+                self.afterQuota = value
+            }
+            if let value = dict["beforeQuota"] as? String {
+                self.beforeQuota = value
+            }
+            if let value = dict["delta"] as? String {
+                self.delta = value
+            }
+            if let value = dict["operationId"] as? String {
+                self.operationId = value
+            }
+            if let value = dict["operationTime"] as? Int64 {
+                self.operationTime = value
+            }
+            if let value = dict["operationType"] as? String {
+                self.operationType = value
+            }
+            if let value = dict["operator"] as? String {
+                self.operator_ = value
+            }
+            if let value = dict["periodType"] as? String {
+                self.periodType = value
+            }
+            if let value = dict["previousPeriodType"] as? String {
+                self.previousPeriodType = value
+            }
+            if let value = dict["previousWindowEnd"] as? Int64 {
+                self.previousWindowEnd = value
+            }
+            if let value = dict["previousWindowStart"] as? Int64 {
+                self.previousWindowStart = value
+            }
+            if let value = dict["remark"] as? String {
+                self.remark = value
+            }
+            if let value = dict["resetReason"] as? String {
+                self.resetReason = value
+            }
+            if let value = dict["status"] as? String {
+                self.status = value
+            }
+            if let value = dict["windowEnd"] as? Int64 {
+                self.windowEnd = value
+            }
+            if let value = dict["windowStart"] as? Int64 {
+                self.windowStart = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: RechargeGatewayQuotaRuleSubjectPackageResponseBody.Data?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = RechargeGatewayQuotaRuleSubjectPackageResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class RechargeGatewayQuotaRuleSubjectPackageResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: RechargeGatewayQuotaRuleSubjectPackageResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = RechargeGatewayQuotaRuleSubjectPackageResponseBody()
             model.fromMap(value)
             self.body = model
         }
