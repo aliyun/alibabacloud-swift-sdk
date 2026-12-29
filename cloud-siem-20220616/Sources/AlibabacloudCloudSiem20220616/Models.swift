@@ -5616,6 +5616,10 @@ public class DescribeAlertsWithEventRequest : Tea.TeaModel {
 
     public var entityName: String?
 
+    public var groupBy: String?
+
+    public var groupByValue: String?
+
     public var incidentUuid: String?
 
     public var isDefend: String?
@@ -5676,6 +5680,12 @@ public class DescribeAlertsWithEventRequest : Tea.TeaModel {
         }
         if self.entityName != nil {
             map["EntityName"] = self.entityName!
+        }
+        if self.groupBy != nil {
+            map["GroupBy"] = self.groupBy!
+        }
+        if self.groupByValue != nil {
+            map["GroupByValue"] = self.groupByValue!
         }
         if self.incidentUuid != nil {
             map["IncidentUuid"] = self.incidentUuid!
@@ -5738,6 +5748,12 @@ public class DescribeAlertsWithEventRequest : Tea.TeaModel {
         }
         if let value = dict["EntityName"] as? String {
             self.entityName = value
+        }
+        if let value = dict["GroupBy"] as? String {
+            self.groupBy = value
+        }
+        if let value = dict["GroupByValue"] as? String {
+            self.groupByValue = value
         }
         if let value = dict["IncidentUuid"] as? String {
             self.incidentUuid = value
@@ -10157,6 +10173,8 @@ public class DescribeDataSourceParametersResponse : Tea.TeaModel {
 }
 
 public class DescribeDisposeAndPlaybookRequest : Tea.TeaModel {
+    public var alertUuid: String?
+
     public var availableOnly: Bool?
 
     public var currentPage: Int32?
@@ -10191,6 +10209,9 @@ public class DescribeDisposeAndPlaybookRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.alertUuid != nil {
+            map["AlertUuid"] = self.alertUuid!
+        }
         if self.availableOnly != nil {
             map["AvailableOnly"] = self.availableOnly!
         }
@@ -10226,6 +10247,9 @@ public class DescribeDisposeAndPlaybookRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["AlertUuid"] as? String {
+            self.alertUuid = value
+        }
         if let value = dict["AvailableOnly"] as? Bool {
             self.availableOnly = value
         }
