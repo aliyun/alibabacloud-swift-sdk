@@ -8892,7 +8892,101 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
             }
         }
         public class RedactResult : Tea.TeaModel {
+            public class RedactionSegments : Tea.TeaModel {
+                public var endFrame: Int64?
+
+                public var endTime: Double?
+
+                public var segmentId: String?
+
+                public var startFrame: Int64?
+
+                public var startTime: Double?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.endFrame != nil {
+                        map["EndFrame"] = self.endFrame!
+                    }
+                    if self.endTime != nil {
+                        map["EndTime"] = self.endTime!
+                    }
+                    if self.segmentId != nil {
+                        map["SegmentId"] = self.segmentId!
+                    }
+                    if self.startFrame != nil {
+                        map["StartFrame"] = self.startFrame!
+                    }
+                    if self.startTime != nil {
+                        map["StartTime"] = self.startTime!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["EndFrame"] as? Int64 {
+                        self.endFrame = value
+                    }
+                    if let value = dict["EndTime"] as? Double {
+                        self.endTime = value
+                    }
+                    if let value = dict["SegmentId"] as? String {
+                        self.segmentId = value
+                    }
+                    if let value = dict["StartFrame"] as? Int64 {
+                        self.startFrame = value
+                    }
+                    if let value = dict["StartTime"] as? Double {
+                        self.startTime = value
+                    }
+                }
+            }
+            public class Video : Tea.TeaModel {
+                public var fps: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.fps != nil {
+                        map["Fps"] = self.fps!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Fps"] as? Int32 {
+                        self.fps = value
+                    }
+                }
+            }
             public var processType: String?
+
+            public var redactionSegments: [MultiModalGuardAsyncResultResponseBody.Data.RedactResult.RedactionSegments]?
 
             public var resultOssBucketName: String?
 
@@ -8906,6 +9000,8 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
 
             public var status: String?
 
+            public var video: MultiModalGuardAsyncResultResponseBody.Data.RedactResult.Video?
+
             public override init() {
                 super.init()
             }
@@ -8916,12 +9012,20 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.video?.validate()
             }
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
                 if self.processType != nil {
                     map["ProcessType"] = self.processType!
+                }
+                if self.redactionSegments != nil {
+                    var tmp : [Any] = []
+                    for k in self.redactionSegments! {
+                        tmp.append(k.toMap())
+                    }
+                    map["RedactionSegments"] = tmp
                 }
                 if self.resultOssBucketName != nil {
                     map["ResultOssBucketName"] = self.resultOssBucketName!
@@ -8941,6 +9045,9 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
                 if self.status != nil {
                     map["Status"] = self.status!
                 }
+                if self.video != nil {
+                    map["Video"] = self.video?.toMap()
+                }
                 return map
             }
 
@@ -8948,6 +9055,19 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["ProcessType"] as? String {
                     self.processType = value
+                }
+                if let value = dict["RedactionSegments"] as? [Any?] {
+                    var tmp : [MultiModalGuardAsyncResultResponseBody.Data.RedactResult.RedactionSegments] = []
+                    for v in value {
+                        if v != nil {
+                            var model = MultiModalGuardAsyncResultResponseBody.Data.RedactResult.RedactionSegments()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.redactionSegments = tmp
                 }
                 if let value = dict["ResultOssBucketName"] as? String {
                     self.resultOssBucketName = value
@@ -8966,6 +9086,11 @@ public class MultiModalGuardAsyncResultResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Status"] as? String {
                     self.status = value
+                }
+                if let value = dict["Video"] as? [String: Any?] {
+                    var model = MultiModalGuardAsyncResultResponseBody.Data.RedactResult.Video()
+                    model.fromMap(value)
+                    self.video = model
                 }
             }
         }
