@@ -2462,8 +2462,6 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
 
         public var sourceUri: String?
 
-        public var tags: [String]?
-
         public override init() {
             super.init()
         }
@@ -2510,9 +2508,6 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
             if self.sourceUri != nil {
                 map["sourceUri"] = self.sourceUri!
             }
-            if self.tags != nil {
-                map["tags"] = self.tags!
-            }
             return map
         }
 
@@ -2556,9 +2551,6 @@ public class BeginAssetUploadRequest : Tea.TeaModel {
             }
             if let value = dict["sourceUri"] as? String {
                 self.sourceUri = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
         }
     }
@@ -3650,8 +3642,6 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
 
         public var status: String?
 
-        public var tags: [String]?
-
         public var updatedAt: String?
 
         public var videoChunkCount: Int32?
@@ -3737,9 +3727,6 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             }
             if self.status != nil {
                 map["status"] = self.status!
-            }
-            if self.tags != nil {
-                map["tags"] = self.tags!
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -3828,9 +3815,6 @@ public class CompleteAssetUploadResponseBody : Tea.TeaModel {
             }
             if let value = dict["status"] as? String {
                 self.status = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -16047,6 +16031,8 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -16071,6 +16057,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -16087,6 +16076,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -16106,6 +16098,8 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
             public var discoveryEndpoint: String?
 
             public var issuer: String?
+
+            public var jitProvisionEnabled: Bool?
 
             public var jwksUri: String?
 
@@ -16148,6 +16142,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -16186,6 +16183,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -16211,6 +16211,8 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -16235,6 +16237,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -16251,6 +16256,9 @@ public class CreateIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -19145,8 +19153,6 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
-        public var assetTagsEnabled: Bool?
-
         public var chunkConfiguration: CreateKnowledgeBaseResponseBody.Data.ChunkConfiguration?
 
         public var configurationMode: String?
@@ -19202,9 +19208,6 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.assetTagsEnabled != nil {
-                map["assetTagsEnabled"] = self.assetTagsEnabled!
-            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -19268,9 +19271,6 @@ public class CreateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["assetTagsEnabled"] as? Bool {
-                self.assetTagsEnabled = value
-            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = CreateKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
@@ -38059,6 +38059,8 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -38083,6 +38085,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -38099,6 +38104,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -38118,6 +38126,8 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
             public var discoveryEndpoint: String?
 
             public var issuer: String?
+
+            public var jitProvisionEnabled: Bool?
 
             public var jwksUri: String?
 
@@ -38160,6 +38170,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -38198,6 +38211,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -38223,6 +38239,8 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -38247,6 +38265,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -38263,6 +38284,9 @@ public class DeleteIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -47712,8 +47736,6 @@ public class GetAssetResponseBody : Tea.TeaModel {
 
         public var status: String?
 
-        public var tags: [String]?
-
         public var updatedAt: String?
 
         public var videoChunkCount: Int32?
@@ -47799,9 +47821,6 @@ public class GetAssetResponseBody : Tea.TeaModel {
             }
             if self.status != nil {
                 map["status"] = self.status!
-            }
-            if self.tags != nil {
-                map["tags"] = self.tags!
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -47890,9 +47909,6 @@ public class GetAssetResponseBody : Tea.TeaModel {
             }
             if let value = dict["status"] as? String {
                 self.status = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -52682,6 +52698,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -52706,6 +52724,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -52722,6 +52743,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -52836,6 +52860,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public var issuer: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var jwksUri: String?
 
             public var pkceRequired: Bool?
@@ -52877,6 +52903,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -52915,6 +52944,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -52949,6 +52981,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
             public var hasClientSecret: Bool?
 
             public var issuer: String?
+
+            public var jitProvisionStatus: String?
 
             public var jwksUri: String?
 
@@ -52999,6 +53033,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -53046,6 +53083,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -53074,6 +53114,8 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -53098,6 +53140,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -53114,6 +53159,9 @@ public class GetIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -55543,8 +55591,6 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
-        public var assetTagsEnabled: Bool?
-
         public var chunkConfiguration: GetKnowledgeBaseResponseBody.Data.ChunkConfiguration?
 
         public var configurationMode: String?
@@ -55600,9 +55646,6 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.assetTagsEnabled != nil {
-                map["assetTagsEnabled"] = self.assetTagsEnabled!
-            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -55666,9 +55709,6 @@ public class GetKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["assetTagsEnabled"] as? Bool {
-                self.assetTagsEnabled = value
-            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = GetKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
@@ -75617,8 +75657,6 @@ public class ListAssetsResponseBody : Tea.TeaModel {
 
         public var status: String?
 
-        public var tags: [String]?
-
         public var updatedAt: String?
 
         public var videoChunkCount: Int32?
@@ -75704,9 +75742,6 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             }
             if self.status != nil {
                 map["status"] = self.status!
-            }
-            if self.tags != nil {
-                map["tags"] = self.tags!
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -75795,9 +75830,6 @@ public class ListAssetsResponseBody : Tea.TeaModel {
             }
             if let value = dict["status"] as? String {
                 self.status = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -79539,6 +79571,8 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -79563,6 +79597,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -79579,6 +79616,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -79693,6 +79733,8 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
 
             public var issuer: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var jwksUri: String?
 
             public var pkceRequired: Bool?
@@ -79734,6 +79776,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -79772,6 +79817,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -79797,6 +79845,8 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -79821,6 +79871,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -79837,6 +79890,9 @@ public class ListIdentityProvidersResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -81431,8 +81487,6 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
                 }
             }
         }
-        public var assetTagsEnabled: Bool?
-
         public var chunkConfiguration: ListKnowledgeBasesResponseBody.Items.ChunkConfiguration?
 
         public var configurationMode: String?
@@ -81488,9 +81542,6 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.assetTagsEnabled != nil {
-                map["assetTagsEnabled"] = self.assetTagsEnabled!
-            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -81554,9 +81605,6 @@ public class ListKnowledgeBasesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["assetTagsEnabled"] as? Bool {
-                self.assetTagsEnabled = value
-            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = ListKnowledgeBasesResponseBody.Items.ChunkConfiguration()
                 model.fromMap(value)
@@ -99006,44 +99054,6 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
                 }
             }
         }
-        public class Tags : Tea.TeaModel {
-            public var andAll: [String]?
-
-            public var orAll: [String]?
-
-            public override init() {
-                super.init()
-            }
-
-            public init(_ dict: [String: Any]) {
-                super.init()
-                self.fromMap(dict)
-            }
-
-            public override func validate() throws -> Void {
-            }
-
-            public override func toMap() -> [String : Any] {
-                var map = super.toMap()
-                if self.andAll != nil {
-                    map["andAll"] = self.andAll!
-                }
-                if self.orAll != nil {
-                    map["orAll"] = self.orAll!
-                }
-                return map
-            }
-
-            public override func fromMap(_ dict: [String: Any?]?) -> Void {
-                guard let dict else { return }
-                if let value = dict["andAll"] as? [String] {
-                    self.andAll = value
-                }
-                if let value = dict["orAll"] as? [String] {
-                    self.orAll = value
-                }
-            }
-        }
         public class Videos : Tea.TeaModel {
             public var data: String?
 
@@ -99104,8 +99114,6 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
 
         public var rrfK: Int32?
 
-        public var tags: SearchKnowledgeBaseRequest.Body.Tags?
-
         public var topK: Int32?
 
         public var vectorWeight: Double?
@@ -99122,7 +99130,6 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
-            try self.tags?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -99167,9 +99174,6 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
             }
             if self.rrfK != nil {
                 map["rrfK"] = self.rrfK!
-            }
-            if self.tags != nil {
-                map["tags"] = self.tags?.toMap()
             }
             if self.topK != nil {
                 map["topK"] = self.topK!
@@ -99241,11 +99245,6 @@ public class SearchKnowledgeBaseRequest : Tea.TeaModel {
             }
             if let value = dict["rrfK"] as? Int32 {
                 self.rrfK = value
-            }
-            if let value = dict["tags"] as? [String: Any?] {
-                var model = SearchKnowledgeBaseRequest.Body.Tags()
-                model.fromMap(value)
-                self.tags = model
             }
             if let value = dict["topK"] as? Int32 {
                 self.topK = value
@@ -102276,8 +102275,6 @@ public class UpdateAssetRequest : Tea.TeaModel {
 
         public var name: String?
 
-        public var tags: [String]?
-
         public override init() {
             super.init()
         }
@@ -102309,9 +102306,6 @@ public class UpdateAssetRequest : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
-            if self.tags != nil {
-                map["tags"] = self.tags!
-            }
             return map
         }
 
@@ -102340,9 +102334,6 @@ public class UpdateAssetRequest : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
         }
     }
@@ -102639,8 +102630,6 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
 
         public var status: String?
 
-        public var tags: [String]?
-
         public var updatedAt: String?
 
         public var videoChunkCount: Int32?
@@ -102726,9 +102715,6 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             }
             if self.status != nil {
                 map["status"] = self.status!
-            }
-            if self.tags != nil {
-                map["tags"] = self.tags!
             }
             if self.updatedAt != nil {
                 map["updatedAt"] = self.updatedAt!
@@ -102817,9 +102803,6 @@ public class UpdateAssetResponseBody : Tea.TeaModel {
             }
             if let value = dict["status"] as? String {
                 self.status = value
-            }
-            if let value = dict["tags"] as? [String] {
-                self.tags = value
             }
             if let value = dict["updatedAt"] as? String {
                 self.updatedAt = value
@@ -109818,6 +109801,8 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
 
             public var issuer: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var jwksUri: String?
 
             public var pkceRequired: Bool?
@@ -109865,6 +109850,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -109909,6 +109897,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -109933,6 +109924,8 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
             public var bindingType: String?
 
             public var entityId: String?
+
+            public var jitProvisionEnabled: Bool?
 
             public var loginUrl: String?
 
@@ -109960,6 +109953,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -109979,6 +109975,9 @@ public class UpdateIdentityProviderRequest : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -110189,6 +110188,8 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -110213,6 +110214,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -110229,6 +110233,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -110248,6 +110255,8 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
             public var discoveryEndpoint: String?
 
             public var issuer: String?
+
+            public var jitProvisionEnabled: Bool?
 
             public var jwksUri: String?
 
@@ -110290,6 +110299,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -110328,6 +110340,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -110353,6 +110368,8 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -110377,6 +110394,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -110393,6 +110413,9 @@ public class UpdateIdentityProviderResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -110678,6 +110701,10 @@ public class UpdateIdentityProviderResponse : Tea.TeaModel {
 
 public class UpdateIdentityProviderSCIMRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
+        public var clearSource: String?
+
+        public var confirmation: String?
+
         public var syncEnabled: Bool?
 
         public override init() {
@@ -110694,6 +110721,12 @@ public class UpdateIdentityProviderSCIMRequest : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.clearSource != nil {
+                map["clearSource"] = self.clearSource!
+            }
+            if self.confirmation != nil {
+                map["confirmation"] = self.confirmation!
+            }
             if self.syncEnabled != nil {
                 map["syncEnabled"] = self.syncEnabled!
             }
@@ -110702,6 +110735,12 @@ public class UpdateIdentityProviderSCIMRequest : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["clearSource"] as? String {
+                self.clearSource = value
+            }
+            if let value = dict["confirmation"] as? String {
+                self.confirmation = value
+            }
             if let value = dict["syncEnabled"] as? Bool {
                 self.syncEnabled = value
             }
@@ -110778,6 +110817,8 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionStatus: String?
+
             public var loginUrl: String?
 
             public var ssoStatus: String?
@@ -110802,6 +110843,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionStatus != nil {
+                    map["jitProvisionStatus"] = self.jitProvisionStatus!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -110818,6 +110862,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionStatus"] as? String {
+                    self.jitProvisionStatus = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -110892,6 +110939,8 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
 
             public var issuer: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var jwksUri: String?
 
             public var pkceRequired: Bool?
@@ -110933,6 +110982,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 if self.issuer != nil {
                     map["issuer"] = self.issuer!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.jwksUri != nil {
                     map["jwksUri"] = self.jwksUri!
                 }
@@ -110971,6 +111023,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 if let value = dict["issuer"] as? String {
                     self.issuer = value
                 }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
+                }
                 if let value = dict["jwksUri"] as? String {
                     self.jwksUri = value
                 }
@@ -110996,6 +111051,8 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
 
             public var entityId: String?
 
+            public var jitProvisionEnabled: Bool?
+
             public var loginUrl: String?
 
             public var x509Certificates: [String]?
@@ -111020,6 +111077,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 if self.entityId != nil {
                     map["entityId"] = self.entityId!
                 }
+                if self.jitProvisionEnabled != nil {
+                    map["jitProvisionEnabled"] = self.jitProvisionEnabled!
+                }
                 if self.loginUrl != nil {
                     map["loginUrl"] = self.loginUrl!
                 }
@@ -111036,6 +111096,9 @@ public class UpdateIdentityProviderSCIMResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["entityId"] as? String {
                     self.entityId = value
+                }
+                if let value = dict["jitProvisionEnabled"] as? Bool {
+                    self.jitProvisionEnabled = value
                 }
                 if let value = dict["loginUrl"] as? String {
                     self.loginUrl = value
@@ -112727,8 +112790,6 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
                 }
             }
         }
-        public var assetTagsEnabled: Bool?
-
         public var chunkConfiguration: UpdateKnowledgeBaseResponseBody.Data.ChunkConfiguration?
 
         public var configurationMode: String?
@@ -112784,9 +112845,6 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
-            if self.assetTagsEnabled != nil {
-                map["assetTagsEnabled"] = self.assetTagsEnabled!
-            }
             if self.chunkConfiguration != nil {
                 map["chunkConfiguration"] = self.chunkConfiguration?.toMap()
             }
@@ -112850,9 +112908,6 @@ public class UpdateKnowledgeBaseResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
-            if let value = dict["assetTagsEnabled"] as? Bool {
-                self.assetTagsEnabled = value
-            }
             if let value = dict["chunkConfiguration"] as? [String: Any?] {
                 var model = UpdateKnowledgeBaseResponseBody.Data.ChunkConfiguration()
                 model.fromMap(value)
