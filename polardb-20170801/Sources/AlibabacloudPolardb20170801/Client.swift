@@ -11320,6 +11320,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.modelName)) {
             query["ModelName"] = request.modelName ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.modelPrefix)) {
+            query["ModelPrefix"] = request.modelPrefix ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.modelServiceId)) {
             query["ModelServiceId"] = request.modelServiceId ?? "";
         }

@@ -60113,6 +60113,8 @@ public class DescribeCostRulesRequest : Tea.TeaModel {
 
     public var modelName: String?
 
+    public var modelPrefix: String?
+
     public var modelServiceId: String?
 
     public var pageNumber: Int32?
@@ -60153,6 +60155,9 @@ public class DescribeCostRulesRequest : Tea.TeaModel {
         if self.modelName != nil {
             map["ModelName"] = self.modelName!
         }
+        if self.modelPrefix != nil {
+            map["ModelPrefix"] = self.modelPrefix!
+        }
         if self.modelServiceId != nil {
             map["ModelServiceId"] = self.modelServiceId!
         }
@@ -60187,6 +60192,9 @@ public class DescribeCostRulesRequest : Tea.TeaModel {
         }
         if let value = dict["ModelName"] as? String {
             self.modelName = value
+        }
+        if let value = dict["ModelPrefix"] as? String {
+            self.modelPrefix = value
         }
         if let value = dict["ModelServiceId"] as? String {
             self.modelServiceId = value
