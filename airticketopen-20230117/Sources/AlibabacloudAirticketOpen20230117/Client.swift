@@ -3138,6 +3138,542 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBookWithOptions(_ tmpReq: TravelokaBookRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaBookResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaBookShrinkRequest = TravelokaBookShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.contact)) {
+            request.contactShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.contact, "contact", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.guests)) {
+            request.guestsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.guests, "guests", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.roomSpecs)) {
+            request.roomSpecsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.roomSpecs, "roomSpecs", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.checkInDate)) {
+            body["checkInDate"] = request.checkInDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.checkOutDate)) {
+            body["checkOutDate"] = request.checkOutDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.childrenAgesShrink)) {
+            body["childrenAges"] = request.childrenAgesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.contactShrink)) {
+            body["contact"] = request.contactShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.guestsShrink)) {
+            body["guests"] = request.guestsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.numAdults)) {
+            body["numAdults"] = request.numAdults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numChildren)) {
+            body["numChildren"] = request.numChildren!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numRooms)) {
+            body["numRooms"] = request.numRooms!;
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelId)) {
+            body["providerHotelId"] = request.providerHotelId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.roomSpecsShrink)) {
+            body["roomSpecs"] = request.roomSpecsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.specialRequest)) {
+            body["specialRequest"] = request.specialRequest ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.uniqueId)) {
+            body["uniqueId"] = request.uniqueId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaBook",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/book",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaBookResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBook(_ request: TravelokaBookRequest) async throws -> TravelokaBookResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaBookWithOptions(request as! TravelokaBookRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBookingSummaryWithOptions(_ request: TravelokaBookingSummaryRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaBookingSummaryResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.availabilityToken)) {
+            body["availabilityToken"] = request.availabilityToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.bookingToken)) {
+            body["bookingToken"] = request.bookingToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.issuanceId)) {
+            body["issuanceId"] = request.issuanceId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.uniqueId)) {
+            body["uniqueId"] = request.uniqueId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaBookingSummary",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/booking-summary",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaBookingSummaryResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBookingSummary(_ request: TravelokaBookingSummaryRequest) async throws -> TravelokaBookingSummaryResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaBookingSummaryWithOptions(request as! TravelokaBookingSummaryRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBulkRoomListWithOptions(_ tmpReq: TravelokaBulkRoomListRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaBulkRoomListResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaBulkRoomListShrinkRequest = TravelokaBulkRoomListShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cache)) {
+            body["cache"] = request.cache!;
+        }
+        if (!TeaUtils.Client.isUnset(request.cheapestOnly)) {
+            body["cheapestOnly"] = request.cheapestOnly!;
+        }
+        if (!TeaUtils.Client.isUnset(request.checkInDate)) {
+            body["checkInDate"] = request.checkInDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.checkOutDate)) {
+            body["checkOutDate"] = request.checkOutDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.childrenAgesShrink)) {
+            body["childrenAges"] = request.childrenAgesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currency)) {
+            body["currency"] = request.currency ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.hotelRatePlanType)) {
+            body["hotelRatePlanType"] = request.hotelRatePlanType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.locale)) {
+            body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.numAdults)) {
+            body["numAdults"] = request.numAdults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numChildren)) {
+            body["numChildren"] = request.numChildren!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numRooms)) {
+            body["numRooms"] = request.numRooms!;
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelIdsShrink)) {
+            body["providerHotelIds"] = request.providerHotelIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rateTypesShrink)) {
+            body["rateTypes"] = request.rateTypesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceMarket)) {
+            body["sourceMarket"] = request.sourceMarket ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaBulkRoomList",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/bulk-room-list",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaBulkRoomListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaBulkRoomList(_ request: TravelokaBulkRoomListRequest) async throws -> TravelokaBulkRoomListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaBulkRoomListWithOptions(request as! TravelokaBulkRoomListRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaCancelWithOptions(_ tmpReq: TravelokaCancelRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaCancelResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaCancelShrinkRequest = TravelokaCancelShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.hotelBooking)) {
+            request.hotelBookingShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.hotelBookingShrink)) {
+            body["hotelBooking"] = request.hotelBookingShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaCancel",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/cancel",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaCancelResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaCancel(_ request: TravelokaCancelRequest) async throws -> TravelokaCancelResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaCancelWithOptions(request as! TravelokaCancelRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaHotelListWithOptions(_ tmpReq: TravelokaHotelListRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaHotelListResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaHotelListShrinkRequest = TravelokaHotelListShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.cache)) {
+            body["cache"] = request.cache!;
+        }
+        if (!TeaUtils.Client.isUnset(request.checkInDate)) {
+            body["checkInDate"] = request.checkInDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.checkOutDate)) {
+            body["checkOutDate"] = request.checkOutDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.childrenAgesShrink)) {
+            body["childrenAges"] = request.childrenAgesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currency)) {
+            body["currency"] = request.currency ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.hotelRatePlanType)) {
+            body["hotelRatePlanType"] = request.hotelRatePlanType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.locale)) {
+            body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.numAdults)) {
+            body["numAdults"] = request.numAdults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numChildren)) {
+            body["numChildren"] = request.numChildren!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numRooms)) {
+            body["numRooms"] = request.numRooms!;
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelIdsShrink)) {
+            body["providerHotelIds"] = request.providerHotelIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rateTypesShrink)) {
+            body["rateTypes"] = request.rateTypesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.sourceMarket)) {
+            body["sourceMarket"] = request.sourceMarket ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaHotelList",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/hotel-list",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaHotelListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaHotelList(_ request: TravelokaHotelListRequest) async throws -> TravelokaHotelListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaHotelListWithOptions(request as! TravelokaHotelListRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaHotelOperationV2WithOptions(_ tmpReq: TravelokaHotelOperationV2Request, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaHotelOperationV2Response {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaHotelOperationV2ShrinkRequest = TravelokaHotelOperationV2ShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.countryISOs)) {
+            request.countryISOsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.countryISOs, "countryISOs", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.fields)) {
+            request.fieldsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fields, "fields", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.providerHotelIds)) {
+            request.providerHotelIdsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.countryISOsShrink)) {
+            body["countryISOs"] = request.countryISOsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.fieldsShrink)) {
+            body["fields"] = request.fieldsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.from)) {
+            body["from"] = request.from ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.lastUpdateTime)) {
+            body["lastUpdateTime"] = request.lastUpdateTime ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.locale)) {
+            body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelIdsShrink)) {
+            body["providerHotelIds"] = request.providerHotelIdsShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.to)) {
+            body["to"] = request.to ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaHotelOperationV2",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/hotel-operation-v2",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaHotelOperationV2Response(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaHotelOperationV2(_ request: TravelokaHotelOperationV2Request) async throws -> TravelokaHotelOperationV2Response {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaHotelOperationV2WithOptions(request as! TravelokaHotelOperationV2Request, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaIssueWithOptions(_ tmpReq: TravelokaIssueRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaIssueResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaIssueShrinkRequest = TravelokaIssueShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.hotelBooking)) {
+            request.hotelBookingShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.hotelBookingShrink)) {
+            body["hotelBooking"] = request.hotelBookingShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaIssue",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/issue",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaIssueResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaIssue(_ request: TravelokaIssueRequest) async throws -> TravelokaIssueResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaIssueWithOptions(request as! TravelokaIssueRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaIssueCheckWithOptions(_ request: TravelokaIssueCheckRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaIssueCheckResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.uniqueId)) {
+            body["uniqueId"] = request.uniqueId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaIssueCheck",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/issue-check",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaIssueCheckResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaIssueCheck(_ request: TravelokaIssueCheckRequest) async throws -> TravelokaIssueCheckResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaIssueCheckWithOptions(request as! TravelokaIssueCheckRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaRoomListWithOptions(_ tmpReq: TravelokaRoomListRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> TravelokaRoomListResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: TravelokaRoomListShrinkRequest = TravelokaRoomListShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.childrenAges)) {
+            request.childrenAgesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.rateTypes)) {
+            request.rateTypesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json")
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.accountNo)) {
+            body["AccountNo"] = request.accountNo!;
+        }
+        if (!TeaUtils.Client.isUnset(request.availabilityToken)) {
+            body["availabilityToken"] = request.availabilityToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.cache)) {
+            body["cache"] = request.cache!;
+        }
+        if (!TeaUtils.Client.isUnset(request.checkInDate)) {
+            body["checkInDate"] = request.checkInDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.checkOutDate)) {
+            body["checkOutDate"] = request.checkOutDate ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.childrenAgesShrink)) {
+            body["childrenAges"] = request.childrenAgesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.currency)) {
+            body["currency"] = request.currency ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.locale)) {
+            body["locale"] = request.locale ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.numAdults)) {
+            body["numAdults"] = request.numAdults!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numChildren)) {
+            body["numChildren"] = request.numChildren!;
+        }
+        if (!TeaUtils.Client.isUnset(request.numRooms)) {
+            body["numRooms"] = request.numRooms!;
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelId)) {
+            body["providerHotelId"] = request.providerHotelId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.providerHotelRoomId)) {
+            body["providerHotelRoomId"] = request.providerHotelRoomId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.rateTypesShrink)) {
+            body["rateTypes"] = request.rateTypesShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "travelokaRoomList",
+            "version": "2023-01-17",
+            "protocol": "HTTPS",
+            "pathname": "/traveloka/room-list",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(TravelokaRoomListResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func travelokaRoomList(_ request: TravelokaRoomListRequest) async throws -> TravelokaRoomListResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await travelokaRoomListWithOptions(request as! TravelokaRoomListRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func validatePriceWithOptions(_ tmpReq: ValidatePriceRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> ValidatePriceResponse {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: ValidatePriceShrinkRequest = ValidatePriceShrinkRequest([:])
