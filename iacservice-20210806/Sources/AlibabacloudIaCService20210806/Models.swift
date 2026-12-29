@@ -3224,6 +3224,8 @@ public class CreateTaskRequest : Tea.TeaModel {
 
     public var description_: String?
 
+    public var engineType: String?
+
     public var groupInfo: CreateTaskRequest.GroupInfo?
 
     public var initModuleState: Bool?
@@ -3281,6 +3283,9 @@ public class CreateTaskRequest : Tea.TeaModel {
         }
         if self.description_ != nil {
             map["description"] = self.description_!
+        }
+        if self.engineType != nil {
+            map["engineType"] = self.engineType!
         }
         if self.groupInfo != nil {
             map["groupInfo"] = self.groupInfo?.toMap()
@@ -3347,6 +3352,9 @@ public class CreateTaskRequest : Tea.TeaModel {
         }
         if let value = dict["description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["engineType"] as? String {
+            self.engineType = value
         }
         if let value = dict["groupInfo"] as? [String: Any?] {
             var model = CreateTaskRequest.GroupInfo()
@@ -12222,6 +12230,8 @@ public class GetTaskResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var engineType: String?
+
         public var groupInfo: GetTaskResponseBody.Task.GroupInfo?
 
         public var initModuleState: Bool?
@@ -12294,6 +12304,9 @@ public class GetTaskResponseBody : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["description"] = self.description_!
+            }
+            if self.engineType != nil {
+                map["engineType"] = self.engineType!
             }
             if self.groupInfo != nil {
                 map["groupInfo"] = self.groupInfo?.toMap()
@@ -12378,6 +12391,9 @@ public class GetTaskResponseBody : Tea.TeaModel {
             }
             if let value = dict["description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["engineType"] as? String {
+                self.engineType = value
             }
             if let value = dict["groupInfo"] as? [String: Any?] {
                 var model = GetTaskResponseBody.Task.GroupInfo()
@@ -21526,6 +21542,8 @@ public class ListTasksResponseBody : Tea.TeaModel {
 
         public var deletionProtection: Bool?
 
+        public var engineType: String?
+
         public var groupInfo: ListTasksResponseBody.Tasks.GroupInfo?
 
         public var latestModuleVersion: String?
@@ -21543,6 +21561,8 @@ public class ListTasksResponseBody : Tea.TeaModel {
         public var tags: [ListTasksResponseBody.Tasks.Tags]?
 
         public var taskId: String?
+
+        public var terraformVersion: String?
 
         public override init() {
             super.init()
@@ -21573,6 +21593,9 @@ public class ListTasksResponseBody : Tea.TeaModel {
             }
             if self.deletionProtection != nil {
                 map["deletionProtection"] = self.deletionProtection!
+            }
+            if self.engineType != nil {
+                map["engineType"] = self.engineType!
             }
             if self.groupInfo != nil {
                 map["groupInfo"] = self.groupInfo?.toMap()
@@ -21605,6 +21628,9 @@ public class ListTasksResponseBody : Tea.TeaModel {
             if self.taskId != nil {
                 map["taskId"] = self.taskId!
             }
+            if self.terraformVersion != nil {
+                map["terraformVersion"] = self.terraformVersion!
+            }
             return map
         }
 
@@ -21624,6 +21650,9 @@ public class ListTasksResponseBody : Tea.TeaModel {
             }
             if let value = dict["deletionProtection"] as? Bool {
                 self.deletionProtection = value
+            }
+            if let value = dict["engineType"] as? String {
+                self.engineType = value
             }
             if let value = dict["groupInfo"] as? [String: Any?] {
                 var model = ListTasksResponseBody.Tasks.GroupInfo()
@@ -21663,6 +21692,9 @@ public class ListTasksResponseBody : Tea.TeaModel {
             }
             if let value = dict["taskId"] as? String {
                 self.taskId = value
+            }
+            if let value = dict["terraformVersion"] as? String {
+                self.terraformVersion = value
             }
         }
     }
@@ -25174,6 +25206,8 @@ public class UpdateTaskAttributeRequest : Tea.TeaModel {
 
     public var description_: String?
 
+    public var engineType: String?
+
     public var groupInfo: UpdateTaskAttributeRequest.GroupInfo?
 
     public var initModuleState: Bool?
@@ -25224,6 +25258,9 @@ public class UpdateTaskAttributeRequest : Tea.TeaModel {
         }
         if self.description_ != nil {
             map["description"] = self.description_!
+        }
+        if self.engineType != nil {
+            map["engineType"] = self.engineType!
         }
         if self.groupInfo != nil {
             map["groupInfo"] = self.groupInfo?.toMap()
@@ -25281,6 +25318,9 @@ public class UpdateTaskAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["engineType"] as? String {
+            self.engineType = value
         }
         if let value = dict["groupInfo"] as? [String: Any?] {
             var model = UpdateTaskAttributeRequest.GroupInfo()
