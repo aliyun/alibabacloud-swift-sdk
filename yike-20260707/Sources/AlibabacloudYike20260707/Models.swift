@@ -139,7 +139,13 @@ public class BatchGetMediasRequest : Tea.TeaModel {
 
     public var bizConfig: String?
 
+    public var isPublicAsset: Bool?
+
     public var mediaIds: String?
+
+    public var projectId: String?
+
+    public var referenceIds: String?
 
     public var returnDynamicMeta: Bool?
 
@@ -163,8 +169,17 @@ public class BatchGetMediasRequest : Tea.TeaModel {
         if self.bizConfig != nil {
             map["BizConfig"] = self.bizConfig!
         }
+        if self.isPublicAsset != nil {
+            map["IsPublicAsset"] = self.isPublicAsset!
+        }
         if self.mediaIds != nil {
             map["MediaIds"] = self.mediaIds!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.referenceIds != nil {
+            map["ReferenceIds"] = self.referenceIds!
         }
         if self.returnDynamicMeta != nil {
             map["ReturnDynamicMeta"] = self.returnDynamicMeta!
@@ -180,8 +195,17 @@ public class BatchGetMediasRequest : Tea.TeaModel {
         if let value = dict["BizConfig"] as? String {
             self.bizConfig = value
         }
+        if let value = dict["IsPublicAsset"] as? Bool {
+            self.isPublicAsset = value
+        }
         if let value = dict["MediaIds"] as? String {
             self.mediaIds = value
+        }
+        if let value = dict["ProjectId"] as? String {
+            self.projectId = value
+        }
+        if let value = dict["ReferenceIds"] as? String {
+            self.referenceIds = value
         }
         if let value = dict["ReturnDynamicMeta"] as? Bool {
             self.returnDynamicMeta = value
@@ -903,6 +927,8 @@ public class BatchGetMediasResponseBody : Tea.TeaModel {
 
             public var modifiedTime: String?
 
+            public var referenceId: String?
+
             public var snapshots: String?
 
             public var source: String?
@@ -959,6 +985,9 @@ public class BatchGetMediasResponseBody : Tea.TeaModel {
                 if self.modifiedTime != nil {
                     map["ModifiedTime"] = self.modifiedTime!
                 }
+                if self.referenceId != nil {
+                    map["ReferenceId"] = self.referenceId!
+                }
                 if self.snapshots != nil {
                     map["Snapshots"] = self.snapshots!
                 }
@@ -1011,6 +1040,9 @@ public class BatchGetMediasResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ModifiedTime"] as? String {
                     self.modifiedTime = value
+                }
+                if let value = dict["ReferenceId"] as? String {
+                    self.referenceId = value
                 }
                 if let value = dict["Snapshots"] as? String {
                     self.snapshots = value
@@ -2794,6 +2826,8 @@ public class CreateStoryboardResponse : Tea.TeaModel {
 }
 
 public class CreateUploadMediaRequest : Tea.TeaModel {
+    public var bizConfig: String?
+
     public var credentialType: String?
 
     public var entityId: String?
@@ -2826,6 +2860,9 @@ public class CreateUploadMediaRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.bizConfig != nil {
+            map["BizConfig"] = self.bizConfig!
+        }
         if self.credentialType != nil {
             map["CredentialType"] = self.credentialType!
         }
@@ -2858,6 +2895,9 @@ public class CreateUploadMediaRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["BizConfig"] as? String {
+            self.bizConfig = value
+        }
         if let value = dict["CredentialType"] as? String {
             self.credentialType = value
         }
@@ -4011,7 +4051,195 @@ public class GetAIAppJobRequest : Tea.TeaModel {
 
 public class GetAIAppJobResponseBody : Tea.TeaModel {
     public class AIAppJob : Tea.TeaModel {
+        public class NodeRuns : Tea.TeaModel {
+            public class Artifacts : Tea.TeaModel {
+                public var assetId: String?
+
+                public var description_: String?
+
+                public var name: String?
+
+                public var status: String?
+
+                public var type: String?
+
+                public var url: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.assetId != nil {
+                        map["AssetId"] = self.assetId!
+                    }
+                    if self.description_ != nil {
+                        map["Description"] = self.description_!
+                    }
+                    if self.name != nil {
+                        map["Name"] = self.name!
+                    }
+                    if self.status != nil {
+                        map["Status"] = self.status!
+                    }
+                    if self.type != nil {
+                        map["Type"] = self.type!
+                    }
+                    if self.url != nil {
+                        map["Url"] = self.url!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["AssetId"] as? String {
+                        self.assetId = value
+                    }
+                    if let value = dict["Description"] as? String {
+                        self.description_ = value
+                    }
+                    if let value = dict["Name"] as? String {
+                        self.name = value
+                    }
+                    if let value = dict["Status"] as? String {
+                        self.status = value
+                    }
+                    if let value = dict["Type"] as? String {
+                        self.type = value
+                    }
+                    if let value = dict["Url"] as? String {
+                        self.url = value
+                    }
+                }
+            }
+            public var artifacts: [GetAIAppJobResponseBody.AIAppJob.NodeRuns.Artifacts]?
+
+            public var childOutputs: Any?
+
+            public var childStatus: String?
+
+            public var childTaskId: String?
+
+            public var errorMessage: String?
+
+            public var nodeId: String?
+
+            public var nodeType: String?
+
+            public var nodeVersionId: String?
+
+            public var outputs: Any?
+
+            public var status: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.artifacts != nil {
+                    var tmp : [Any] = []
+                    for k in self.artifacts! {
+                        tmp.append(k.toMap())
+                    }
+                    map["Artifacts"] = tmp
+                }
+                if self.childOutputs != nil {
+                    map["ChildOutputs"] = self.childOutputs!
+                }
+                if self.childStatus != nil {
+                    map["ChildStatus"] = self.childStatus!
+                }
+                if self.childTaskId != nil {
+                    map["ChildTaskId"] = self.childTaskId!
+                }
+                if self.errorMessage != nil {
+                    map["ErrorMessage"] = self.errorMessage!
+                }
+                if self.nodeId != nil {
+                    map["NodeId"] = self.nodeId!
+                }
+                if self.nodeType != nil {
+                    map["NodeType"] = self.nodeType!
+                }
+                if self.nodeVersionId != nil {
+                    map["NodeVersionId"] = self.nodeVersionId!
+                }
+                if self.outputs != nil {
+                    map["Outputs"] = self.outputs!
+                }
+                if self.status != nil {
+                    map["Status"] = self.status!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Artifacts"] as? [Any?] {
+                    var tmp : [GetAIAppJobResponseBody.AIAppJob.NodeRuns.Artifacts] = []
+                    for v in value {
+                        if v != nil {
+                            var model = GetAIAppJobResponseBody.AIAppJob.NodeRuns.Artifacts()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.artifacts = tmp
+                }
+                if let value = dict["ChildOutputs"] as? Any {
+                    self.childOutputs = value
+                }
+                if let value = dict["ChildStatus"] as? String {
+                    self.childStatus = value
+                }
+                if let value = dict["ChildTaskId"] as? String {
+                    self.childTaskId = value
+                }
+                if let value = dict["ErrorMessage"] as? String {
+                    self.errorMessage = value
+                }
+                if let value = dict["NodeId"] as? String {
+                    self.nodeId = value
+                }
+                if let value = dict["NodeType"] as? String {
+                    self.nodeType = value
+                }
+                if let value = dict["NodeVersionId"] as? String {
+                    self.nodeVersionId = value
+                }
+                if let value = dict["Outputs"] as? Any {
+                    self.outputs = value
+                }
+                if let value = dict["Status"] as? String {
+                    self.status = value
+                }
+            }
+        }
         public var createTime: String?
+
+        public var executionScope: String?
 
         public var finishTime: String?
 
@@ -4019,7 +4247,11 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
 
         public var nodeResults: String?
 
+        public var nodeRuns: [GetAIAppJobResponseBody.AIAppJob.NodeRuns]?
+
         public var outputs: String?
+
+        public var runId: String?
 
         public var status: String?
 
@@ -4046,6 +4278,9 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             if self.createTime != nil {
                 map["CreateTime"] = self.createTime!
             }
+            if self.executionScope != nil {
+                map["ExecutionScope"] = self.executionScope!
+            }
             if self.finishTime != nil {
                 map["FinishTime"] = self.finishTime!
             }
@@ -4055,8 +4290,18 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             if self.nodeResults != nil {
                 map["NodeResults"] = self.nodeResults!
             }
+            if self.nodeRuns != nil {
+                var tmp : [Any] = []
+                for k in self.nodeRuns! {
+                    tmp.append(k.toMap())
+                }
+                map["NodeRuns"] = tmp
+            }
             if self.outputs != nil {
                 map["Outputs"] = self.outputs!
+            }
+            if self.runId != nil {
+                map["RunId"] = self.runId!
             }
             if self.status != nil {
                 map["Status"] = self.status!
@@ -4078,6 +4323,9 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             if let value = dict["CreateTime"] as? String {
                 self.createTime = value
             }
+            if let value = dict["ExecutionScope"] as? String {
+                self.executionScope = value
+            }
             if let value = dict["FinishTime"] as? String {
                 self.finishTime = value
             }
@@ -4087,8 +4335,24 @@ public class GetAIAppJobResponseBody : Tea.TeaModel {
             if let value = dict["NodeResults"] as? String {
                 self.nodeResults = value
             }
+            if let value = dict["NodeRuns"] as? [Any?] {
+                var tmp : [GetAIAppJobResponseBody.AIAppJob.NodeRuns] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetAIAppJobResponseBody.AIAppJob.NodeRuns()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.nodeRuns = tmp
+            }
             if let value = dict["Outputs"] as? String {
                 self.outputs = value
+            }
+            if let value = dict["RunId"] as? String {
+                self.runId = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
@@ -4754,6 +5018,8 @@ public class GetImageGenerationJobResponseBody : Tea.TeaModel {
 
         public var errorMessage: String?
 
+        public var extendData: String?
+
         public var input: String?
 
         public var jobId: String?
@@ -4795,6 +5061,9 @@ public class GetImageGenerationJobResponseBody : Tea.TeaModel {
             }
             if self.errorMessage != nil {
                 map["ErrorMessage"] = self.errorMessage!
+            }
+            if self.extendData != nil {
+                map["ExtendData"] = self.extendData!
             }
             if self.input != nil {
                 map["Input"] = self.input!
@@ -4839,6 +5108,9 @@ public class GetImageGenerationJobResponseBody : Tea.TeaModel {
             }
             if let value = dict["ErrorMessage"] as? String {
                 self.errorMessage = value
+            }
+            if let value = dict["ExtendData"] as? String {
+                self.extendData = value
             }
             if let value = dict["Input"] as? String {
                 self.input = value
@@ -5166,7 +5438,13 @@ public class GetMediaRequest : Tea.TeaModel {
 
     public var inputURL: String?
 
+    public var isPublicAsset: Bool?
+
     public var mediaId: String?
+
+    public var projectId: String?
+
+    public var referenceId: String?
 
     public override init() {
         super.init()
@@ -5191,8 +5469,17 @@ public class GetMediaRequest : Tea.TeaModel {
         if self.inputURL != nil {
             map["InputURL"] = self.inputURL!
         }
+        if self.isPublicAsset != nil {
+            map["IsPublicAsset"] = self.isPublicAsset!
+        }
         if self.mediaId != nil {
             map["MediaId"] = self.mediaId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.referenceId != nil {
+            map["ReferenceId"] = self.referenceId!
         }
         return map
     }
@@ -5208,8 +5495,17 @@ public class GetMediaRequest : Tea.TeaModel {
         if let value = dict["InputURL"] as? String {
             self.inputURL = value
         }
+        if let value = dict["IsPublicAsset"] as? Bool {
+            self.isPublicAsset = value
+        }
         if let value = dict["MediaId"] as? String {
             self.mediaId = value
+        }
+        if let value = dict["ProjectId"] as? String {
+            self.projectId = value
+        }
+        if let value = dict["ReferenceId"] as? String {
+            self.referenceId = value
         }
     }
 }
@@ -5948,6 +6244,8 @@ public class GetMediaResponseBody : Tea.TeaModel {
 
             public var modifiedTime: String?
 
+            public var referenceId: String?
+
             public var snapshots: String?
 
             public var source: String?
@@ -6012,6 +6310,9 @@ public class GetMediaResponseBody : Tea.TeaModel {
                 if self.modifiedTime != nil {
                     map["ModifiedTime"] = self.modifiedTime!
                 }
+                if self.referenceId != nil {
+                    map["ReferenceId"] = self.referenceId!
+                }
                 if self.snapshots != nil {
                     map["Snapshots"] = self.snapshots!
                 }
@@ -6073,6 +6374,9 @@ public class GetMediaResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ModifiedTime"] as? String {
                     self.modifiedTime = value
+                }
+                if let value = dict["ReferenceId"] as? String {
+                    self.referenceId = value
                 }
                 if let value = dict["Snapshots"] as? String {
                     self.snapshots = value
@@ -6624,6 +6928,199 @@ public class GetMediaComprehensionJobResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = GetMediaComprehensionJobResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class GetMontageJobRequest : Tea.TeaModel {
+    public var jobId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+    }
+}
+
+public class GetMontageJobResponseBody : Tea.TeaModel {
+    public class MontageJob : Tea.TeaModel {
+        public var jobId: String?
+
+        public var projectId: String?
+
+        public var resultUrls: String?
+
+        public var stage: String?
+
+        public var status: String?
+
+        public var timelines: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.jobId != nil {
+                map["JobId"] = self.jobId!
+            }
+            if self.projectId != nil {
+                map["ProjectId"] = self.projectId!
+            }
+            if self.resultUrls != nil {
+                map["ResultUrls"] = self.resultUrls!
+            }
+            if self.stage != nil {
+                map["Stage"] = self.stage!
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            if self.timelines != nil {
+                map["Timelines"] = self.timelines!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["JobId"] as? String {
+                self.jobId = value
+            }
+            if let value = dict["ProjectId"] as? String {
+                self.projectId = value
+            }
+            if let value = dict["ResultUrls"] as? String {
+                self.resultUrls = value
+            }
+            if let value = dict["Stage"] as? String {
+                self.stage = value
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+            if let value = dict["Timelines"] as? String {
+                self.timelines = value
+            }
+        }
+    }
+    public var montageJob: GetMontageJobResponseBody.MontageJob?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.montageJob?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.montageJob != nil {
+            map["MontageJob"] = self.montageJob?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["MontageJob"] as? [String: Any?] {
+            var model = GetMontageJobResponseBody.MontageJob()
+            model.fromMap(value)
+            self.montageJob = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class GetMontageJobResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetMontageJobResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetMontageJobResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -8582,6 +9079,8 @@ public class GetVideoGenerationJobResponseBody : Tea.TeaModel {
 
         public var errorMessage: String?
 
+        public var extendData: String?
+
         public var input: String?
 
         public var jobId: String?
@@ -8626,6 +9125,9 @@ public class GetVideoGenerationJobResponseBody : Tea.TeaModel {
             }
             if self.errorMessage != nil {
                 map["ErrorMessage"] = self.errorMessage!
+            }
+            if self.extendData != nil {
+                map["ExtendData"] = self.extendData!
             }
             if self.input != nil {
                 map["Input"] = self.input!
@@ -8673,6 +9175,9 @@ public class GetVideoGenerationJobResponseBody : Tea.TeaModel {
             }
             if let value = dict["ErrorMessage"] as? String {
                 self.errorMessage = value
+            }
+            if let value = dict["ExtendData"] as? String {
+                self.extendData = value
             }
             if let value = dict["Input"] as? String {
                 self.input = value
@@ -9736,6 +10241,8 @@ public class ImportMediaRequest : Tea.TeaModel {
 
     public var projectId: String?
 
+    public var referenceId: String?
+
     public var registerConfig: String?
 
     public var title: String?
@@ -9794,6 +10301,9 @@ public class ImportMediaRequest : Tea.TeaModel {
         if self.projectId != nil {
             map["ProjectId"] = self.projectId!
         }
+        if self.referenceId != nil {
+            map["ReferenceId"] = self.referenceId!
+        }
         if self.registerConfig != nil {
             map["RegisterConfig"] = self.registerConfig!
         }
@@ -9846,6 +10356,9 @@ public class ImportMediaRequest : Tea.TeaModel {
         }
         if let value = dict["ProjectId"] as? String {
             self.projectId = value
+        }
+        if let value = dict["ReferenceId"] as? String {
+            self.referenceId = value
         }
         if let value = dict["RegisterConfig"] as? String {
             self.registerConfig = value
@@ -11324,6 +11837,8 @@ public class SearchMediaRequest : Tea.TeaModel {
 
     public var categoryId: Int64?
 
+    public var isPublicAsset: Bool?
+
     public var match: String?
 
     public var pageNo: Int32?
@@ -11356,6 +11871,9 @@ public class SearchMediaRequest : Tea.TeaModel {
         if self.categoryId != nil {
             map["CategoryId"] = self.categoryId!
         }
+        if self.isPublicAsset != nil {
+            map["IsPublicAsset"] = self.isPublicAsset!
+        }
         if self.match != nil {
             map["Match"] = self.match!
         }
@@ -11384,6 +11902,9 @@ public class SearchMediaRequest : Tea.TeaModel {
         }
         if let value = dict["CategoryId"] as? Int64 {
             self.categoryId = value
+        }
+        if let value = dict["IsPublicAsset"] as? Bool {
+            self.isPublicAsset = value
         }
         if let value = dict["Match"] as? String {
             self.match = value
@@ -12099,9 +12620,13 @@ public class SubmitAIAppJobRequest : Tea.TeaModel {
 }
 
 public class SubmitAIAppJobResponseBody : Tea.TeaModel {
+    public var historyPending: Bool?
+
     public var jobId: String?
 
     public var requestId: String?
+
+    public var runId: String?
 
     public override init() {
         super.init()
@@ -12117,22 +12642,34 @@ public class SubmitAIAppJobResponseBody : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.historyPending != nil {
+            map["HistoryPending"] = self.historyPending!
+        }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
+        if self.runId != nil {
+            map["RunId"] = self.runId!
+        }
         return map
     }
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["HistoryPending"] as? Bool {
+            self.historyPending = value
+        }
         if let value = dict["JobId"] as? String {
             self.jobId = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["RunId"] as? String {
+            self.runId = value
         }
     }
 }
@@ -12685,6 +13222,158 @@ public class SubmitMediaComprehensionJobResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = SubmitMediaComprehensionJobResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SubmitMontageJobRequest : Tea.TeaModel {
+    public var config: String?
+
+    public var input: String?
+
+    public var projectId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.config != nil {
+            map["Config"] = self.config!
+        }
+        if self.input != nil {
+            map["Input"] = self.input!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Config"] as? String {
+            self.config = value
+        }
+        if let value = dict["Input"] as? String {
+            self.input = value
+        }
+        if let value = dict["ProjectId"] as? String {
+            self.projectId = value
+        }
+    }
+}
+
+public class SubmitMontageJobResponseBody : Tea.TeaModel {
+    public var jobId: String?
+
+    public var projectId: String?
+
+    public var requestId: String?
+
+    public var status: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.jobId != nil {
+            map["JobId"] = self.jobId!
+        }
+        if self.projectId != nil {
+            map["ProjectId"] = self.projectId!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["JobId"] as? String {
+            self.jobId = value
+        }
+        if let value = dict["ProjectId"] as? String {
+            self.projectId = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+    }
+}
+
+public class SubmitMontageJobResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SubmitMontageJobResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SubmitMontageJobResponseBody()
             model.fromMap(value)
             self.body = model
         }

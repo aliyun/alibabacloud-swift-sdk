@@ -71,8 +71,17 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.bizConfig)) {
             query["BizConfig"] = request.bizConfig ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.isPublicAsset)) {
+            query["IsPublicAsset"] = request.isPublicAsset!;
+        }
         if (!TeaUtils.Client.isUnset(request.mediaIds)) {
             query["MediaIds"] = request.mediaIds ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.projectId)) {
+            query["ProjectId"] = request.projectId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.referenceIds)) {
+            query["ReferenceIds"] = request.referenceIds ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.returnDynamicMeta)) {
             query["ReturnDynamicMeta"] = request.returnDynamicMeta!;
@@ -382,6 +391,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func createUploadMediaWithOptions(_ request: CreateUploadMediaRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> CreateUploadMediaResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.bizConfig)) {
+            query["BizConfig"] = request.bizConfig ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.credentialType)) {
             query["CredentialType"] = request.credentialType ?? "";
         }
@@ -823,8 +835,17 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.inputURL)) {
             query["InputURL"] = request.inputURL ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.isPublicAsset)) {
+            query["IsPublicAsset"] = request.isPublicAsset!;
+        }
         if (!TeaUtils.Client.isUnset(request.mediaId)) {
             query["MediaId"] = request.mediaId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.projectId)) {
+            query["ProjectId"] = request.projectId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.referenceId)) {
+            query["ReferenceId"] = request.referenceId ?? "";
         }
         var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
             "query": AlibabaCloudOpenApiUtil.Client.query(query)
@@ -879,6 +900,37 @@ open class Client : AlibabacloudOpenApi.Client {
     public func getMediaComprehensionJob(_ request: GetMediaComprehensionJobRequest) async throws -> GetMediaComprehensionJobResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await getMediaComprehensionJobWithOptions(request as! GetMediaComprehensionJobRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMontageJobWithOptions(_ request: GetMontageJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetMontageJobResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.jobId)) {
+            query["JobId"] = request.jobId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetMontageJob",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetMontageJobResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getMontageJob(_ request: GetMontageJobRequest) async throws -> GetMontageJobResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getMontageJobWithOptions(request as! GetMontageJobRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
@@ -1290,6 +1342,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.projectId)) {
             query["ProjectId"] = request.projectId ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.referenceId)) {
+            query["ReferenceId"] = request.referenceId ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.registerConfig)) {
             query["RegisterConfig"] = request.registerConfig ?? "";
         }
@@ -1561,6 +1616,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.categoryId)) {
             query["CategoryId"] = request.categoryId!;
         }
+        if (!TeaUtils.Client.isUnset(request.isPublicAsset)) {
+            query["IsPublicAsset"] = request.isPublicAsset!;
+        }
         if (!TeaUtils.Client.isUnset(request.match)) {
             query["Match"] = request.match ?? "";
         }
@@ -1790,6 +1848,43 @@ open class Client : AlibabacloudOpenApi.Client {
     public func submitMediaComprehensionJob(_ request: SubmitMediaComprehensionJobRequest) async throws -> SubmitMediaComprehensionJobResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await submitMediaComprehensionJobWithOptions(request as! SubmitMediaComprehensionJobRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitMontageJobWithOptions(_ request: SubmitMontageJobRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> SubmitMontageJobResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.config)) {
+            query["Config"] = request.config ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.input)) {
+            query["Input"] = request.input ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.projectId)) {
+            query["ProjectId"] = request.projectId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SubmitMontageJob",
+            "version": "2026-07-07",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SubmitMontageJobResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func submitMontageJob(_ request: SubmitMontageJobRequest) async throws -> SubmitMontageJobResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await submitMontageJobWithOptions(request as! SubmitMontageJobRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
