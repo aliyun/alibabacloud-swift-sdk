@@ -3798,6 +3798,60 @@ public class JobReplicaStatus : Tea.TeaModel {
 }
 
 public class JobSettings : Tea.TeaModel {
+    public class PerfTracker : Tea.TeaModel {
+        public var enabled: Bool?
+
+        public var endStep: Int64?
+
+        public var params: String?
+
+        public var startStep: Int64?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.enabled != nil {
+                map["Enabled"] = self.enabled!
+            }
+            if self.endStep != nil {
+                map["EndStep"] = self.endStep!
+            }
+            if self.params != nil {
+                map["Params"] = self.params!
+            }
+            if self.startStep != nil {
+                map["StartStep"] = self.startStep!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Enabled"] as? Bool {
+                self.enabled = value
+            }
+            if let value = dict["EndStep"] as? Int64 {
+                self.endStep = value
+            }
+            if let value = dict["Params"] as? String {
+                self.params = value
+            }
+            if let value = dict["StartStep"] as? Int64 {
+                self.startStep = value
+            }
+        }
+    }
     public var advancedSettings: [String: Any]?
 
     public var allocateAllRDMADevices: Bool?
@@ -3844,6 +3898,8 @@ public class JobSettings : Tea.TeaModel {
 
     public var oversoldType: String?
 
+    public var perfTracker: JobSettings.PerfTracker?
+
     public var pipelineId: String?
 
     public var sanityCheckArgs: String?
@@ -3866,6 +3922,7 @@ public class JobSettings : Tea.TeaModel {
     public override func validate() throws -> Void {
         try self.dataJuicerConfig?.validate()
         try self.modelConfig?.validate()
+        try self.perfTracker?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -3942,6 +3999,9 @@ public class JobSettings : Tea.TeaModel {
         }
         if self.oversoldType != nil {
             map["OversoldType"] = self.oversoldType!
+        }
+        if self.perfTracker != nil {
+            map["PerfTracker"] = self.perfTracker?.toMap()
         }
         if self.pipelineId != nil {
             map["PipelineId"] = self.pipelineId!
@@ -4045,6 +4105,11 @@ public class JobSettings : Tea.TeaModel {
         }
         if let value = dict["OversoldType"] as? String {
             self.oversoldType = value
+        }
+        if let value = dict["PerfTracker"] as? [String: Any?] {
+            var model = JobSettings.PerfTracker()
+            model.fromMap(value)
+            self.perfTracker = model
         }
         if let value = dict["PipelineId"] as? String {
             self.pipelineId = value
