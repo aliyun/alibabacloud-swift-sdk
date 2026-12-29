@@ -5564,6 +5564,8 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
 
     public var instanceId: String?
 
+    public var permissionEntityType: String?
+
     public var roleMaxSessionDurationSeconds: Int32?
 
     public var stsTokenDefaultDurationSeconds: Int32?
@@ -5617,6 +5619,9 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
         if self.instanceId != nil {
             map["InstanceId"] = self.instanceId!
         }
+        if self.permissionEntityType != nil {
+            map["PermissionEntityType"] = self.permissionEntityType!
+        }
         if self.roleMaxSessionDurationSeconds != nil {
             map["RoleMaxSessionDurationSeconds"] = self.roleMaxSessionDurationSeconds!
         }
@@ -5669,6 +5674,9 @@ public class CreateCloudPermissionTemplateRequest : Tea.TeaModel {
         }
         if let value = dict["InstanceId"] as? String {
             self.instanceId = value
+        }
+        if let value = dict["PermissionEntityType"] as? String {
+            self.permissionEntityType = value
         }
         if let value = dict["RoleMaxSessionDurationSeconds"] as? Int32 {
             self.roleMaxSessionDurationSeconds = value
@@ -29343,6 +29351,44 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class UserSsoError : Tea.TeaModel {
+            public var code: String?
+
+            public var message: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.code != nil {
+                    map["Code"] = self.code!
+                }
+                if self.message != nil {
+                    map["Message"] = self.message!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Code"] as? String {
+                    self.code = value
+                }
+                if let value = dict["Message"] as? String {
+                    self.message = value
+                }
+            }
+        }
         public var cloudAccountExternalId: String?
 
         public var cloudAccountHealth: String?
@@ -29379,6 +29425,10 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
 
         public var updateTime: Int64?
 
+        public var userSsoError: GetCloudAccountResponseBody.CloudAccount.UserSsoError?
+
+        public var userSsoStatus: String?
+
         public override init() {
             super.init()
         }
@@ -29393,6 +29443,7 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
             try self.cloudAccountOwner?.validate()
             try self.cloudAccountProviderConfig?.validate()
             try self.privilegeHostingError?.validate()
+            try self.userSsoError?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -29450,6 +29501,12 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
+            }
+            if self.userSsoError != nil {
+                map["UserSsoError"] = self.userSsoError?.toMap()
+            }
+            if self.userSsoStatus != nil {
+                map["UserSsoStatus"] = self.userSsoStatus!
             }
             return map
         }
@@ -29517,6 +29574,14 @@ public class GetCloudAccountResponseBody : Tea.TeaModel {
             }
             if let value = dict["UpdateTime"] as? Int64 {
                 self.updateTime = value
+            }
+            if let value = dict["UserSsoError"] as? [String: Any?] {
+                var model = GetCloudAccountResponseBody.CloudAccount.UserSsoError()
+                model.fromMap(value)
+                self.userSsoError = model
+            }
+            if let value = dict["UserSsoStatus"] as? String {
+                self.userSsoStatus = value
             }
         }
     }
@@ -29730,6 +29795,8 @@ public class GetCloudAccountResourceResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var accessKeyStatus: String?
+
         public var cloudAccountId: String?
 
         public var cloudAccountResourceEntityId: String?
@@ -29763,6 +29830,9 @@ public class GetCloudAccountResourceResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.accessKeyStatus != nil {
+                map["AccessKeyStatus"] = self.accessKeyStatus!
+            }
             if self.cloudAccountId != nil {
                 map["CloudAccountId"] = self.cloudAccountId!
             }
@@ -29795,6 +29865,9 @@ public class GetCloudAccountResourceResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AccessKeyStatus"] as? String {
+                self.accessKeyStatus = value
+            }
             if let value = dict["CloudAccountId"] as? String {
                 self.cloudAccountId = value
             }
@@ -52375,6 +52448,8 @@ public class ListCloudAccountResourcesRequest : Tea.TeaModel {
 
     public var cloudAccountResourceEntityType: String?
 
+    public var cloudAccountResourceIds: [String]?
+
     public var cloudAccountResourceNameContains: String?
 
     public var cloudAccountResourceNamePrefix: String?
@@ -52405,6 +52480,9 @@ public class ListCloudAccountResourcesRequest : Tea.TeaModel {
         if self.cloudAccountResourceEntityType != nil {
             map["CloudAccountResourceEntityType"] = self.cloudAccountResourceEntityType!
         }
+        if self.cloudAccountResourceIds != nil {
+            map["CloudAccountResourceIds"] = self.cloudAccountResourceIds!
+        }
         if self.cloudAccountResourceNameContains != nil {
             map["CloudAccountResourceNameContains"] = self.cloudAccountResourceNameContains!
         }
@@ -52430,6 +52508,9 @@ public class ListCloudAccountResourcesRequest : Tea.TeaModel {
         }
         if let value = dict["CloudAccountResourceEntityType"] as? String {
             self.cloudAccountResourceEntityType = value
+        }
+        if let value = dict["CloudAccountResourceIds"] as? [String] {
+            self.cloudAccountResourceIds = value
         }
         if let value = dict["CloudAccountResourceNameContains"] as? String {
             self.cloudAccountResourceNameContains = value
@@ -52521,6 +52602,8 @@ public class ListCloudAccountResourcesResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public var accessKeyStatus: String?
+
         public var cloudAccountId: String?
 
         public var cloudAccountResourceEntityId: String?
@@ -52554,6 +52637,9 @@ public class ListCloudAccountResourcesResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.accessKeyStatus != nil {
+                map["AccessKeyStatus"] = self.accessKeyStatus!
+            }
             if self.cloudAccountId != nil {
                 map["CloudAccountId"] = self.cloudAccountId!
             }
@@ -52586,6 +52672,9 @@ public class ListCloudAccountResourcesResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["AccessKeyStatus"] as? String {
+                self.accessKeyStatus = value
+            }
             if let value = dict["CloudAccountId"] as? String {
                 self.cloudAccountId = value
             }
@@ -53856,6 +53945,44 @@ public class ListCloudAccountsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class UserSsoError : Tea.TeaModel {
+            public var code: String?
+
+            public var message: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.code != nil {
+                    map["Code"] = self.code!
+                }
+                if self.message != nil {
+                    map["Message"] = self.message!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Code"] as? String {
+                    self.code = value
+                }
+                if let value = dict["Message"] as? String {
+                    self.message = value
+                }
+            }
+        }
         public var cloudAccountExternalId: String?
 
         public var cloudAccountHealth: String?
@@ -53888,6 +54015,10 @@ public class ListCloudAccountsResponseBody : Tea.TeaModel {
 
         public var updateTime: Int64?
 
+        public var userSsoError: ListCloudAccountsResponseBody.CloudAccounts.UserSsoError?
+
+        public var userSsoStatus: String?
+
         public override init() {
             super.init()
         }
@@ -53900,6 +54031,7 @@ public class ListCloudAccountsResponseBody : Tea.TeaModel {
         public override func validate() throws -> Void {
             try self.cloudAccountHealthCheckResult?.validate()
             try self.privilegeHostingError?.validate()
+            try self.userSsoError?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -53951,6 +54083,12 @@ public class ListCloudAccountsResponseBody : Tea.TeaModel {
             }
             if self.updateTime != nil {
                 map["UpdateTime"] = self.updateTime!
+            }
+            if self.userSsoError != nil {
+                map["UserSsoError"] = self.userSsoError?.toMap()
+            }
+            if self.userSsoStatus != nil {
+                map["UserSsoStatus"] = self.userSsoStatus!
             }
             return map
         }
@@ -54008,6 +54146,14 @@ public class ListCloudAccountsResponseBody : Tea.TeaModel {
             }
             if let value = dict["UpdateTime"] as? Int64 {
                 self.updateTime = value
+            }
+            if let value = dict["UserSsoError"] as? [String: Any?] {
+                var model = ListCloudAccountsResponseBody.CloudAccounts.UserSsoError()
+                model.fromMap(value)
+                self.userSsoError = model
+            }
+            if let value = dict["UserSsoStatus"] as? String {
+                self.userSsoStatus = value
             }
         }
     }
