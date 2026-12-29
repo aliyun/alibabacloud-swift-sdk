@@ -112998,6 +112998,8 @@ public class GetTableColumnLineagesResponse : Tea.TeaModel {
 public class GetTableColumnsRequest : Tea.TeaModel {
     public var catalog: String?
 
+    public var includeStandards: Bool?
+
     public var opTenantId: Int64?
 
     public var opUserId: String?
@@ -113023,6 +113025,9 @@ public class GetTableColumnsRequest : Tea.TeaModel {
         if self.catalog != nil {
             map["Catalog"] = self.catalog!
         }
+        if self.includeStandards != nil {
+            map["IncludeStandards"] = self.includeStandards!
+        }
         if self.opTenantId != nil {
             map["OpTenantId"] = self.opTenantId!
         }
@@ -113043,6 +113048,9 @@ public class GetTableColumnsRequest : Tea.TeaModel {
         if let value = dict["Catalog"] as? String {
             self.catalog = value
         }
+        if let value = dict["IncludeStandards"] as? Bool {
+            self.includeStandards = value
+        }
         if let value = dict["OpTenantId"] as? Int64 {
             self.opTenantId = value
         }
@@ -113060,6 +113068,68 @@ public class GetTableColumnsRequest : Tea.TeaModel {
 
 public class GetTableColumnsResponseBody : Tea.TeaModel {
     public class ColumnList : Tea.TeaModel {
+        public class StandardRuleInfo : Tea.TeaModel {
+            public var code: String?
+
+            public var env: String?
+
+            public var id: Int64?
+
+            public var name: String?
+
+            public var standardSetId: Int64?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.code != nil {
+                    map["Code"] = self.code!
+                }
+                if self.env != nil {
+                    map["Env"] = self.env!
+                }
+                if self.id != nil {
+                    map["Id"] = self.id!
+                }
+                if self.name != nil {
+                    map["Name"] = self.name!
+                }
+                if self.standardSetId != nil {
+                    map["StandardSetId"] = self.standardSetId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Code"] as? String {
+                    self.code = value
+                }
+                if let value = dict["Env"] as? String {
+                    self.env = value
+                }
+                if let value = dict["Id"] as? Int64 {
+                    self.id = value
+                }
+                if let value = dict["Name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["StandardSetId"] as? Int64 {
+                    self.standardSetId = value
+                }
+            }
+        }
         public var classifyId: Int64?
 
         public var classifyName: String?
@@ -113101,6 +113171,8 @@ public class GetTableColumnsResponseBody : Tea.TeaModel {
         public var nullable: Bool?
 
         public var seqNumber: Int32?
+
+        public var standardRuleInfo: [GetTableColumnsResponseBody.ColumnList.StandardRuleInfo]?
 
         public var tableGuid: String?
 
@@ -113185,6 +113257,13 @@ public class GetTableColumnsResponseBody : Tea.TeaModel {
             if self.seqNumber != nil {
                 map["SeqNumber"] = self.seqNumber!
             }
+            if self.standardRuleInfo != nil {
+                var tmp : [Any] = []
+                for k in self.standardRuleInfo! {
+                    tmp.append(k.toMap())
+                }
+                map["StandardRuleInfo"] = tmp
+            }
             if self.tableGuid != nil {
                 map["TableGuid"] = self.tableGuid!
             }
@@ -113261,6 +113340,19 @@ public class GetTableColumnsResponseBody : Tea.TeaModel {
             }
             if let value = dict["SeqNumber"] as? Int32 {
                 self.seqNumber = value
+            }
+            if let value = dict["StandardRuleInfo"] as? [Any?] {
+                var tmp : [GetTableColumnsResponseBody.ColumnList.StandardRuleInfo] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetTableColumnsResponseBody.ColumnList.StandardRuleInfo()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.standardRuleInfo = tmp
             }
             if let value = dict["TableGuid"] as? String {
                 self.tableGuid = value

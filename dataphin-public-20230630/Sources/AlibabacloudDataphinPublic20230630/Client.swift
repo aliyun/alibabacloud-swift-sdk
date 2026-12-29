@@ -10758,6 +10758,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.catalog)) {
             query["Catalog"] = request.catalog ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.includeStandards)) {
+            query["IncludeStandards"] = request.includeStandards!;
+        }
         if (!TeaUtils.Client.isUnset(request.opTenantId)) {
             query["OpTenantId"] = request.opTenantId!;
         }
