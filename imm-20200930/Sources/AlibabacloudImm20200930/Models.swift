@@ -15782,6 +15782,8 @@ public class CreateDecodeBlindWatermarkTaskRequest : Tea.TeaModel {
 
     public var targetURI: String?
 
+    public var userData: String?
+
     public var watermarkType: String?
 
     public override init() {
@@ -15823,6 +15825,9 @@ public class CreateDecodeBlindWatermarkTaskRequest : Tea.TeaModel {
         if self.targetURI != nil {
             map["TargetURI"] = self.targetURI!
         }
+        if self.userData != nil {
+            map["UserData"] = self.userData!
+        }
         if self.watermarkType != nil {
             map["WatermarkType"] = self.watermarkType!
         }
@@ -15857,6 +15862,9 @@ public class CreateDecodeBlindWatermarkTaskRequest : Tea.TeaModel {
         if let value = dict["TargetURI"] as? String {
             self.targetURI = value
         }
+        if let value = dict["UserData"] as? String {
+            self.userData = value
+        }
         if let value = dict["WatermarkType"] as? String {
             self.watermarkType = value
         }
@@ -15879,6 +15887,8 @@ public class CreateDecodeBlindWatermarkTaskShrinkRequest : Tea.TeaModel {
     public var strengthLevel: String?
 
     public var targetURI: String?
+
+    public var userData: String?
 
     public var watermarkType: String?
 
@@ -15920,6 +15930,9 @@ public class CreateDecodeBlindWatermarkTaskShrinkRequest : Tea.TeaModel {
         if self.targetURI != nil {
             map["TargetURI"] = self.targetURI!
         }
+        if self.userData != nil {
+            map["UserData"] = self.userData!
+        }
         if self.watermarkType != nil {
             map["WatermarkType"] = self.watermarkType!
         }
@@ -15951,6 +15964,9 @@ public class CreateDecodeBlindWatermarkTaskShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["TargetURI"] as? String {
             self.targetURI = value
+        }
+        if let value = dict["UserData"] as? String {
+            self.userData = value
         }
         if let value = dict["WatermarkType"] as? String {
             self.watermarkType = value

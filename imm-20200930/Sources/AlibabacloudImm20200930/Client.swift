@@ -933,6 +933,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.targetURI)) {
             query["TargetURI"] = request.targetURI ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.userData)) {
+            query["UserData"] = request.userData ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.watermarkType)) {
             query["WatermarkType"] = request.watermarkType ?? "";
         }
