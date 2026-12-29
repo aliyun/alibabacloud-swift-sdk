@@ -5114,6 +5114,15 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateKeywordLibWithOptions(_ request: UpdateKeywordLibRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateKeywordLibResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.distanceEnabled)) {
+            query["DistanceEnabled"] = request.distanceEnabled!;
+        }
+        if (!TeaUtils.Client.isUnset(request.distanceValue)) {
+            query["DistanceValue"] = request.distanceValue!;
+        }
+        if (!TeaUtils.Client.isUnset(request.matchMode)) {
+            query["MatchMode"] = request.matchMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.regionId)) {
             query["RegionId"] = request.regionId ?? "";
         }

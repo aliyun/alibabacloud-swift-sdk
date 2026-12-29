@@ -13974,6 +13974,10 @@ public class GetKeywordLibRequest : Tea.TeaModel {
 
 public class GetKeywordLibResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var distanceEnabled: Bool?
+
+        public var distanceValue: Int32?
+
         public var gmtModified: String?
 
         public var keywordCount: String?
@@ -13981,6 +13985,8 @@ public class GetKeywordLibResponseBody : Tea.TeaModel {
         public var libId: String?
 
         public var libName: String?
+
+        public var matchMode: String?
 
         public var preprocessList: [String]?
 
@@ -14000,6 +14006,12 @@ public class GetKeywordLibResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.distanceEnabled != nil {
+                map["DistanceEnabled"] = self.distanceEnabled!
+            }
+            if self.distanceValue != nil {
+                map["DistanceValue"] = self.distanceValue!
+            }
             if self.gmtModified != nil {
                 map["GmtModified"] = self.gmtModified!
             }
@@ -14012,6 +14024,9 @@ public class GetKeywordLibResponseBody : Tea.TeaModel {
             if self.libName != nil {
                 map["LibName"] = self.libName!
             }
+            if self.matchMode != nil {
+                map["MatchMode"] = self.matchMode!
+            }
             if self.preprocessList != nil {
                 map["PreprocessList"] = self.preprocessList!
             }
@@ -14023,6 +14038,12 @@ public class GetKeywordLibResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["DistanceEnabled"] as? Bool {
+                self.distanceEnabled = value
+            }
+            if let value = dict["DistanceValue"] as? Int32 {
+                self.distanceValue = value
+            }
             if let value = dict["GmtModified"] as? String {
                 self.gmtModified = value
             }
@@ -14034,6 +14055,9 @@ public class GetKeywordLibResponseBody : Tea.TeaModel {
             }
             if let value = dict["LibName"] as? String {
                 self.libName = value
+            }
+            if let value = dict["MatchMode"] as? String {
+                self.matchMode = value
             }
             if let value = dict["PreprocessList"] as? [String] {
                 self.preprocessList = value
@@ -24805,6 +24829,10 @@ public class ListKeywordLibsRequest : Tea.TeaModel {
 
 public class ListKeywordLibsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
+        public var distanceEnabled: Bool?
+
+        public var distanceValue: Int32?
+
         public var gmtModified: String?
 
         public var keywordCount: String?
@@ -24812,6 +24840,8 @@ public class ListKeywordLibsResponseBody : Tea.TeaModel {
         public var libId: String?
 
         public var libName: String?
+
+        public var matchMode: String?
 
         public var preprocessList: [String]?
 
@@ -24833,6 +24863,12 @@ public class ListKeywordLibsResponseBody : Tea.TeaModel {
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.distanceEnabled != nil {
+                map["DistanceEnabled"] = self.distanceEnabled!
+            }
+            if self.distanceValue != nil {
+                map["DistanceValue"] = self.distanceValue!
+            }
             if self.gmtModified != nil {
                 map["GmtModified"] = self.gmtModified!
             }
@@ -24844,6 +24880,9 @@ public class ListKeywordLibsResponseBody : Tea.TeaModel {
             }
             if self.libName != nil {
                 map["LibName"] = self.libName!
+            }
+            if self.matchMode != nil {
+                map["MatchMode"] = self.matchMode!
             }
             if self.preprocessList != nil {
                 map["PreprocessList"] = self.preprocessList!
@@ -24859,6 +24898,12 @@ public class ListKeywordLibsResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["DistanceEnabled"] as? Bool {
+                self.distanceEnabled = value
+            }
+            if let value = dict["DistanceValue"] as? Int32 {
+                self.distanceValue = value
+            }
             if let value = dict["GmtModified"] as? String {
                 self.gmtModified = value
             }
@@ -24870,6 +24915,9 @@ public class ListKeywordLibsResponseBody : Tea.TeaModel {
             }
             if let value = dict["LibName"] as? String {
                 self.libName = value
+            }
+            if let value = dict["MatchMode"] as? String {
+                self.matchMode = value
             }
             if let value = dict["PreprocessList"] as? [String] {
                 self.preprocessList = value
@@ -30962,9 +31010,15 @@ public class UpdateImageLibFreeInspectionResponse : Tea.TeaModel {
 }
 
 public class UpdateKeywordLibRequest : Tea.TeaModel {
+    public var distanceEnabled: Bool?
+
+    public var distanceValue: Int32?
+
     public var libId: String?
 
     public var libName: String?
+
+    public var matchMode: String?
 
     public var regionId: String?
 
@@ -30984,11 +31038,20 @@ public class UpdateKeywordLibRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.distanceEnabled != nil {
+            map["DistanceEnabled"] = self.distanceEnabled!
+        }
+        if self.distanceValue != nil {
+            map["DistanceValue"] = self.distanceValue!
+        }
         if self.libId != nil {
             map["LibId"] = self.libId!
         }
         if self.libName != nil {
             map["LibName"] = self.libName!
+        }
+        if self.matchMode != nil {
+            map["MatchMode"] = self.matchMode!
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
@@ -31001,11 +31064,20 @@ public class UpdateKeywordLibRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DistanceEnabled"] as? Bool {
+            self.distanceEnabled = value
+        }
+        if let value = dict["DistanceValue"] as? Int32 {
+            self.distanceValue = value
+        }
         if let value = dict["LibId"] as? String {
             self.libId = value
         }
         if let value = dict["LibName"] as? String {
             self.libName = value
+        }
+        if let value = dict["MatchMode"] as? String {
+            self.matchMode = value
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
