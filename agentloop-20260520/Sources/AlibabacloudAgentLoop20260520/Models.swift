@@ -3027,6 +3027,8 @@ public class CreateAgentSpaceRequest : Tea.TeaModel {
 
     public var mseNamespaceId: String?
 
+    public var resourceGroupId: String?
+
     public var trajectoryEmbeddingEnabled: Bool?
 
     public var trajectoryStoreEnabled: Bool?
@@ -3059,6 +3061,9 @@ public class CreateAgentSpaceRequest : Tea.TeaModel {
         if self.mseNamespaceId != nil {
             map["mseNamespaceId"] = self.mseNamespaceId!
         }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         if self.trajectoryEmbeddingEnabled != nil {
             map["trajectoryEmbeddingEnabled"] = self.trajectoryEmbeddingEnabled!
         }
@@ -3084,6 +3089,9 @@ public class CreateAgentSpaceRequest : Tea.TeaModel {
         }
         if let value = dict["mseNamespaceId"] as? String {
             self.mseNamespaceId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
         if let value = dict["trajectoryEmbeddingEnabled"] as? Bool {
             self.trajectoryEmbeddingEnabled = value
@@ -11617,6 +11625,8 @@ public class GetAgentSpaceResponseBody : Tea.TeaModel {
 
     public var requestId: String?
 
+    public var resourceGroupId: String?
+
     public var slsProject: String?
 
     public var tags: [GetAgentSpaceResponseBody.Tags]?
@@ -11662,6 +11672,9 @@ public class GetAgentSpaceResponseBody : Tea.TeaModel {
         if self.requestId != nil {
             map["requestId"] = self.requestId!
         }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         if self.slsProject != nil {
             map["slsProject"] = self.slsProject!
         }
@@ -11705,6 +11718,9 @@ public class GetAgentSpaceResponseBody : Tea.TeaModel {
         }
         if let value = dict["requestId"] as? String {
             self.requestId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
         if let value = dict["slsProject"] as? String {
             self.slsProject = value
@@ -20072,6 +20088,8 @@ public class ListAgentSpacesRequest : Tea.TeaModel {
 
     public var regionId: String?
 
+    public var resourceGroupId: String?
+
     public var tag: [ListAgentSpacesRequest.Tag]?
 
     public override init() {
@@ -20100,6 +20118,9 @@ public class ListAgentSpacesRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["regionId"] = self.regionId!
         }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         if self.tag != nil {
             var tmp : [Any] = []
             for k in self.tag! {
@@ -20123,6 +20144,9 @@ public class ListAgentSpacesRequest : Tea.TeaModel {
         }
         if let value = dict["regionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
         if let value = dict["tag"] as? [Any?] {
             var tmp : [ListAgentSpacesRequest.Tag] = []
@@ -20148,6 +20172,8 @@ public class ListAgentSpacesShrinkRequest : Tea.TeaModel {
     public var nextToken: String?
 
     public var regionId: String?
+
+    public var resourceGroupId: String?
 
     public var tagShrink: String?
 
@@ -20177,6 +20203,9 @@ public class ListAgentSpacesShrinkRequest : Tea.TeaModel {
         if self.regionId != nil {
             map["regionId"] = self.regionId!
         }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
         if self.tagShrink != nil {
             map["tag"] = self.tagShrink!
         }
@@ -20196,6 +20225,9 @@ public class ListAgentSpacesShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["regionId"] as? String {
             self.regionId = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
         }
         if let value = dict["tag"] as? String {
             self.tagShrink = value
@@ -20301,6 +20333,8 @@ public class ListAgentSpacesResponseBody : Tea.TeaModel {
 
         public var regionId: String?
 
+        public var resourceGroupId: String?
+
         public var slsProject: String?
 
         public var tags: [ListAgentSpacesResponseBody.AgentSpaces.Tags]?
@@ -20340,6 +20374,9 @@ public class ListAgentSpacesResponseBody : Tea.TeaModel {
             if self.regionId != nil {
                 map["regionId"] = self.regionId!
             }
+            if self.resourceGroupId != nil {
+                map["resourceGroupId"] = self.resourceGroupId!
+            }
             if self.slsProject != nil {
                 map["slsProject"] = self.slsProject!
             }
@@ -20377,6 +20414,9 @@ public class ListAgentSpacesResponseBody : Tea.TeaModel {
             }
             if let value = dict["regionId"] as? String {
                 self.regionId = value
+            }
+            if let value = dict["resourceGroupId"] as? String {
+                self.resourceGroupId = value
             }
             if let value = dict["slsProject"] as? String {
                 self.slsProject = value
