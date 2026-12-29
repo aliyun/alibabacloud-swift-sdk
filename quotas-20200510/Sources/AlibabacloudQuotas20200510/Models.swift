@@ -3065,6 +3065,329 @@ public class GetQuotaApplicationApprovalResponse : Tea.TeaModel {
     }
 }
 
+public class GetQuotaApplicationProgressInfoRequest : Tea.TeaModel {
+    public var applicationId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.applicationId != nil {
+            map["ApplicationId"] = self.applicationId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ApplicationId"] as? String {
+            self.applicationId = value
+        }
+    }
+}
+
+public class GetQuotaApplicationProgressInfoResponseBody : Tea.TeaModel {
+    public class Module : Tea.TeaModel {
+        public class EstimatedApprovalDuration : Tea.TeaModel {
+            public var duration: Int32?
+
+            public var unit: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.duration != nil {
+                    map["Duration"] = self.duration!
+                }
+                if self.unit != nil {
+                    map["Unit"] = self.unit!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Duration"] as? Int32 {
+                    self.duration = value
+                }
+                if let value = dict["Unit"] as? String {
+                    self.unit = value
+                }
+            }
+        }
+        public class ReminderInfo : Tea.TeaModel {
+            public var canRemind: Bool?
+
+            public var nextRemindTime: String?
+
+            public var reason: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.canRemind != nil {
+                    map["CanRemind"] = self.canRemind!
+                }
+                if self.nextRemindTime != nil {
+                    map["NextRemindTime"] = self.nextRemindTime!
+                }
+                if self.reason != nil {
+                    map["Reason"] = self.reason!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CanRemind"] as? Bool {
+                    self.canRemind = value
+                }
+                if let value = dict["NextRemindTime"] as? String {
+                    self.nextRemindTime = value
+                }
+                if let value = dict["Reason"] as? String {
+                    self.reason = value
+                }
+            }
+        }
+        public var applicationId: String?
+
+        public var estimatedApprovalDuration: GetQuotaApplicationProgressInfoResponseBody.Module.EstimatedApprovalDuration?
+
+        public var percent: Int32?
+
+        public var reminderInfo: GetQuotaApplicationProgressInfoResponseBody.Module.ReminderInfo?
+
+        public var status: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+            try self.estimatedApprovalDuration?.validate()
+            try self.reminderInfo?.validate()
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.applicationId != nil {
+                map["ApplicationId"] = self.applicationId!
+            }
+            if self.estimatedApprovalDuration != nil {
+                map["EstimatedApprovalDuration"] = self.estimatedApprovalDuration?.toMap()
+            }
+            if self.percent != nil {
+                map["Percent"] = self.percent!
+            }
+            if self.reminderInfo != nil {
+                map["ReminderInfo"] = self.reminderInfo?.toMap()
+            }
+            if self.status != nil {
+                map["Status"] = self.status!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["ApplicationId"] as? String {
+                self.applicationId = value
+            }
+            if let value = dict["EstimatedApprovalDuration"] as? [String: Any?] {
+                var model = GetQuotaApplicationProgressInfoResponseBody.Module.EstimatedApprovalDuration()
+                model.fromMap(value)
+                self.estimatedApprovalDuration = model
+            }
+            if let value = dict["Percent"] as? Int32 {
+                self.percent = value
+            }
+            if let value = dict["ReminderInfo"] as? [String: Any?] {
+                var model = GetQuotaApplicationProgressInfoResponseBody.Module.ReminderInfo()
+                model.fromMap(value)
+                self.reminderInfo = model
+            }
+            if let value = dict["Status"] as? String {
+                self.status = value
+            }
+        }
+    }
+    public var dynamicCode: String?
+
+    public var dynamicMessage: String?
+
+    public var errorCode: String?
+
+    public var errorMsg: String?
+
+    public var httpStatusCode: Int32?
+
+    public var module: GetQuotaApplicationProgressInfoResponseBody.Module?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.module?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.dynamicCode != nil {
+            map["DynamicCode"] = self.dynamicCode!
+        }
+        if self.dynamicMessage != nil {
+            map["DynamicMessage"] = self.dynamicMessage!
+        }
+        if self.errorCode != nil {
+            map["ErrorCode"] = self.errorCode!
+        }
+        if self.errorMsg != nil {
+            map["ErrorMsg"] = self.errorMsg!
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.module != nil {
+            map["Module"] = self.module?.toMap()
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["DynamicCode"] as? String {
+            self.dynamicCode = value
+        }
+        if let value = dict["DynamicMessage"] as? String {
+            self.dynamicMessage = value
+        }
+        if let value = dict["ErrorCode"] as? String {
+            self.errorCode = value
+        }
+        if let value = dict["ErrorMsg"] as? String {
+            self.errorMsg = value
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Module"] as? [String: Any?] {
+            var model = GetQuotaApplicationProgressInfoResponseBody.Module()
+            model.fromMap(value)
+            self.module = model
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class GetQuotaApplicationProgressInfoResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: GetQuotaApplicationProgressInfoResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = GetQuotaApplicationProgressInfoResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class GetQuotaTemplateServiceStatusRequest : Tea.TeaModel {
     public var resourceDirectoryId: String?
 

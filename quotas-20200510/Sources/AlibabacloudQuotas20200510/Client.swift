@@ -489,6 +489,37 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getQuotaApplicationProgressInfoWithOptions(_ request: GetQuotaApplicationProgressInfoRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetQuotaApplicationProgressInfoResponse {
+        try TeaUtils.Client.validateModel(request)
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.applicationId)) {
+            body["ApplicationId"] = request.applicationId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "GetQuotaApplicationProgressInfo",
+            "version": "2020-05-10",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(GetQuotaApplicationProgressInfoResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func getQuotaApplicationProgressInfo(_ request: GetQuotaApplicationProgressInfoRequest) async throws -> GetQuotaApplicationProgressInfoResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await getQuotaApplicationProgressInfoWithOptions(request as! GetQuotaApplicationProgressInfoRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func getQuotaTemplateServiceStatusWithOptions(_ request: GetQuotaTemplateServiceStatusRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> GetQuotaTemplateServiceStatusResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
