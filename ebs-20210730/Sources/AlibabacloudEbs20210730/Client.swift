@@ -2284,6 +2284,57 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyDiskPoolAttributeWithOptions(_ request: ModifyDiskPoolAttributeRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyDiskPoolAttributeResponse {
+        try TeaUtils.Client.validateModel(request)
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.clientToken)) {
+            query["ClientToken"] = request.clientToken ?? "";
+        }
+        var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.diskPoolId)) {
+            body["DiskPoolId"] = request.diskPoolId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.diskPoolName)) {
+            body["DiskPoolName"] = request.diskPoolName ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.enableAutoExpand)) {
+            body["EnableAutoExpand"] = request.enableAutoExpand!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expandTargetThreshold)) {
+            body["ExpandTargetThreshold"] = request.expandTargetThreshold!;
+        }
+        if (!TeaUtils.Client.isUnset(request.expandTriggerFreeThreshold)) {
+            body["ExpandTriggerFreeThreshold"] = request.expandTriggerFreeThreshold!;
+        }
+        if (!TeaUtils.Client.isUnset(request.regionId)) {
+            body["RegionId"] = request.regionId ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query),
+            "body": AlibabaCloudOpenApiUtil.Client.parseToMap(body)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "ModifyDiskPoolAttribute",
+            "version": "2021-07-30",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(ModifyDiskPoolAttributeResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func modifyDiskPoolAttribute(_ request: ModifyDiskPoolAttributeRequest) async throws -> ModifyDiskPoolAttributeResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await modifyDiskPoolAttributeWithOptions(request as! ModifyDiskPoolAttributeRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func modifyDiskReplicaGroupWithOptions(_ request: ModifyDiskReplicaGroupRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> ModifyDiskReplicaGroupResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]

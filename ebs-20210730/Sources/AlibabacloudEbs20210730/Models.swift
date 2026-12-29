@@ -13444,6 +13444,166 @@ public class ModifyDedicatedBlockStorageClusterAttributeResponse : Tea.TeaModel 
     }
 }
 
+public class ModifyDiskPoolAttributeRequest : Tea.TeaModel {
+    public var clientToken: String?
+
+    public var diskPoolId: String?
+
+    public var diskPoolName: String?
+
+    public var enableAutoExpand: Bool?
+
+    public var expandTargetThreshold: Double?
+
+    public var expandTriggerFreeThreshold: Double?
+
+    public var regionId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
+        if self.diskPoolId != nil {
+            map["DiskPoolId"] = self.diskPoolId!
+        }
+        if self.diskPoolName != nil {
+            map["DiskPoolName"] = self.diskPoolName!
+        }
+        if self.enableAutoExpand != nil {
+            map["EnableAutoExpand"] = self.enableAutoExpand!
+        }
+        if self.expandTargetThreshold != nil {
+            map["ExpandTargetThreshold"] = self.expandTargetThreshold!
+        }
+        if self.expandTriggerFreeThreshold != nil {
+            map["ExpandTriggerFreeThreshold"] = self.expandTriggerFreeThreshold!
+        }
+        if self.regionId != nil {
+            map["RegionId"] = self.regionId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
+        if let value = dict["DiskPoolId"] as? String {
+            self.diskPoolId = value
+        }
+        if let value = dict["DiskPoolName"] as? String {
+            self.diskPoolName = value
+        }
+        if let value = dict["EnableAutoExpand"] as? Bool {
+            self.enableAutoExpand = value
+        }
+        if let value = dict["ExpandTargetThreshold"] as? Double {
+            self.expandTargetThreshold = value
+        }
+        if let value = dict["ExpandTriggerFreeThreshold"] as? Double {
+            self.expandTriggerFreeThreshold = value
+        }
+        if let value = dict["RegionId"] as? String {
+            self.regionId = value
+        }
+    }
+}
+
+public class ModifyDiskPoolAttributeResponseBody : Tea.TeaModel {
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class ModifyDiskPoolAttributeResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ModifyDiskPoolAttributeResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ModifyDiskPoolAttributeResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ModifyDiskReplicaGroupRequest : Tea.TeaModel {
     public var bandwidth: Int64?
 
