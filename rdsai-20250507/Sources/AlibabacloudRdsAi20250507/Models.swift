@@ -3095,7 +3095,11 @@ public class CreateContextDatabaseSyncConnectionResponse : Tea.TeaModel {
 public class CreateContextDatabaseSyncJobRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var customMetadataMapping: [String: Any]?
+
     public var filters: [String: Any]?
+
+    public var jobConfig: [String: Any]?
 
     public var knowledgeBaseId: String?
 
@@ -3128,8 +3132,14 @@ public class CreateContextDatabaseSyncJobRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.customMetadataMapping != nil {
+            map["CustomMetadataMapping"] = self.customMetadataMapping!
+        }
         if self.filters != nil {
             map["Filters"] = self.filters!
+        }
+        if self.jobConfig != nil {
+            map["JobConfig"] = self.jobConfig!
         }
         if self.knowledgeBaseId != nil {
             map["KnowledgeBaseId"] = self.knowledgeBaseId!
@@ -3160,8 +3170,14 @@ public class CreateContextDatabaseSyncJobRequest : Tea.TeaModel {
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["CustomMetadataMapping"] as? [String: Any] {
+            self.customMetadataMapping = value
+        }
         if let value = dict["Filters"] as? [String: Any] {
             self.filters = value
+        }
+        if let value = dict["JobConfig"] as? [String: Any] {
+            self.jobConfig = value
         }
         if let value = dict["KnowledgeBaseId"] as? String {
             self.knowledgeBaseId = value
@@ -3190,7 +3206,11 @@ public class CreateContextDatabaseSyncJobRequest : Tea.TeaModel {
 public class CreateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var customMetadataMappingShrink: String?
+
     public var filtersShrink: String?
+
+    public var jobConfigShrink: String?
 
     public var knowledgeBaseId: String?
 
@@ -3223,8 +3243,14 @@ public class CreateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.customMetadataMappingShrink != nil {
+            map["CustomMetadataMapping"] = self.customMetadataMappingShrink!
+        }
         if self.filtersShrink != nil {
             map["Filters"] = self.filtersShrink!
+        }
+        if self.jobConfigShrink != nil {
+            map["JobConfig"] = self.jobConfigShrink!
         }
         if self.knowledgeBaseId != nil {
             map["KnowledgeBaseId"] = self.knowledgeBaseId!
@@ -3255,8 +3281,14 @@ public class CreateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["CustomMetadataMapping"] as? String {
+            self.customMetadataMappingShrink = value
+        }
         if let value = dict["Filters"] as? String {
             self.filtersShrink = value
+        }
+        if let value = dict["JobConfig"] as? String {
+            self.jobConfigShrink = value
         }
         if let value = dict["KnowledgeBaseId"] as? String {
             self.knowledgeBaseId = value
@@ -16077,11 +16109,92 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class JobConfig : Tea.TeaModel {
+            public class NodeSync : Tea.TeaModel {
+                public var sourceDeletion: String?
+
+                public var structureConflict: String?
+
+                public var structureMode: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.sourceDeletion != nil {
+                        map["SourceDeletion"] = self.sourceDeletion!
+                    }
+                    if self.structureConflict != nil {
+                        map["StructureConflict"] = self.structureConflict!
+                    }
+                    if self.structureMode != nil {
+                        map["StructureMode"] = self.structureMode!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["SourceDeletion"] as? String {
+                        self.sourceDeletion = value
+                    }
+                    if let value = dict["StructureConflict"] as? String {
+                        self.structureConflict = value
+                    }
+                    if let value = dict["StructureMode"] as? String {
+                        self.structureMode = value
+                    }
+                }
+            }
+            public var nodeSync: GetContextDatabaseSyncJobResponseBody.Data.JobConfig.NodeSync?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.nodeSync?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.nodeSync != nil {
+                    map["NodeSync"] = self.nodeSync?.toMap()
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["NodeSync"] as? [String: Any?] {
+                    var model = GetContextDatabaseSyncJobResponseBody.Data.JobConfig.NodeSync()
+                    model.fromMap(value)
+                    self.nodeSync = model
+                }
+            }
+        }
         public var autoPauseReason: String?
 
         public var autoPaused: Bool?
 
         public var configVersion: Int32?
+
+        public var customMetadataMapping: String?
 
         public var enabled: Bool?
 
@@ -16089,7 +16202,11 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
 
         public var id: String?
 
+        public var jobConfig: GetContextDatabaseSyncJobResponseBody.Data.JobConfig?
+
         public var knowledgeBaseId: String?
+
+        public var metadataMapping: String?
 
         public var name: String?
 
@@ -16112,6 +16229,7 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.filters?.validate()
+            try self.jobConfig?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -16125,6 +16243,9 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
             if self.configVersion != nil {
                 map["ConfigVersion"] = self.configVersion!
             }
+            if self.customMetadataMapping != nil {
+                map["CustomMetadataMapping"] = self.customMetadataMapping!
+            }
             if self.enabled != nil {
                 map["Enabled"] = self.enabled!
             }
@@ -16134,8 +16255,14 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
             if self.id != nil {
                 map["Id"] = self.id!
             }
+            if self.jobConfig != nil {
+                map["JobConfig"] = self.jobConfig?.toMap()
+            }
             if self.knowledgeBaseId != nil {
                 map["KnowledgeBaseId"] = self.knowledgeBaseId!
+            }
+            if self.metadataMapping != nil {
+                map["MetadataMapping"] = self.metadataMapping!
             }
             if self.name != nil {
                 map["Name"] = self.name!
@@ -16166,6 +16293,9 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
             if let value = dict["ConfigVersion"] as? Int32 {
                 self.configVersion = value
             }
+            if let value = dict["CustomMetadataMapping"] as? String {
+                self.customMetadataMapping = value
+            }
             if let value = dict["Enabled"] as? Bool {
                 self.enabled = value
             }
@@ -16177,8 +16307,16 @@ public class GetContextDatabaseSyncJobResponseBody : Tea.TeaModel {
             if let value = dict["Id"] as? String {
                 self.id = value
             }
+            if let value = dict["JobConfig"] as? [String: Any?] {
+                var model = GetContextDatabaseSyncJobResponseBody.Data.JobConfig()
+                model.fromMap(value)
+                self.jobConfig = model
+            }
             if let value = dict["KnowledgeBaseId"] as? String {
                 self.knowledgeBaseId = value
+            }
+            if let value = dict["MetadataMapping"] as? String {
+                self.metadataMapping = value
             }
             if let value = dict["Name"] as? String {
                 self.name = value
@@ -16917,6 +17055,100 @@ public class GetContextDatabaseSyncRunRequest : Tea.TeaModel {
 public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Summary : Tea.TeaModel {
+            public class Nodes : Tea.TeaModel {
+                public var applied: Int32?
+
+                public var blocked: Int32?
+
+                public var conflicts: Int32?
+
+                public var deletePending: Int32?
+
+                public var deleted: Int32?
+
+                public var observed: Int32?
+
+                public var retained: Int32?
+
+                public var scanComplete: Bool?
+
+                public var targetAbsent: Int32?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.applied != nil {
+                        map["Applied"] = self.applied!
+                    }
+                    if self.blocked != nil {
+                        map["Blocked"] = self.blocked!
+                    }
+                    if self.conflicts != nil {
+                        map["Conflicts"] = self.conflicts!
+                    }
+                    if self.deletePending != nil {
+                        map["DeletePending"] = self.deletePending!
+                    }
+                    if self.deleted != nil {
+                        map["Deleted"] = self.deleted!
+                    }
+                    if self.observed != nil {
+                        map["Observed"] = self.observed!
+                    }
+                    if self.retained != nil {
+                        map["Retained"] = self.retained!
+                    }
+                    if self.scanComplete != nil {
+                        map["ScanComplete"] = self.scanComplete!
+                    }
+                    if self.targetAbsent != nil {
+                        map["TargetAbsent"] = self.targetAbsent!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["Applied"] as? Int32 {
+                        self.applied = value
+                    }
+                    if let value = dict["Blocked"] as? Int32 {
+                        self.blocked = value
+                    }
+                    if let value = dict["Conflicts"] as? Int32 {
+                        self.conflicts = value
+                    }
+                    if let value = dict["DeletePending"] as? Int32 {
+                        self.deletePending = value
+                    }
+                    if let value = dict["Deleted"] as? Int32 {
+                        self.deleted = value
+                    }
+                    if let value = dict["Observed"] as? Int32 {
+                        self.observed = value
+                    }
+                    if let value = dict["Retained"] as? Int32 {
+                        self.retained = value
+                    }
+                    if let value = dict["ScanComplete"] as? Bool {
+                        self.scanComplete = value
+                    }
+                    if let value = dict["TargetAbsent"] as? Int32 {
+                        self.targetAbsent = value
+                    }
+                }
+            }
             public var cancelled: Int32?
 
             public var deferred: Int32?
@@ -16924,6 +17156,8 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
             public var failed: Int32?
 
             public var metadataUpdated: Int32?
+
+            public var nodes: GetContextDatabaseSyncRunResponseBody.Data.Summary.Nodes?
 
             public var processing: Int32?
 
@@ -16945,6 +17179,7 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.nodes?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -16960,6 +17195,9 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
                 }
                 if self.metadataUpdated != nil {
                     map["MetadataUpdated"] = self.metadataUpdated!
+                }
+                if self.nodes != nil {
+                    map["Nodes"] = self.nodes?.toMap()
                 }
                 if self.processing != nil {
                     map["Processing"] = self.processing!
@@ -16992,6 +17230,11 @@ public class GetContextDatabaseSyncRunResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["MetadataUpdated"] as? Int32 {
                     self.metadataUpdated = value
+                }
+                if let value = dict["Nodes"] as? [String: Any?] {
+                    var model = GetContextDatabaseSyncRunResponseBody.Data.Summary.Nodes()
+                    model.fromMap(value)
+                    self.nodes = model
                 }
                 if let value = dict["Processing"] as? Int32 {
                     self.processing = value
@@ -24336,11 +24579,92 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class JobConfig : Tea.TeaModel {
+                public class NodeSync : Tea.TeaModel {
+                    public var sourceDeletion: String?
+
+                    public var structureConflict: String?
+
+                    public var structureMode: String?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.sourceDeletion != nil {
+                            map["SourceDeletion"] = self.sourceDeletion!
+                        }
+                        if self.structureConflict != nil {
+                            map["StructureConflict"] = self.structureConflict!
+                        }
+                        if self.structureMode != nil {
+                            map["StructureMode"] = self.structureMode!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["SourceDeletion"] as? String {
+                            self.sourceDeletion = value
+                        }
+                        if let value = dict["StructureConflict"] as? String {
+                            self.structureConflict = value
+                        }
+                        if let value = dict["StructureMode"] as? String {
+                            self.structureMode = value
+                        }
+                    }
+                }
+                public var nodeSync: ListContextDatabaseSyncJobsResponseBody.Data.Jobs.JobConfig.NodeSync?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.nodeSync?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.nodeSync != nil {
+                        map["NodeSync"] = self.nodeSync?.toMap()
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["NodeSync"] as? [String: Any?] {
+                        var model = ListContextDatabaseSyncJobsResponseBody.Data.Jobs.JobConfig.NodeSync()
+                        model.fromMap(value)
+                        self.nodeSync = model
+                    }
+                }
+            }
             public var autoPauseReason: String?
 
             public var autoPaused: Bool?
 
             public var configVersion: Int32?
+
+            public var customMetadataMapping: String?
 
             public var enabled: Bool?
 
@@ -24348,7 +24672,11 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
 
             public var id: String?
 
+            public var jobConfig: ListContextDatabaseSyncJobsResponseBody.Data.Jobs.JobConfig?
+
             public var knowledgeBaseId: String?
+
+            public var metadataMapping: String?
 
             public var name: String?
 
@@ -24371,6 +24699,7 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.filters?.validate()
+                try self.jobConfig?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -24384,6 +24713,9 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
                 if self.configVersion != nil {
                     map["ConfigVersion"] = self.configVersion!
                 }
+                if self.customMetadataMapping != nil {
+                    map["CustomMetadataMapping"] = self.customMetadataMapping!
+                }
                 if self.enabled != nil {
                     map["Enabled"] = self.enabled!
                 }
@@ -24393,8 +24725,14 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
                 if self.id != nil {
                     map["Id"] = self.id!
                 }
+                if self.jobConfig != nil {
+                    map["JobConfig"] = self.jobConfig?.toMap()
+                }
                 if self.knowledgeBaseId != nil {
                     map["KnowledgeBaseId"] = self.knowledgeBaseId!
+                }
+                if self.metadataMapping != nil {
+                    map["MetadataMapping"] = self.metadataMapping!
                 }
                 if self.name != nil {
                     map["Name"] = self.name!
@@ -24425,6 +24763,9 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
                 if let value = dict["ConfigVersion"] as? Int32 {
                     self.configVersion = value
                 }
+                if let value = dict["CustomMetadataMapping"] as? String {
+                    self.customMetadataMapping = value
+                }
                 if let value = dict["Enabled"] as? Bool {
                     self.enabled = value
                 }
@@ -24436,8 +24777,16 @@ public class ListContextDatabaseSyncJobsResponseBody : Tea.TeaModel {
                 if let value = dict["Id"] as? String {
                     self.id = value
                 }
+                if let value = dict["JobConfig"] as? [String: Any?] {
+                    var model = ListContextDatabaseSyncJobsResponseBody.Data.Jobs.JobConfig()
+                    model.fromMap(value)
+                    self.jobConfig = model
+                }
                 if let value = dict["KnowledgeBaseId"] as? String {
                     self.knowledgeBaseId = value
+                }
+                if let value = dict["MetadataMapping"] as? String {
+                    self.metadataMapping = value
                 }
                 if let value = dict["Name"] as? String {
                     self.name = value
@@ -24964,6 +25313,60 @@ public class ListContextDatabaseSyncRunItemsRequest : Tea.TeaModel {
 public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Items : Tea.TeaModel {
+            public class NodeResult : Tea.TeaModel {
+                public var displayNameConflict: Bool?
+
+                public var parentConflict: Bool?
+
+                public var targetNodeId: String?
+
+                public var targetNodeType: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.displayNameConflict != nil {
+                        map["DisplayNameConflict"] = self.displayNameConflict!
+                    }
+                    if self.parentConflict != nil {
+                        map["ParentConflict"] = self.parentConflict!
+                    }
+                    if self.targetNodeId != nil {
+                        map["TargetNodeId"] = self.targetNodeId!
+                    }
+                    if self.targetNodeType != nil {
+                        map["TargetNodeType"] = self.targetNodeType!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["DisplayNameConflict"] as? Bool {
+                        self.displayNameConflict = value
+                    }
+                    if let value = dict["ParentConflict"] as? Bool {
+                        self.parentConflict = value
+                    }
+                    if let value = dict["TargetNodeId"] as? String {
+                        self.targetNodeId = value
+                    }
+                    if let value = dict["TargetNodeType"] as? String {
+                        self.targetNodeType = value
+                    }
+                }
+            }
             public var artifactIndex: Int32?
 
             public var ctxdbDocumentId: String?
@@ -24972,9 +25375,15 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
 
             public var decisionCategory: String?
 
+            public var itemKind: String?
+
             public var linkHop: Int32?
 
             public var linkParentProviderDocumentId: String?
+
+            public var nodeItemKey: String?
+
+            public var nodeResult: ListContextDatabaseSyncRunItemsResponseBody.Data.Items.NodeResult?
 
             public var providerDocumentId: String?
 
@@ -24990,6 +25399,8 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
 
             public var updatedAt: String?
 
+            public var writeState: String?
+
             public override init() {
                 super.init()
             }
@@ -25000,6 +25411,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.nodeResult?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -25016,11 +25428,20 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 if self.decisionCategory != nil {
                     map["DecisionCategory"] = self.decisionCategory!
                 }
+                if self.itemKind != nil {
+                    map["ItemKind"] = self.itemKind!
+                }
                 if self.linkHop != nil {
                     map["LinkHop"] = self.linkHop!
                 }
                 if self.linkParentProviderDocumentId != nil {
                     map["LinkParentProviderDocumentId"] = self.linkParentProviderDocumentId!
+                }
+                if self.nodeItemKey != nil {
+                    map["NodeItemKey"] = self.nodeItemKey!
+                }
+                if self.nodeResult != nil {
+                    map["NodeResult"] = self.nodeResult?.toMap()
                 }
                 if self.providerDocumentId != nil {
                     map["ProviderDocumentId"] = self.providerDocumentId!
@@ -25043,6 +25464,9 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 if self.updatedAt != nil {
                     map["UpdatedAt"] = self.updatedAt!
                 }
+                if self.writeState != nil {
+                    map["WriteState"] = self.writeState!
+                }
                 return map
             }
 
@@ -25060,11 +25484,22 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 if let value = dict["DecisionCategory"] as? String {
                     self.decisionCategory = value
                 }
+                if let value = dict["ItemKind"] as? String {
+                    self.itemKind = value
+                }
                 if let value = dict["LinkHop"] as? Int32 {
                     self.linkHop = value
                 }
                 if let value = dict["LinkParentProviderDocumentId"] as? String {
                     self.linkParentProviderDocumentId = value
+                }
+                if let value = dict["NodeItemKey"] as? String {
+                    self.nodeItemKey = value
+                }
+                if let value = dict["NodeResult"] as? [String: Any?] {
+                    var model = ListContextDatabaseSyncRunItemsResponseBody.Data.Items.NodeResult()
+                    model.fromMap(value)
+                    self.nodeResult = model
                 }
                 if let value = dict["ProviderDocumentId"] as? String {
                     self.providerDocumentId = value
@@ -25086,6 +25521,9 @@ public class ListContextDatabaseSyncRunItemsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["UpdatedAt"] as? String {
                     self.updatedAt = value
+                }
+                if let value = dict["WriteState"] as? String {
+                    self.writeState = value
                 }
             }
         }
@@ -25647,6 +26085,100 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Runs : Tea.TeaModel {
             public class Summary : Tea.TeaModel {
+                public class Nodes : Tea.TeaModel {
+                    public var applied: Int32?
+
+                    public var blocked: Int32?
+
+                    public var conflicts: Int32?
+
+                    public var deletePending: Int32?
+
+                    public var deleted: Int32?
+
+                    public var observed: Int32?
+
+                    public var retained: Int32?
+
+                    public var scanComplete: Bool?
+
+                    public var targetAbsent: Int32?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.applied != nil {
+                            map["Applied"] = self.applied!
+                        }
+                        if self.blocked != nil {
+                            map["Blocked"] = self.blocked!
+                        }
+                        if self.conflicts != nil {
+                            map["Conflicts"] = self.conflicts!
+                        }
+                        if self.deletePending != nil {
+                            map["DeletePending"] = self.deletePending!
+                        }
+                        if self.deleted != nil {
+                            map["Deleted"] = self.deleted!
+                        }
+                        if self.observed != nil {
+                            map["Observed"] = self.observed!
+                        }
+                        if self.retained != nil {
+                            map["Retained"] = self.retained!
+                        }
+                        if self.scanComplete != nil {
+                            map["ScanComplete"] = self.scanComplete!
+                        }
+                        if self.targetAbsent != nil {
+                            map["TargetAbsent"] = self.targetAbsent!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["Applied"] as? Int32 {
+                            self.applied = value
+                        }
+                        if let value = dict["Blocked"] as? Int32 {
+                            self.blocked = value
+                        }
+                        if let value = dict["Conflicts"] as? Int32 {
+                            self.conflicts = value
+                        }
+                        if let value = dict["DeletePending"] as? Int32 {
+                            self.deletePending = value
+                        }
+                        if let value = dict["Deleted"] as? Int32 {
+                            self.deleted = value
+                        }
+                        if let value = dict["Observed"] as? Int32 {
+                            self.observed = value
+                        }
+                        if let value = dict["Retained"] as? Int32 {
+                            self.retained = value
+                        }
+                        if let value = dict["ScanComplete"] as? Bool {
+                            self.scanComplete = value
+                        }
+                        if let value = dict["TargetAbsent"] as? Int32 {
+                            self.targetAbsent = value
+                        }
+                    }
+                }
                 public var cancelled: Int32?
 
                 public var deferred: Int32?
@@ -25654,6 +26186,8 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                 public var failed: Int32?
 
                 public var metadataUpdated: Int32?
+
+                public var nodes: ListContextDatabaseSyncRunsResponseBody.Data.Runs.Summary.Nodes?
 
                 public var processing: Int32?
 
@@ -25675,6 +26209,7 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.nodes?.validate()
                 }
 
                 public override func toMap() -> [String : Any] {
@@ -25690,6 +26225,9 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                     }
                     if self.metadataUpdated != nil {
                         map["MetadataUpdated"] = self.metadataUpdated!
+                    }
+                    if self.nodes != nil {
+                        map["Nodes"] = self.nodes?.toMap()
                     }
                     if self.processing != nil {
                         map["Processing"] = self.processing!
@@ -25722,6 +26260,11 @@ public class ListContextDatabaseSyncRunsResponseBody : Tea.TeaModel {
                     }
                     if let value = dict["MetadataUpdated"] as? Int32 {
                         self.metadataUpdated = value
+                    }
+                    if let value = dict["Nodes"] as? [String: Any?] {
+                        var model = ListContextDatabaseSyncRunsResponseBody.Data.Runs.Summary.Nodes()
+                        model.fromMap(value)
+                        self.nodes = model
                     }
                     if let value = dict["Processing"] as? Int32 {
                         self.processing = value
@@ -28109,6 +28652,8 @@ public class ListScheduledTasksResponseBody : Tea.TeaModel {
 
         public var description_: String?
 
+        public var enabled: Bool?
+
         public var frequency: String?
 
         public var inspectionItems: String?
@@ -28152,6 +28697,9 @@ public class ListScheduledTasksResponseBody : Tea.TeaModel {
             }
             if self.description_ != nil {
                 map["Description"] = self.description_!
+            }
+            if self.enabled != nil {
+                map["Enabled"] = self.enabled!
             }
             if self.frequency != nil {
                 map["Frequency"] = self.frequency!
@@ -28199,6 +28747,9 @@ public class ListScheduledTasksResponseBody : Tea.TeaModel {
             }
             if let value = dict["Description"] as? String {
                 self.description_ = value
+            }
+            if let value = dict["Enabled"] as? Bool {
+                self.enabled = value
             }
             if let value = dict["Frequency"] as? String {
                 self.frequency = value
@@ -31185,6 +31736,8 @@ public class ModifySandboxTemplateResponse : Tea.TeaModel {
 public class ModifyScheduledTaskRequest : Tea.TeaModel {
     public var description_: String?
 
+    public var enabled: Bool?
+
     public var frequency: String?
 
     public var inspectionItems: String?
@@ -31220,6 +31773,9 @@ public class ModifyScheduledTaskRequest : Tea.TeaModel {
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
+        if self.enabled != nil {
+            map["Enabled"] = self.enabled!
+        }
         if self.frequency != nil {
             map["Frequency"] = self.frequency!
         }
@@ -31254,6 +31810,9 @@ public class ModifyScheduledTaskRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Description"] as? String {
             self.description_ = value
+        }
+        if let value = dict["Enabled"] as? Bool {
+            self.enabled = value
         }
         if let value = dict["Frequency"] as? String {
             self.frequency = value
@@ -35182,9 +35741,13 @@ public class UpdateContextDatabaseSyncConnectionCredentialResponse : Tea.TeaMode
 public class UpdateContextDatabaseSyncJobRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var customMetadataMapping: [String: Any]?
+
     public var enabled: Bool?
 
     public var filters: [String: Any]?
+
+    public var jobConfig: [String: Any]?
 
     public var jobId: String?
 
@@ -35213,11 +35776,17 @@ public class UpdateContextDatabaseSyncJobRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.customMetadataMapping != nil {
+            map["CustomMetadataMapping"] = self.customMetadataMapping!
+        }
         if self.enabled != nil {
             map["Enabled"] = self.enabled!
         }
         if self.filters != nil {
             map["Filters"] = self.filters!
+        }
+        if self.jobConfig != nil {
+            map["JobConfig"] = self.jobConfig!
         }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
@@ -35242,11 +35811,17 @@ public class UpdateContextDatabaseSyncJobRequest : Tea.TeaModel {
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["CustomMetadataMapping"] as? [String: Any] {
+            self.customMetadataMapping = value
+        }
         if let value = dict["Enabled"] as? Bool {
             self.enabled = value
         }
         if let value = dict["Filters"] as? [String: Any] {
             self.filters = value
+        }
+        if let value = dict["JobConfig"] as? [String: Any] {
+            self.jobConfig = value
         }
         if let value = dict["JobId"] as? String {
             self.jobId = value
@@ -35269,9 +35844,13 @@ public class UpdateContextDatabaseSyncJobRequest : Tea.TeaModel {
 public class UpdateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
     public var clientToken: String?
 
+    public var customMetadataMappingShrink: String?
+
     public var enabled: Bool?
 
     public var filtersShrink: String?
+
+    public var jobConfigShrink: String?
 
     public var jobId: String?
 
@@ -35300,11 +35879,17 @@ public class UpdateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
         if self.clientToken != nil {
             map["ClientToken"] = self.clientToken!
         }
+        if self.customMetadataMappingShrink != nil {
+            map["CustomMetadataMapping"] = self.customMetadataMappingShrink!
+        }
         if self.enabled != nil {
             map["Enabled"] = self.enabled!
         }
         if self.filtersShrink != nil {
             map["Filters"] = self.filtersShrink!
+        }
+        if self.jobConfigShrink != nil {
+            map["JobConfig"] = self.jobConfigShrink!
         }
         if self.jobId != nil {
             map["JobId"] = self.jobId!
@@ -35329,11 +35914,17 @@ public class UpdateContextDatabaseSyncJobShrinkRequest : Tea.TeaModel {
         if let value = dict["ClientToken"] as? String {
             self.clientToken = value
         }
+        if let value = dict["CustomMetadataMapping"] as? String {
+            self.customMetadataMappingShrink = value
+        }
         if let value = dict["Enabled"] as? Bool {
             self.enabled = value
         }
         if let value = dict["Filters"] as? String {
             self.filtersShrink = value
+        }
+        if let value = dict["JobConfig"] as? String {
+            self.jobConfigShrink = value
         }
         if let value = dict["JobId"] as? String {
             self.jobId = value

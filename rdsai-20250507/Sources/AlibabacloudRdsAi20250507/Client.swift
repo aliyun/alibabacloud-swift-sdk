@@ -522,15 +522,27 @@ open class Client : AlibabacloudOpenApi.Client {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: CreateContextDatabaseSyncJobShrinkRequest = CreateContextDatabaseSyncJobShrinkRequest([:])
         AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.filters)) {
             request.filtersShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.jobConfig)) {
+            request.jobConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json")
         }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.customMetadataMappingShrink)) {
+            query["CustomMetadataMapping"] = request.customMetadataMappingShrink ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
             query["Filters"] = request.filtersShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.jobConfigShrink)) {
+            query["JobConfig"] = request.jobConfigShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.knowledgeBaseId)) {
             query["KnowledgeBaseId"] = request.knowledgeBaseId ?? "";
@@ -4538,6 +4550,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.description_)) {
             query["Description"] = request.description_ ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.enabled)) {
+            query["Enabled"] = request.enabled!;
+        }
         if (!TeaUtils.Client.isUnset(request.frequency)) {
             query["Frequency"] = request.frequency ?? "";
         }
@@ -5311,18 +5326,30 @@ open class Client : AlibabacloudOpenApi.Client {
         try TeaUtils.Client.validateModel(tmpReq)
         var request: UpdateContextDatabaseSyncJobShrinkRequest = UpdateContextDatabaseSyncJobShrinkRequest([:])
         AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json")
+        }
         if (!TeaUtils.Client.isUnset(tmpReq.filters)) {
             request.filtersShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.jobConfig)) {
+            request.jobConfigShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json")
         }
         var query: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.clientToken)) {
             query["ClientToken"] = request.clientToken ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.customMetadataMappingShrink)) {
+            query["CustomMetadataMapping"] = request.customMetadataMappingShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.enabled)) {
             query["Enabled"] = request.enabled!;
         }
         if (!TeaUtils.Client.isUnset(request.filtersShrink)) {
             query["Filters"] = request.filtersShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.jobConfigShrink)) {
+            query["JobConfig"] = request.jobConfigShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.jobId)) {
             query["JobId"] = request.jobId ?? "";
