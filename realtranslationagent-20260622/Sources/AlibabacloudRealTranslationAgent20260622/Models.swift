@@ -450,6 +450,14 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
 
         public var fileName: String?
 
+        public var subtitleAssFileName: String?
+
+        public var subtitleAssUrl: String?
+
+        public var subtitleSrtFileName: String?
+
+        public var subtitleSrtUrl: String?
+
         public var topUpRequired: Bool?
 
         public override init() {
@@ -475,6 +483,18 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
             if self.fileName != nil {
                 map["FileName"] = self.fileName!
             }
+            if self.subtitleAssFileName != nil {
+                map["SubtitleAssFileName"] = self.subtitleAssFileName!
+            }
+            if self.subtitleAssUrl != nil {
+                map["SubtitleAssUrl"] = self.subtitleAssUrl!
+            }
+            if self.subtitleSrtFileName != nil {
+                map["SubtitleSrtFileName"] = self.subtitleSrtFileName!
+            }
+            if self.subtitleSrtUrl != nil {
+                map["SubtitleSrtUrl"] = self.subtitleSrtUrl!
+            }
             if self.topUpRequired != nil {
                 map["TopUpRequired"] = self.topUpRequired!
             }
@@ -491,6 +511,18 @@ public class GetTranslatedFileUrlResponseBody : Tea.TeaModel {
             }
             if let value = dict["FileName"] as? String {
                 self.fileName = value
+            }
+            if let value = dict["SubtitleAssFileName"] as? String {
+                self.subtitleAssFileName = value
+            }
+            if let value = dict["SubtitleAssUrl"] as? String {
+                self.subtitleAssUrl = value
+            }
+            if let value = dict["SubtitleSrtFileName"] as? String {
+                self.subtitleSrtFileName = value
+            }
+            if let value = dict["SubtitleSrtUrl"] as? String {
+                self.subtitleSrtUrl = value
             }
             if let value = dict["TopUpRequired"] as? Bool {
                 self.topUpRequired = value
@@ -654,6 +686,100 @@ public class GetTranslationTaskRequest : Tea.TeaModel {
 public class GetTranslationTaskResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class Config : Tea.TeaModel {
+            public class VideoOutput : Tea.TeaModel {
+                public var customSubtitleCueCount: Int32?
+
+                public var customSubtitleEnabled: Bool?
+
+                public var dubbingEnabled: Bool?
+
+                public var lipSyncEnabled: Bool?
+
+                public var sourceSubtitleErased: Bool?
+
+                public var subtitleContent: String?
+
+                public var subtitleEnabled: Bool?
+
+                public var subtitleFileEnabled: Bool?
+
+                public var subtitlePosition: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.customSubtitleCueCount != nil {
+                        map["CustomSubtitleCueCount"] = self.customSubtitleCueCount!
+                    }
+                    if self.customSubtitleEnabled != nil {
+                        map["CustomSubtitleEnabled"] = self.customSubtitleEnabled!
+                    }
+                    if self.dubbingEnabled != nil {
+                        map["DubbingEnabled"] = self.dubbingEnabled!
+                    }
+                    if self.lipSyncEnabled != nil {
+                        map["LipSyncEnabled"] = self.lipSyncEnabled!
+                    }
+                    if self.sourceSubtitleErased != nil {
+                        map["SourceSubtitleErased"] = self.sourceSubtitleErased!
+                    }
+                    if self.subtitleContent != nil {
+                        map["SubtitleContent"] = self.subtitleContent!
+                    }
+                    if self.subtitleEnabled != nil {
+                        map["SubtitleEnabled"] = self.subtitleEnabled!
+                    }
+                    if self.subtitleFileEnabled != nil {
+                        map["SubtitleFileEnabled"] = self.subtitleFileEnabled!
+                    }
+                    if self.subtitlePosition != nil {
+                        map["SubtitlePosition"] = self.subtitlePosition!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["CustomSubtitleCueCount"] as? Int32 {
+                        self.customSubtitleCueCount = value
+                    }
+                    if let value = dict["CustomSubtitleEnabled"] as? Bool {
+                        self.customSubtitleEnabled = value
+                    }
+                    if let value = dict["DubbingEnabled"] as? Bool {
+                        self.dubbingEnabled = value
+                    }
+                    if let value = dict["LipSyncEnabled"] as? Bool {
+                        self.lipSyncEnabled = value
+                    }
+                    if let value = dict["SourceSubtitleErased"] as? Bool {
+                        self.sourceSubtitleErased = value
+                    }
+                    if let value = dict["SubtitleContent"] as? String {
+                        self.subtitleContent = value
+                    }
+                    if let value = dict["SubtitleEnabled"] as? Bool {
+                        self.subtitleEnabled = value
+                    }
+                    if let value = dict["SubtitleFileEnabled"] as? Bool {
+                        self.subtitleFileEnabled = value
+                    }
+                    if let value = dict["SubtitlePosition"] as? String {
+                        self.subtitlePosition = value
+                    }
+                }
+            }
             public var securityLevel: String?
 
             public var sourceLanguage: String?
@@ -663,6 +789,8 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             public var targetLanguage: String?
 
             public var template: String?
+
+            public var videoOutput: GetTranslationTaskResponseBody.Data.Config.VideoOutput?
 
             public override init() {
                 super.init()
@@ -674,6 +802,7 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.videoOutput?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -692,6 +821,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
                 }
                 if self.template != nil {
                     map["Template"] = self.template!
+                }
+                if self.videoOutput != nil {
+                    map["VideoOutput"] = self.videoOutput?.toMap()
                 }
                 return map
             }
@@ -712,6 +844,11 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["Template"] as? String {
                     self.template = value
+                }
+                if let value = dict["VideoOutput"] as? [String: Any?] {
+                    var model = GetTranslationTaskResponseBody.Data.Config.VideoOutput()
+                    model.fromMap(value)
+                    self.videoOutput = model
                 }
             }
         }
@@ -776,6 +913,8 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
         public var estimatedTime: Int64?
 
         public var extractedTerms: [GetTranslationTaskResponseBody.Data.ExtractedTerms]?
+
+        public var failureCode: String?
 
         public var fileFormat: String?
 
@@ -859,6 +998,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["ExtractedTerms"] = tmp
+            }
+            if self.failureCode != nil {
+                map["FailureCode"] = self.failureCode!
             }
             if self.fileFormat != nil {
                 map["FileFormat"] = self.fileFormat!
@@ -954,6 +1096,9 @@ public class GetTranslationTaskResponseBody : Tea.TeaModel {
                     }
                 }
                 self.extractedTerms = tmp
+            }
+            if let value = dict["FailureCode"] as? String {
+                self.failureCode = value
             }
             if let value = dict["FileFormat"] as? String {
                 self.fileFormat = value
@@ -1338,6 +1483,8 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
 
             public var errorMessage: String?
 
+            public var failureCode: String?
+
             public var fileFormat: String?
 
             public var fileName: String?
@@ -1401,6 +1548,9 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
                 }
                 if self.errorMessage != nil {
                     map["ErrorMessage"] = self.errorMessage!
+                }
+                if self.failureCode != nil {
+                    map["FailureCode"] = self.failureCode!
                 }
                 if self.fileFormat != nil {
                     map["FileFormat"] = self.fileFormat!
@@ -1472,6 +1622,9 @@ public class ListTranslationTasksResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["ErrorMessage"] as? String {
                     self.errorMessage = value
+                }
+                if let value = dict["FailureCode"] as? String {
+                    self.failureCode = value
                 }
                 if let value = dict["FileFormat"] as? String {
                     self.fileFormat = value
@@ -1718,6 +1871,92 @@ public class ListTranslationTasksResponse : Tea.TeaModel {
 
 public class SubmitTranslationTaskRequest : Tea.TeaModel {
     public class Config : Tea.TeaModel {
+        public class VideoOutput : Tea.TeaModel {
+            public var customSubtitleEnabled: Bool?
+
+            public var dubbingEnabled: Bool?
+
+            public var lipSyncEnabled: Bool?
+
+            public var sourceSubtitleErased: Bool?
+
+            public var subtitleContent: String?
+
+            public var subtitleEnabled: Bool?
+
+            public var subtitleFileEnabled: Bool?
+
+            public var subtitlePosition: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.customSubtitleEnabled != nil {
+                    map["CustomSubtitleEnabled"] = self.customSubtitleEnabled!
+                }
+                if self.dubbingEnabled != nil {
+                    map["DubbingEnabled"] = self.dubbingEnabled!
+                }
+                if self.lipSyncEnabled != nil {
+                    map["LipSyncEnabled"] = self.lipSyncEnabled!
+                }
+                if self.sourceSubtitleErased != nil {
+                    map["SourceSubtitleErased"] = self.sourceSubtitleErased!
+                }
+                if self.subtitleContent != nil {
+                    map["SubtitleContent"] = self.subtitleContent!
+                }
+                if self.subtitleEnabled != nil {
+                    map["SubtitleEnabled"] = self.subtitleEnabled!
+                }
+                if self.subtitleFileEnabled != nil {
+                    map["SubtitleFileEnabled"] = self.subtitleFileEnabled!
+                }
+                if self.subtitlePosition != nil {
+                    map["SubtitlePosition"] = self.subtitlePosition!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["CustomSubtitleEnabled"] as? Bool {
+                    self.customSubtitleEnabled = value
+                }
+                if let value = dict["DubbingEnabled"] as? Bool {
+                    self.dubbingEnabled = value
+                }
+                if let value = dict["LipSyncEnabled"] as? Bool {
+                    self.lipSyncEnabled = value
+                }
+                if let value = dict["SourceSubtitleErased"] as? Bool {
+                    self.sourceSubtitleErased = value
+                }
+                if let value = dict["SubtitleContent"] as? String {
+                    self.subtitleContent = value
+                }
+                if let value = dict["SubtitleEnabled"] as? Bool {
+                    self.subtitleEnabled = value
+                }
+                if let value = dict["SubtitleFileEnabled"] as? Bool {
+                    self.subtitleFileEnabled = value
+                }
+                if let value = dict["SubtitlePosition"] as? String {
+                    self.subtitlePosition = value
+                }
+            }
+        }
         public var agent: String?
 
         public var agentId: String?
@@ -1730,6 +1969,8 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
 
         public var targetLanguage: String?
 
+        public var videoOutput: SubmitTranslationTaskRequest.Config.VideoOutput?
+
         public override init() {
             super.init()
         }
@@ -1740,6 +1981,7 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.videoOutput?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -1761,6 +2003,9 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
             }
             if self.targetLanguage != nil {
                 map["TargetLanguage"] = self.targetLanguage!
+            }
+            if self.videoOutput != nil {
+                map["VideoOutput"] = self.videoOutput?.toMap()
             }
             return map
         }
@@ -1784,6 +2029,11 @@ public class SubmitTranslationTaskRequest : Tea.TeaModel {
             }
             if let value = dict["TargetLanguage"] as? String {
                 self.targetLanguage = value
+            }
+            if let value = dict["VideoOutput"] as? [String: Any?] {
+                var model = SubmitTranslationTaskRequest.Config.VideoOutput()
+                model.fromMap(value)
+                self.videoOutput = model
             }
         }
     }
