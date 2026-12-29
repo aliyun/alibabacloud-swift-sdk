@@ -587,6 +587,8 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
 
     public var callEndTimeEnd: Int64?
 
+    public var callId: String?
+
     public var callStartTimeBegin: Int64?
 
     public var callStartTimeEnd: Int64?
@@ -617,6 +619,8 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
 
     public var taskId: String?
 
+    public var unconnectedReasonList: [String]?
+
     public var userId: String?
 
     public override init() {
@@ -638,6 +642,9 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
         }
         if self.callEndTimeEnd != nil {
             map["CallEndTimeEnd"] = self.callEndTimeEnd!
+        }
+        if self.callId != nil {
+            map["CallId"] = self.callId!
         }
         if self.callStartTimeBegin != nil {
             map["CallStartTimeBegin"] = self.callStartTimeBegin!
@@ -688,6 +695,9 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
+        if self.unconnectedReasonList != nil {
+            map["UnconnectedReasonList"] = self.unconnectedReasonList!
+        }
         if self.userId != nil {
             map["UserId"] = self.userId!
         }
@@ -701,6 +711,9 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
         }
         if let value = dict["CallEndTimeEnd"] as? Int64 {
             self.callEndTimeEnd = value
+        }
+        if let value = dict["CallId"] as? String {
+            self.callId = value
         }
         if let value = dict["CallStartTimeBegin"] as? Int64 {
             self.callStartTimeBegin = value
@@ -757,6 +770,9 @@ public class ReadOutboundTaskCallListRequest : Tea.TeaModel {
         if let value = dict["TaskId"] as? String {
             self.taskId = value
         }
+        if let value = dict["UnconnectedReasonList"] as? [String] {
+            self.unconnectedReasonList = value
+        }
         if let value = dict["UserId"] as? String {
             self.userId = value
         }
@@ -767,6 +783,8 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
     public var callEndTimeBegin: Int64?
 
     public var callEndTimeEnd: Int64?
+
+    public var callId: String?
 
     public var callStartTimeBegin: Int64?
 
@@ -798,6 +816,8 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
 
     public var taskId: String?
 
+    public var unconnectedReasonListShrink: String?
+
     public var userId: String?
 
     public override init() {
@@ -819,6 +839,9 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
         }
         if self.callEndTimeEnd != nil {
             map["CallEndTimeEnd"] = self.callEndTimeEnd!
+        }
+        if self.callId != nil {
+            map["CallId"] = self.callId!
         }
         if self.callStartTimeBegin != nil {
             map["CallStartTimeBegin"] = self.callStartTimeBegin!
@@ -865,6 +888,9 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
         if self.taskId != nil {
             map["TaskId"] = self.taskId!
         }
+        if self.unconnectedReasonListShrink != nil {
+            map["UnconnectedReasonList"] = self.unconnectedReasonListShrink!
+        }
         if self.userId != nil {
             map["UserId"] = self.userId!
         }
@@ -878,6 +904,9 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["CallEndTimeEnd"] as? Int64 {
             self.callEndTimeEnd = value
+        }
+        if let value = dict["CallId"] as? String {
+            self.callId = value
         }
         if let value = dict["CallStartTimeBegin"] as? Int64 {
             self.callStartTimeBegin = value
@@ -923,6 +952,9 @@ public class ReadOutboundTaskCallListShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["TaskId"] as? String {
             self.taskId = value
+        }
+        if let value = dict["UnconnectedReasonList"] as? String {
+            self.unconnectedReasonListShrink = value
         }
         if let value = dict["UserId"] as? String {
             self.userId = value
@@ -1056,6 +1088,8 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
 
         public var hangupDirection: String?
 
+        public var hangupDirectionCode: String?
+
         public var id: Int64?
 
         public var instanceId: String?
@@ -1087,6 +1121,8 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
         public var ttsVoiceCode: String?
 
         public var ttsVoiceDesc: String?
+
+        public var unconnectedReason: String?
 
         public var userId: String?
 
@@ -1156,6 +1192,9 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             if self.hangupDirection != nil {
                 map["HangupDirection"] = self.hangupDirection!
             }
+            if self.hangupDirectionCode != nil {
+                map["HangupDirectionCode"] = self.hangupDirectionCode!
+            }
             if self.id != nil {
                 map["Id"] = self.id!
             }
@@ -1207,6 +1246,9 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             }
             if self.ttsVoiceDesc != nil {
                 map["TtsVoiceDesc"] = self.ttsVoiceDesc!
+            }
+            if self.unconnectedReason != nil {
+                map["UnconnectedReason"] = self.unconnectedReason!
             }
             if self.userId != nil {
                 map["UserId"] = self.userId!
@@ -1274,6 +1316,9 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             if let value = dict["HangupDirection"] as? String {
                 self.hangupDirection = value
             }
+            if let value = dict["HangupDirectionCode"] as? String {
+                self.hangupDirectionCode = value
+            }
             if let value = dict["Id"] as? Int64 {
                 self.id = value
             }
@@ -1331,6 +1376,9 @@ public class ReadOutboundTaskCallListResponseBody : Tea.TeaModel {
             }
             if let value = dict["TtsVoiceDesc"] as? String {
                 self.ttsVoiceDesc = value
+            }
+            if let value = dict["UnconnectedReason"] as? String {
+                self.unconnectedReason = value
             }
             if let value = dict["UserId"] as? String {
                 self.userId = value

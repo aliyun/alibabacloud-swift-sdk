@@ -148,12 +148,18 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(tmpReq.structuredLabelTags)) {
             request.structuredLabelTagsShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.structuredLabelTags, "StructuredLabelTags", "json")
         }
+        if (!TeaUtils.Client.isUnset(tmpReq.unconnectedReasonList)) {
+            request.unconnectedReasonListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unconnectedReasonList, "UnconnectedReasonList", "json")
+        }
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.callEndTimeBegin)) {
             body["CallEndTimeBegin"] = request.callEndTimeBegin!;
         }
         if (!TeaUtils.Client.isUnset(request.callEndTimeEnd)) {
             body["CallEndTimeEnd"] = request.callEndTimeEnd!;
+        }
+        if (!TeaUtils.Client.isUnset(request.callId)) {
+            body["CallId"] = request.callId ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.callStartTimeBegin)) {
             body["CallStartTimeBegin"] = request.callStartTimeBegin!;
@@ -199,6 +205,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.taskId)) {
             body["TaskId"] = request.taskId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.unconnectedReasonListShrink)) {
+            body["UnconnectedReasonList"] = request.unconnectedReasonListShrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.userId)) {
             body["UserId"] = request.userId ?? "";
