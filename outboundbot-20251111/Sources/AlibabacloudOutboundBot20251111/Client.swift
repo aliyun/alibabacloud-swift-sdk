@@ -15,6 +15,7 @@ open class Client : AlibabacloudOpenApi.Client {
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("outboundbot", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -234,6 +235,9 @@ open class Client : AlibabacloudOpenApi.Client {
     public func bridgeTrialWebCallWithOptions(_ request: BridgeTrialWebCallRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> BridgeTrialWebCallResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.callee)) {
+            query["Callee"] = request.callee ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.caller)) {
             query["Caller"] = request.caller ?? "";
         }

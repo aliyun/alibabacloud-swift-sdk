@@ -1433,6 +1433,8 @@ public class BeginTrialSessionResponse : Tea.TeaModel {
 }
 
 public class BridgeTrialWebCallRequest : Tea.TeaModel {
+    public var callee: String?
+
     public var caller: String?
 
     public var deviceId: String?
@@ -1465,6 +1467,9 @@ public class BridgeTrialWebCallRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.callee != nil {
+            map["Callee"] = self.callee!
+        }
         if self.caller != nil {
             map["Caller"] = self.caller!
         }
@@ -1497,6 +1502,9 @@ public class BridgeTrialWebCallRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["Callee"] as? String {
+            self.callee = value
+        }
         if let value = dict["Caller"] as? String {
             self.caller = value
         }
@@ -11282,6 +11290,8 @@ public class GetTrialAccessChannelResponseBody : Tea.TeaModel {
         public class ChannelScripts : Tea.TeaModel {
             public var labelConfigs: String?
 
+            public var omniModel: Bool?
+
             public var scriptId: String?
 
             public var scriptName: String?
@@ -11305,6 +11315,9 @@ public class GetTrialAccessChannelResponseBody : Tea.TeaModel {
                 if self.labelConfigs != nil {
                     map["LabelConfigs"] = self.labelConfigs!
                 }
+                if self.omniModel != nil {
+                    map["OmniModel"] = self.omniModel!
+                }
                 if self.scriptId != nil {
                     map["ScriptId"] = self.scriptId!
                 }
@@ -11321,6 +11334,9 @@ public class GetTrialAccessChannelResponseBody : Tea.TeaModel {
                 guard let dict else { return }
                 if let value = dict["LabelConfigs"] as? String {
                     self.labelConfigs = value
+                }
+                if let value = dict["OmniModel"] as? Bool {
+                    self.omniModel = value
                 }
                 if let value = dict["ScriptId"] as? String {
                     self.scriptId = value
