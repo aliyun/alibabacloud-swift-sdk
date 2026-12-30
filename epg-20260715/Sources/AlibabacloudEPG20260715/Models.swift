@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1934,6 +1935,88 @@ public class CreateEgressProxyRuleGroupRequest : Tea.TeaModel {
             }
         }
     }
+    public class ForwardPolicy : Tea.TeaModel {
+        public class UpstreamProxies : Tea.TeaModel {
+            public var egressProxyUpstreamId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.egressProxyUpstreamId != nil {
+                    map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EgressProxyUpstreamId"] as? String {
+                    self.egressProxyUpstreamId = value
+                }
+            }
+        }
+        public var mode: String?
+
+        public var upstreamProxies: [CreateEgressProxyRuleGroupRequest.ForwardPolicy.UpstreamProxies]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.mode != nil {
+                map["Mode"] = self.mode!
+            }
+            if self.upstreamProxies != nil {
+                var tmp : [Any] = []
+                for k in self.upstreamProxies! {
+                    tmp.append(k.toMap())
+                }
+                map["UpstreamProxies"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Mode"] as? String {
+                self.mode = value
+            }
+            if let value = dict["UpstreamProxies"] as? [Any?] {
+                var tmp : [CreateEgressProxyRuleGroupRequest.ForwardPolicy.UpstreamProxies] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateEgressProxyRuleGroupRequest.ForwardPolicy.UpstreamProxies()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.upstreamProxies = tmp
+            }
+        }
+    }
     public class Tag : Tea.TeaModel {
         public var key: String?
 
@@ -1984,6 +2067,8 @@ public class CreateEgressProxyRuleGroupRequest : Tea.TeaModel {
 
     public var egressProxyRules: CreateEgressProxyRuleGroupRequest.EgressProxyRules?
 
+    public var forwardPolicy: CreateEgressProxyRuleGroupRequest.ForwardPolicy?
+
     public var resourceGroupId: String?
 
     public var tag: [CreateEgressProxyRuleGroupRequest.Tag]?
@@ -1999,6 +2084,7 @@ public class CreateEgressProxyRuleGroupRequest : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.egressProxyRules?.validate()
+        try self.forwardPolicy?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -2020,6 +2106,9 @@ public class CreateEgressProxyRuleGroupRequest : Tea.TeaModel {
         }
         if self.egressProxyRules != nil {
             map["EgressProxyRules"] = self.egressProxyRules?.toMap()
+        }
+        if self.forwardPolicy != nil {
+            map["ForwardPolicy"] = self.forwardPolicy?.toMap()
         }
         if self.resourceGroupId != nil {
             map["ResourceGroupId"] = self.resourceGroupId!
@@ -2055,6 +2144,11 @@ public class CreateEgressProxyRuleGroupRequest : Tea.TeaModel {
             var model = CreateEgressProxyRuleGroupRequest.EgressProxyRules()
             model.fromMap(value)
             self.egressProxyRules = model
+        }
+        if let value = dict["ForwardPolicy"] as? [String: Any?] {
+            var model = CreateEgressProxyRuleGroupRequest.ForwardPolicy()
+            model.fromMap(value)
+            self.forwardPolicy = model
         }
         if let value = dict["ResourceGroupId"] as? String {
             self.resourceGroupId = value
@@ -2278,9 +2372,93 @@ public class CreateEgressProxyRuleGroupResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class ForwardPolicy : Tea.TeaModel {
+        public class UpstreamProxies : Tea.TeaModel {
+            public var egressProxyUpstreamId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.egressProxyUpstreamId != nil {
+                    map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EgressProxyUpstreamId"] as? String {
+                    self.egressProxyUpstreamId = value
+                }
+            }
+        }
+        public var mode: String?
+
+        public var upstreamProxies: [CreateEgressProxyRuleGroupResponseBody.ForwardPolicy.UpstreamProxies]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.mode != nil {
+                map["Mode"] = self.mode!
+            }
+            if self.upstreamProxies != nil {
+                var tmp : [Any] = []
+                for k in self.upstreamProxies! {
+                    tmp.append(k.toMap())
+                }
+                map["UpstreamProxies"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Mode"] as? String {
+                self.mode = value
+            }
+            if let value = dict["UpstreamProxies"] as? [Any?] {
+                var tmp : [CreateEgressProxyRuleGroupResponseBody.ForwardPolicy.UpstreamProxies] = []
+                for v in value {
+                    if v != nil {
+                        var model = CreateEgressProxyRuleGroupResponseBody.ForwardPolicy.UpstreamProxies()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.upstreamProxies = tmp
+            }
+        }
+    }
     public var egressProxyRuleGroupId: String?
 
     public var egressProxyRules: CreateEgressProxyRuleGroupResponseBody.EgressProxyRules?
+
+    public var forwardPolicy: CreateEgressProxyRuleGroupResponseBody.ForwardPolicy?
 
     public var requestId: String?
 
@@ -2295,6 +2473,7 @@ public class CreateEgressProxyRuleGroupResponseBody : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.egressProxyRules?.validate()
+        try self.forwardPolicy?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -2304,6 +2483,9 @@ public class CreateEgressProxyRuleGroupResponseBody : Tea.TeaModel {
         }
         if self.egressProxyRules != nil {
             map["EgressProxyRules"] = self.egressProxyRules?.toMap()
+        }
+        if self.forwardPolicy != nil {
+            map["ForwardPolicy"] = self.forwardPolicy?.toMap()
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
@@ -2320,6 +2502,11 @@ public class CreateEgressProxyRuleGroupResponseBody : Tea.TeaModel {
             var model = CreateEgressProxyRuleGroupResponseBody.EgressProxyRules()
             model.fromMap(value)
             self.egressProxyRules = model
+        }
+        if let value = dict["ForwardPolicy"] as? [String: Any?] {
+            var model = CreateEgressProxyRuleGroupResponseBody.ForwardPolicy()
+            model.fromMap(value)
+            self.forwardPolicy = model
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
@@ -4803,6 +4990,38 @@ public class GetEgressProxyGatewayAttributeResponseBody : Tea.TeaModel {
         }
     }
     public class ZoneMappings : Tea.TeaModel {
+        public class HcStatus : Tea.TeaModel {
+            public var privateIpv4HcStatus: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.privateIpv4HcStatus != nil {
+                    map["PrivateIpv4HcStatus"] = self.privateIpv4HcStatus!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["PrivateIpv4HcStatus"] as? String {
+                    self.privateIpv4HcStatus = value
+                }
+            }
+        }
+        public var hcStatus: GetEgressProxyGatewayAttributeResponseBody.ZoneMappings.HcStatus?
+
         public var status: String?
 
         public var vSwitchId: String?
@@ -4819,10 +5038,14 @@ public class GetEgressProxyGatewayAttributeResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.hcStatus?.validate()
         }
 
         public override func toMap() -> [String : Any] {
             var map = super.toMap()
+            if self.hcStatus != nil {
+                map["HcStatus"] = self.hcStatus?.toMap()
+            }
             if self.status != nil {
                 map["Status"] = self.status!
             }
@@ -4837,6 +5060,11 @@ public class GetEgressProxyGatewayAttributeResponseBody : Tea.TeaModel {
 
         public override func fromMap(_ dict: [String: Any?]?) -> Void {
             guard let dict else { return }
+            if let value = dict["HcStatus"] as? [String: Any?] {
+                var model = GetEgressProxyGatewayAttributeResponseBody.ZoneMappings.HcStatus()
+                model.fromMap(value)
+                self.hcStatus = model
+            }
             if let value = dict["Status"] as? String {
                 self.status = value
             }
@@ -5999,6 +6227,88 @@ public class GetEgressProxyRuleGroupAttributeResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class ForwardPolicy : Tea.TeaModel {
+        public class UpstreamProxies : Tea.TeaModel {
+            public var egressProxyUpstreamId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.egressProxyUpstreamId != nil {
+                    map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EgressProxyUpstreamId"] as? String {
+                    self.egressProxyUpstreamId = value
+                }
+            }
+        }
+        public var mode: String?
+
+        public var upstreamProxies: [GetEgressProxyRuleGroupAttributeResponseBody.ForwardPolicy.UpstreamProxies]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.mode != nil {
+                map["Mode"] = self.mode!
+            }
+            if self.upstreamProxies != nil {
+                var tmp : [Any] = []
+                for k in self.upstreamProxies! {
+                    tmp.append(k.toMap())
+                }
+                map["UpstreamProxies"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Mode"] as? String {
+                self.mode = value
+            }
+            if let value = dict["UpstreamProxies"] as? [Any?] {
+                var tmp : [GetEgressProxyRuleGroupAttributeResponseBody.ForwardPolicy.UpstreamProxies] = []
+                for v in value {
+                    if v != nil {
+                        var model = GetEgressProxyRuleGroupAttributeResponseBody.ForwardPolicy.UpstreamProxies()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.upstreamProxies = tmp
+            }
+        }
+    }
     public class Tags : Tea.TeaModel {
         public var key: String?
 
@@ -6049,6 +6359,8 @@ public class GetEgressProxyRuleGroupAttributeResponseBody : Tea.TeaModel {
 
     public var egressProxyRules: GetEgressProxyRuleGroupAttributeResponseBody.EgressProxyRules?
 
+    public var forwardPolicy: GetEgressProxyRuleGroupAttributeResponseBody.ForwardPolicy?
+
     public var requestId: String?
 
     public var resourceGroupId: String?
@@ -6068,6 +6380,7 @@ public class GetEgressProxyRuleGroupAttributeResponseBody : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.egressProxyRules?.validate()
+        try self.forwardPolicy?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -6089,6 +6402,9 @@ public class GetEgressProxyRuleGroupAttributeResponseBody : Tea.TeaModel {
         }
         if self.egressProxyRules != nil {
             map["EgressProxyRules"] = self.egressProxyRules?.toMap()
+        }
+        if self.forwardPolicy != nil {
+            map["ForwardPolicy"] = self.forwardPolicy?.toMap()
         }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
@@ -6130,6 +6446,11 @@ public class GetEgressProxyRuleGroupAttributeResponseBody : Tea.TeaModel {
             var model = GetEgressProxyRuleGroupAttributeResponseBody.EgressProxyRules()
             model.fromMap(value)
             self.egressProxyRules = model
+        }
+        if let value = dict["ForwardPolicy"] as? [String: Any?] {
+            var model = GetEgressProxyRuleGroupAttributeResponseBody.ForwardPolicy()
+            model.fromMap(value)
+            self.forwardPolicy = model
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
@@ -7607,6 +7928,88 @@ public class ListEgressProxyRuleGroupsRequest : Tea.TeaModel {
 
 public class ListEgressProxyRuleGroupsResponseBody : Tea.TeaModel {
     public class EgressProxyRuleGroups : Tea.TeaModel {
+        public class ForwardPolicy : Tea.TeaModel {
+            public class UpstreamProxies : Tea.TeaModel {
+                public var egressProxyUpstreamId: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.egressProxyUpstreamId != nil {
+                        map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["EgressProxyUpstreamId"] as? String {
+                        self.egressProxyUpstreamId = value
+                    }
+                }
+            }
+            public var mode: String?
+
+            public var upstreamProxies: [ListEgressProxyRuleGroupsResponseBody.EgressProxyRuleGroups.ForwardPolicy.UpstreamProxies]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.mode != nil {
+                    map["Mode"] = self.mode!
+                }
+                if self.upstreamProxies != nil {
+                    var tmp : [Any] = []
+                    for k in self.upstreamProxies! {
+                        tmp.append(k.toMap())
+                    }
+                    map["UpstreamProxies"] = tmp
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["Mode"] as? String {
+                    self.mode = value
+                }
+                if let value = dict["UpstreamProxies"] as? [Any?] {
+                    var tmp : [ListEgressProxyRuleGroupsResponseBody.EgressProxyRuleGroups.ForwardPolicy.UpstreamProxies] = []
+                    for v in value {
+                        if v != nil {
+                            var model = ListEgressProxyRuleGroupsResponseBody.EgressProxyRuleGroups.ForwardPolicy.UpstreamProxies()
+                            if v != nil {
+                                model.fromMap(v as? [String: Any?])
+                            }
+                            tmp.append(model)
+                        }
+                    }
+                    self.upstreamProxies = tmp
+                }
+            }
+        }
         public class Tags : Tea.TeaModel {
             public var key: String?
 
@@ -7655,6 +8058,8 @@ public class ListEgressProxyRuleGroupsResponseBody : Tea.TeaModel {
 
         public var egressProxyRuleGroupName: String?
 
+        public var forwardPolicy: ListEgressProxyRuleGroupsResponseBody.EgressProxyRuleGroups.ForwardPolicy?
+
         public var resourceGroupId: String?
 
         public var status: String?
@@ -7671,6 +8076,7 @@ public class ListEgressProxyRuleGroupsResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.forwardPolicy?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -7689,6 +8095,9 @@ public class ListEgressProxyRuleGroupsResponseBody : Tea.TeaModel {
             }
             if self.egressProxyRuleGroupName != nil {
                 map["EgressProxyRuleGroupName"] = self.egressProxyRuleGroupName!
+            }
+            if self.forwardPolicy != nil {
+                map["ForwardPolicy"] = self.forwardPolicy?.toMap()
             }
             if self.resourceGroupId != nil {
                 map["ResourceGroupId"] = self.resourceGroupId!
@@ -7722,6 +8131,11 @@ public class ListEgressProxyRuleGroupsResponseBody : Tea.TeaModel {
             }
             if let value = dict["EgressProxyRuleGroupName"] as? String {
                 self.egressProxyRuleGroupName = value
+            }
+            if let value = dict["ForwardPolicy"] as? [String: Any?] {
+                var model = ListEgressProxyRuleGroupsResponseBody.EgressProxyRuleGroups.ForwardPolicy()
+                model.fromMap(value)
+                self.forwardPolicy = model
             }
             if let value = dict["ResourceGroupId"] as? String {
                 self.resourceGroupId = value
@@ -9641,6 +10055,140 @@ public class UpdateEgressProxyIpPoolAttributeResponse : Tea.TeaModel {
 }
 
 public class UpdateEgressProxyRuleGroupAttributeRequest : Tea.TeaModel {
+    public class ForwardPolicy : Tea.TeaModel {
+        public class AddUpstreamProxies : Tea.TeaModel {
+            public var egressProxyUpstreamId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.egressProxyUpstreamId != nil {
+                    map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EgressProxyUpstreamId"] as? String {
+                    self.egressProxyUpstreamId = value
+                }
+            }
+        }
+        public class RemoveUpstreamProxies : Tea.TeaModel {
+            public var egressProxyUpstreamId: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.egressProxyUpstreamId != nil {
+                    map["EgressProxyUpstreamId"] = self.egressProxyUpstreamId!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["EgressProxyUpstreamId"] as? String {
+                    self.egressProxyUpstreamId = value
+                }
+            }
+        }
+        public var addUpstreamProxies: [UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.AddUpstreamProxies]?
+
+        public var mode: String?
+
+        public var removeUpstreamProxies: [UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.RemoveUpstreamProxies]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.addUpstreamProxies != nil {
+                var tmp : [Any] = []
+                for k in self.addUpstreamProxies! {
+                    tmp.append(k.toMap())
+                }
+                map["AddUpstreamProxies"] = tmp
+            }
+            if self.mode != nil {
+                map["Mode"] = self.mode!
+            }
+            if self.removeUpstreamProxies != nil {
+                var tmp : [Any] = []
+                for k in self.removeUpstreamProxies! {
+                    tmp.append(k.toMap())
+                }
+                map["RemoveUpstreamProxies"] = tmp
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AddUpstreamProxies"] as? [Any?] {
+                var tmp : [UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.AddUpstreamProxies] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.AddUpstreamProxies()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.addUpstreamProxies = tmp
+            }
+            if let value = dict["Mode"] as? String {
+                self.mode = value
+            }
+            if let value = dict["RemoveUpstreamProxies"] as? [Any?] {
+                var tmp : [UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.RemoveUpstreamProxies] = []
+                for v in value {
+                    if v != nil {
+                        var model = UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy.RemoveUpstreamProxies()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.removeUpstreamProxies = tmp
+            }
+        }
+    }
     public var clientToken: String?
 
     public var description_: String?
@@ -9653,6 +10201,8 @@ public class UpdateEgressProxyRuleGroupAttributeRequest : Tea.TeaModel {
 
     public var egressProxyRuleGroupName: String?
 
+    public var forwardPolicy: UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy?
+
     public override init() {
         super.init()
     }
@@ -9663,6 +10213,7 @@ public class UpdateEgressProxyRuleGroupAttributeRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.forwardPolicy?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -9684,6 +10235,9 @@ public class UpdateEgressProxyRuleGroupAttributeRequest : Tea.TeaModel {
         }
         if self.egressProxyRuleGroupName != nil {
             map["EgressProxyRuleGroupName"] = self.egressProxyRuleGroupName!
+        }
+        if self.forwardPolicy != nil {
+            map["ForwardPolicy"] = self.forwardPolicy?.toMap()
         }
         return map
     }
@@ -9707,6 +10261,11 @@ public class UpdateEgressProxyRuleGroupAttributeRequest : Tea.TeaModel {
         }
         if let value = dict["EgressProxyRuleGroupName"] as? String {
             self.egressProxyRuleGroupName = value
+        }
+        if let value = dict["ForwardPolicy"] as? [String: Any?] {
+            var model = UpdateEgressProxyRuleGroupAttributeRequest.ForwardPolicy()
+            model.fromMap(value)
+            self.forwardPolicy = model
         }
     }
 }
