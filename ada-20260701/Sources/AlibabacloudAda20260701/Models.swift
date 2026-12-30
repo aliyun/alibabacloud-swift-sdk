@@ -1315,6 +1315,8 @@ public class CreateDashboardResponseBody : Tea.TeaModel {
 
         public var revision: String?
 
+        public var thumbnailUrl: String?
+
         public var title: String?
 
         public override init() {
@@ -1358,6 +1360,9 @@ public class CreateDashboardResponseBody : Tea.TeaModel {
             if self.revision != nil {
                 map["Revision"] = self.revision!
             }
+            if self.thumbnailUrl != nil {
+                map["ThumbnailUrl"] = self.thumbnailUrl!
+            }
             if self.title != nil {
                 map["Title"] = self.title!
             }
@@ -1392,6 +1397,9 @@ public class CreateDashboardResponseBody : Tea.TeaModel {
             }
             if let value = dict["Revision"] as? String {
                 self.revision = value
+            }
+            if let value = dict["ThumbnailUrl"] as? String {
+                self.thumbnailUrl = value
             }
             if let value = dict["Title"] as? String {
                 self.title = value
@@ -1500,6 +1508,8 @@ public class CreateDashboardResponse : Tea.TeaModel {
 public class CreateDashboardSourceUploadRequest : Tea.TeaModel {
     public var endpoint: String?
 
+    public var purpose: String?
+
     public var sizeBytes: Int32?
 
     public override init() {
@@ -1519,6 +1529,9 @@ public class CreateDashboardSourceUploadRequest : Tea.TeaModel {
         if self.endpoint != nil {
             map["Endpoint"] = self.endpoint!
         }
+        if self.purpose != nil {
+            map["Purpose"] = self.purpose!
+        }
         if self.sizeBytes != nil {
             map["SizeBytes"] = self.sizeBytes!
         }
@@ -1529,6 +1542,9 @@ public class CreateDashboardSourceUploadRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["Endpoint"] as? String {
             self.endpoint = value
+        }
+        if let value = dict["Purpose"] as? String {
+            self.purpose = value
         }
         if let value = dict["SizeBytes"] as? Int32 {
             self.sizeBytes = value
@@ -3888,6 +3904,8 @@ public class GetDashboardResponseBody : Tea.TeaModel {
 
         public var revision: String?
 
+        public var thumbnailUrl: String?
+
         public var title: String?
 
         public override init() {
@@ -3931,6 +3949,9 @@ public class GetDashboardResponseBody : Tea.TeaModel {
             if self.revision != nil {
                 map["Revision"] = self.revision!
             }
+            if self.thumbnailUrl != nil {
+                map["ThumbnailUrl"] = self.thumbnailUrl!
+            }
             if self.title != nil {
                 map["Title"] = self.title!
             }
@@ -3965,6 +3986,9 @@ public class GetDashboardResponseBody : Tea.TeaModel {
             }
             if let value = dict["Revision"] as? String {
                 self.revision = value
+            }
+            if let value = dict["ThumbnailUrl"] as? String {
+                self.thumbnailUrl = value
             }
             if let value = dict["Title"] as? String {
                 self.title = value
@@ -6692,6 +6716,8 @@ public class ListDashboardsResponseBody : Tea.TeaModel {
 
         public var revision: String?
 
+        public var thumbnailUrl: String?
+
         public var title: String?
 
         public override init() {
@@ -6735,6 +6761,9 @@ public class ListDashboardsResponseBody : Tea.TeaModel {
             if self.revision != nil {
                 map["Revision"] = self.revision!
             }
+            if self.thumbnailUrl != nil {
+                map["ThumbnailUrl"] = self.thumbnailUrl!
+            }
             if self.title != nil {
                 map["Title"] = self.title!
             }
@@ -6769,6 +6798,9 @@ public class ListDashboardsResponseBody : Tea.TeaModel {
             }
             if let value = dict["Revision"] as? String {
                 self.revision = value
+            }
+            if let value = dict["ThumbnailUrl"] as? String {
+                self.thumbnailUrl = value
             }
             if let value = dict["Title"] as? String {
                 self.title = value
@@ -10790,6 +10822,10 @@ public class UpdateDashboardRequest : Tea.TeaModel {
 
     public var sourceUploadId: String?
 
+    public var thumbnailUploadId: String?
+
+    public var thumbnailVersion: String?
+
     public var title: String?
 
     public override init() {
@@ -10833,6 +10869,12 @@ public class UpdateDashboardRequest : Tea.TeaModel {
         if self.sourceUploadId != nil {
             map["SourceUploadId"] = self.sourceUploadId!
         }
+        if self.thumbnailUploadId != nil {
+            map["ThumbnailUploadId"] = self.thumbnailUploadId!
+        }
+        if self.thumbnailVersion != nil {
+            map["ThumbnailVersion"] = self.thumbnailVersion!
+        }
         if self.title != nil {
             map["Title"] = self.title!
         }
@@ -10868,6 +10910,12 @@ public class UpdateDashboardRequest : Tea.TeaModel {
         if let value = dict["SourceUploadId"] as? String {
             self.sourceUploadId = value
         }
+        if let value = dict["ThumbnailUploadId"] as? String {
+            self.thumbnailUploadId = value
+        }
+        if let value = dict["ThumbnailVersion"] as? String {
+            self.thumbnailVersion = value
+        }
         if let value = dict["Title"] as? String {
             self.title = value
         }
@@ -10893,6 +10941,8 @@ public class UpdateDashboardResponseBody : Tea.TeaModel {
         public var publishedVersion: String?
 
         public var revision: String?
+
+        public var thumbnailUrl: String?
 
         public var title: String?
 
@@ -10937,6 +10987,9 @@ public class UpdateDashboardResponseBody : Tea.TeaModel {
             if self.revision != nil {
                 map["Revision"] = self.revision!
             }
+            if self.thumbnailUrl != nil {
+                map["ThumbnailUrl"] = self.thumbnailUrl!
+            }
             if self.title != nil {
                 map["Title"] = self.title!
             }
@@ -10971,6 +11024,9 @@ public class UpdateDashboardResponseBody : Tea.TeaModel {
             }
             if let value = dict["Revision"] as? String {
                 self.revision = value
+            }
+            if let value = dict["ThumbnailUrl"] as? String {
+                self.thumbnailUrl = value
             }
             if let value = dict["Title"] as? String {
                 self.title = value

@@ -15,6 +15,7 @@ open class Client : AlibabacloudOpenApi.Client {
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("ada", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -328,6 +329,9 @@ open class Client : AlibabacloudOpenApi.Client {
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.endpoint)) {
             body["Endpoint"] = request.endpoint ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.purpose)) {
+            body["Purpose"] = request.purpose ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.sizeBytes)) {
             body["SizeBytes"] = request.sizeBytes!;
@@ -1919,6 +1923,12 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.sourceUploadId)) {
             body["SourceUploadId"] = request.sourceUploadId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.thumbnailUploadId)) {
+            body["ThumbnailUploadId"] = request.thumbnailUploadId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.thumbnailVersion)) {
+            body["ThumbnailVersion"] = request.thumbnailVersion ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.title)) {
             body["Title"] = request.title ?? "";
