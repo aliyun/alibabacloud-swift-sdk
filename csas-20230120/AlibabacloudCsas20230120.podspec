@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudCsas20230120"
-  spec.version      = "1.41.5"
+  spec.version      = "1.41.6"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud csas (20230120) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/csas-20230120" 
@@ -9,6 +9,7 @@ Pod::Spec.new do |spec|
 
   spec.source       = { :git => spec.homepage + '.git', :tag => spec.version }
   spec.source_files = 'Sources/**/*.swift'
+  spec.resource_bundles = { 'AlibabacloudCsas20230120_AlibabacloudCsas20230120' => ['Sources/AlibabacloudCsas20230120/sdk-version.txt'] }
 
   spec.ios.framework   = 'Foundation'
 
@@ -17,10 +18,10 @@ Pod::Spec.new do |spec|
   spec.watchos.deployment_target = '6.0'
   spec.tvos.deployment_target    = '13.0'
 
-  spec.dependency 'Tea',  '~> 1.0.3'
+  spec.dependency 'Tea',  '>= 1.0.3', '< 2.0.0'
   spec.dependency 'TeaUtils',  '~> 1.1.1'
   spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
-  spec.dependency 'AlibabacloudOpenApi',  '~> 1.0.7'
+  spec.dependency 'AlibabacloudOpenApi',  '~> 1.2.0'
   spec.dependency 'AlibabaCloudOpenApiUtil',  '~> 1.0.2'
   spec.dependency 'AlibabacloudEndpointUtil',  '~> 1.0.0'
 

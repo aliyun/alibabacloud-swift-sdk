@@ -46201,6 +46201,10 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody : Tea.TeaModel {
 
         public var timeoutSec: Int32?
 
+        public var urlAccessMode: String?
+
+        public var urlAccessPathLimit: Int64?
+
         public var urlAccessPaths: [ListPrivateAccessApplicationL7SwitchesResponseBody.L7Switches.UrlAccessPaths]?
 
         public var userMarkStatus: String?
@@ -46245,6 +46249,12 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody : Tea.TeaModel {
             }
             if self.timeoutSec != nil {
                 map["TimeoutSec"] = self.timeoutSec!
+            }
+            if self.urlAccessMode != nil {
+                map["UrlAccessMode"] = self.urlAccessMode!
+            }
+            if self.urlAccessPathLimit != nil {
+                map["UrlAccessPathLimit"] = self.urlAccessPathLimit!
             }
             if self.urlAccessPaths != nil {
                 var tmp : [Any] = []
@@ -46294,6 +46304,12 @@ public class ListPrivateAccessApplicationL7SwitchesResponseBody : Tea.TeaModel {
             }
             if let value = dict["TimeoutSec"] as? Int32 {
                 self.timeoutSec = value
+            }
+            if let value = dict["UrlAccessMode"] as? String {
+                self.urlAccessMode = value
+            }
+            if let value = dict["UrlAccessPathLimit"] as? Int64 {
+                self.urlAccessPathLimit = value
             }
             if let value = dict["UrlAccessPaths"] as? [Any?] {
                 var tmp : [ListPrivateAccessApplicationL7SwitchesResponseBody.L7Switches.UrlAccessPaths] = []
@@ -68233,6 +68249,44 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest : Tea.TeaModel {
             }
         }
     }
+    public class UrlAccessPathsV2 : Tea.TeaModel {
+        public var allowMethods: [String]?
+
+        public var urls: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.allowMethods != nil {
+                map["AllowMethods"] = self.allowMethods!
+            }
+            if self.urls != nil {
+                map["Urls"] = self.urls!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AllowMethods"] as? [String] {
+                self.allowMethods = value
+            }
+            if let value = dict["Urls"] as? [String] {
+                self.urls = value
+            }
+        }
+    }
     public var applicationId: String?
 
     public var devTagMarkStatus: String?
@@ -68247,7 +68301,11 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest : Tea.TeaModel {
 
     public var timeoutSec: Int32?
 
+    public var urlAccessMode: String?
+
     public var urlAccessPaths: [UpdatePrivateAccessApplicationL7SwitchRequest.UrlAccessPaths]?
+
+    public var urlAccessPathsV2: [UpdatePrivateAccessApplicationL7SwitchRequest.UrlAccessPathsV2]?
 
     public var userMarkStatus: String?
 
@@ -68292,12 +68350,22 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest : Tea.TeaModel {
         if self.timeoutSec != nil {
             map["TimeoutSec"] = self.timeoutSec!
         }
+        if self.urlAccessMode != nil {
+            map["UrlAccessMode"] = self.urlAccessMode!
+        }
         if self.urlAccessPaths != nil {
             var tmp : [Any] = []
             for k in self.urlAccessPaths! {
                 tmp.append(k.toMap())
             }
             map["UrlAccessPaths"] = tmp
+        }
+        if self.urlAccessPathsV2 != nil {
+            var tmp : [Any] = []
+            for k in self.urlAccessPathsV2! {
+                tmp.append(k.toMap())
+            }
+            map["UrlAccessPathsV2"] = tmp
         }
         if self.userMarkStatus != nil {
             map["UserMarkStatus"] = self.userMarkStatus!
@@ -68341,6 +68409,9 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest : Tea.TeaModel {
         if let value = dict["TimeoutSec"] as? Int32 {
             self.timeoutSec = value
         }
+        if let value = dict["UrlAccessMode"] as? String {
+            self.urlAccessMode = value
+        }
         if let value = dict["UrlAccessPaths"] as? [Any?] {
             var tmp : [UpdatePrivateAccessApplicationL7SwitchRequest.UrlAccessPaths] = []
             for v in value {
@@ -68353,6 +68424,242 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest : Tea.TeaModel {
                 }
             }
             self.urlAccessPaths = tmp
+        }
+        if let value = dict["UrlAccessPathsV2"] as? [Any?] {
+            var tmp : [UpdatePrivateAccessApplicationL7SwitchRequest.UrlAccessPathsV2] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdatePrivateAccessApplicationL7SwitchRequest.UrlAccessPathsV2()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.urlAccessPathsV2 = tmp
+        }
+        if let value = dict["UserMarkStatus"] as? String {
+            self.userMarkStatus = value
+        }
+        if let value = dict["ZeroTrustStatus"] as? String {
+            self.zeroTrustStatus = value
+        }
+    }
+}
+
+public class UpdatePrivateAccessApplicationL7SwitchShrinkRequest : Tea.TeaModel {
+    public class PortRanges : Tea.TeaModel {
+        public var begin: Int32?
+
+        public var end: Int32?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.begin != nil {
+                map["Begin"] = self.begin!
+            }
+            if self.end != nil {
+                map["End"] = self.end!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["Begin"] as? Int32 {
+                self.begin = value
+            }
+            if let value = dict["End"] as? Int32 {
+                self.end = value
+            }
+        }
+    }
+    public class UrlAccessPaths : Tea.TeaModel {
+        public var allowMethods: [String]?
+
+        public var urls: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.allowMethods != nil {
+                map["AllowMethods"] = self.allowMethods!
+            }
+            if self.urls != nil {
+                map["Urls"] = self.urls!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["AllowMethods"] as? [String] {
+                self.allowMethods = value
+            }
+            if let value = dict["Urls"] as? [String] {
+                self.urls = value
+            }
+        }
+    }
+    public var applicationId: String?
+
+    public var devTagMarkStatus: String?
+
+    public var downloadAuditStatus: String?
+
+    public var portRanges: [UpdatePrivateAccessApplicationL7SwitchShrinkRequest.PortRanges]?
+
+    public var srcIpMarkStatus: String?
+
+    public var status: String?
+
+    public var timeoutSec: Int32?
+
+    public var urlAccessMode: String?
+
+    public var urlAccessPaths: [UpdatePrivateAccessApplicationL7SwitchShrinkRequest.UrlAccessPaths]?
+
+    public var urlAccessPathsV2Shrink: String?
+
+    public var userMarkStatus: String?
+
+    public var zeroTrustStatus: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.applicationId != nil {
+            map["ApplicationId"] = self.applicationId!
+        }
+        if self.devTagMarkStatus != nil {
+            map["DevTagMarkStatus"] = self.devTagMarkStatus!
+        }
+        if self.downloadAuditStatus != nil {
+            map["DownloadAuditStatus"] = self.downloadAuditStatus!
+        }
+        if self.portRanges != nil {
+            var tmp : [Any] = []
+            for k in self.portRanges! {
+                tmp.append(k.toMap())
+            }
+            map["PortRanges"] = tmp
+        }
+        if self.srcIpMarkStatus != nil {
+            map["SrcIpMarkStatus"] = self.srcIpMarkStatus!
+        }
+        if self.status != nil {
+            map["Status"] = self.status!
+        }
+        if self.timeoutSec != nil {
+            map["TimeoutSec"] = self.timeoutSec!
+        }
+        if self.urlAccessMode != nil {
+            map["UrlAccessMode"] = self.urlAccessMode!
+        }
+        if self.urlAccessPaths != nil {
+            var tmp : [Any] = []
+            for k in self.urlAccessPaths! {
+                tmp.append(k.toMap())
+            }
+            map["UrlAccessPaths"] = tmp
+        }
+        if self.urlAccessPathsV2Shrink != nil {
+            map["UrlAccessPathsV2"] = self.urlAccessPathsV2Shrink!
+        }
+        if self.userMarkStatus != nil {
+            map["UserMarkStatus"] = self.userMarkStatus!
+        }
+        if self.zeroTrustStatus != nil {
+            map["ZeroTrustStatus"] = self.zeroTrustStatus!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["ApplicationId"] as? String {
+            self.applicationId = value
+        }
+        if let value = dict["DevTagMarkStatus"] as? String {
+            self.devTagMarkStatus = value
+        }
+        if let value = dict["DownloadAuditStatus"] as? String {
+            self.downloadAuditStatus = value
+        }
+        if let value = dict["PortRanges"] as? [Any?] {
+            var tmp : [UpdatePrivateAccessApplicationL7SwitchShrinkRequest.PortRanges] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdatePrivateAccessApplicationL7SwitchShrinkRequest.PortRanges()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.portRanges = tmp
+        }
+        if let value = dict["SrcIpMarkStatus"] as? String {
+            self.srcIpMarkStatus = value
+        }
+        if let value = dict["Status"] as? String {
+            self.status = value
+        }
+        if let value = dict["TimeoutSec"] as? Int32 {
+            self.timeoutSec = value
+        }
+        if let value = dict["UrlAccessMode"] as? String {
+            self.urlAccessMode = value
+        }
+        if let value = dict["UrlAccessPaths"] as? [Any?] {
+            var tmp : [UpdatePrivateAccessApplicationL7SwitchShrinkRequest.UrlAccessPaths] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdatePrivateAccessApplicationL7SwitchShrinkRequest.UrlAccessPaths()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.urlAccessPaths = tmp
+        }
+        if let value = dict["UrlAccessPathsV2"] as? String {
+            self.urlAccessPathsV2Shrink = value
         }
         if let value = dict["UserMarkStatus"] as? String {
             self.userMarkStatus = value
@@ -68455,6 +68762,10 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody : Tea.TeaModel {
 
         public var timeoutSec: Int32?
 
+        public var urlAccessMode: String?
+
+        public var urlAccessPathLimit: Int64?
+
         public var urlAccessPaths: [UpdatePrivateAccessApplicationL7SwitchResponseBody.L7Switch.UrlAccessPaths]?
 
         public var userMarkStatus: String?
@@ -68499,6 +68810,12 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody : Tea.TeaModel {
             }
             if self.timeoutSec != nil {
                 map["TimeoutSec"] = self.timeoutSec!
+            }
+            if self.urlAccessMode != nil {
+                map["UrlAccessMode"] = self.urlAccessMode!
+            }
+            if self.urlAccessPathLimit != nil {
+                map["UrlAccessPathLimit"] = self.urlAccessPathLimit!
             }
             if self.urlAccessPaths != nil {
                 var tmp : [Any] = []
@@ -68548,6 +68865,12 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody : Tea.TeaModel {
             }
             if let value = dict["TimeoutSec"] as? Int32 {
                 self.timeoutSec = value
+            }
+            if let value = dict["UrlAccessMode"] as? String {
+                self.urlAccessMode = value
+            }
+            if let value = dict["UrlAccessPathLimit"] as? Int64 {
+                self.urlAccessPathLimit = value
             }
             if let value = dict["UrlAccessPaths"] as? [Any?] {
                 var tmp : [UpdatePrivateAccessApplicationL7SwitchResponseBody.L7Switch.UrlAccessPaths] = []

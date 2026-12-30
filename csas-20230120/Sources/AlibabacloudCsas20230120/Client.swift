@@ -19,6 +19,7 @@ open class Client : AlibabacloudOpenApi.Client {
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("csas", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -7806,8 +7807,13 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
-    public func updatePrivateAccessApplicationL7SwitchWithOptions(_ request: UpdatePrivateAccessApplicationL7SwitchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdatePrivateAccessApplicationL7SwitchResponse {
-        try TeaUtils.Client.validateModel(request)
+    public func updatePrivateAccessApplicationL7SwitchWithOptions(_ tmpReq: UpdatePrivateAccessApplicationL7SwitchRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdatePrivateAccessApplicationL7SwitchResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpdatePrivateAccessApplicationL7SwitchShrinkRequest = UpdatePrivateAccessApplicationL7SwitchShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.urlAccessPathsV2)) {
+            request.urlAccessPathsV2Shrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.urlAccessPathsV2, "UrlAccessPathsV2", "json")
+        }
         var body: [String: Any] = [:]
         if (!TeaUtils.Client.isUnset(request.applicationId)) {
             body["ApplicationId"] = request.applicationId ?? "";
@@ -7831,8 +7837,14 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.timeoutSec)) {
             body["TimeoutSec"] = request.timeoutSec!;
         }
+        if (!TeaUtils.Client.isUnset(request.urlAccessMode)) {
+            body["UrlAccessMode"] = request.urlAccessMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.urlAccessPaths)) {
             bodyFlat["UrlAccessPaths"] = request.urlAccessPaths ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.urlAccessPathsV2Shrink)) {
+            body["UrlAccessPathsV2"] = request.urlAccessPathsV2Shrink ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.userMarkStatus)) {
             body["UserMarkStatus"] = request.userMarkStatus ?? "";
