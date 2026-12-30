@@ -1660,8 +1660,14 @@ open class Client : AlibabacloudOpenApi.Client {
             query["clientToken"] = request.clientToken ?? "";
         }
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.billingMode)) {
+            body["billingMode"] = request.billingMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.callStrategy)) {
             body["callStrategy"] = request.callStrategy ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.credit)) {
+            body["credit"] = request.credit!;
         }
         if (!TeaUtils.Client.isUnset(request.fallbackTargets)) {
             body["fallbackTargets"] = request.fallbackTargets ?? [];
@@ -8943,8 +8949,14 @@ open class Client : AlibabacloudOpenApi.Client {
     public func previewLogicalModelUpdateWithOptions(_ logicalModelId: String, _ request: PreviewLogicalModelUpdateRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> PreviewLogicalModelUpdateResponse {
         try TeaUtils.Client.validateModel(request)
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.billingMode)) {
+            body["billingMode"] = request.billingMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.callStrategy)) {
             body["callStrategy"] = request.callStrategy ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.credit)) {
+            body["credit"] = request.credit!;
         }
         if (!TeaUtils.Client.isUnset(request.fallbackTargets)) {
             body["fallbackTargets"] = request.fallbackTargets ?? [];
@@ -10718,8 +10730,14 @@ open class Client : AlibabacloudOpenApi.Client {
             query["expectedRevision"] = request.expectedRevision!;
         }
         var body: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.billingMode)) {
+            body["billingMode"] = request.billingMode ?? "";
+        }
         if (!TeaUtils.Client.isUnset(request.callStrategy)) {
             body["callStrategy"] = request.callStrategy ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.credit)) {
+            body["credit"] = request.credit!;
         }
         if (!TeaUtils.Client.isUnset(request.fallbackTargets)) {
             body["fallbackTargets"] = request.fallbackTargets ?? [];

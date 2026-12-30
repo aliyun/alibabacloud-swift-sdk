@@ -7329,6 +7329,60 @@ public class HttpApiApiInfo : Tea.TeaModel {
                 }
             }
         }
+        public class PublishedDomains : Tea.TeaModel {
+            public var domainId: String?
+
+            public var name: String?
+
+            public var networkType: String?
+
+            public var protocol_: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.domainId != nil {
+                    map["domainId"] = self.domainId!
+                }
+                if self.name != nil {
+                    map["name"] = self.name!
+                }
+                if self.networkType != nil {
+                    map["networkType"] = self.networkType!
+                }
+                if self.protocol_ != nil {
+                    map["protocol"] = self.protocol_!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["domainId"] as? String {
+                    self.domainId = value
+                }
+                if let value = dict["name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["networkType"] as? String {
+                    self.networkType = value
+                }
+                if let value = dict["protocol"] as? String {
+                    self.protocol_ = value
+                }
+            }
+        }
         public class ServiceConfigs : Tea.TeaModel {
             public var gatewayServiceId: String?
 
@@ -7474,11 +7528,17 @@ public class HttpApiApiInfo : Tea.TeaModel {
         }
         public var alias: String?
 
+        public var apiInstanceId: String?
+
         public var backendScene: String?
 
         public var backendType: String?
 
+        public var currentRevisionId: String?
+
         public var customDomains: [HttpApiDomainInfo]?
+
+        public var deployErrorMessage: String?
 
         public var deployStatus: String?
 
@@ -7487,6 +7547,8 @@ public class HttpApiApiInfo : Tea.TeaModel {
         public var gatewayInfo: HttpApiApiInfo.Environments.GatewayInfo?
 
         public var name: String?
+
+        public var publishedDomains: [HttpApiApiInfo.Environments.PublishedDomains]?
 
         public var serviceConfigs: [HttpApiApiInfo.Environments.ServiceConfigs]?
 
@@ -7512,11 +7574,17 @@ public class HttpApiApiInfo : Tea.TeaModel {
             if self.alias != nil {
                 map["alias"] = self.alias!
             }
+            if self.apiInstanceId != nil {
+                map["apiInstanceId"] = self.apiInstanceId!
+            }
             if self.backendScene != nil {
                 map["backendScene"] = self.backendScene!
             }
             if self.backendType != nil {
                 map["backendType"] = self.backendType!
+            }
+            if self.currentRevisionId != nil {
+                map["currentRevisionId"] = self.currentRevisionId!
             }
             if self.customDomains != nil {
                 var tmp : [Any] = []
@@ -7524,6 +7592,9 @@ public class HttpApiApiInfo : Tea.TeaModel {
                     tmp.append(k.toMap())
                 }
                 map["customDomains"] = tmp
+            }
+            if self.deployErrorMessage != nil {
+                map["deployErrorMessage"] = self.deployErrorMessage!
             }
             if self.deployStatus != nil {
                 map["deployStatus"] = self.deployStatus!
@@ -7536,6 +7607,13 @@ public class HttpApiApiInfo : Tea.TeaModel {
             }
             if self.name != nil {
                 map["name"] = self.name!
+            }
+            if self.publishedDomains != nil {
+                var tmp : [Any] = []
+                for k in self.publishedDomains! {
+                    tmp.append(k.toMap())
+                }
+                map["publishedDomains"] = tmp
             }
             if self.serviceConfigs != nil {
                 var tmp : [Any] = []
@@ -7562,11 +7640,17 @@ public class HttpApiApiInfo : Tea.TeaModel {
             if let value = dict["alias"] as? String {
                 self.alias = value
             }
+            if let value = dict["apiInstanceId"] as? String {
+                self.apiInstanceId = value
+            }
             if let value = dict["backendScene"] as? String {
                 self.backendScene = value
             }
             if let value = dict["backendType"] as? String {
                 self.backendType = value
+            }
+            if let value = dict["currentRevisionId"] as? String {
+                self.currentRevisionId = value
             }
             if let value = dict["customDomains"] as? [Any?] {
                 var tmp : [HttpApiDomainInfo] = []
@@ -7581,6 +7665,9 @@ public class HttpApiApiInfo : Tea.TeaModel {
                 }
                 self.customDomains = tmp
             }
+            if let value = dict["deployErrorMessage"] as? String {
+                self.deployErrorMessage = value
+            }
             if let value = dict["deployStatus"] as? String {
                 self.deployStatus = value
             }
@@ -7594,6 +7681,19 @@ public class HttpApiApiInfo : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["publishedDomains"] as? [Any?] {
+                var tmp : [HttpApiApiInfo.Environments.PublishedDomains] = []
+                for v in value {
+                    if v != nil {
+                        var model = HttpApiApiInfo.Environments.PublishedDomains()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.publishedDomains = tmp
             }
             if let value = dict["serviceConfigs"] as? [Any?] {
                 var tmp : [HttpApiApiInfo.Environments.ServiceConfigs] = []
@@ -11131,6 +11231,60 @@ public class HttpRoute : Tea.TeaModel {
                 }
             }
         }
+        public class PublishedDomains : Tea.TeaModel {
+            public var domainId: String?
+
+            public var name: String?
+
+            public var networkType: String?
+
+            public var protocol_: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.domainId != nil {
+                    map["domainId"] = self.domainId!
+                }
+                if self.name != nil {
+                    map["name"] = self.name!
+                }
+                if self.networkType != nil {
+                    map["networkType"] = self.networkType!
+                }
+                if self.protocol_ != nil {
+                    map["protocol"] = self.protocol_!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["domainId"] as? String {
+                    self.domainId = value
+                }
+                if let value = dict["name"] as? String {
+                    self.name = value
+                }
+                if let value = dict["networkType"] as? String {
+                    self.networkType = value
+                }
+                if let value = dict["protocol"] as? String {
+                    self.protocol_ = value
+                }
+            }
+        }
         public class SubDomains : Tea.TeaModel {
             public var domainId: String?
 
@@ -11193,6 +11347,8 @@ public class HttpRoute : Tea.TeaModel {
 
         public var name: String?
 
+        public var publishedDomains: [HttpRoute.EnvironmentInfo.PublishedDomains]?
+
         public var subDomains: [HttpRoute.EnvironmentInfo.SubDomains]?
 
         public var subDomainsPublished: Bool?
@@ -11224,6 +11380,13 @@ public class HttpRoute : Tea.TeaModel {
             if self.name != nil {
                 map["name"] = self.name!
             }
+            if self.publishedDomains != nil {
+                var tmp : [Any] = []
+                for k in self.publishedDomains! {
+                    tmp.append(k.toMap())
+                }
+                map["publishedDomains"] = tmp
+            }
             if self.subDomains != nil {
                 var tmp : [Any] = []
                 for k in self.subDomains! {
@@ -11252,6 +11415,19 @@ public class HttpRoute : Tea.TeaModel {
             }
             if let value = dict["name"] as? String {
                 self.name = value
+            }
+            if let value = dict["publishedDomains"] as? [Any?] {
+                var tmp : [HttpRoute.EnvironmentInfo.PublishedDomains] = []
+                for v in value {
+                    if v != nil {
+                        var model = HttpRoute.EnvironmentInfo.PublishedDomains()
+                        if v != nil {
+                            model.fromMap(v as? [String: Any?])
+                        }
+                        tmp.append(model)
+                    }
+                }
+                self.publishedDomains = tmp
             }
             if let value = dict["subDomains"] as? [Any?] {
                 var tmp : [HttpRoute.EnvironmentInfo.SubDomains] = []
@@ -11388,6 +11564,8 @@ public class HttpRoute : Tea.TeaModel {
 
     public var createTimestamp: Int64?
 
+    public var deployErrorMessage: String?
+
     public var deployStatus: String?
 
     public var description_: String?
@@ -11441,6 +11619,9 @@ public class HttpRoute : Tea.TeaModel {
         }
         if self.createTimestamp != nil {
             map["createTimestamp"] = self.createTimestamp!
+        }
+        if self.deployErrorMessage != nil {
+            map["deployErrorMessage"] = self.deployErrorMessage!
         }
         if self.deployStatus != nil {
             map["deployStatus"] = self.deployStatus!
@@ -11504,6 +11685,9 @@ public class HttpRoute : Tea.TeaModel {
         }
         if let value = dict["createTimestamp"] as? Int64 {
             self.createTimestamp = value
+        }
+        if let value = dict["deployErrorMessage"] as? String {
+            self.deployErrorMessage = value
         }
         if let value = dict["deployStatus"] as? String {
             self.deployStatus = value
@@ -27773,6 +27957,60 @@ public class CreateHttpApiVersionResponse : Tea.TeaModel {
 }
 
 public class CreateLogicalModelRequest : Tea.TeaModel {
+    public class Credit : Tea.TeaModel {
+        public var cacheCost: Double?
+
+        public var inputCost: Double?
+
+        public var outputCost: Double?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cacheCost != nil {
+                map["cacheCost"] = self.cacheCost!
+            }
+            if self.inputCost != nil {
+                map["inputCost"] = self.inputCost!
+            }
+            if self.outputCost != nil {
+                map["outputCost"] = self.outputCost!
+            }
+            if self.type != nil {
+                map["type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cacheCost"] as? Double {
+                self.cacheCost = value
+            }
+            if let value = dict["inputCost"] as? Double {
+                self.inputCost = value
+            }
+            if let value = dict["outputCost"] as? Double {
+                self.outputCost = value
+            }
+            if let value = dict["type"] as? String {
+                self.type = value
+            }
+        }
+    }
     public class FallbackTargets : Tea.TeaModel {
         public var modelCardId: String?
 
@@ -28019,7 +28257,11 @@ public class CreateLogicalModelRequest : Tea.TeaModel {
             }
         }
     }
+    public var billingMode: String?
+
     public var callStrategy: String?
+
+    public var credit: CreateLogicalModelRequest.Credit?
 
     public var fallbackTargets: [CreateLogicalModelRequest.FallbackTargets]?
 
@@ -28047,13 +28289,20 @@ public class CreateLogicalModelRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.credit?.validate()
         try self.slots?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.billingMode != nil {
+            map["billingMode"] = self.billingMode!
+        }
         if self.callStrategy != nil {
             map["callStrategy"] = self.callStrategy!
+        }
+        if self.credit != nil {
+            map["credit"] = self.credit?.toMap()
         }
         if self.fallbackTargets != nil {
             var tmp : [Any] = []
@@ -28092,8 +28341,16 @@ public class CreateLogicalModelRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["billingMode"] as? String {
+            self.billingMode = value
+        }
         if let value = dict["callStrategy"] as? String {
             self.callStrategy = value
+        }
+        if let value = dict["credit"] as? [String: Any?] {
+            var model = CreateLogicalModelRequest.Credit()
+            model.fromMap(value)
+            self.credit = model
         }
         if let value = dict["fallbackTargets"] as? [Any?] {
             var tmp : [CreateLogicalModelRequest.FallbackTargets] = []
@@ -28186,6 +28443,60 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["path"] as? String {
                     self.path = value
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class Credit : Tea.TeaModel {
+            public var cacheCost: Double?
+
+            public var inputCost: Double?
+
+            public var outputCost: Double?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cacheCost != nil {
+                    map["cacheCost"] = self.cacheCost!
+                }
+                if self.inputCost != nil {
+                    map["inputCost"] = self.inputCost!
+                }
+                if self.outputCost != nil {
+                    map["outputCost"] = self.outputCost!
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["cacheCost"] as? Double {
+                    self.cacheCost = value
+                }
+                if let value = dict["inputCost"] as? Double {
+                    self.inputCost = value
+                }
+                if let value = dict["outputCost"] as? Double {
+                    self.outputCost = value
                 }
                 if let value = dict["type"] as? String {
                     self.type = value
@@ -28548,7 +28859,11 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
         }
         public var availablePaths: [CreateLogicalModelResponseBody.Data.AvailablePaths]?
 
+        public var billingMode: String?
+
         public var callStrategy: String?
+
+        public var credit: CreateLogicalModelResponseBody.Data.Credit?
 
         public var deployment: CreateLogicalModelResponseBody.Data.Deployment?
 
@@ -28588,6 +28903,7 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.credit?.validate()
             try self.deployment?.validate()
             try self.meta?.validate()
             try self.slots?.validate()
@@ -28602,8 +28918,14 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 map["availablePaths"] = tmp
             }
+            if self.billingMode != nil {
+                map["billingMode"] = self.billingMode!
+            }
             if self.callStrategy != nil {
                 map["callStrategy"] = self.callStrategy!
+            }
+            if self.credit != nil {
+                map["credit"] = self.credit?.toMap()
             }
             if self.deployment != nil {
                 map["deployment"] = self.deployment?.toMap()
@@ -28673,8 +28995,16 @@ public class CreateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 self.availablePaths = tmp
             }
+            if let value = dict["billingMode"] as? String {
+                self.billingMode = value
+            }
             if let value = dict["callStrategy"] as? String {
                 self.callStrategy = value
+            }
+            if let value = dict["credit"] as? [String: Any?] {
+                var model = CreateLogicalModelResponseBody.Data.Credit()
+                model.fromMap(value)
+                self.credit = model
             }
             if let value = dict["deployment"] as? [String: Any?] {
                 var model = CreateLogicalModelResponseBody.Data.Deployment()
@@ -52552,6 +52882,60 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class Credit : Tea.TeaModel {
+            public var cacheCost: Double?
+
+            public var inputCost: Double?
+
+            public var outputCost: Double?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cacheCost != nil {
+                    map["cacheCost"] = self.cacheCost!
+                }
+                if self.inputCost != nil {
+                    map["inputCost"] = self.inputCost!
+                }
+                if self.outputCost != nil {
+                    map["outputCost"] = self.outputCost!
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["cacheCost"] as? Double {
+                    self.cacheCost = value
+                }
+                if let value = dict["inputCost"] as? Double {
+                    self.inputCost = value
+                }
+                if let value = dict["outputCost"] as? Double {
+                    self.outputCost = value
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
         public class Deployment : Tea.TeaModel {
             public var operationId: String?
 
@@ -52908,7 +53292,11 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
         }
         public var availablePaths: [GetLogicalModelResponseBody.Data.AvailablePaths]?
 
+        public var billingMode: String?
+
         public var callStrategy: String?
+
+        public var credit: GetLogicalModelResponseBody.Data.Credit?
 
         public var deployment: GetLogicalModelResponseBody.Data.Deployment?
 
@@ -52948,6 +53336,7 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.credit?.validate()
             try self.deployment?.validate()
             try self.meta?.validate()
             try self.slots?.validate()
@@ -52962,8 +53351,14 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
                 }
                 map["availablePaths"] = tmp
             }
+            if self.billingMode != nil {
+                map["billingMode"] = self.billingMode!
+            }
             if self.callStrategy != nil {
                 map["callStrategy"] = self.callStrategy!
+            }
+            if self.credit != nil {
+                map["credit"] = self.credit?.toMap()
             }
             if self.deployment != nil {
                 map["deployment"] = self.deployment?.toMap()
@@ -53033,8 +53428,16 @@ public class GetLogicalModelResponseBody : Tea.TeaModel {
                 }
                 self.availablePaths = tmp
             }
+            if let value = dict["billingMode"] as? String {
+                self.billingMode = value
+            }
             if let value = dict["callStrategy"] as? String {
                 self.callStrategy = value
+            }
+            if let value = dict["credit"] as? [String: Any?] {
+                var model = GetLogicalModelResponseBody.Data.Credit()
+                model.fromMap(value)
+                self.credit = model
             }
             if let value = dict["deployment"] as? [String: Any?] {
                 var model = GetLogicalModelResponseBody.Data.Deployment()
@@ -72931,6 +73334,8 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
                 }
             }
             public class Vpc : Tea.TeaModel {
+                public var name: String?
+
                 public var vpcId: String?
 
                 public override init() {
@@ -72947,6 +73352,9 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.name != nil {
+                        map["name"] = self.name!
+                    }
                     if self.vpcId != nil {
                         map["vpcId"] = self.vpcId!
                     }
@@ -72955,6 +73363,9 @@ public class ListGatewaysResponseBody : Tea.TeaModel {
 
                 public override func fromMap(_ dict: [String: Any?]?) -> Void {
                     guard let dict else { return }
+                    if let value = dict["name"] as? String {
+                        self.name = value
+                    }
                     if let value = dict["vpcId"] as? String {
                         self.vpcId = value
                     }
@@ -76092,6 +76503,60 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
                     }
                 }
             }
+            public class Credit : Tea.TeaModel {
+                public var cacheCost: Double?
+
+                public var inputCost: Double?
+
+                public var outputCost: Double?
+
+                public var type: String?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.cacheCost != nil {
+                        map["cacheCost"] = self.cacheCost!
+                    }
+                    if self.inputCost != nil {
+                        map["inputCost"] = self.inputCost!
+                    }
+                    if self.outputCost != nil {
+                        map["outputCost"] = self.outputCost!
+                    }
+                    if self.type != nil {
+                        map["type"] = self.type!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["cacheCost"] as? Double {
+                        self.cacheCost = value
+                    }
+                    if let value = dict["inputCost"] as? Double {
+                        self.inputCost = value
+                    }
+                    if let value = dict["outputCost"] as? Double {
+                        self.outputCost = value
+                    }
+                    if let value = dict["type"] as? String {
+                        self.type = value
+                    }
+                }
+            }
             public class Deployment : Tea.TeaModel {
                 public var operationId: String?
 
@@ -76448,7 +76913,11 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
             }
             public var availablePaths: [ListLogicalModelsResponseBody.Data.Items.AvailablePaths]?
 
+            public var billingMode: String?
+
             public var callStrategy: String?
+
+            public var credit: ListLogicalModelsResponseBody.Data.Items.Credit?
 
             public var deployment: ListLogicalModelsResponseBody.Data.Items.Deployment?
 
@@ -76488,6 +76957,7 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.credit?.validate()
                 try self.deployment?.validate()
                 try self.meta?.validate()
                 try self.slots?.validate()
@@ -76502,8 +76972,14 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
                     }
                     map["availablePaths"] = tmp
                 }
+                if self.billingMode != nil {
+                    map["billingMode"] = self.billingMode!
+                }
                 if self.callStrategy != nil {
                     map["callStrategy"] = self.callStrategy!
+                }
+                if self.credit != nil {
+                    map["credit"] = self.credit?.toMap()
                 }
                 if self.deployment != nil {
                     map["deployment"] = self.deployment?.toMap()
@@ -76573,8 +77049,16 @@ public class ListLogicalModelsResponseBody : Tea.TeaModel {
                     }
                     self.availablePaths = tmp
                 }
+                if let value = dict["billingMode"] as? String {
+                    self.billingMode = value
+                }
                 if let value = dict["callStrategy"] as? String {
                     self.callStrategy = value
+                }
+                if let value = dict["credit"] as? [String: Any?] {
+                    var model = ListLogicalModelsResponseBody.Data.Items.Credit()
+                    model.fromMap(value)
+                    self.credit = model
                 }
                 if let value = dict["deployment"] as? [String: Any?] {
                     var model = ListLogicalModelsResponseBody.Data.Items.Deployment()
@@ -87945,6 +88429,60 @@ public class PreviewAiModelSourceModelEndpointsResponse : Tea.TeaModel {
 }
 
 public class PreviewLogicalModelUpdateRequest : Tea.TeaModel {
+    public class Credit : Tea.TeaModel {
+        public var cacheCost: Double?
+
+        public var inputCost: Double?
+
+        public var outputCost: Double?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cacheCost != nil {
+                map["cacheCost"] = self.cacheCost!
+            }
+            if self.inputCost != nil {
+                map["inputCost"] = self.inputCost!
+            }
+            if self.outputCost != nil {
+                map["outputCost"] = self.outputCost!
+            }
+            if self.type != nil {
+                map["type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cacheCost"] as? Double {
+                self.cacheCost = value
+            }
+            if let value = dict["inputCost"] as? Double {
+                self.inputCost = value
+            }
+            if let value = dict["outputCost"] as? Double {
+                self.outputCost = value
+            }
+            if let value = dict["type"] as? String {
+                self.type = value
+            }
+        }
+    }
     public class FallbackTargets : Tea.TeaModel {
         public var modelCardId: String?
 
@@ -88191,7 +88729,11 @@ public class PreviewLogicalModelUpdateRequest : Tea.TeaModel {
             }
         }
     }
+    public var billingMode: String?
+
     public var callStrategy: String?
+
+    public var credit: PreviewLogicalModelUpdateRequest.Credit?
 
     public var fallbackTargets: [PreviewLogicalModelUpdateRequest.FallbackTargets]?
 
@@ -88215,13 +88757,20 @@ public class PreviewLogicalModelUpdateRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.credit?.validate()
         try self.slots?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.billingMode != nil {
+            map["billingMode"] = self.billingMode!
+        }
         if self.callStrategy != nil {
             map["callStrategy"] = self.callStrategy!
+        }
+        if self.credit != nil {
+            map["credit"] = self.credit?.toMap()
         }
         if self.fallbackTargets != nil {
             var tmp : [Any] = []
@@ -88254,8 +88803,16 @@ public class PreviewLogicalModelUpdateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["billingMode"] as? String {
+            self.billingMode = value
+        }
         if let value = dict["callStrategy"] as? String {
             self.callStrategy = value
+        }
+        if let value = dict["credit"] as? [String: Any?] {
+            var model = PreviewLogicalModelUpdateRequest.Credit()
+            model.fromMap(value)
+            self.credit = model
         }
         if let value = dict["fallbackTargets"] as? [Any?] {
             var tmp : [PreviewLogicalModelUpdateRequest.FallbackTargets] = []
@@ -99466,6 +100023,60 @@ public class UpdateHttpApiRouteResponse : Tea.TeaModel {
 }
 
 public class UpdateLogicalModelRequest : Tea.TeaModel {
+    public class Credit : Tea.TeaModel {
+        public var cacheCost: Double?
+
+        public var inputCost: Double?
+
+        public var outputCost: Double?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cacheCost != nil {
+                map["cacheCost"] = self.cacheCost!
+            }
+            if self.inputCost != nil {
+                map["inputCost"] = self.inputCost!
+            }
+            if self.outputCost != nil {
+                map["outputCost"] = self.outputCost!
+            }
+            if self.type != nil {
+                map["type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cacheCost"] as? Double {
+                self.cacheCost = value
+            }
+            if let value = dict["inputCost"] as? Double {
+                self.inputCost = value
+            }
+            if let value = dict["outputCost"] as? Double {
+                self.outputCost = value
+            }
+            if let value = dict["type"] as? String {
+                self.type = value
+            }
+        }
+    }
     public class FallbackTargets : Tea.TeaModel {
         public var modelCardId: String?
 
@@ -99712,7 +100323,11 @@ public class UpdateLogicalModelRequest : Tea.TeaModel {
             }
         }
     }
+    public var billingMode: String?
+
     public var callStrategy: String?
+
+    public var credit: UpdateLogicalModelRequest.Credit?
 
     public var fallbackTargets: [UpdateLogicalModelRequest.FallbackTargets]?
 
@@ -99740,13 +100355,20 @@ public class UpdateLogicalModelRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.credit?.validate()
         try self.slots?.validate()
     }
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.billingMode != nil {
+            map["billingMode"] = self.billingMode!
+        }
         if self.callStrategy != nil {
             map["callStrategy"] = self.callStrategy!
+        }
+        if self.credit != nil {
+            map["credit"] = self.credit?.toMap()
         }
         if self.fallbackTargets != nil {
             var tmp : [Any] = []
@@ -99785,8 +100407,16 @@ public class UpdateLogicalModelRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["billingMode"] as? String {
+            self.billingMode = value
+        }
         if let value = dict["callStrategy"] as? String {
             self.callStrategy = value
+        }
+        if let value = dict["credit"] as? [String: Any?] {
+            var model = UpdateLogicalModelRequest.Credit()
+            model.fromMap(value)
+            self.credit = model
         }
         if let value = dict["fallbackTargets"] as? [Any?] {
             var tmp : [UpdateLogicalModelRequest.FallbackTargets] = []
@@ -99879,6 +100509,60 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["path"] as? String {
                     self.path = value
+                }
+                if let value = dict["type"] as? String {
+                    self.type = value
+                }
+            }
+        }
+        public class Credit : Tea.TeaModel {
+            public var cacheCost: Double?
+
+            public var inputCost: Double?
+
+            public var outputCost: Double?
+
+            public var type: String?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.cacheCost != nil {
+                    map["cacheCost"] = self.cacheCost!
+                }
+                if self.inputCost != nil {
+                    map["inputCost"] = self.inputCost!
+                }
+                if self.outputCost != nil {
+                    map["outputCost"] = self.outputCost!
+                }
+                if self.type != nil {
+                    map["type"] = self.type!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["cacheCost"] as? Double {
+                    self.cacheCost = value
+                }
+                if let value = dict["inputCost"] as? Double {
+                    self.inputCost = value
+                }
+                if let value = dict["outputCost"] as? Double {
+                    self.outputCost = value
                 }
                 if let value = dict["type"] as? String {
                     self.type = value
@@ -100241,7 +100925,11 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
         }
         public var availablePaths: [UpdateLogicalModelResponseBody.Data.AvailablePaths]?
 
+        public var billingMode: String?
+
         public var callStrategy: String?
+
+        public var credit: UpdateLogicalModelResponseBody.Data.Credit?
 
         public var deployment: UpdateLogicalModelResponseBody.Data.Deployment?
 
@@ -100281,6 +100969,7 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.credit?.validate()
             try self.deployment?.validate()
             try self.meta?.validate()
             try self.slots?.validate()
@@ -100295,8 +100984,14 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 map["availablePaths"] = tmp
             }
+            if self.billingMode != nil {
+                map["billingMode"] = self.billingMode!
+            }
             if self.callStrategy != nil {
                 map["callStrategy"] = self.callStrategy!
+            }
+            if self.credit != nil {
+                map["credit"] = self.credit?.toMap()
             }
             if self.deployment != nil {
                 map["deployment"] = self.deployment?.toMap()
@@ -100366,8 +101061,16 @@ public class UpdateLogicalModelResponseBody : Tea.TeaModel {
                 }
                 self.availablePaths = tmp
             }
+            if let value = dict["billingMode"] as? String {
+                self.billingMode = value
+            }
             if let value = dict["callStrategy"] as? String {
                 self.callStrategy = value
+            }
+            if let value = dict["credit"] as? [String: Any?] {
+                var model = UpdateLogicalModelResponseBody.Data.Credit()
+                model.fromMap(value)
+                self.credit = model
             }
             if let value = dict["deployment"] as? [String: Any?] {
                 var model = UpdateLogicalModelResponseBody.Data.Deployment()
