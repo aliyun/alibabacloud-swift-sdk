@@ -10502,6 +10502,313 @@ public class ListWorkspacesResponse : Tea.TeaModel {
     }
 }
 
+public class QueryPayAsYouGoQuotaRuleRequest : Tea.TeaModel {
+    public var accSubObjType: String?
+
+    public var accSubObjValues: [String]?
+
+    public var billTime: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accSubObjType != nil {
+            map["accSubObjType"] = self.accSubObjType!
+        }
+        if self.accSubObjValues != nil {
+            map["accSubObjValues"] = self.accSubObjValues!
+        }
+        if self.billTime != nil {
+            map["billTime"] = self.billTime!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["accSubObjType"] as? String {
+            self.accSubObjType = value
+        }
+        if let value = dict["accSubObjValues"] as? [String] {
+            self.accSubObjValues = value
+        }
+        if let value = dict["billTime"] as? String {
+            self.billTime = value
+        }
+    }
+}
+
+public class QueryPayAsYouGoQuotaRuleShrinkRequest : Tea.TeaModel {
+    public var accSubObjType: String?
+
+    public var accSubObjValuesShrink: String?
+
+    public var billTime: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accSubObjType != nil {
+            map["accSubObjType"] = self.accSubObjType!
+        }
+        if self.accSubObjValuesShrink != nil {
+            map["accSubObjValues"] = self.accSubObjValuesShrink!
+        }
+        if self.billTime != nil {
+            map["billTime"] = self.billTime!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["accSubObjType"] as? String {
+            self.accSubObjType = value
+        }
+        if let value = dict["accSubObjValues"] as? String {
+            self.accSubObjValuesShrink = value
+        }
+        if let value = dict["billTime"] as? String {
+            self.billTime = value
+        }
+    }
+}
+
+public class QueryPayAsYouGoQuotaRuleResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var accSubObjType: String?
+
+        public var accSubObjValue: String?
+
+        public var alertStatus: String?
+
+        public var alertThresholdAmount: Double?
+
+        public var currentAmount: Double?
+
+        public var status: String?
+
+        public var thresholdAmount: Double?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.accSubObjType != nil {
+                map["accSubObjType"] = self.accSubObjType!
+            }
+            if self.accSubObjValue != nil {
+                map["accSubObjValue"] = self.accSubObjValue!
+            }
+            if self.alertStatus != nil {
+                map["alertStatus"] = self.alertStatus!
+            }
+            if self.alertThresholdAmount != nil {
+                map["alertThresholdAmount"] = self.alertThresholdAmount!
+            }
+            if self.currentAmount != nil {
+                map["currentAmount"] = self.currentAmount!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            if self.thresholdAmount != nil {
+                map["thresholdAmount"] = self.thresholdAmount!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["accSubObjType"] as? String {
+                self.accSubObjType = value
+            }
+            if let value = dict["accSubObjValue"] as? String {
+                self.accSubObjValue = value
+            }
+            if let value = dict["alertStatus"] as? String {
+                self.alertStatus = value
+            }
+            if let value = dict["alertThresholdAmount"] as? Double {
+                self.alertThresholdAmount = value
+            }
+            if let value = dict["currentAmount"] as? Double {
+                self.currentAmount = value
+            }
+            if let value = dict["status"] as? String {
+                self.status = value
+            }
+            if let value = dict["thresholdAmount"] as? Double {
+                self.thresholdAmount = value
+            }
+        }
+    }
+    public var code: String?
+
+    public var data: [QueryPayAsYouGoQuotaRuleResponseBody.Data]?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["data"] = tmp
+        }
+        if self.httpStatusCode != nil {
+            map["httpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["data"] as? [Any?] {
+            var tmp : [QueryPayAsYouGoQuotaRuleResponseBody.Data] = []
+            for v in value {
+                if v != nil {
+                    var model = QueryPayAsYouGoQuotaRuleResponseBody.Data()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["httpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class QueryPayAsYouGoQuotaRuleResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: QueryPayAsYouGoQuotaRuleResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = QueryPayAsYouGoQuotaRuleResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class RemoveOrganizationMemberRequest : Tea.TeaModel {
     public var accountIds: [String]?
 
@@ -11164,6 +11471,261 @@ public class RotateTokenPlanKeyResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = RotateTokenPlanKeyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class SetPayAsYouGoQuotaRuleRequest : Tea.TeaModel {
+    public var accSubObjType: String?
+
+    public var accSubObjValues: [String]?
+
+    public var alertStatus: String?
+
+    public var alertThresholdAmount: Double?
+
+    public var status: String?
+
+    public var thresholdAmount: Double?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accSubObjType != nil {
+            map["accSubObjType"] = self.accSubObjType!
+        }
+        if self.accSubObjValues != nil {
+            map["accSubObjValues"] = self.accSubObjValues!
+        }
+        if self.alertStatus != nil {
+            map["alertStatus"] = self.alertStatus!
+        }
+        if self.alertThresholdAmount != nil {
+            map["alertThresholdAmount"] = self.alertThresholdAmount!
+        }
+        if self.status != nil {
+            map["status"] = self.status!
+        }
+        if self.thresholdAmount != nil {
+            map["thresholdAmount"] = self.thresholdAmount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["accSubObjType"] as? String {
+            self.accSubObjType = value
+        }
+        if let value = dict["accSubObjValues"] as? [String] {
+            self.accSubObjValues = value
+        }
+        if let value = dict["alertStatus"] as? String {
+            self.alertStatus = value
+        }
+        if let value = dict["alertThresholdAmount"] as? Double {
+            self.alertThresholdAmount = value
+        }
+        if let value = dict["status"] as? String {
+            self.status = value
+        }
+        if let value = dict["thresholdAmount"] as? Double {
+            self.thresholdAmount = value
+        }
+    }
+}
+
+public class SetPayAsYouGoQuotaRuleShrinkRequest : Tea.TeaModel {
+    public var accSubObjType: String?
+
+    public var accSubObjValuesShrink: String?
+
+    public var alertStatus: String?
+
+    public var alertThresholdAmount: Double?
+
+    public var status: String?
+
+    public var thresholdAmount: Double?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.accSubObjType != nil {
+            map["accSubObjType"] = self.accSubObjType!
+        }
+        if self.accSubObjValuesShrink != nil {
+            map["accSubObjValues"] = self.accSubObjValuesShrink!
+        }
+        if self.alertStatus != nil {
+            map["alertStatus"] = self.alertStatus!
+        }
+        if self.alertThresholdAmount != nil {
+            map["alertThresholdAmount"] = self.alertThresholdAmount!
+        }
+        if self.status != nil {
+            map["status"] = self.status!
+        }
+        if self.thresholdAmount != nil {
+            map["thresholdAmount"] = self.thresholdAmount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["accSubObjType"] as? String {
+            self.accSubObjType = value
+        }
+        if let value = dict["accSubObjValues"] as? String {
+            self.accSubObjValuesShrink = value
+        }
+        if let value = dict["alertStatus"] as? String {
+            self.alertStatus = value
+        }
+        if let value = dict["alertThresholdAmount"] as? Double {
+            self.alertThresholdAmount = value
+        }
+        if let value = dict["status"] as? String {
+            self.status = value
+        }
+        if let value = dict["thresholdAmount"] as? Double {
+            self.thresholdAmount = value
+        }
+    }
+}
+
+public class SetPayAsYouGoQuotaRuleResponseBody : Tea.TeaModel {
+    public var code: String?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["code"] = self.code!
+        }
+        if self.httpStatusCode != nil {
+            map["httpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["code"] as? String {
+            self.code = value
+        }
+        if let value = dict["httpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["message"] as? String {
+            self.message = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class SetPayAsYouGoQuotaRuleResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: SetPayAsYouGoQuotaRuleResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = SetPayAsYouGoQuotaRuleResponseBody()
             model.fromMap(value)
             self.body = model
         }

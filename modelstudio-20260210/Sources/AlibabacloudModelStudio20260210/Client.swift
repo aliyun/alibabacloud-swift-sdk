@@ -15,6 +15,7 @@ open class Client : AlibabacloudOpenApi.Client {
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("modelstudio", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -1348,6 +1349,50 @@ open class Client : AlibabacloudOpenApi.Client {
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryPayAsYouGoQuotaRuleWithOptions(_ tmpReq: QueryPayAsYouGoQuotaRuleRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> QueryPayAsYouGoQuotaRuleResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: QueryPayAsYouGoQuotaRuleShrinkRequest = QueryPayAsYouGoQuotaRuleShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.accSubObjValues)) {
+            request.accSubObjValuesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.accSubObjType)) {
+            query["accSubObjType"] = request.accSubObjType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.accSubObjValuesShrink)) {
+            query["accSubObjValues"] = request.accSubObjValuesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.billTime)) {
+            query["billTime"] = request.billTime ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "QueryPayAsYouGoQuotaRule",
+            "version": "2026-02-10",
+            "protocol": "HTTPS",
+            "pathname": "/modelstudio/budget/queryPayAsYouGoQuotaRule",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(QueryPayAsYouGoQuotaRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func queryPayAsYouGoQuotaRule(_ request: QueryPayAsYouGoQuotaRuleRequest) async throws -> QueryPayAsYouGoQuotaRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await queryPayAsYouGoQuotaRuleWithOptions(request as! QueryPayAsYouGoQuotaRuleRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
     public func removeOrganizationMemberWithOptions(_ request: RemoveOrganizationMemberRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> RemoveOrganizationMemberResponse {
         try TeaUtils.Client.validateModel(request)
         var query: [String: Any] = [:]
@@ -1470,6 +1515,59 @@ open class Client : AlibabacloudOpenApi.Client {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         var headers: [String: String] = [:]
         return try await rotateTokenPlanKeyWithOptions(request as! RotateTokenPlanKeyRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func setPayAsYouGoQuotaRuleWithOptions(_ tmpReq: SetPayAsYouGoQuotaRuleRequest, _ headers: [String: String], _ runtime: TeaUtils.RuntimeOptions) async throws -> SetPayAsYouGoQuotaRuleResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: SetPayAsYouGoQuotaRuleShrinkRequest = SetPayAsYouGoQuotaRuleShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.accSubObjValues)) {
+            request.accSubObjValuesShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.accSubObjType)) {
+            query["accSubObjType"] = request.accSubObjType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.accSubObjValuesShrink)) {
+            query["accSubObjValues"] = request.accSubObjValuesShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.alertStatus)) {
+            query["alertStatus"] = request.alertStatus ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.alertThresholdAmount)) {
+            query["alertThresholdAmount"] = request.alertThresholdAmount!;
+        }
+        if (!TeaUtils.Client.isUnset(request.status)) {
+            query["status"] = request.status ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.thresholdAmount)) {
+            query["thresholdAmount"] = request.thresholdAmount!;
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "headers": headers as! [String: String],
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "SetPayAsYouGoQuotaRule",
+            "version": "2026-02-10",
+            "protocol": "HTTPS",
+            "pathname": "/modelstudio/budget/setPayAsYouGoQuotaRule",
+            "method": "POST",
+            "authType": "AK",
+            "style": "ROA",
+            "reqBodyType": "json",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(SetPayAsYouGoQuotaRuleResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func setPayAsYouGoQuotaRule(_ request: SetPayAsYouGoQuotaRuleRequest) async throws -> SetPayAsYouGoQuotaRuleResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        var headers: [String: String] = [:]
+        return try await setPayAsYouGoQuotaRuleWithOptions(request as! SetPayAsYouGoQuotaRuleRequest, headers as! [String: String], runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
