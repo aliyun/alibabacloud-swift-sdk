@@ -559,6 +559,8 @@ public class ClearMajorProtectionBlackIpResponse : Tea.TeaModel {
 }
 
 public class CopyDefenseTemplateRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -583,6 +585,9 @@ public class CopyDefenseTemplateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -603,6 +608,9 @@ public class CopyDefenseTemplateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
@@ -2511,6 +2519,8 @@ public class CreateDefenseResourceGroupResponse : Tea.TeaModel {
 }
 
 public class CreateDefenseRuleRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var defenseScene: String?
 
     public var defenseType: String?
@@ -2545,6 +2555,9 @@ public class CreateDefenseRuleRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.defenseScene != nil {
             map["DefenseScene"] = self.defenseScene!
         }
@@ -2580,6 +2593,9 @@ public class CreateDefenseRuleRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DefenseScene"] as? String {
             self.defenseScene = value
         }
@@ -2703,6 +2719,8 @@ public class CreateDefenseRuleResponse : Tea.TeaModel {
 }
 
 public class CreateDefenseTemplateRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var defenseScene: String?
 
     public var defenseSubScene: String?
@@ -2745,6 +2763,9 @@ public class CreateDefenseTemplateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.defenseScene != nil {
             map["DefenseScene"] = self.defenseScene!
         }
@@ -2792,6 +2813,9 @@ public class CreateDefenseTemplateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DefenseScene"] as? String {
             self.defenseScene = value
         }
@@ -6581,6 +6605,8 @@ public class DeleteDefenseResourceGroupResponse : Tea.TeaModel {
 }
 
 public class DeleteDefenseRuleRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var defenseType: String?
 
     public var dryRun: Bool?
@@ -6613,6 +6639,9 @@ public class DeleteDefenseRuleRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.defenseType != nil {
             map["DefenseType"] = self.defenseType!
         }
@@ -6645,6 +6674,9 @@ public class DeleteDefenseRuleRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DefenseType"] as? String {
             self.defenseType = value
         }
@@ -6901,6 +6933,8 @@ public class DeleteDefenseRuleBlockIpResponse : Tea.TeaModel {
 }
 
 public class DeleteDefenseTemplateRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -6925,6 +6959,9 @@ public class DeleteDefenseTemplateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -6945,6 +6982,9 @@ public class DeleteDefenseTemplateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
@@ -56662,6 +56702,8 @@ public class ModifyDefenseResourceXffResponse : Tea.TeaModel {
 }
 
 public class ModifyDefenseRuleRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var defenseScene: String?
 
     public var defenseType: String?
@@ -56696,6 +56738,9 @@ public class ModifyDefenseRuleRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.defenseScene != nil {
             map["DefenseScene"] = self.defenseScene!
         }
@@ -56731,6 +56776,9 @@ public class ModifyDefenseRuleRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DefenseScene"] as? String {
             self.defenseScene = value
         }
@@ -56990,6 +57038,8 @@ public class ModifyDefenseRuleCacheResponse : Tea.TeaModel {
 }
 
 public class ModifyDefenseRuleStatusRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var defenseType: String?
 
     public var dryRun: Bool?
@@ -57024,6 +57074,9 @@ public class ModifyDefenseRuleStatusRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.defenseType != nil {
             map["DefenseType"] = self.defenseType!
         }
@@ -57059,6 +57112,9 @@ public class ModifyDefenseRuleStatusRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DefenseType"] as? String {
             self.defenseType = value
         }
@@ -57326,6 +57382,8 @@ public class ModifyDefenseSceneConfigResponse : Tea.TeaModel {
 }
 
 public class ModifyDefenseTemplateRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var description_: String?
 
     public var detail: String?
@@ -57356,6 +57414,9 @@ public class ModifyDefenseTemplateRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.description_ != nil {
             map["Description"] = self.description_!
         }
@@ -57385,6 +57446,9 @@ public class ModifyDefenseTemplateRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["Description"] as? String {
             self.description_ = value
         }
@@ -57494,6 +57558,8 @@ public class ModifyDefenseTemplateResponse : Tea.TeaModel {
 }
 
 public class ModifyDefenseTemplateStatusRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -57520,6 +57586,9 @@ public class ModifyDefenseTemplateStatusRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -57543,6 +57612,9 @@ public class ModifyDefenseTemplateStatusRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
@@ -61322,6 +61394,8 @@ public class ModifyResourceLogStatusRequest : Tea.TeaModel {
             }
         }
     }
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -61353,6 +61427,9 @@ public class ModifyResourceLogStatusRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -61382,6 +61459,9 @@ public class ModifyResourceLogStatusRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
@@ -61412,6 +61492,8 @@ public class ModifyResourceLogStatusRequest : Tea.TeaModel {
 }
 
 public class ModifyResourceLogStatusShrinkRequest : Tea.TeaModel {
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -61442,6 +61524,9 @@ public class ModifyResourceLogStatusShrinkRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -61471,6 +61556,9 @@ public class ModifyResourceLogStatusShrinkRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
+        }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
         }
@@ -61594,6 +61682,8 @@ public class ModifyTemplateResourcesRequest : Tea.TeaModel {
 
     public var bindResources: [String]?
 
+    public var clientToken: String?
+
     public var dryRun: Bool?
 
     public var instanceId: String?
@@ -61633,6 +61723,9 @@ public class ModifyTemplateResourcesRequest : Tea.TeaModel {
         if self.bindResources != nil {
             map["BindResources"] = self.bindResources!
         }
+        if self.clientToken != nil {
+            map["ClientToken"] = self.clientToken!
+        }
         if self.dryRun != nil {
             map["DryRun"] = self.dryRun!
         }
@@ -61670,6 +61763,9 @@ public class ModifyTemplateResourcesRequest : Tea.TeaModel {
         }
         if let value = dict["BindResources"] as? [String] {
             self.bindResources = value
+        }
+        if let value = dict["ClientToken"] as? String {
+            self.clientToken = value
         }
         if let value = dict["DryRun"] as? Bool {
             self.dryRun = value
