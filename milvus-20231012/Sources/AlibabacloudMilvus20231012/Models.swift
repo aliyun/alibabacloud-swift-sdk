@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -1209,6 +1210,44 @@ public class MigrationSource : Tea.TeaModel {
 }
 
 public class PriceInfo : Tea.TeaModel {
+    public class MaxPriceModules : Tea.TeaModel {
+        public var originalAmount: String?
+
+        public var type: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.originalAmount != nil {
+                map["originalAmount"] = self.originalAmount!
+            }
+            if self.type != nil {
+                map["type"] = self.type!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["originalAmount"] as? String {
+                self.originalAmount = value
+            }
+            if let value = dict["type"] as? String {
+                self.type = value
+            }
+        }
+    }
     public class PriceModules : Tea.TeaModel {
         public var originalAmount: String?
 
@@ -1297,11 +1336,31 @@ public class PriceInfo : Tea.TeaModel {
 
     public var discountAmount: String?
 
+    public var maxCu: Int32?
+
+    public var maxDiscountAmount: String?
+
+    public var maxOriginalAmount: String?
+
+    public var maxPriceModules: [PriceInfo.MaxPriceModules]?
+
+    public var maxTaxAmount: String?
+
+    public var maxTradeAmount: String?
+
+    public var minCu: Int32?
+
     public var optionalPromotions: [PromotionInfo]?
 
     public var originalAmount: String?
 
     public var priceModules: [PriceInfo.PriceModules]?
+
+    public var resizeDirection: String?
+
+    public var resizeItems: [String: String]?
+
+    public var resizePreviewId: String?
 
     public var rules: [PriceInfo.Rules]?
 
@@ -1329,6 +1388,31 @@ public class PriceInfo : Tea.TeaModel {
         if self.discountAmount != nil {
             map["discountAmount"] = self.discountAmount!
         }
+        if self.maxCu != nil {
+            map["maxCu"] = self.maxCu!
+        }
+        if self.maxDiscountAmount != nil {
+            map["maxDiscountAmount"] = self.maxDiscountAmount!
+        }
+        if self.maxOriginalAmount != nil {
+            map["maxOriginalAmount"] = self.maxOriginalAmount!
+        }
+        if self.maxPriceModules != nil {
+            var tmp : [Any] = []
+            for k in self.maxPriceModules! {
+                tmp.append(k.toMap())
+            }
+            map["maxPriceModules"] = tmp
+        }
+        if self.maxTaxAmount != nil {
+            map["maxTaxAmount"] = self.maxTaxAmount!
+        }
+        if self.maxTradeAmount != nil {
+            map["maxTradeAmount"] = self.maxTradeAmount!
+        }
+        if self.minCu != nil {
+            map["minCu"] = self.minCu!
+        }
         if self.optionalPromotions != nil {
             var tmp : [Any] = []
             for k in self.optionalPromotions! {
@@ -1345,6 +1429,15 @@ public class PriceInfo : Tea.TeaModel {
                 tmp.append(k.toMap())
             }
             map["priceModules"] = tmp
+        }
+        if self.resizeDirection != nil {
+            map["resizeDirection"] = self.resizeDirection!
+        }
+        if self.resizeItems != nil {
+            map["resizeItems"] = self.resizeItems!
+        }
+        if self.resizePreviewId != nil {
+            map["resizePreviewId"] = self.resizePreviewId!
         }
         if self.rules != nil {
             var tmp : [Any] = []
@@ -1369,6 +1462,37 @@ public class PriceInfo : Tea.TeaModel {
         }
         if let value = dict["discountAmount"] as? String {
             self.discountAmount = value
+        }
+        if let value = dict["maxCu"] as? Int32 {
+            self.maxCu = value
+        }
+        if let value = dict["maxDiscountAmount"] as? String {
+            self.maxDiscountAmount = value
+        }
+        if let value = dict["maxOriginalAmount"] as? String {
+            self.maxOriginalAmount = value
+        }
+        if let value = dict["maxPriceModules"] as? [Any?] {
+            var tmp : [PriceInfo.MaxPriceModules] = []
+            for v in value {
+                if v != nil {
+                    var model = PriceInfo.MaxPriceModules()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.maxPriceModules = tmp
+        }
+        if let value = dict["maxTaxAmount"] as? String {
+            self.maxTaxAmount = value
+        }
+        if let value = dict["maxTradeAmount"] as? String {
+            self.maxTradeAmount = value
+        }
+        if let value = dict["minCu"] as? Int32 {
+            self.minCu = value
         }
         if let value = dict["optionalPromotions"] as? [Any?] {
             var tmp : [PromotionInfo] = []
@@ -1398,6 +1522,15 @@ public class PriceInfo : Tea.TeaModel {
                 }
             }
             self.priceModules = tmp
+        }
+        if let value = dict["resizeDirection"] as? String {
+            self.resizeDirection = value
+        }
+        if let value = dict["resizeItems"] as? [String: String] {
+            self.resizeItems = value
+        }
+        if let value = dict["resizePreviewId"] as? String {
+            self.resizePreviewId = value
         }
         if let value = dict["rules"] as? [Any?] {
             var tmp : [PriceInfo.Rules] = []
@@ -1879,6 +2012,8 @@ public class OpenStructDlfSnapshotDto : Tea.TeaModel {
 
     public var snapshotId: Int64?
 
+    public var snapshotIdString: String?
+
     public var timeMillis: Int64?
 
     public var totalRecordCount: Int64?
@@ -1912,6 +2047,9 @@ public class OpenStructDlfSnapshotDto : Tea.TeaModel {
         if self.snapshotId != nil {
             map["snapshotId"] = self.snapshotId!
         }
+        if self.snapshotIdString != nil {
+            map["snapshotIdString"] = self.snapshotIdString!
+        }
         if self.timeMillis != nil {
             map["timeMillis"] = self.timeMillis!
         }
@@ -1938,6 +2076,9 @@ public class OpenStructDlfSnapshotDto : Tea.TeaModel {
         if let value = dict["snapshotId"] as? Int64 {
             self.snapshotId = value
         }
+        if let value = dict["snapshotIdString"] as? String {
+            self.snapshotIdString = value
+        }
         if let value = dict["timeMillis"] as? Int64 {
             self.timeMillis = value
         }
@@ -1949,6 +2090,8 @@ public class OpenStructDlfSnapshotDto : Tea.TeaModel {
 
 public class OpenStructDlfTagDto : Tea.TeaModel {
     public var snapshotId: Int64?
+
+    public var snapshotIdString: String?
 
     public var tagName: String?
 
@@ -1973,6 +2116,9 @@ public class OpenStructDlfTagDto : Tea.TeaModel {
         if self.snapshotId != nil {
             map["snapshotId"] = self.snapshotId!
         }
+        if self.snapshotIdString != nil {
+            map["snapshotIdString"] = self.snapshotIdString!
+        }
         if self.tagName != nil {
             map["tagName"] = self.tagName!
         }
@@ -1989,6 +2135,9 @@ public class OpenStructDlfTagDto : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["snapshotId"] as? Int64 {
             self.snapshotId = value
+        }
+        if let value = dict["snapshotIdString"] as? String {
+            self.snapshotIdString = value
         }
         if let value = dict["tagName"] as? String {
             self.tagName = value
@@ -2757,6 +2906,8 @@ public class CreateInstanceRequest : Tea.TeaModel {
             }
         }
     }
+    public var dryRun: Bool?
+
     public var regionId: String?
 
     public var aiFunction: Bool?
@@ -2828,6 +2979,9 @@ public class CreateInstanceRequest : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
         }
@@ -2929,6 +3083,9 @@ public class CreateInstanceRequest : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
+        }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
         }
@@ -3927,6 +4084,8 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
 
                 public var podsList: [GetInstanceDetailResponseBody.Data.ClusterInfo.MilvusResourceInfoList.PodsList]?
 
+                public var serviceLocalDisk: Bool?
+
                 public override init() {
                     super.init()
                 }
@@ -3981,6 +4140,9 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
                         }
                         map["podsList"] = tmp
                     }
+                    if self.serviceLocalDisk != nil {
+                        map["serviceLocalDisk"] = self.serviceLocalDisk!
+                    }
                     return map
                 }
 
@@ -4031,6 +4193,9 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
                             }
                         }
                         self.podsList = tmp
+                    }
+                    if let value = dict["serviceLocalDisk"] as? Bool {
+                        self.serviceLocalDisk = value
                     }
                 }
             }
@@ -4481,6 +4646,8 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
 
         public var maintainablePeriodTimeZone: String?
 
+        public var resourceOwnerId: Int64?
+
         public override init() {
             super.init()
         }
@@ -4607,6 +4774,9 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
             }
             if self.maintainablePeriodTimeZone != nil {
                 map["maintainablePeriodTimeZone"] = self.maintainablePeriodTimeZone!
+            }
+            if self.resourceOwnerId != nil {
+                map["resourceOwnerId"] = self.resourceOwnerId!
             }
             return map
         }
@@ -4740,6 +4910,9 @@ public class GetInstanceDetailResponseBody : Tea.TeaModel {
             }
             if let value = dict["maintainablePeriodTimeZone"] as? String {
                 self.maintainablePeriodTimeZone = value
+            }
+            if let value = dict["resourceOwnerId"] as? Int64 {
+                self.resourceOwnerId = value
             }
         }
     }
@@ -5155,6 +5328,10 @@ public class ListInstancesRequest : Tea.TeaModel {
 
     public var tag: [ListInstancesRequest.Tag]?
 
+    public var dbVersion: String?
+
+    public var excludeDbVersion: String?
+
     public override init() {
         super.init()
     }
@@ -5194,6 +5371,12 @@ public class ListInstancesRequest : Tea.TeaModel {
             }
             map["Tag"] = tmp
         }
+        if self.dbVersion != nil {
+            map["dbVersion"] = self.dbVersion!
+        }
+        if self.excludeDbVersion != nil {
+            map["excludeDbVersion"] = self.excludeDbVersion!
+        }
         return map
     }
 
@@ -5230,6 +5413,12 @@ public class ListInstancesRequest : Tea.TeaModel {
             }
             self.tag = tmp
         }
+        if let value = dict["dbVersion"] as? String {
+            self.dbVersion = value
+        }
+        if let value = dict["excludeDbVersion"] as? String {
+            self.excludeDbVersion = value
+        }
     }
 }
 
@@ -5247,6 +5436,10 @@ public class ListInstancesShrinkRequest : Tea.TeaModel {
     public var resourceGroupId: String?
 
     public var tagShrink: String?
+
+    public var dbVersion: String?
+
+    public var excludeDbVersion: String?
 
     public override init() {
         super.init()
@@ -5283,6 +5476,12 @@ public class ListInstancesShrinkRequest : Tea.TeaModel {
         if self.tagShrink != nil {
             map["Tag"] = self.tagShrink!
         }
+        if self.dbVersion != nil {
+            map["dbVersion"] = self.dbVersion!
+        }
+        if self.excludeDbVersion != nil {
+            map["excludeDbVersion"] = self.excludeDbVersion!
+        }
         return map
     }
 
@@ -5308,6 +5507,12 @@ public class ListInstancesShrinkRequest : Tea.TeaModel {
         }
         if let value = dict["Tag"] as? String {
             self.tagShrink = value
+        }
+        if let value = dict["dbVersion"] as? String {
+            self.dbVersion = value
+        }
+        if let value = dict["excludeDbVersion"] as? String {
+            self.excludeDbVersion = value
         }
     }
 }
@@ -7426,6 +7631,8 @@ public class UpdateInstanceRequest : Tea.TeaModel {
 
     public var instanceName: String?
 
+    public var resizePreviewId: String?
+
     public var clientToken: String?
 
     public override init() {
@@ -7470,6 +7677,9 @@ public class UpdateInstanceRequest : Tea.TeaModel {
         if self.instanceName != nil {
             map["instanceName"] = self.instanceName!
         }
+        if self.resizePreviewId != nil {
+            map["resizePreviewId"] = self.resizePreviewId!
+        }
         if self.clientToken != nil {
             map["clientToken"] = self.clientToken!
         }
@@ -7511,6 +7721,9 @@ public class UpdateInstanceRequest : Tea.TeaModel {
         }
         if let value = dict["instanceName"] as? String {
             self.instanceName = value
+        }
+        if let value = dict["resizePreviewId"] as? String {
+            self.resizePreviewId = value
         }
         if let value = dict["clientToken"] as? String {
             self.clientToken = value
