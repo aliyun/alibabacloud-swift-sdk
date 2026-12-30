@@ -1756,6 +1756,8 @@ public class ListAIAgentEventRequest : Tea.TeaModel {
 
     public var vendor: String?
 
+    public var workspaceId: String?
+
     public override init() {
         super.init()
     }
@@ -1827,6 +1829,9 @@ public class ListAIAgentEventRequest : Tea.TeaModel {
         if self.vendor != nil {
             map["Vendor"] = self.vendor!
         }
+        if self.workspaceId != nil {
+            map["WorkspaceId"] = self.workspaceId!
+        }
         return map
     }
 
@@ -1888,6 +1893,9 @@ public class ListAIAgentEventRequest : Tea.TeaModel {
         }
         if let value = dict["Vendor"] as? String {
             self.vendor = value
+        }
+        if let value = dict["WorkspaceId"] as? String {
+            self.workspaceId = value
         }
     }
 }
