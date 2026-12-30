@@ -128,6 +128,52 @@ public class GetApprovalResponseBody : Tea.TeaModel {
             }
         }
     }
+    public class PostApprovalExecution : Tea.TeaModel {
+        public var defaultMode: String?
+
+        public var selectedMode: String?
+
+        public var supportedModes: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.defaultMode != nil {
+                map["DefaultMode"] = self.defaultMode!
+            }
+            if self.selectedMode != nil {
+                map["SelectedMode"] = self.selectedMode!
+            }
+            if self.supportedModes != nil {
+                map["SupportedModes"] = self.supportedModes!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DefaultMode"] as? String {
+                self.defaultMode = value
+            }
+            if let value = dict["SelectedMode"] as? String {
+                self.selectedMode = value
+            }
+            if let value = dict["SupportedModes"] as? [String] {
+                self.supportedModes = value
+            }
+        }
+    }
     public var actionPlan: String?
 
     public var agentScene: String?
@@ -151,6 +197,8 @@ public class GetApprovalResponseBody : Tea.TeaModel {
     public var description_: String?
 
     public var expiredAt: String?
+
+    public var postApprovalExecution: GetApprovalResponseBody.PostApprovalExecution?
 
     public var regionId: String?
 
@@ -181,6 +229,7 @@ public class GetApprovalResponseBody : Tea.TeaModel {
 
     public override func validate() throws -> Void {
         try self.assignedApproverInfo?.validate()
+        try self.postApprovalExecution?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -220,6 +269,9 @@ public class GetApprovalResponseBody : Tea.TeaModel {
         }
         if self.expiredAt != nil {
             map["ExpiredAt"] = self.expiredAt!
+        }
+        if self.postApprovalExecution != nil {
+            map["PostApprovalExecution"] = self.postApprovalExecution?.toMap()
         }
         if self.regionId != nil {
             map["RegionId"] = self.regionId!
@@ -290,6 +342,11 @@ public class GetApprovalResponseBody : Tea.TeaModel {
         }
         if let value = dict["ExpiredAt"] as? String {
             self.expiredAt = value
+        }
+        if let value = dict["PostApprovalExecution"] as? [String: Any?] {
+            var model = GetApprovalResponseBody.PostApprovalExecution()
+            model.fromMap(value)
+            self.postApprovalExecution = model
         }
         if let value = dict["RegionId"] as? String {
             self.regionId = value
@@ -676,6 +733,8 @@ public class ProcessApprovalRequest : Tea.TeaModel {
 
     public var decision: String?
 
+    public var postApprovalExecutionMode: String?
+
     public override init() {
         super.init()
     }
@@ -696,6 +755,9 @@ public class ProcessApprovalRequest : Tea.TeaModel {
         if self.decision != nil {
             map["Decision"] = self.decision!
         }
+        if self.postApprovalExecutionMode != nil {
+            map["PostApprovalExecutionMode"] = self.postApprovalExecutionMode!
+        }
         return map
     }
 
@@ -706,6 +768,9 @@ public class ProcessApprovalRequest : Tea.TeaModel {
         }
         if let value = dict["Decision"] as? String {
             self.decision = value
+        }
+        if let value = dict["PostApprovalExecutionMode"] as? String {
+            self.postApprovalExecutionMode = value
         }
     }
 }
