@@ -5342,6 +5342,337 @@ public class GetUserInfoResponse : Tea.TeaModel {
     }
 }
 
+public class ListAssumableCloudAccountRolesHeaders : Tea.TeaModel {
+    public var commonHeaders: [String: String]?
+
+    public var authorization: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.commonHeaders != nil {
+            map["commonHeaders"] = self.commonHeaders!
+        }
+        if self.authorization != nil {
+            map["Authorization"] = self.authorization!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["commonHeaders"] as? [String: String] {
+            self.commonHeaders = value
+        }
+        if let value = dict["Authorization"] as? String {
+            self.authorization = value
+        }
+    }
+}
+
+public class ListAssumableCloudAccountRolesRequest : Tea.TeaModel {
+    public var includePermissionTemplateRoles: Bool?
+
+    public var maxResults: Int64?
+
+    public var nextToken: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.includePermissionTemplateRoles != nil {
+            map["includePermissionTemplateRoles"] = self.includePermissionTemplateRoles!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["includePermissionTemplateRoles"] as? Bool {
+            self.includePermissionTemplateRoles = value
+        }
+        if let value = dict["maxResults"] as? Int64 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+    }
+}
+
+public class ListAssumableCloudAccountRolesResponseBody : Tea.TeaModel {
+    public class Entities : Tea.TeaModel {
+        public var cloudAccountDescription: String?
+
+        public var cloudAccountId: String?
+
+        public var cloudAccountName: String?
+
+        public var cloudAccountRoleDescription: String?
+
+        public var cloudAccountRoleExternalId: String?
+
+        public var cloudAccountRoleId: String?
+
+        public var cloudAccountRoleName: String?
+
+        public var cloudAccountVendorType: String?
+
+        public var cloudPermissionTemplateDescription: String?
+
+        public var cloudPermissionTemplateId: String?
+
+        public var cloudPermissionTemplateName: String?
+
+        public var createdByPermissionTemplate: Bool?
+
+        public var status: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cloudAccountDescription != nil {
+                map["cloudAccountDescription"] = self.cloudAccountDescription!
+            }
+            if self.cloudAccountId != nil {
+                map["cloudAccountId"] = self.cloudAccountId!
+            }
+            if self.cloudAccountName != nil {
+                map["cloudAccountName"] = self.cloudAccountName!
+            }
+            if self.cloudAccountRoleDescription != nil {
+                map["cloudAccountRoleDescription"] = self.cloudAccountRoleDescription!
+            }
+            if self.cloudAccountRoleExternalId != nil {
+                map["cloudAccountRoleExternalId"] = self.cloudAccountRoleExternalId!
+            }
+            if self.cloudAccountRoleId != nil {
+                map["cloudAccountRoleId"] = self.cloudAccountRoleId!
+            }
+            if self.cloudAccountRoleName != nil {
+                map["cloudAccountRoleName"] = self.cloudAccountRoleName!
+            }
+            if self.cloudAccountVendorType != nil {
+                map["cloudAccountVendorType"] = self.cloudAccountVendorType!
+            }
+            if self.cloudPermissionTemplateDescription != nil {
+                map["cloudPermissionTemplateDescription"] = self.cloudPermissionTemplateDescription!
+            }
+            if self.cloudPermissionTemplateId != nil {
+                map["cloudPermissionTemplateId"] = self.cloudPermissionTemplateId!
+            }
+            if self.cloudPermissionTemplateName != nil {
+                map["cloudPermissionTemplateName"] = self.cloudPermissionTemplateName!
+            }
+            if self.createdByPermissionTemplate != nil {
+                map["createdByPermissionTemplate"] = self.createdByPermissionTemplate!
+            }
+            if self.status != nil {
+                map["status"] = self.status!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["cloudAccountDescription"] as? String {
+                self.cloudAccountDescription = value
+            }
+            if let value = dict["cloudAccountId"] as? String {
+                self.cloudAccountId = value
+            }
+            if let value = dict["cloudAccountName"] as? String {
+                self.cloudAccountName = value
+            }
+            if let value = dict["cloudAccountRoleDescription"] as? String {
+                self.cloudAccountRoleDescription = value
+            }
+            if let value = dict["cloudAccountRoleExternalId"] as? String {
+                self.cloudAccountRoleExternalId = value
+            }
+            if let value = dict["cloudAccountRoleId"] as? String {
+                self.cloudAccountRoleId = value
+            }
+            if let value = dict["cloudAccountRoleName"] as? String {
+                self.cloudAccountRoleName = value
+            }
+            if let value = dict["cloudAccountVendorType"] as? String {
+                self.cloudAccountVendorType = value
+            }
+            if let value = dict["cloudPermissionTemplateDescription"] as? String {
+                self.cloudPermissionTemplateDescription = value
+            }
+            if let value = dict["cloudPermissionTemplateId"] as? String {
+                self.cloudPermissionTemplateId = value
+            }
+            if let value = dict["cloudPermissionTemplateName"] as? String {
+                self.cloudPermissionTemplateName = value
+            }
+            if let value = dict["createdByPermissionTemplate"] as? Bool {
+                self.createdByPermissionTemplate = value
+            }
+            if let value = dict["status"] as? String {
+                self.status = value
+            }
+        }
+    }
+    public var entities: [ListAssumableCloudAccountRolesResponseBody.Entities]?
+
+    public var maxResults: Int64?
+
+    public var nextToken: String?
+
+    public var totalCount: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.entities != nil {
+            var tmp : [Any] = []
+            for k in self.entities! {
+                tmp.append(k.toMap())
+            }
+            map["entities"] = tmp
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.totalCount != nil {
+            map["totalCount"] = self.totalCount!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["entities"] as? [Any?] {
+            var tmp : [ListAssumableCloudAccountRolesResponseBody.Entities] = []
+            for v in value {
+                if v != nil {
+                    var model = ListAssumableCloudAccountRolesResponseBody.Entities()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.entities = tmp
+        }
+        if let value = dict["maxResults"] as? Int64 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["totalCount"] as? Int64 {
+            self.totalCount = value
+        }
+    }
+}
+
+public class ListAssumableCloudAccountRolesResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListAssumableCloudAccountRolesResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListAssumableCloudAccountRolesResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListAuthenticationTokensHeaders : Tea.TeaModel {
     public var commonHeaders: [String: String]?
 
