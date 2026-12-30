@@ -21168,15 +21168,75 @@ public class CreateAiModelCardRequest : Tea.TeaModel {
         }
     }
     public class Meta : Tea.TeaModel {
+        public class MediaMetering : Tea.TeaModel {
+            public var labels: [String: String]?
+
+            public var program: [String: Any]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.program != nil {
+                    map["program"] = self.program!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["program"] as? [String: Any] {
+                    self.program = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
         public var maxInputTokens: Int64?
 
         public var maxOutputTokens: Int64?
 
         public var maxTokens: Int64?
 
+        public var mediaMetering: CreateAiModelCardRequest.Meta.MediaMetering?
+
+        public var mediaTemplate: String?
+
         public var supportedInputModalities: [String]?
 
         public var supportedOutputModalities: [String]?
+
+        public var usageWeights: [String: Int64]?
 
         public override init() {
             super.init()
@@ -21188,6 +21248,7 @@ public class CreateAiModelCardRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.mediaMetering?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -21201,11 +21262,20 @@ public class CreateAiModelCardRequest : Tea.TeaModel {
             if self.maxTokens != nil {
                 map["maxTokens"] = self.maxTokens!
             }
+            if self.mediaMetering != nil {
+                map["mediaMetering"] = self.mediaMetering?.toMap()
+            }
+            if self.mediaTemplate != nil {
+                map["mediaTemplate"] = self.mediaTemplate!
+            }
             if self.supportedInputModalities != nil {
                 map["supportedInputModalities"] = self.supportedInputModalities!
             }
             if self.supportedOutputModalities != nil {
                 map["supportedOutputModalities"] = self.supportedOutputModalities!
+            }
+            if self.usageWeights != nil {
+                map["usageWeights"] = self.usageWeights!
             }
             return map
         }
@@ -21221,11 +21291,22 @@ public class CreateAiModelCardRequest : Tea.TeaModel {
             if let value = dict["maxTokens"] as? Int64 {
                 self.maxTokens = value
             }
+            if let value = dict["mediaMetering"] as? [String: Any?] {
+                var model = CreateAiModelCardRequest.Meta.MediaMetering()
+                model.fromMap(value)
+                self.mediaMetering = model
+            }
+            if let value = dict["mediaTemplate"] as? String {
+                self.mediaTemplate = value
+            }
             if let value = dict["supportedInputModalities"] as? [String] {
                 self.supportedInputModalities = value
             }
             if let value = dict["supportedOutputModalities"] as? [String] {
                 self.supportedOutputModalities = value
+            }
+            if let value = dict["usageWeights"] as? [String: Int64] {
+                self.usageWeights = value
             }
         }
     }
@@ -21422,15 +21503,75 @@ public class CreateAiModelCardResponseBody : Tea.TeaModel {
             }
         }
         public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
             public var maxInputTokens: Int64?
 
             public var maxOutputTokens: Int64?
 
             public var maxTokens: Int64?
 
+            public var mediaMetering: CreateAiModelCardResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
             public var supportedInputModalities: [String]?
 
             public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
 
             public override init() {
                 super.init()
@@ -21442,6 +21583,7 @@ public class CreateAiModelCardResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -21455,11 +21597,20 @@ public class CreateAiModelCardResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -21475,11 +21626,22 @@ public class CreateAiModelCardResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = CreateAiModelCardResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
@@ -22679,15 +22841,75 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
         }
     }
     public class Meta : Tea.TeaModel {
+        public class MediaMetering : Tea.TeaModel {
+            public var labels: [String: String]?
+
+            public var program: [String: Any]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.program != nil {
+                    map["program"] = self.program!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["program"] as? [String: Any] {
+                    self.program = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
         public var maxInputTokens: Int64?
 
         public var maxOutputTokens: Int64?
 
         public var maxTokens: Int64?
 
+        public var mediaMetering: CreateAiModelSourceModelRequest.Meta.MediaMetering?
+
+        public var mediaTemplate: String?
+
         public var supportedInputModalities: [String]?
 
         public var supportedOutputModalities: [String]?
+
+        public var usageWeights: [String: Int64]?
 
         public override init() {
             super.init()
@@ -22699,6 +22921,7 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.mediaMetering?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -22712,11 +22935,20 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
             if self.maxTokens != nil {
                 map["maxTokens"] = self.maxTokens!
             }
+            if self.mediaMetering != nil {
+                map["mediaMetering"] = self.mediaMetering?.toMap()
+            }
+            if self.mediaTemplate != nil {
+                map["mediaTemplate"] = self.mediaTemplate!
+            }
             if self.supportedInputModalities != nil {
                 map["supportedInputModalities"] = self.supportedInputModalities!
             }
             if self.supportedOutputModalities != nil {
                 map["supportedOutputModalities"] = self.supportedOutputModalities!
+            }
+            if self.usageWeights != nil {
+                map["usageWeights"] = self.usageWeights!
             }
             return map
         }
@@ -22732,11 +22964,22 @@ public class CreateAiModelSourceModelRequest : Tea.TeaModel {
             if let value = dict["maxTokens"] as? Int64 {
                 self.maxTokens = value
             }
+            if let value = dict["mediaMetering"] as? [String: Any?] {
+                var model = CreateAiModelSourceModelRequest.Meta.MediaMetering()
+                model.fromMap(value)
+                self.mediaMetering = model
+            }
+            if let value = dict["mediaTemplate"] as? String {
+                self.mediaTemplate = value
+            }
             if let value = dict["supportedInputModalities"] as? [String] {
                 self.supportedInputModalities = value
             }
             if let value = dict["supportedOutputModalities"] as? [String] {
                 self.supportedOutputModalities = value
+            }
+            if let value = dict["usageWeights"] as? [String: Int64] {
+                self.usageWeights = value
             }
         }
     }
@@ -22957,15 +23200,75 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
         }
         public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
             public var maxInputTokens: Int64?
 
             public var maxOutputTokens: Int64?
 
             public var maxTokens: Int64?
 
+            public var mediaMetering: CreateAiModelSourceModelResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
             public var supportedInputModalities: [String]?
 
             public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
 
             public override init() {
                 super.init()
@@ -22977,6 +23280,7 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -22990,11 +23294,20 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -23010,11 +23323,22 @@ public class CreateAiModelSourceModelResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = CreateAiModelSourceModelResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
@@ -39046,16 +39370,24 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
                 }
             }
         }
-        public class Meta : Tea.TeaModel {
-            public var maxInputTokens: Int64?
+        public class MediaPricing : Tea.TeaModel {
+            public var divisors: [String: Int64]?
 
-            public var maxOutputTokens: Int64?
+            public var kind: String?
 
-            public var maxTokens: Int64?
+            public var labels: [String: String]?
 
-            public var supportedInputModalities: [String]?
+            public var metrics: [String: String]?
 
-            public var supportedOutputModalities: [String]?
+            public var mode: String?
+
+            public var note: String?
+
+            public var sources: [String: String]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
 
             public override init() {
                 super.init()
@@ -39071,6 +39403,153 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.divisors != nil {
+                    map["divisors"] = self.divisors!
+                }
+                if self.kind != nil {
+                    map["kind"] = self.kind!
+                }
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.metrics != nil {
+                    map["metrics"] = self.metrics!
+                }
+                if self.mode != nil {
+                    map["mode"] = self.mode!
+                }
+                if self.note != nil {
+                    map["note"] = self.note!
+                }
+                if self.sources != nil {
+                    map["sources"] = self.sources!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["divisors"] as? [String: Int64] {
+                    self.divisors = value
+                }
+                if let value = dict["kind"] as? String {
+                    self.kind = value
+                }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["metrics"] as? [String: String] {
+                    self.metrics = value
+                }
+                if let value = dict["mode"] as? String {
+                    self.mode = value
+                }
+                if let value = dict["note"] as? String {
+                    self.note = value
+                }
+                if let value = dict["sources"] as? [String: String] {
+                    self.sources = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
+        public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
+            public var maxInputTokens: Int64?
+
+            public var maxOutputTokens: Int64?
+
+            public var maxTokens: Int64?
+
+            public var mediaMetering: GetAiModelCardResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
+            public var supportedInputModalities: [String]?
+
+            public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
                 if self.maxInputTokens != nil {
                     map["maxInputTokens"] = self.maxInputTokens!
                 }
@@ -39080,11 +39559,20 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -39100,11 +39588,22 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = GetAiModelCardResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
@@ -39115,6 +39614,8 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
         public var features: [String: Any]?
 
         public var gatewayId: String?
+
+        public var mediaPricing: GetAiModelCardResponseBody.Data.MediaPricing?
 
         public var meta: GetAiModelCardResponseBody.Data.Meta?
 
@@ -39139,6 +39640,7 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
 
         public override func validate() throws -> Void {
             try self.credit?.validate()
+            try self.mediaPricing?.validate()
             try self.meta?.validate()
         }
 
@@ -39159,6 +39661,9 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
             }
             if self.gatewayId != nil {
                 map["gatewayId"] = self.gatewayId!
+            }
+            if self.mediaPricing != nil {
+                map["mediaPricing"] = self.mediaPricing?.toMap()
             }
             if self.meta != nil {
                 map["meta"] = self.meta?.toMap()
@@ -39206,6 +39711,11 @@ public class GetAiModelCardResponseBody : Tea.TeaModel {
             }
             if let value = dict["gatewayId"] as? String {
                 self.gatewayId = value
+            }
+            if let value = dict["mediaPricing"] as? [String: Any?] {
+                var model = GetAiModelCardResponseBody.Data.MediaPricing()
+                model.fromMap(value)
+                self.mediaPricing = model
             }
             if let value = dict["meta"] as? [String: Any?] {
                 var model = GetAiModelCardResponseBody.Data.Meta()
@@ -40521,15 +41031,75 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
             }
         }
         public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
             public var maxInputTokens: Int64?
 
             public var maxOutputTokens: Int64?
 
             public var maxTokens: Int64?
 
+            public var mediaMetering: GetAiModelSourceModelResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
             public var supportedInputModalities: [String]?
 
             public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
 
             public override init() {
                 super.init()
@@ -40541,6 +41111,7 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -40554,11 +41125,20 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -40574,11 +41154,22 @@ public class GetAiModelSourceModelResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = GetAiModelSourceModelResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
@@ -49914,7 +50505,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
                     }
                 }
             }
-            public class Package : Tea.TeaModel {
+            public class PackageBalance : Tea.TeaModel {
                 public var configuredQuota: String?
 
                 public var overage: String?
@@ -49998,7 +50589,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
 
             public var canRecharge: Bool?
 
-            public var package: GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Package?
+            public var packageBalance: GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.PackageBalance?
 
             public var pendingRecharge: Bool?
 
@@ -50029,7 +50620,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.base?.validate()
-                try self.package?.validate()
+                try self.packageBalance?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -50043,8 +50634,8 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
                 if self.canRecharge != nil {
                     map["canRecharge"] = self.canRecharge!
                 }
-                if self.package != nil {
-                    map["package"] = self.package?.toMap()
+                if self.packageBalance != nil {
+                    map["packageBalance"] = self.packageBalance?.toMap()
                 }
                 if self.pendingRecharge != nil {
                     map["pendingRecharge"] = self.pendingRecharge!
@@ -50089,10 +50680,10 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody : Tea.TeaModel {
                 if let value = dict["canRecharge"] as? Bool {
                     self.canRecharge = value
                 }
-                if let value = dict["package"] as? [String: Any?] {
-                    var model = GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.Package()
+                if let value = dict["packageBalance"] as? [String: Any?] {
+                    var model = GetGatewayQuotaRuleSubjectUsageResponseBody.Data.PeriodCredit.PackageBalance()
                     model.fromMap(value)
-                    self.package = model
+                    self.packageBalance = model
                 }
                 if let value = dict["pendingRecharge"] as? Bool {
                     self.pendingRecharge = value
@@ -60864,16 +61455,24 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
                     }
                 }
             }
-            public class Meta : Tea.TeaModel {
-                public var maxInputTokens: Int64?
+            public class MediaPricing : Tea.TeaModel {
+                public var divisors: [String: Int64]?
 
-                public var maxOutputTokens: Int64?
+                public var kind: String?
 
-                public var maxTokens: Int64?
+                public var labels: [String: String]?
 
-                public var supportedInputModalities: [String]?
+                public var metrics: [String: String]?
 
-                public var supportedOutputModalities: [String]?
+                public var mode: String?
+
+                public var note: String?
+
+                public var sources: [String: String]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
 
                 public override init() {
                     super.init()
@@ -60889,6 +61488,153 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
 
                 public override func toMap() -> [String : Any] {
                     var map = super.toMap()
+                    if self.divisors != nil {
+                        map["divisors"] = self.divisors!
+                    }
+                    if self.kind != nil {
+                        map["kind"] = self.kind!
+                    }
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.metrics != nil {
+                        map["metrics"] = self.metrics!
+                    }
+                    if self.mode != nil {
+                        map["mode"] = self.mode!
+                    }
+                    if self.note != nil {
+                        map["note"] = self.note!
+                    }
+                    if self.sources != nil {
+                        map["sources"] = self.sources!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["divisors"] as? [String: Int64] {
+                        self.divisors = value
+                    }
+                    if let value = dict["kind"] as? String {
+                        self.kind = value
+                    }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["metrics"] as? [String: String] {
+                        self.metrics = value
+                    }
+                    if let value = dict["mode"] as? String {
+                        self.mode = value
+                    }
+                    if let value = dict["note"] as? String {
+                        self.note = value
+                    }
+                    if let value = dict["sources"] as? [String: String] {
+                        self.sources = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
+            public class Meta : Tea.TeaModel {
+                public class MediaMetering : Tea.TeaModel {
+                    public var labels: [String: String]?
+
+                    public var program: [String: Any]?
+
+                    public var tiers: [String]?
+
+                    public var units: [String: String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.labels != nil {
+                            map["labels"] = self.labels!
+                        }
+                        if self.program != nil {
+                            map["program"] = self.program!
+                        }
+                        if self.tiers != nil {
+                            map["tiers"] = self.tiers!
+                        }
+                        if self.units != nil {
+                            map["units"] = self.units!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["labels"] as? [String: String] {
+                            self.labels = value
+                        }
+                        if let value = dict["program"] as? [String: Any] {
+                            self.program = value
+                        }
+                        if let value = dict["tiers"] as? [String] {
+                            self.tiers = value
+                        }
+                        if let value = dict["units"] as? [String: String] {
+                            self.units = value
+                        }
+                    }
+                }
+                public var maxInputTokens: Int64?
+
+                public var maxOutputTokens: Int64?
+
+                public var maxTokens: Int64?
+
+                public var mediaMetering: ListAiModelCardsResponseBody.Data.Items.Meta.MediaMetering?
+
+                public var mediaTemplate: String?
+
+                public var supportedInputModalities: [String]?
+
+                public var supportedOutputModalities: [String]?
+
+                public var usageWeights: [String: Int64]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                    try self.mediaMetering?.validate()
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
                     if self.maxInputTokens != nil {
                         map["maxInputTokens"] = self.maxInputTokens!
                     }
@@ -60898,11 +61644,20 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
                     if self.maxTokens != nil {
                         map["maxTokens"] = self.maxTokens!
                     }
+                    if self.mediaMetering != nil {
+                        map["mediaMetering"] = self.mediaMetering?.toMap()
+                    }
+                    if self.mediaTemplate != nil {
+                        map["mediaTemplate"] = self.mediaTemplate!
+                    }
                     if self.supportedInputModalities != nil {
                         map["supportedInputModalities"] = self.supportedInputModalities!
                     }
                     if self.supportedOutputModalities != nil {
                         map["supportedOutputModalities"] = self.supportedOutputModalities!
+                    }
+                    if self.usageWeights != nil {
+                        map["usageWeights"] = self.usageWeights!
                     }
                     return map
                 }
@@ -60918,11 +61673,22 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
                     if let value = dict["maxTokens"] as? Int64 {
                         self.maxTokens = value
                     }
+                    if let value = dict["mediaMetering"] as? [String: Any?] {
+                        var model = ListAiModelCardsResponseBody.Data.Items.Meta.MediaMetering()
+                        model.fromMap(value)
+                        self.mediaMetering = model
+                    }
+                    if let value = dict["mediaTemplate"] as? String {
+                        self.mediaTemplate = value
+                    }
                     if let value = dict["supportedInputModalities"] as? [String] {
                         self.supportedInputModalities = value
                     }
                     if let value = dict["supportedOutputModalities"] as? [String] {
                         self.supportedOutputModalities = value
+                    }
+                    if let value = dict["usageWeights"] as? [String: Int64] {
+                        self.usageWeights = value
                     }
                 }
             }
@@ -60933,6 +61699,8 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
             public var features: [String: Any]?
 
             public var gatewayId: String?
+
+            public var mediaPricing: ListAiModelCardsResponseBody.Data.Items.MediaPricing?
 
             public var meta: ListAiModelCardsResponseBody.Data.Items.Meta?
 
@@ -60959,6 +61727,7 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
 
             public override func validate() throws -> Void {
                 try self.credit?.validate()
+                try self.mediaPricing?.validate()
                 try self.meta?.validate()
             }
 
@@ -60979,6 +61748,9 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
                 }
                 if self.gatewayId != nil {
                     map["gatewayId"] = self.gatewayId!
+                }
+                if self.mediaPricing != nil {
+                    map["mediaPricing"] = self.mediaPricing?.toMap()
                 }
                 if self.meta != nil {
                     map["meta"] = self.meta?.toMap()
@@ -61029,6 +61801,11 @@ public class ListAiModelCardsResponseBody : Tea.TeaModel {
                 }
                 if let value = dict["gatewayId"] as? String {
                     self.gatewayId = value
+                }
+                if let value = dict["mediaPricing"] as? [String: Any?] {
+                    var model = ListAiModelCardsResponseBody.Data.Items.MediaPricing()
+                    model.fromMap(value)
+                    self.mediaPricing = model
                 }
                 if let value = dict["meta"] as? [String: Any?] {
                     var model = ListAiModelCardsResponseBody.Data.Items.Meta()
@@ -62177,15 +62954,75 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                 }
             }
             public class Meta : Tea.TeaModel {
+                public class MediaMetering : Tea.TeaModel {
+                    public var labels: [String: String]?
+
+                    public var program: [String: Any]?
+
+                    public var tiers: [String]?
+
+                    public var units: [String: String]?
+
+                    public override init() {
+                        super.init()
+                    }
+
+                    public init(_ dict: [String: Any]) {
+                        super.init()
+                        self.fromMap(dict)
+                    }
+
+                    public override func validate() throws -> Void {
+                    }
+
+                    public override func toMap() -> [String : Any] {
+                        var map = super.toMap()
+                        if self.labels != nil {
+                            map["labels"] = self.labels!
+                        }
+                        if self.program != nil {
+                            map["program"] = self.program!
+                        }
+                        if self.tiers != nil {
+                            map["tiers"] = self.tiers!
+                        }
+                        if self.units != nil {
+                            map["units"] = self.units!
+                        }
+                        return map
+                    }
+
+                    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                        guard let dict else { return }
+                        if let value = dict["labels"] as? [String: String] {
+                            self.labels = value
+                        }
+                        if let value = dict["program"] as? [String: Any] {
+                            self.program = value
+                        }
+                        if let value = dict["tiers"] as? [String] {
+                            self.tiers = value
+                        }
+                        if let value = dict["units"] as? [String: String] {
+                            self.units = value
+                        }
+                    }
+                }
                 public var maxInputTokens: Int64?
 
                 public var maxOutputTokens: Int64?
 
                 public var maxTokens: Int64?
 
+                public var mediaMetering: ListAiModelSourceModelsResponseBody.Data.Items.Meta.MediaMetering?
+
+                public var mediaTemplate: String?
+
                 public var supportedInputModalities: [String]?
 
                 public var supportedOutputModalities: [String]?
+
+                public var usageWeights: [String: Int64]?
 
                 public override init() {
                     super.init()
@@ -62197,6 +63034,7 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                 }
 
                 public override func validate() throws -> Void {
+                    try self.mediaMetering?.validate()
                 }
 
                 public override func toMap() -> [String : Any] {
@@ -62210,11 +63048,20 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                     if self.maxTokens != nil {
                         map["maxTokens"] = self.maxTokens!
                     }
+                    if self.mediaMetering != nil {
+                        map["mediaMetering"] = self.mediaMetering?.toMap()
+                    }
+                    if self.mediaTemplate != nil {
+                        map["mediaTemplate"] = self.mediaTemplate!
+                    }
                     if self.supportedInputModalities != nil {
                         map["supportedInputModalities"] = self.supportedInputModalities!
                     }
                     if self.supportedOutputModalities != nil {
                         map["supportedOutputModalities"] = self.supportedOutputModalities!
+                    }
+                    if self.usageWeights != nil {
+                        map["usageWeights"] = self.usageWeights!
                     }
                     return map
                 }
@@ -62230,11 +63077,22 @@ public class ListAiModelSourceModelsResponseBody : Tea.TeaModel {
                     if let value = dict["maxTokens"] as? Int64 {
                         self.maxTokens = value
                     }
+                    if let value = dict["mediaMetering"] as? [String: Any?] {
+                        var model = ListAiModelSourceModelsResponseBody.Data.Items.Meta.MediaMetering()
+                        model.fromMap(value)
+                        self.mediaMetering = model
+                    }
+                    if let value = dict["mediaTemplate"] as? String {
+                        self.mediaTemplate = value
+                    }
                     if let value = dict["supportedInputModalities"] as? [String] {
                         self.supportedInputModalities = value
                     }
                     if let value = dict["supportedOutputModalities"] as? [String] {
                         self.supportedOutputModalities = value
+                    }
+                    if let value = dict["usageWeights"] as? [String: Int64] {
+                        self.usageWeights = value
                     }
                 }
             }
@@ -77730,6 +78588,100 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
                 }
             }
         }
+        public class MediaPricing : Tea.TeaModel {
+            public var divisors: [String: Int64]?
+
+            public var kind: String?
+
+            public var labels: [String: String]?
+
+            public var metrics: [String: String]?
+
+            public var mode: String?
+
+            public var note: String?
+
+            public var sources: [String: String]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.divisors != nil {
+                    map["divisors"] = self.divisors!
+                }
+                if self.kind != nil {
+                    map["kind"] = self.kind!
+                }
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.metrics != nil {
+                    map["metrics"] = self.metrics!
+                }
+                if self.mode != nil {
+                    map["mode"] = self.mode!
+                }
+                if self.note != nil {
+                    map["note"] = self.note!
+                }
+                if self.sources != nil {
+                    map["sources"] = self.sources!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["divisors"] as? [String: Int64] {
+                    self.divisors = value
+                }
+                if let value = dict["kind"] as? String {
+                    self.kind = value
+                }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["metrics"] as? [String: String] {
+                    self.metrics = value
+                }
+                if let value = dict["mode"] as? String {
+                    self.mode = value
+                }
+                if let value = dict["note"] as? String {
+                    self.note = value
+                }
+                if let value = dict["sources"] as? [String: String] {
+                    self.sources = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
         public class Meta : Tea.TeaModel {
             public var description_: String?
 
@@ -77766,6 +78718,8 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
 
         public var features: [String: Any]?
 
+        public var mediaPricing: ListModelCardsResponseBody.Data.MediaPricing?
+
         public var meta: ListModelCardsResponseBody.Data.Meta?
 
         public var modelName: String?
@@ -77790,6 +78744,7 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.mediaPricing?.validate()
             try self.meta?.validate()
         }
 
@@ -77807,6 +78762,9 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
             }
             if self.features != nil {
                 map["features"] = self.features!
+            }
+            if self.mediaPricing != nil {
+                map["mediaPricing"] = self.mediaPricing?.toMap()
             }
             if self.meta != nil {
                 map["meta"] = self.meta?.toMap()
@@ -77856,6 +78814,11 @@ public class ListModelCardsResponseBody : Tea.TeaModel {
             }
             if let value = dict["features"] as? [String: Any] {
                 self.features = value
+            }
+            if let value = dict["mediaPricing"] as? [String: Any?] {
+                var model = ListModelCardsResponseBody.Data.MediaPricing()
+                model.fromMap(value)
+                self.mediaPricing = model
             }
             if let value = dict["meta"] as? [String: Any?] {
                 var model = ListModelCardsResponseBody.Data.Meta()
@@ -91849,15 +92812,75 @@ public class UpdateAiModelCardRequest : Tea.TeaModel {
         }
     }
     public class Meta : Tea.TeaModel {
+        public class MediaMetering : Tea.TeaModel {
+            public var labels: [String: String]?
+
+            public var program: [String: Any]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.program != nil {
+                    map["program"] = self.program!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["program"] as? [String: Any] {
+                    self.program = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
         public var maxInputTokens: Int64?
 
         public var maxOutputTokens: Int64?
 
         public var maxTokens: Int64?
 
+        public var mediaMetering: UpdateAiModelCardRequest.Meta.MediaMetering?
+
+        public var mediaTemplate: String?
+
         public var supportedInputModalities: [String]?
 
         public var supportedOutputModalities: [String]?
+
+        public var usageWeights: [String: Int64]?
 
         public override init() {
             super.init()
@@ -91869,6 +92892,7 @@ public class UpdateAiModelCardRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.mediaMetering?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -91882,11 +92906,20 @@ public class UpdateAiModelCardRequest : Tea.TeaModel {
             if self.maxTokens != nil {
                 map["maxTokens"] = self.maxTokens!
             }
+            if self.mediaMetering != nil {
+                map["mediaMetering"] = self.mediaMetering?.toMap()
+            }
+            if self.mediaTemplate != nil {
+                map["mediaTemplate"] = self.mediaTemplate!
+            }
             if self.supportedInputModalities != nil {
                 map["supportedInputModalities"] = self.supportedInputModalities!
             }
             if self.supportedOutputModalities != nil {
                 map["supportedOutputModalities"] = self.supportedOutputModalities!
+            }
+            if self.usageWeights != nil {
+                map["usageWeights"] = self.usageWeights!
             }
             return map
         }
@@ -91902,11 +92935,22 @@ public class UpdateAiModelCardRequest : Tea.TeaModel {
             if let value = dict["maxTokens"] as? Int64 {
                 self.maxTokens = value
             }
+            if let value = dict["mediaMetering"] as? [String: Any?] {
+                var model = UpdateAiModelCardRequest.Meta.MediaMetering()
+                model.fromMap(value)
+                self.mediaMetering = model
+            }
+            if let value = dict["mediaTemplate"] as? String {
+                self.mediaTemplate = value
+            }
             if let value = dict["supportedInputModalities"] as? [String] {
                 self.supportedInputModalities = value
             }
             if let value = dict["supportedOutputModalities"] as? [String] {
                 self.supportedOutputModalities = value
+            }
+            if let value = dict["usageWeights"] as? [String: Int64] {
+                self.usageWeights = value
             }
         }
     }
@@ -92095,15 +93139,75 @@ public class UpdateAiModelCardResponseBody : Tea.TeaModel {
             }
         }
         public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
             public var maxInputTokens: Int64?
 
             public var maxOutputTokens: Int64?
 
             public var maxTokens: Int64?
 
+            public var mediaMetering: UpdateAiModelCardResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
             public var supportedInputModalities: [String]?
 
             public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
 
             public override init() {
                 super.init()
@@ -92115,6 +93219,7 @@ public class UpdateAiModelCardResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -92128,11 +93233,20 @@ public class UpdateAiModelCardResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -92148,11 +93262,22 @@ public class UpdateAiModelCardResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = UpdateAiModelCardResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
@@ -93304,15 +94429,75 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
         }
     }
     public class Meta : Tea.TeaModel {
+        public class MediaMetering : Tea.TeaModel {
+            public var labels: [String: String]?
+
+            public var program: [String: Any]?
+
+            public var tiers: [String]?
+
+            public var units: [String: String]?
+
+            public override init() {
+                super.init()
+            }
+
+            public init(_ dict: [String: Any]) {
+                super.init()
+                self.fromMap(dict)
+            }
+
+            public override func validate() throws -> Void {
+            }
+
+            public override func toMap() -> [String : Any] {
+                var map = super.toMap()
+                if self.labels != nil {
+                    map["labels"] = self.labels!
+                }
+                if self.program != nil {
+                    map["program"] = self.program!
+                }
+                if self.tiers != nil {
+                    map["tiers"] = self.tiers!
+                }
+                if self.units != nil {
+                    map["units"] = self.units!
+                }
+                return map
+            }
+
+            public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                guard let dict else { return }
+                if let value = dict["labels"] as? [String: String] {
+                    self.labels = value
+                }
+                if let value = dict["program"] as? [String: Any] {
+                    self.program = value
+                }
+                if let value = dict["tiers"] as? [String] {
+                    self.tiers = value
+                }
+                if let value = dict["units"] as? [String: String] {
+                    self.units = value
+                }
+            }
+        }
         public var maxInputTokens: Int64?
 
         public var maxOutputTokens: Int64?
 
         public var maxTokens: Int64?
 
+        public var mediaMetering: UpdateAiModelSourceModelRequest.Meta.MediaMetering?
+
+        public var mediaTemplate: String?
+
         public var supportedInputModalities: [String]?
 
         public var supportedOutputModalities: [String]?
+
+        public var usageWeights: [String: Int64]?
 
         public override init() {
             super.init()
@@ -93324,6 +94509,7 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
         }
 
         public override func validate() throws -> Void {
+            try self.mediaMetering?.validate()
         }
 
         public override func toMap() -> [String : Any] {
@@ -93337,11 +94523,20 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
             if self.maxTokens != nil {
                 map["maxTokens"] = self.maxTokens!
             }
+            if self.mediaMetering != nil {
+                map["mediaMetering"] = self.mediaMetering?.toMap()
+            }
+            if self.mediaTemplate != nil {
+                map["mediaTemplate"] = self.mediaTemplate!
+            }
             if self.supportedInputModalities != nil {
                 map["supportedInputModalities"] = self.supportedInputModalities!
             }
             if self.supportedOutputModalities != nil {
                 map["supportedOutputModalities"] = self.supportedOutputModalities!
+            }
+            if self.usageWeights != nil {
+                map["usageWeights"] = self.usageWeights!
             }
             return map
         }
@@ -93357,11 +94552,22 @@ public class UpdateAiModelSourceModelRequest : Tea.TeaModel {
             if let value = dict["maxTokens"] as? Int64 {
                 self.maxTokens = value
             }
+            if let value = dict["mediaMetering"] as? [String: Any?] {
+                var model = UpdateAiModelSourceModelRequest.Meta.MediaMetering()
+                model.fromMap(value)
+                self.mediaMetering = model
+            }
+            if let value = dict["mediaTemplate"] as? String {
+                self.mediaTemplate = value
+            }
             if let value = dict["supportedInputModalities"] as? [String] {
                 self.supportedInputModalities = value
             }
             if let value = dict["supportedOutputModalities"] as? [String] {
                 self.supportedOutputModalities = value
+            }
+            if let value = dict["usageWeights"] as? [String: Int64] {
+                self.usageWeights = value
             }
         }
     }
@@ -93574,15 +94780,75 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
         }
         public class Meta : Tea.TeaModel {
+            public class MediaMetering : Tea.TeaModel {
+                public var labels: [String: String]?
+
+                public var program: [String: Any]?
+
+                public var tiers: [String]?
+
+                public var units: [String: String]?
+
+                public override init() {
+                    super.init()
+                }
+
+                public init(_ dict: [String: Any]) {
+                    super.init()
+                    self.fromMap(dict)
+                }
+
+                public override func validate() throws -> Void {
+                }
+
+                public override func toMap() -> [String : Any] {
+                    var map = super.toMap()
+                    if self.labels != nil {
+                        map["labels"] = self.labels!
+                    }
+                    if self.program != nil {
+                        map["program"] = self.program!
+                    }
+                    if self.tiers != nil {
+                        map["tiers"] = self.tiers!
+                    }
+                    if self.units != nil {
+                        map["units"] = self.units!
+                    }
+                    return map
+                }
+
+                public override func fromMap(_ dict: [String: Any?]?) -> Void {
+                    guard let dict else { return }
+                    if let value = dict["labels"] as? [String: String] {
+                        self.labels = value
+                    }
+                    if let value = dict["program"] as? [String: Any] {
+                        self.program = value
+                    }
+                    if let value = dict["tiers"] as? [String] {
+                        self.tiers = value
+                    }
+                    if let value = dict["units"] as? [String: String] {
+                        self.units = value
+                    }
+                }
+            }
             public var maxInputTokens: Int64?
 
             public var maxOutputTokens: Int64?
 
             public var maxTokens: Int64?
 
+            public var mediaMetering: UpdateAiModelSourceModelResponseBody.Data.Meta.MediaMetering?
+
+            public var mediaTemplate: String?
+
             public var supportedInputModalities: [String]?
 
             public var supportedOutputModalities: [String]?
+
+            public var usageWeights: [String: Int64]?
 
             public override init() {
                 super.init()
@@ -93594,6 +94860,7 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
             }
 
             public override func validate() throws -> Void {
+                try self.mediaMetering?.validate()
             }
 
             public override func toMap() -> [String : Any] {
@@ -93607,11 +94874,20 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
                 if self.maxTokens != nil {
                     map["maxTokens"] = self.maxTokens!
                 }
+                if self.mediaMetering != nil {
+                    map["mediaMetering"] = self.mediaMetering?.toMap()
+                }
+                if self.mediaTemplate != nil {
+                    map["mediaTemplate"] = self.mediaTemplate!
+                }
                 if self.supportedInputModalities != nil {
                     map["supportedInputModalities"] = self.supportedInputModalities!
                 }
                 if self.supportedOutputModalities != nil {
                     map["supportedOutputModalities"] = self.supportedOutputModalities!
+                }
+                if self.usageWeights != nil {
+                    map["usageWeights"] = self.usageWeights!
                 }
                 return map
             }
@@ -93627,11 +94903,22 @@ public class UpdateAiModelSourceModelResponseBody : Tea.TeaModel {
                 if let value = dict["maxTokens"] as? Int64 {
                     self.maxTokens = value
                 }
+                if let value = dict["mediaMetering"] as? [String: Any?] {
+                    var model = UpdateAiModelSourceModelResponseBody.Data.Meta.MediaMetering()
+                    model.fromMap(value)
+                    self.mediaMetering = model
+                }
+                if let value = dict["mediaTemplate"] as? String {
+                    self.mediaTemplate = value
+                }
                 if let value = dict["supportedInputModalities"] as? [String] {
                     self.supportedInputModalities = value
                 }
                 if let value = dict["supportedOutputModalities"] as? [String] {
                     self.supportedOutputModalities = value
+                }
+                if let value = dict["usageWeights"] as? [String: Int64] {
+                    self.usageWeights = value
                 }
             }
         }
