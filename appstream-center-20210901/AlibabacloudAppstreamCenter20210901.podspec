@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "AlibabacloudAppstreamCenter20210901"
-  spec.version      = "5.19.2"
+  spec.version      = "5.19.3"
   spec.license      = "Apache 2.0"
   spec.summary      = "Alibaba Cloud appstream-center (20210901) SDK Library for Swift"
   spec.homepage     = "https://github.com/alibabacloud-sdk-swift/appstream-center-20210901" 
@@ -9,6 +9,7 @@ Pod::Spec.new do |spec|
 
   spec.source       = { :git => spec.homepage + '.git', :tag => spec.version }
   spec.source_files = 'Sources/**/*.swift'
+  spec.resource_bundles = { 'AlibabacloudAppstreamCenter20210901_AlibabacloudAppstreamCenter20210901' => ['Sources/AlibabacloudAppstreamCenter20210901/sdk-version.txt'] }
 
   spec.ios.framework   = 'Foundation'
 
@@ -17,10 +18,10 @@ Pod::Spec.new do |spec|
   spec.watchos.deployment_target = '6.0'
   spec.tvos.deployment_target    = '13.0'
 
-  spec.dependency 'Tea',  '~> 1.0.3'
+  spec.dependency 'Tea',  '>= 1.0.3', '< 2.0.0'
   spec.dependency 'TeaUtils',  '~> 1.1.1'
   spec.dependency 'AlibabacloudGatewayPOP',  '~> 0.0.5'
-  spec.dependency 'AlibabacloudOpenApi',  '~> 1.0.7'
+  spec.dependency 'AlibabacloudOpenApi',  '~> 1.2.0'
   spec.dependency 'AlibabaCloudOpenApiUtil',  '~> 1.0.2'
   spec.dependency 'AlibabacloudEndpointUtil',  '~> 1.0.0'
 

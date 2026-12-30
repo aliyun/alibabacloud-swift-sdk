@@ -35993,6 +35993,8 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
 
         public var ecsGpuMemory: Int32?
 
+        public var fixedSystemDiskSize: Int32?
+
         public var gpu: String?
 
         public var gpuMemory: Int64?
@@ -36034,6 +36036,9 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
             if self.ecsGpuMemory != nil {
                 map["EcsGpuMemory"] = self.ecsGpuMemory!
             }
+            if self.fixedSystemDiskSize != nil {
+                map["FixedSystemDiskSize"] = self.fixedSystemDiskSize!
+            }
             if self.gpu != nil {
                 map["Gpu"] = self.gpu!
             }
@@ -36074,6 +36079,9 @@ public class ListNodeInstanceTypeResponseBody : Tea.TeaModel {
             }
             if let value = dict["EcsGpuMemory"] as? Int32 {
                 self.ecsGpuMemory = value
+            }
+            if let value = dict["FixedSystemDiskSize"] as? Int32 {
+                self.fixedSystemDiskSize = value
             }
             if let value = dict["Gpu"] as? String {
                 self.gpu = value
