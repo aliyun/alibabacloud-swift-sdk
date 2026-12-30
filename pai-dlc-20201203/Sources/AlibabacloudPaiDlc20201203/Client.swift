@@ -60,6 +60,7 @@ open class Client : AlibabacloudOpenApi.Client {
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("pai-dlc", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -1965,6 +1966,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.endTime)) {
             query["EndTime"] = request.endTime ?? "";
         }
+        if (!TeaUtils.Client.isUnset(request.globalStep)) {
+            query["GlobalStep"] = request.globalStep!;
+        }
         if (!TeaUtils.Client.isUnset(request.pageNumber)) {
             query["PageNumber"] = request.pageNumber!;
         }
@@ -1973,6 +1977,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.startTime)) {
             query["StartTime"] = request.startTime ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.task)) {
+            query["Task"] = request.task ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.trajectoryKind)) {
             query["TrajectoryKind"] = request.trajectoryKind ?? "";

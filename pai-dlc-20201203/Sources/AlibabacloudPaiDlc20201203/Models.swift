@@ -9029,6 +9029,8 @@ public class RLProgressTrainer : Tea.TeaModel {
 }
 
 public class RLSample : Tea.TeaModel {
+    public var globalStep: String?
+
     public var latestDetail: String?
 
     public var latestStage: String?
@@ -9059,6 +9061,9 @@ public class RLSample : Tea.TeaModel {
 
     public override func toMap() -> [String : Any] {
         var map = super.toMap()
+        if self.globalStep != nil {
+            map["GlobalStep"] = self.globalStep!
+        }
         if self.latestDetail != nil {
             map["LatestDetail"] = self.latestDetail!
         }
@@ -9088,6 +9093,9 @@ public class RLSample : Tea.TeaModel {
 
     public override func fromMap(_ dict: [String: Any?]?) -> Void {
         guard let dict else { return }
+        if let value = dict["GlobalStep"] as? String {
+            self.globalStep = value
+        }
         if let value = dict["LatestDetail"] as? String {
             self.latestDetail = value
         }
@@ -22189,11 +22197,15 @@ public class ListJobsResponse : Tea.TeaModel {
 public class ListRLSamplesRequest : Tea.TeaModel {
     public var endTime: String?
 
+    public var globalStep: Int64?
+
     public var pageNumber: Int32?
 
     public var pageSize: Int32?
 
     public var startTime: String?
+
+    public var task: String?
 
     public var trajectoryKind: String?
 
@@ -22214,6 +22226,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         if self.endTime != nil {
             map["EndTime"] = self.endTime!
         }
+        if self.globalStep != nil {
+            map["GlobalStep"] = self.globalStep!
+        }
         if self.pageNumber != nil {
             map["PageNumber"] = self.pageNumber!
         }
@@ -22222,6 +22237,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         }
         if self.startTime != nil {
             map["StartTime"] = self.startTime!
+        }
+        if self.task != nil {
+            map["Task"] = self.task!
         }
         if self.trajectoryKind != nil {
             map["TrajectoryKind"] = self.trajectoryKind!
@@ -22234,6 +22252,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         if let value = dict["EndTime"] as? String {
             self.endTime = value
         }
+        if let value = dict["GlobalStep"] as? Int64 {
+            self.globalStep = value
+        }
         if let value = dict["PageNumber"] as? Int32 {
             self.pageNumber = value
         }
@@ -22242,6 +22263,9 @@ public class ListRLSamplesRequest : Tea.TeaModel {
         }
         if let value = dict["StartTime"] as? String {
             self.startTime = value
+        }
+        if let value = dict["Task"] as? String {
+            self.task = value
         }
         if let value = dict["TrajectoryKind"] as? String {
             self.trajectoryKind = value
