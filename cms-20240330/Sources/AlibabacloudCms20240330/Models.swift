@@ -6299,8 +6299,6 @@ public class CloudLensSubscription : Tea.TeaModel {
 
     public var regionId: String?
 
-    public var scope: String?
-
     public var source: String?
 
     public var status: String?
@@ -6347,9 +6345,6 @@ public class CloudLensSubscription : Tea.TeaModel {
         if self.regionId != nil {
             map["regionId"] = self.regionId!
         }
-        if self.scope != nil {
-            map["scope"] = self.scope!
-        }
         if self.source != nil {
             map["source"] = self.source!
         }
@@ -6390,9 +6385,6 @@ public class CloudLensSubscription : Tea.TeaModel {
         }
         if let value = dict["regionId"] as? String {
             self.regionId = value
-        }
-        if let value = dict["scope"] as? String {
-            self.scope = value
         }
         if let value = dict["source"] as? String {
             self.source = value
@@ -31089,6 +31081,148 @@ public class CreateAlertRuleResponse : Tea.TeaModel {
     }
 }
 
+public class CreateAlertRuleTemplateRequest : Tea.TeaModel {
+    public var body: String?
+
+    public var lang: String?
+
+    public var templateBody: AlertRuleTemplateBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.templateBody?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.body != nil {
+            map["body"] = self.body!
+        }
+        if self.lang != nil {
+            map["lang"] = self.lang!
+        }
+        if self.templateBody != nil {
+            map["templateBody"] = self.templateBody?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["body"] as? String {
+            self.body = value
+        }
+        if let value = dict["lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["templateBody"] as? [String: Any?] {
+            var model = AlertRuleTemplateBody()
+            model.fromMap(value)
+            self.templateBody = model
+        }
+    }
+}
+
+public class CreateAlertRuleTemplateResponseBody : Tea.TeaModel {
+    public var data: AlertRuleTemplate?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = AlertRuleTemplate()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class CreateAlertRuleTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: CreateAlertRuleTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = CreateAlertRuleTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class CreateAlertWebhookRequest : Tea.TeaModel {
     public var contentType: String?
 
@@ -45051,6 +45185,150 @@ public class DeleteAlertRobotsResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = DeleteAlertRobotsResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class DeleteAlertRuleTemplateRequest : Tea.TeaModel {
+    public var forceDelete: String?
+
+    public var id: Int64?
+
+    public var lang: String?
+
+    public var uuid: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.forceDelete != nil {
+            map["forceDelete"] = self.forceDelete!
+        }
+        if self.id != nil {
+            map["id"] = self.id!
+        }
+        if self.lang != nil {
+            map["lang"] = self.lang!
+        }
+        if self.uuid != nil {
+            map["uuid"] = self.uuid!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["forceDelete"] as? String {
+            self.forceDelete = value
+        }
+        if let value = dict["id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["uuid"] as? String {
+            self.uuid = value
+        }
+    }
+}
+
+public class DeleteAlertRuleTemplateResponseBody : Tea.TeaModel {
+    public var id: Int64?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.id != nil {
+            map["id"] = self.id!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["id"] as? Int64 {
+            self.id = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class DeleteAlertRuleTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: DeleteAlertRuleTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = DeleteAlertRuleTemplateResponseBody()
             model.fromMap(value)
             self.body = model
         }
@@ -83362,6 +83640,529 @@ public class ListAlertRobotsResponse : Tea.TeaModel {
     }
 }
 
+public class ListAlertRuleTemplateRequest : Tea.TeaModel {
+    public var alertType: String?
+
+    public var datasource: String?
+
+    public var filterBody: String?
+
+    public var isSystem: Int32?
+
+    public var label: String?
+
+    public var labels: String?
+
+    public var lang: String?
+
+    public var maxResults: Int32?
+
+    public var namespace: String?
+
+    public var nextToken: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var productCategory: String?
+
+    public var resourceGroupId: String?
+
+    public var scenes: String?
+
+    public var schemaVersion: String?
+
+    public var subType: String?
+
+    public var tags: [Tag]?
+
+    public var templateName: String?
+
+    public var uuid: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.alertType != nil {
+            map["alertType"] = self.alertType!
+        }
+        if self.datasource != nil {
+            map["datasource"] = self.datasource!
+        }
+        if self.filterBody != nil {
+            map["filterBody"] = self.filterBody!
+        }
+        if self.isSystem != nil {
+            map["isSystem"] = self.isSystem!
+        }
+        if self.label != nil {
+            map["label"] = self.label!
+        }
+        if self.labels != nil {
+            map["labels"] = self.labels!
+        }
+        if self.lang != nil {
+            map["lang"] = self.lang!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.namespace != nil {
+            map["namespace"] = self.namespace!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.pageNumber != nil {
+            map["pageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["pageSize"] = self.pageSize!
+        }
+        if self.productCategory != nil {
+            map["productCategory"] = self.productCategory!
+        }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
+        if self.scenes != nil {
+            map["scenes"] = self.scenes!
+        }
+        if self.schemaVersion != nil {
+            map["schemaVersion"] = self.schemaVersion!
+        }
+        if self.subType != nil {
+            map["subType"] = self.subType!
+        }
+        if self.tags != nil {
+            var tmp : [Any] = []
+            for k in self.tags! {
+                tmp.append(k.toMap())
+            }
+            map["tags"] = tmp
+        }
+        if self.templateName != nil {
+            map["templateName"] = self.templateName!
+        }
+        if self.uuid != nil {
+            map["uuid"] = self.uuid!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["alertType"] as? String {
+            self.alertType = value
+        }
+        if let value = dict["datasource"] as? String {
+            self.datasource = value
+        }
+        if let value = dict["filterBody"] as? String {
+            self.filterBody = value
+        }
+        if let value = dict["isSystem"] as? Int32 {
+            self.isSystem = value
+        }
+        if let value = dict["label"] as? String {
+            self.label = value
+        }
+        if let value = dict["labels"] as? String {
+            self.labels = value
+        }
+        if let value = dict["lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["namespace"] as? String {
+            self.namespace = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["pageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["pageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["productCategory"] as? String {
+            self.productCategory = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
+        }
+        if let value = dict["scenes"] as? String {
+            self.scenes = value
+        }
+        if let value = dict["schemaVersion"] as? String {
+            self.schemaVersion = value
+        }
+        if let value = dict["subType"] as? String {
+            self.subType = value
+        }
+        if let value = dict["tags"] as? [Any?] {
+            var tmp : [Tag] = []
+            for v in value {
+                if v != nil {
+                    var model = Tag()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.tags = tmp
+        }
+        if let value = dict["templateName"] as? String {
+            self.templateName = value
+        }
+        if let value = dict["uuid"] as? String {
+            self.uuid = value
+        }
+    }
+}
+
+public class ListAlertRuleTemplateShrinkRequest : Tea.TeaModel {
+    public var alertType: String?
+
+    public var datasource: String?
+
+    public var filterBody: String?
+
+    public var isSystem: Int32?
+
+    public var label: String?
+
+    public var labels: String?
+
+    public var lang: String?
+
+    public var maxResults: Int32?
+
+    public var namespace: String?
+
+    public var nextToken: String?
+
+    public var pageNumber: Int32?
+
+    public var pageSize: Int32?
+
+    public var productCategory: String?
+
+    public var resourceGroupId: String?
+
+    public var scenes: String?
+
+    public var schemaVersion: String?
+
+    public var subType: String?
+
+    public var tagsShrink: String?
+
+    public var templateName: String?
+
+    public var uuid: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.alertType != nil {
+            map["alertType"] = self.alertType!
+        }
+        if self.datasource != nil {
+            map["datasource"] = self.datasource!
+        }
+        if self.filterBody != nil {
+            map["filterBody"] = self.filterBody!
+        }
+        if self.isSystem != nil {
+            map["isSystem"] = self.isSystem!
+        }
+        if self.label != nil {
+            map["label"] = self.label!
+        }
+        if self.labels != nil {
+            map["labels"] = self.labels!
+        }
+        if self.lang != nil {
+            map["lang"] = self.lang!
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.namespace != nil {
+            map["namespace"] = self.namespace!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.pageNumber != nil {
+            map["pageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["pageSize"] = self.pageSize!
+        }
+        if self.productCategory != nil {
+            map["productCategory"] = self.productCategory!
+        }
+        if self.resourceGroupId != nil {
+            map["resourceGroupId"] = self.resourceGroupId!
+        }
+        if self.scenes != nil {
+            map["scenes"] = self.scenes!
+        }
+        if self.schemaVersion != nil {
+            map["schemaVersion"] = self.schemaVersion!
+        }
+        if self.subType != nil {
+            map["subType"] = self.subType!
+        }
+        if self.tagsShrink != nil {
+            map["tags"] = self.tagsShrink!
+        }
+        if self.templateName != nil {
+            map["templateName"] = self.templateName!
+        }
+        if self.uuid != nil {
+            map["uuid"] = self.uuid!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["alertType"] as? String {
+            self.alertType = value
+        }
+        if let value = dict["datasource"] as? String {
+            self.datasource = value
+        }
+        if let value = dict["filterBody"] as? String {
+            self.filterBody = value
+        }
+        if let value = dict["isSystem"] as? Int32 {
+            self.isSystem = value
+        }
+        if let value = dict["label"] as? String {
+            self.label = value
+        }
+        if let value = dict["labels"] as? String {
+            self.labels = value
+        }
+        if let value = dict["lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["namespace"] as? String {
+            self.namespace = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["pageNumber"] as? Int32 {
+            self.pageNumber = value
+        }
+        if let value = dict["pageSize"] as? Int32 {
+            self.pageSize = value
+        }
+        if let value = dict["productCategory"] as? String {
+            self.productCategory = value
+        }
+        if let value = dict["resourceGroupId"] as? String {
+            self.resourceGroupId = value
+        }
+        if let value = dict["scenes"] as? String {
+            self.scenes = value
+        }
+        if let value = dict["schemaVersion"] as? String {
+            self.schemaVersion = value
+        }
+        if let value = dict["subType"] as? String {
+            self.subType = value
+        }
+        if let value = dict["tags"] as? String {
+            self.tagsShrink = value
+        }
+        if let value = dict["templateName"] as? String {
+            self.templateName = value
+        }
+        if let value = dict["uuid"] as? String {
+            self.uuid = value
+        }
+    }
+}
+
+public class ListAlertRuleTemplateResponseBody : Tea.TeaModel {
+    public var data: [AlertRuleTemplate]?
+
+    public var maxResults: Int32?
+
+    public var nextToken: String?
+
+    public var pageNumber: Int64?
+
+    public var pageSize: Int64?
+
+    public var requestId: String?
+
+    public var total: Int64?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            var tmp : [Any] = []
+            for k in self.data! {
+                tmp.append(k.toMap())
+            }
+            map["data"] = tmp
+        }
+        if self.maxResults != nil {
+            map["maxResults"] = self.maxResults!
+        }
+        if self.nextToken != nil {
+            map["nextToken"] = self.nextToken!
+        }
+        if self.pageNumber != nil {
+            map["pageNumber"] = self.pageNumber!
+        }
+        if self.pageSize != nil {
+            map["pageSize"] = self.pageSize!
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        if self.total != nil {
+            map["total"] = self.total!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["data"] as? [Any?] {
+            var tmp : [AlertRuleTemplate] = []
+            for v in value {
+                if v != nil {
+                    var model = AlertRuleTemplate()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.data = tmp
+        }
+        if let value = dict["maxResults"] as? Int32 {
+            self.maxResults = value
+        }
+        if let value = dict["nextToken"] as? String {
+            self.nextToken = value
+        }
+        if let value = dict["pageNumber"] as? Int64 {
+            self.pageNumber = value
+        }
+        if let value = dict["pageSize"] as? Int64 {
+            self.pageSize = value
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["total"] as? Int64 {
+            self.total = value
+        }
+    }
+}
+
+public class ListAlertRuleTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: ListAlertRuleTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = ListAlertRuleTemplateResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class ListAlertRuleTemplatesRequest : Tea.TeaModel {
     public var alertRuleTemplateId: String?
 
@@ -117448,6 +118249,156 @@ public class UpdateAlertRuleResponse : Tea.TeaModel {
         }
         if let value = dict["body"] as? [String: Any?] {
             var model = UpdateAlertRuleResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
+public class UpdateAlertRuleTemplateRequest : Tea.TeaModel {
+    public var body: String?
+
+    public var lang: String?
+
+    public var templateBody: AlertRuleTemplateBody?
+
+    public var uuid: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.templateBody?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.body != nil {
+            map["body"] = self.body!
+        }
+        if self.lang != nil {
+            map["lang"] = self.lang!
+        }
+        if self.templateBody != nil {
+            map["templateBody"] = self.templateBody?.toMap()
+        }
+        if self.uuid != nil {
+            map["uuid"] = self.uuid!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["body"] as? String {
+            self.body = value
+        }
+        if let value = dict["lang"] as? String {
+            self.lang = value
+        }
+        if let value = dict["templateBody"] as? [String: Any?] {
+            var model = AlertRuleTemplateBody()
+            model.fromMap(value)
+            self.templateBody = model
+        }
+        if let value = dict["uuid"] as? String {
+            self.uuid = value
+        }
+    }
+}
+
+public class UpdateAlertRuleTemplateResponseBody : Tea.TeaModel {
+    public var data: AlertRuleTemplate?
+
+    public var requestId: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.data != nil {
+            map["data"] = self.data?.toMap()
+        }
+        if self.requestId != nil {
+            map["requestId"] = self.requestId!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["data"] as? [String: Any?] {
+            var model = AlertRuleTemplate()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["requestId"] as? String {
+            self.requestId = value
+        }
+    }
+}
+
+public class UpdateAlertRuleTemplateResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateAlertRuleTemplateResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateAlertRuleTemplateResponseBody()
             model.fromMap(value)
             self.body = model
         }
