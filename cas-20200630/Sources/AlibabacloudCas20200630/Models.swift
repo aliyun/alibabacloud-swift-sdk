@@ -1,6 +1,7 @@
 import Foundation
 import Tea
 import TeaUtils
+import AlibabacloudGatewayPOP
 import AlibabacloudOpenApi
 import AlibabaCloudOpenApiUtil
 import AlibabacloudEndpointUtil
@@ -3694,6 +3695,8 @@ public class DescribeCACertificateResponseBody : Tea.TeaModel {
 
         public var organizationUnit: String?
 
+        public var ownerUserId: Int64?
+
         public var parentIdentifier: String?
 
         public var resourceGroupId: String?
@@ -3803,6 +3806,9 @@ public class DescribeCACertificateResponseBody : Tea.TeaModel {
             }
             if self.organizationUnit != nil {
                 map["OrganizationUnit"] = self.organizationUnit!
+            }
+            if self.ownerUserId != nil {
+                map["OwnerUserId"] = self.ownerUserId!
             }
             if self.parentIdentifier != nil {
                 map["ParentIdentifier"] = self.parentIdentifier!
@@ -3920,6 +3926,9 @@ public class DescribeCACertificateResponseBody : Tea.TeaModel {
             }
             if let value = dict["OrganizationUnit"] as? String {
                 self.organizationUnit = value
+            }
+            if let value = dict["OwnerUserId"] as? Int64 {
+                self.ownerUserId = value
             }
             if let value = dict["ParentIdentifier"] as? String {
                 self.parentIdentifier = value
@@ -4274,6 +4283,8 @@ public class DescribeCACertificateListResponseBody : Tea.TeaModel {
 
         public var organizationUnit: String?
 
+        public var ownerUserId: Int64?
+
         public var parentIdentifier: String?
 
         public var resourceGroupId: String?
@@ -4353,6 +4364,9 @@ public class DescribeCACertificateListResponseBody : Tea.TeaModel {
             }
             if self.organizationUnit != nil {
                 map["OrganizationUnit"] = self.organizationUnit!
+            }
+            if self.ownerUserId != nil {
+                map["OwnerUserId"] = self.ownerUserId!
             }
             if self.parentIdentifier != nil {
                 map["ParentIdentifier"] = self.parentIdentifier!
@@ -4436,6 +4450,9 @@ public class DescribeCACertificateListResponseBody : Tea.TeaModel {
             }
             if let value = dict["OrganizationUnit"] as? String {
                 self.organizationUnit = value
+            }
+            if let value = dict["OwnerUserId"] as? Int64 {
+                self.ownerUserId = value
             }
             if let value = dict["ParentIdentifier"] as? String {
                 self.parentIdentifier = value
@@ -5955,6 +5972,8 @@ public class DescribePcaAndExternalCACertificateListResponseBody : Tea.TeaModel 
 
         public var organizationUnit: String?
 
+        public var ownerUserId: Int64?
+
         public var parentIdentifier: String?
 
         public var sans: String?
@@ -6024,6 +6043,9 @@ public class DescribePcaAndExternalCACertificateListResponseBody : Tea.TeaModel 
             }
             if self.organizationUnit != nil {
                 map["OrganizationUnit"] = self.organizationUnit!
+            }
+            if self.ownerUserId != nil {
+                map["OwnerUserId"] = self.ownerUserId!
             }
             if self.parentIdentifier != nil {
                 map["ParentIdentifier"] = self.parentIdentifier!
@@ -6095,6 +6117,9 @@ public class DescribePcaAndExternalCACertificateListResponseBody : Tea.TeaModel 
             }
             if let value = dict["OrganizationUnit"] as? String {
                 self.organizationUnit = value
+            }
+            if let value = dict["OwnerUserId"] as? Int64 {
+                self.ownerUserId = value
             }
             if let value = dict["ParentIdentifier"] as? String {
                 self.parentIdentifier = value
@@ -6315,6 +6340,8 @@ public class GetCAInstanceStatusResponseBody : Tea.TeaModel {
 
         public var instanceId: String?
 
+        public var ownerUserId: Int64?
+
         public var status: String?
 
         public var type: String?
@@ -6353,6 +6380,9 @@ public class GetCAInstanceStatusResponseBody : Tea.TeaModel {
             if self.instanceId != nil {
                 map["InstanceId"] = self.instanceId!
             }
+            if self.ownerUserId != nil {
+                map["OwnerUserId"] = self.ownerUserId!
+            }
             if self.status != nil {
                 map["Status"] = self.status!
             }
@@ -6384,6 +6414,9 @@ public class GetCAInstanceStatusResponseBody : Tea.TeaModel {
             }
             if let value = dict["InstanceId"] as? String {
                 self.instanceId = value
+            }
+            if let value = dict["OwnerUserId"] as? Int64 {
+                self.ownerUserId = value
             }
             if let value = dict["Status"] as? String {
                 self.status = value
@@ -6548,6 +6581,8 @@ public class GetCaInstanceCrlAddressResponseBody : Tea.TeaModel {
 
     public var nextUpdateTime: String?
 
+    public var ownerUserId: Int64?
+
     public var requestId: String?
 
     public override init() {
@@ -6579,6 +6614,9 @@ public class GetCaInstanceCrlAddressResponseBody : Tea.TeaModel {
         if self.nextUpdateTime != nil {
             map["NextUpdateTime"] = self.nextUpdateTime!
         }
+        if self.ownerUserId != nil {
+            map["OwnerUserId"] = self.ownerUserId!
+        }
         if self.requestId != nil {
             map["RequestId"] = self.requestId!
         }
@@ -6601,6 +6639,9 @@ public class GetCaInstanceCrlAddressResponseBody : Tea.TeaModel {
         }
         if let value = dict["NextUpdateTime"] as? String {
             self.nextUpdateTime = value
+        }
+        if let value = dict["OwnerUserId"] as? Int64 {
+            self.ownerUserId = value
         }
         if let value = dict["RequestId"] as? String {
             self.requestId = value
