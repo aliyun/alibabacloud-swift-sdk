@@ -235103,11 +235103,15 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
 
     public var autoBind: Int32?
 
+    public var autoOpenServerless: Bool?
+
     public var bindAll: Bool?
 
     public var bindAppList: [String]?
 
     public var bindAssetType: String?
+
+    public var bindTemplateIdList: [String]?
 
     public var bindUuidList: [String]?
 
@@ -235128,6 +235132,8 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
     public var resourceDirectoryUid: Int64?
 
     public var unBindAppList: [String]?
+
+    public var unBindTemplateIdList: [String]?
 
     public var unBindUuidList: [String]?
 
@@ -235154,6 +235160,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         if self.autoBind != nil {
             map["AutoBind"] = self.autoBind!
         }
+        if self.autoOpenServerless != nil {
+            map["AutoOpenServerless"] = self.autoOpenServerless!
+        }
         if self.bindAll != nil {
             map["BindAll"] = self.bindAll!
         }
@@ -235162,6 +235171,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         }
         if self.bindAssetType != nil {
             map["BindAssetType"] = self.bindAssetType!
+        }
+        if self.bindTemplateIdList != nil {
+            map["BindTemplateIdList"] = self.bindTemplateIdList!
         }
         if self.bindUuidList != nil {
             map["BindUuidList"] = self.bindUuidList!
@@ -235193,6 +235205,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         if self.unBindAppList != nil {
             map["UnBindAppList"] = self.unBindAppList!
         }
+        if self.unBindTemplateIdList != nil {
+            map["UnBindTemplateIdList"] = self.unBindTemplateIdList!
+        }
         if self.unBindUuidList != nil {
             map["UnBindUuidList"] = self.unBindUuidList!
         }
@@ -235210,6 +235225,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         if let value = dict["AutoBind"] as? Int32 {
             self.autoBind = value
         }
+        if let value = dict["AutoOpenServerless"] as? Bool {
+            self.autoOpenServerless = value
+        }
         if let value = dict["BindAll"] as? Bool {
             self.bindAll = value
         }
@@ -235218,6 +235236,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         }
         if let value = dict["BindAssetType"] as? String {
             self.bindAssetType = value
+        }
+        if let value = dict["BindTemplateIdList"] as? [String] {
+            self.bindTemplateIdList = value
         }
         if let value = dict["BindUuidList"] as? [String] {
             self.bindUuidList = value
@@ -235248,6 +235269,9 @@ public class ModifyServerlessAuthToMachineRequest : Tea.TeaModel {
         }
         if let value = dict["UnBindAppList"] as? [String] {
             self.unBindAppList = value
+        }
+        if let value = dict["UnBindTemplateIdList"] as? [String] {
+            self.unBindTemplateIdList = value
         }
         if let value = dict["UnBindUuidList"] as? [String] {
             self.unBindUuidList = value
@@ -258850,6 +258874,8 @@ public class UpdateMultiUserInstancesRequest : Tea.TeaModel {
 
         public var optType: String?
 
+        public var orderId: Int64?
+
         public var raspCapacity: Int64?
 
         public var sdkCapacity: Int64?
@@ -258908,6 +258934,9 @@ public class UpdateMultiUserInstancesRequest : Tea.TeaModel {
             }
             if self.optType != nil {
                 map["OptType"] = self.optType!
+            }
+            if self.orderId != nil {
+                map["OrderId"] = self.orderId!
             }
             if self.raspCapacity != nil {
                 map["RaspCapacity"] = self.raspCapacity!
@@ -258971,6 +259000,9 @@ public class UpdateMultiUserInstancesRequest : Tea.TeaModel {
             }
             if let value = dict["OptType"] as? String {
                 self.optType = value
+            }
+            if let value = dict["OrderId"] as? Int64 {
+                self.orderId = value
             }
             if let value = dict["RaspCapacity"] as? Int64 {
                 self.raspCapacity = value
@@ -259071,6 +259103,8 @@ public class UpdateMultiUserInstancesResponseBody : Tea.TeaModel {
 
         public var instanceId: String?
 
+        public var orderId: Int64?
+
         public var updateStatus: String?
 
         public override init() {
@@ -259096,6 +259130,9 @@ public class UpdateMultiUserInstancesResponseBody : Tea.TeaModel {
             if self.instanceId != nil {
                 map["InstanceId"] = self.instanceId!
             }
+            if self.orderId != nil {
+                map["OrderId"] = self.orderId!
+            }
             if self.updateStatus != nil {
                 map["UpdateStatus"] = self.updateStatus!
             }
@@ -259112,6 +259149,9 @@ public class UpdateMultiUserInstancesResponseBody : Tea.TeaModel {
             }
             if let value = dict["InstanceId"] as? String {
                 self.instanceId = value
+            }
+            if let value = dict["OrderId"] as? Int64 {
+                self.orderId = value
             }
             if let value = dict["UpdateStatus"] as? String {
                 self.updateStatus = value

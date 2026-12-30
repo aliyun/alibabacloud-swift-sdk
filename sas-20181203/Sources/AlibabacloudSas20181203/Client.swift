@@ -56,6 +56,7 @@ open class Client : AlibabacloudOpenApi.Client {
         ]
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("sas", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -37429,6 +37430,9 @@ open class Client : AlibabacloudOpenApi.Client {
         if (!TeaUtils.Client.isUnset(request.autoBind)) {
             query["AutoBind"] = request.autoBind!;
         }
+        if (!TeaUtils.Client.isUnset(request.autoOpenServerless)) {
+            query["AutoOpenServerless"] = request.autoOpenServerless!;
+        }
         if (!TeaUtils.Client.isUnset(request.bindAll)) {
             query["BindAll"] = request.bindAll!;
         }
@@ -37437,6 +37441,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.bindAssetType)) {
             query["BindAssetType"] = request.bindAssetType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.bindTemplateIdList)) {
+            query["BindTemplateIdList"] = request.bindTemplateIdList ?? [];
         }
         if (!TeaUtils.Client.isUnset(request.bindUuidList)) {
             query["BindUuidList"] = request.bindUuidList ?? [];
@@ -37467,6 +37474,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.unBindAppList)) {
             query["UnBindAppList"] = request.unBindAppList ?? [];
+        }
+        if (!TeaUtils.Client.isUnset(request.unBindTemplateIdList)) {
+            query["UnBindTemplateIdList"] = request.unBindTemplateIdList ?? [];
         }
         if (!TeaUtils.Client.isUnset(request.unBindUuidList)) {
             query["UnBindUuidList"] = request.unBindUuidList ?? [];
