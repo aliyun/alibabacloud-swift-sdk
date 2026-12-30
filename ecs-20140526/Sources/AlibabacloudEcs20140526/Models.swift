@@ -57393,6 +57393,36 @@ public class DescribeImagesRequest : Tea.TeaModel {
             }
         }
     }
+    public class InstanceOptions : Tea.TeaModel {
+        public var cpuPlatform: [String]?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.cpuPlatform != nil {
+                map["CpuPlatform"] = self.cpuPlatform!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["CpuPlatform"] as? [String] {
+                self.cpuPlatform = value
+            }
+        }
+    }
     public class Tag : Tea.TeaModel {
         public var key: String?
 
@@ -57449,6 +57479,8 @@ public class DescribeImagesRequest : Tea.TeaModel {
 
     public var imageOwnerId: Int64?
 
+    public var instanceOptions: DescribeImagesRequest.InstanceOptions?
+
     public var instanceType: String?
 
     public var isPublic: Bool?
@@ -57497,6 +57529,7 @@ public class DescribeImagesRequest : Tea.TeaModel {
     }
 
     public override func validate() throws -> Void {
+        try self.instanceOptions?.validate()
     }
 
     public override func toMap() -> [String : Any] {
@@ -57531,6 +57564,9 @@ public class DescribeImagesRequest : Tea.TeaModel {
         }
         if self.imageOwnerId != nil {
             map["ImageOwnerId"] = self.imageOwnerId!
+        }
+        if self.instanceOptions != nil {
+            map["InstanceOptions"] = self.instanceOptions?.toMap()
         }
         if self.instanceType != nil {
             map["InstanceType"] = self.instanceType!
@@ -57634,6 +57670,11 @@ public class DescribeImagesRequest : Tea.TeaModel {
         }
         if let value = dict["ImageOwnerId"] as? Int64 {
             self.imageOwnerId = value
+        }
+        if let value = dict["InstanceOptions"] as? [String: Any?] {
+            var model = DescribeImagesRequest.InstanceOptions()
+            model.fromMap(value)
+            self.instanceOptions = model
         }
         if let value = dict["InstanceType"] as? String {
             self.instanceType = value
@@ -114078,6 +114119,8 @@ public class ModifyInstanceAutoReleaseTimeResponse : Tea.TeaModel {
 public class ModifyInstanceAutoRenewAttributeRequest : Tea.TeaModel {
     public var autoRenew: Bool?
 
+    public var dryRun: Bool?
+
     public var duration: Int32?
 
     public var instanceId: String?
@@ -114113,6 +114156,9 @@ public class ModifyInstanceAutoRenewAttributeRequest : Tea.TeaModel {
         if self.autoRenew != nil {
             map["AutoRenew"] = self.autoRenew!
         }
+        if self.dryRun != nil {
+            map["DryRun"] = self.dryRun!
+        }
         if self.duration != nil {
             map["Duration"] = self.duration!
         }
@@ -114147,6 +114193,9 @@ public class ModifyInstanceAutoRenewAttributeRequest : Tea.TeaModel {
         guard let dict else { return }
         if let value = dict["AutoRenew"] as? Bool {
             self.autoRenew = value
+        }
+        if let value = dict["DryRun"] as? Bool {
+            self.dryRun = value
         }
         if let value = dict["Duration"] as? Int32 {
             self.duration = value
