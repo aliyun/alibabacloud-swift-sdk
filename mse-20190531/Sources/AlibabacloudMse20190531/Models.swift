@@ -79647,6 +79647,446 @@ public class UpdateGatewayDomainResponse : Tea.TeaModel {
     }
 }
 
+public class UpdateGatewayElasticPolicyRequest : Tea.TeaModel {
+    public class EnableScaleTimePolicyList : Tea.TeaModel {
+        public var endTime: String?
+
+        public var startTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            if self.startTime != nil {
+                map["StartTime"] = self.startTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["EndTime"] as? String {
+                self.endTime = value
+            }
+            if let value = dict["StartTime"] as? String {
+                self.startTime = value
+            }
+        }
+    }
+    public class TimePolicyList : Tea.TeaModel {
+        public var desiredReplica: Int32?
+
+        public var endTime: String?
+
+        public var startTime: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.desiredReplica != nil {
+                map["DesiredReplica"] = self.desiredReplica!
+            }
+            if self.endTime != nil {
+                map["EndTime"] = self.endTime!
+            }
+            if self.startTime != nil {
+                map["StartTime"] = self.startTime!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["DesiredReplica"] as? Int32 {
+                self.desiredReplica = value
+            }
+            if let value = dict["EndTime"] as? String {
+                self.endTime = value
+            }
+            if let value = dict["StartTime"] as? String {
+                self.startTime = value
+            }
+        }
+    }
+    public var acceptLanguage: String?
+
+    public var elastic: Bool?
+
+    public var elasticType: String?
+
+    public var enableScaleTimePolicyList: [UpdateGatewayElasticPolicyRequest.EnableScaleTimePolicyList]?
+
+    public var gatewayUniqueId: String?
+
+    public var loadWarningThreshold: Bool?
+
+    public var maxReplica: Int32?
+
+    public var timePolicyList: [UpdateGatewayElasticPolicyRequest.TimePolicyList]?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.acceptLanguage != nil {
+            map["AcceptLanguage"] = self.acceptLanguage!
+        }
+        if self.elastic != nil {
+            map["Elastic"] = self.elastic!
+        }
+        if self.elasticType != nil {
+            map["ElasticType"] = self.elasticType!
+        }
+        if self.enableScaleTimePolicyList != nil {
+            var tmp : [Any] = []
+            for k in self.enableScaleTimePolicyList! {
+                tmp.append(k.toMap())
+            }
+            map["EnableScaleTimePolicyList"] = tmp
+        }
+        if self.gatewayUniqueId != nil {
+            map["GatewayUniqueId"] = self.gatewayUniqueId!
+        }
+        if self.loadWarningThreshold != nil {
+            map["LoadWarningThreshold"] = self.loadWarningThreshold!
+        }
+        if self.maxReplica != nil {
+            map["MaxReplica"] = self.maxReplica!
+        }
+        if self.timePolicyList != nil {
+            var tmp : [Any] = []
+            for k in self.timePolicyList! {
+                tmp.append(k.toMap())
+            }
+            map["TimePolicyList"] = tmp
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AcceptLanguage"] as? String {
+            self.acceptLanguage = value
+        }
+        if let value = dict["Elastic"] as? Bool {
+            self.elastic = value
+        }
+        if let value = dict["ElasticType"] as? String {
+            self.elasticType = value
+        }
+        if let value = dict["EnableScaleTimePolicyList"] as? [Any?] {
+            var tmp : [UpdateGatewayElasticPolicyRequest.EnableScaleTimePolicyList] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateGatewayElasticPolicyRequest.EnableScaleTimePolicyList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.enableScaleTimePolicyList = tmp
+        }
+        if let value = dict["GatewayUniqueId"] as? String {
+            self.gatewayUniqueId = value
+        }
+        if let value = dict["LoadWarningThreshold"] as? Bool {
+            self.loadWarningThreshold = value
+        }
+        if let value = dict["MaxReplica"] as? Int32 {
+            self.maxReplica = value
+        }
+        if let value = dict["TimePolicyList"] as? [Any?] {
+            var tmp : [UpdateGatewayElasticPolicyRequest.TimePolicyList] = []
+            for v in value {
+                if v != nil {
+                    var model = UpdateGatewayElasticPolicyRequest.TimePolicyList()
+                    if v != nil {
+                        model.fromMap(v as? [String: Any?])
+                    }
+                    tmp.append(model)
+                }
+            }
+            self.timePolicyList = tmp
+        }
+    }
+}
+
+public class UpdateGatewayElasticPolicyShrinkRequest : Tea.TeaModel {
+    public var acceptLanguage: String?
+
+    public var elastic: Bool?
+
+    public var elasticType: String?
+
+    public var enableScaleTimePolicyListShrink: String?
+
+    public var gatewayUniqueId: String?
+
+    public var loadWarningThreshold: Bool?
+
+    public var maxReplica: Int32?
+
+    public var timePolicyListShrink: String?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.acceptLanguage != nil {
+            map["AcceptLanguage"] = self.acceptLanguage!
+        }
+        if self.elastic != nil {
+            map["Elastic"] = self.elastic!
+        }
+        if self.elasticType != nil {
+            map["ElasticType"] = self.elasticType!
+        }
+        if self.enableScaleTimePolicyListShrink != nil {
+            map["EnableScaleTimePolicyList"] = self.enableScaleTimePolicyListShrink!
+        }
+        if self.gatewayUniqueId != nil {
+            map["GatewayUniqueId"] = self.gatewayUniqueId!
+        }
+        if self.loadWarningThreshold != nil {
+            map["LoadWarningThreshold"] = self.loadWarningThreshold!
+        }
+        if self.maxReplica != nil {
+            map["MaxReplica"] = self.maxReplica!
+        }
+        if self.timePolicyListShrink != nil {
+            map["TimePolicyList"] = self.timePolicyListShrink!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["AcceptLanguage"] as? String {
+            self.acceptLanguage = value
+        }
+        if let value = dict["Elastic"] as? Bool {
+            self.elastic = value
+        }
+        if let value = dict["ElasticType"] as? String {
+            self.elasticType = value
+        }
+        if let value = dict["EnableScaleTimePolicyList"] as? String {
+            self.enableScaleTimePolicyListShrink = value
+        }
+        if let value = dict["GatewayUniqueId"] as? String {
+            self.gatewayUniqueId = value
+        }
+        if let value = dict["LoadWarningThreshold"] as? Bool {
+            self.loadWarningThreshold = value
+        }
+        if let value = dict["MaxReplica"] as? Int32 {
+            self.maxReplica = value
+        }
+        if let value = dict["TimePolicyList"] as? String {
+            self.timePolicyListShrink = value
+        }
+    }
+}
+
+public class UpdateGatewayElasticPolicyResponseBody : Tea.TeaModel {
+    public class Data : Tea.TeaModel {
+        public var gatewayUniqueId: String?
+
+        public override init() {
+            super.init()
+        }
+
+        public init(_ dict: [String: Any]) {
+            super.init()
+            self.fromMap(dict)
+        }
+
+        public override func validate() throws -> Void {
+        }
+
+        public override func toMap() -> [String : Any] {
+            var map = super.toMap()
+            if self.gatewayUniqueId != nil {
+                map["GatewayUniqueId"] = self.gatewayUniqueId!
+            }
+            return map
+        }
+
+        public override func fromMap(_ dict: [String: Any?]?) -> Void {
+            guard let dict else { return }
+            if let value = dict["GatewayUniqueId"] as? String {
+                self.gatewayUniqueId = value
+            }
+        }
+    }
+    public var code: Int32?
+
+    public var data: UpdateGatewayElasticPolicyResponseBody.Data?
+
+    public var httpStatusCode: Int32?
+
+    public var message: String?
+
+    public var requestId: String?
+
+    public var success: Bool?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.data?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.code != nil {
+            map["Code"] = self.code!
+        }
+        if self.data != nil {
+            map["Data"] = self.data?.toMap()
+        }
+        if self.httpStatusCode != nil {
+            map["HttpStatusCode"] = self.httpStatusCode!
+        }
+        if self.message != nil {
+            map["Message"] = self.message!
+        }
+        if self.requestId != nil {
+            map["RequestId"] = self.requestId!
+        }
+        if self.success != nil {
+            map["Success"] = self.success!
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["Code"] as? Int32 {
+            self.code = value
+        }
+        if let value = dict["Data"] as? [String: Any?] {
+            var model = UpdateGatewayElasticPolicyResponseBody.Data()
+            model.fromMap(value)
+            self.data = model
+        }
+        if let value = dict["HttpStatusCode"] as? Int32 {
+            self.httpStatusCode = value
+        }
+        if let value = dict["Message"] as? String {
+            self.message = value
+        }
+        if let value = dict["RequestId"] as? String {
+            self.requestId = value
+        }
+        if let value = dict["Success"] as? Bool {
+            self.success = value
+        }
+    }
+}
+
+public class UpdateGatewayElasticPolicyResponse : Tea.TeaModel {
+    public var headers: [String: String]?
+
+    public var statusCode: Int32?
+
+    public var body: UpdateGatewayElasticPolicyResponseBody?
+
+    public override init() {
+        super.init()
+    }
+
+    public init(_ dict: [String: Any]) {
+        super.init()
+        self.fromMap(dict)
+    }
+
+    public override func validate() throws -> Void {
+        try self.body?.validate()
+    }
+
+    public override func toMap() -> [String : Any] {
+        var map = super.toMap()
+        if self.headers != nil {
+            map["headers"] = self.headers!
+        }
+        if self.statusCode != nil {
+            map["statusCode"] = self.statusCode!
+        }
+        if self.body != nil {
+            map["body"] = self.body?.toMap()
+        }
+        return map
+    }
+
+    public override func fromMap(_ dict: [String: Any?]?) -> Void {
+        guard let dict else { return }
+        if let value = dict["headers"] as? [String: String] {
+            self.headers = value
+        }
+        if let value = dict["statusCode"] as? Int32 {
+            self.statusCode = value
+        }
+        if let value = dict["body"] as? [String: Any?] {
+            var model = UpdateGatewayElasticPolicyResponseBody()
+            model.fromMap(value)
+            self.body = model
+        }
+    }
+}
+
 public class UpdateGatewayFlowRuleRequest : Tea.TeaModel {
     public var acceptLanguage: String?
 

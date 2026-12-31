@@ -15,6 +15,7 @@ open class Client : AlibabacloudOpenApi.Client {
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("mse", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -11013,6 +11014,66 @@ open class Client : AlibabacloudOpenApi.Client {
     public func updateGatewayDomain(_ request: UpdateGatewayDomainRequest) async throws -> UpdateGatewayDomainResponse {
         var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
         return try await updateGatewayDomainWithOptions(request as! UpdateGatewayDomainRequest, runtime as! TeaUtils.RuntimeOptions)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateGatewayElasticPolicyWithOptions(_ tmpReq: UpdateGatewayElasticPolicyRequest, _ runtime: TeaUtils.RuntimeOptions) async throws -> UpdateGatewayElasticPolicyResponse {
+        try TeaUtils.Client.validateModel(tmpReq)
+        var request: UpdateGatewayElasticPolicyShrinkRequest = UpdateGatewayElasticPolicyShrinkRequest([:])
+        AlibabaCloudOpenApiUtil.Client.convert(tmpReq, request)
+        if (!TeaUtils.Client.isUnset(tmpReq.enableScaleTimePolicyList)) {
+            request.enableScaleTimePolicyListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.enableScaleTimePolicyList, "EnableScaleTimePolicyList", "json")
+        }
+        if (!TeaUtils.Client.isUnset(tmpReq.timePolicyList)) {
+            request.timePolicyListShrink = AlibabaCloudOpenApiUtil.Client.arrayToStringWithSpecifiedStyle(tmpReq.timePolicyList, "TimePolicyList", "json")
+        }
+        var query: [String: Any] = [:]
+        if (!TeaUtils.Client.isUnset(request.acceptLanguage)) {
+            query["AcceptLanguage"] = request.acceptLanguage ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.elastic)) {
+            query["Elastic"] = request.elastic!;
+        }
+        if (!TeaUtils.Client.isUnset(request.elasticType)) {
+            query["ElasticType"] = request.elasticType ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.enableScaleTimePolicyListShrink)) {
+            query["EnableScaleTimePolicyList"] = request.enableScaleTimePolicyListShrink ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.gatewayUniqueId)) {
+            query["GatewayUniqueId"] = request.gatewayUniqueId ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.loadWarningThreshold)) {
+            query["LoadWarningThreshold"] = request.loadWarningThreshold!;
+        }
+        if (!TeaUtils.Client.isUnset(request.maxReplica)) {
+            query["MaxReplica"] = request.maxReplica!;
+        }
+        if (!TeaUtils.Client.isUnset(request.timePolicyListShrink)) {
+            query["TimePolicyList"] = request.timePolicyListShrink ?? "";
+        }
+        var req: AlibabacloudOpenApi.OpenApiRequest = AlibabacloudOpenApi.OpenApiRequest([
+            "query": AlibabaCloudOpenApiUtil.Client.query(query)
+        ])
+        var params: AlibabacloudOpenApi.Params = AlibabacloudOpenApi.Params([
+            "action": "UpdateGatewayElasticPolicy",
+            "version": "2019-05-31",
+            "protocol": "HTTPS",
+            "pathname": "/",
+            "method": "POST",
+            "authType": "AK",
+            "style": "RPC",
+            "reqBodyType": "formData",
+            "bodyType": "json"
+        ])
+        var tmp: [String: Any] = try await callApi(params as! AlibabacloudOpenApi.Params, req as! AlibabacloudOpenApi.OpenApiRequest, runtime as! TeaUtils.RuntimeOptions)
+        return Tea.TeaConverter.fromMap(UpdateGatewayElasticPolicyResponse(), tmp)
+    }
+
+    @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
+    public func updateGatewayElasticPolicy(_ request: UpdateGatewayElasticPolicyRequest) async throws -> UpdateGatewayElasticPolicyResponse {
+        var runtime: TeaUtils.RuntimeOptions = TeaUtils.RuntimeOptions([:])
+        return try await updateGatewayElasticPolicyWithOptions(request as! UpdateGatewayElasticPolicyRequest, runtime as! TeaUtils.RuntimeOptions)
     }
 
     @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
