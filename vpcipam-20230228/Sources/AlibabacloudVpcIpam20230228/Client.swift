@@ -15,6 +15,7 @@ open class Client : AlibabacloudOpenApi.Client {
         self._endpointRule = "regional"
         try checkConfig(config as! AlibabacloudOpenApi.Config)
         self._endpoint = try getEndpoint("vpcipam", self._regionId ?? "", self._endpointRule ?? "", self._network ?? "", self._suffix ?? "", self._endpointMap ?? [:], self._endpoint ?? "")
+        AlibabacloudOpenApi.Client.registerProduct(self, version: DarabonbaProductMetadata.version)
     }
 
     public func getEndpoint(_ productId: String, _ regionId: String, _ endpointRule: String, _ network: String, _ suffix: String, _ endpointMap: [String: String], _ endpoint: String) throws -> String {
@@ -332,6 +333,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.ipv6Isp)) {
             query["Ipv6Isp"] = request.ipv6Isp ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ipv6NetworkBorderGroup)) {
+            query["Ipv6NetworkBorderGroup"] = request.ipv6NetworkBorderGroup ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.ownerAccount)) {
             query["OwnerAccount"] = request.ownerAccount ?? "";
@@ -1278,6 +1282,9 @@ open class Client : AlibabacloudOpenApi.Client {
         }
         if (!TeaUtils.Client.isUnset(request.ipv6Isp)) {
             query["Ipv6Isp"] = request.ipv6Isp ?? "";
+        }
+        if (!TeaUtils.Client.isUnset(request.ipv6NetworkBorderGroup)) {
+            query["Ipv6NetworkBorderGroup"] = request.ipv6NetworkBorderGroup ?? "";
         }
         if (!TeaUtils.Client.isUnset(request.isShared)) {
             query["IsShared"] = request.isShared!;

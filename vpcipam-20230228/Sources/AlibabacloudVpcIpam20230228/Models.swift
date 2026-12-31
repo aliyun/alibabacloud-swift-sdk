@@ -1091,6 +1091,8 @@ public class CreateIpamPoolRequest : Tea.TeaModel {
 
     public var ipv6Isp: String?
 
+    public var ipv6NetworkBorderGroup: String?
+
     public var ownerAccount: String?
 
     public var ownerId: Int64?
@@ -1155,6 +1157,9 @@ public class CreateIpamPoolRequest : Tea.TeaModel {
         }
         if self.ipv6Isp != nil {
             map["Ipv6Isp"] = self.ipv6Isp!
+        }
+        if self.ipv6NetworkBorderGroup != nil {
+            map["Ipv6NetworkBorderGroup"] = self.ipv6NetworkBorderGroup!
         }
         if self.ownerAccount != nil {
             map["OwnerAccount"] = self.ownerAccount!
@@ -1224,6 +1229,9 @@ public class CreateIpamPoolRequest : Tea.TeaModel {
         }
         if let value = dict["Ipv6Isp"] as? String {
             self.ipv6Isp = value
+        }
+        if let value = dict["Ipv6NetworkBorderGroup"] as? String {
+            self.ipv6NetworkBorderGroup = value
         }
         if let value = dict["OwnerAccount"] as? String {
             self.ownerAccount = value
@@ -5336,6 +5344,8 @@ public class ListIpamPoolsRequest : Tea.TeaModel {
 
     public var ipv6Isp: String?
 
+    public var ipv6NetworkBorderGroup: String?
+
     public var isShared: Bool?
 
     public var maxResults: Int32?
@@ -5388,6 +5398,9 @@ public class ListIpamPoolsRequest : Tea.TeaModel {
         }
         if self.ipv6Isp != nil {
             map["Ipv6Isp"] = self.ipv6Isp!
+        }
+        if self.ipv6NetworkBorderGroup != nil {
+            map["Ipv6NetworkBorderGroup"] = self.ipv6NetworkBorderGroup!
         }
         if self.isShared != nil {
             map["IsShared"] = self.isShared!
@@ -5448,6 +5461,9 @@ public class ListIpamPoolsRequest : Tea.TeaModel {
         }
         if let value = dict["Ipv6Isp"] as? String {
             self.ipv6Isp = value
+        }
+        if let value = dict["Ipv6NetworkBorderGroup"] as? String {
+            self.ipv6NetworkBorderGroup = value
         }
         if let value = dict["IsShared"] as? Bool {
             self.isShared = value
@@ -5570,6 +5586,8 @@ public class ListIpamPoolsResponseBody : Tea.TeaModel {
 
         public var ipv6Isp: String?
 
+        public var ipv6NetworkBorderGroup: String?
+
         public var isShared: Bool?
 
         public var ownerId: Int64?
@@ -5649,6 +5667,9 @@ public class ListIpamPoolsResponseBody : Tea.TeaModel {
             }
             if self.ipv6Isp != nil {
                 map["Ipv6Isp"] = self.ipv6Isp!
+            }
+            if self.ipv6NetworkBorderGroup != nil {
+                map["Ipv6NetworkBorderGroup"] = self.ipv6NetworkBorderGroup!
             }
             if self.isShared != nil {
                 map["IsShared"] = self.isShared!
@@ -5733,6 +5754,9 @@ public class ListIpamPoolsResponseBody : Tea.TeaModel {
             }
             if let value = dict["Ipv6Isp"] as? String {
                 self.ipv6Isp = value
+            }
+            if let value = dict["Ipv6NetworkBorderGroup"] as? String {
+                self.ipv6NetworkBorderGroup = value
             }
             if let value = dict["IsShared"] as? Bool {
                 self.isShared = value
