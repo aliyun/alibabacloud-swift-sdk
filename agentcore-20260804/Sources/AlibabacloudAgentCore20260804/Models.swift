@@ -7497,6 +7497,8 @@ public class CreateAgentFileUploadResponse : Tea.TeaModel {
 public class CreateAgentIMChannelRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -7515,6 +7517,9 @@ public class CreateAgentIMChannelRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -7526,6 +7531,9 @@ public class CreateAgentIMChannelRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -7689,6 +7697,8 @@ public class CreateAgentIMChannelShrinkRequest : Tea.TeaModel {
 public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -7707,6 +7717,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -7718,6 +7731,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -7790,6 +7806,8 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
 
         public var updateTime: String?
 
+        public var webhookUrl: String?
+
         public var workspaceId: String?
 
         public override init() {
@@ -7847,6 +7865,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.webhookUrl != nil {
+                map["webhookUrl"] = self.webhookUrl!
+            }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
             }
@@ -7897,6 +7918,9 @@ public class CreateAgentIMChannelResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["webhookUrl"] as? String {
+                self.webhookUrl = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -45804,6 +45828,8 @@ public class GetAgentIMChannelRequest : Tea.TeaModel {
 public class GetAgentIMChannelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -45822,6 +45848,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -45833,6 +45862,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -45905,6 +45937,8 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
 
         public var updateTime: String?
 
+        public var webhookUrl: String?
+
         public var workspaceId: String?
 
         public override init() {
@@ -45962,6 +45996,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.webhookUrl != nil {
+                map["webhookUrl"] = self.webhookUrl!
+            }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
             }
@@ -46012,6 +46049,9 @@ public class GetAgentIMChannelResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["webhookUrl"] as? String {
+                self.webhookUrl = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
@@ -73816,6 +73856,8 @@ public class ListAgentIMChannelsRequest : Tea.TeaModel {
 
     public var nextToken: String?
 
+    public var serviceEndpointId: String?
+
     public var status: String?
 
     public override init() {
@@ -73841,6 +73883,9 @@ public class ListAgentIMChannelsRequest : Tea.TeaModel {
         if self.nextToken != nil {
             map["nextToken"] = self.nextToken!
         }
+        if self.serviceEndpointId != nil {
+            map["serviceEndpointId"] = self.serviceEndpointId!
+        }
         if self.status != nil {
             map["status"] = self.status!
         }
@@ -73858,6 +73903,9 @@ public class ListAgentIMChannelsRequest : Tea.TeaModel {
         if let value = dict["nextToken"] as? String {
             self.nextToken = value
         }
+        if let value = dict["serviceEndpointId"] as? String {
+            self.serviceEndpointId = value
+        }
         if let value = dict["status"] as? String {
             self.status = value
         }
@@ -73867,6 +73915,8 @@ public class ListAgentIMChannelsRequest : Tea.TeaModel {
 public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
     public class Items : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -73885,6 +73935,9 @@ public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -73896,6 +73949,9 @@ public class ListAgentIMChannelsResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -101130,6 +101186,8 @@ public class UpdateAccessApplicationResponse : Tea.TeaModel {
 public class UpdateAgentIMChannelRequest : Tea.TeaModel {
     public class Body : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -101148,6 +101206,9 @@ public class UpdateAgentIMChannelRequest : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -101159,6 +101220,9 @@ public class UpdateAgentIMChannelRequest : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -101306,6 +101370,8 @@ public class UpdateAgentIMChannelShrinkRequest : Tea.TeaModel {
 public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
     public class Data : Tea.TeaModel {
         public class ChannelConfig : Tea.TeaModel {
+            public var groupSession: Bool?
+
             public var showThinking: Bool?
 
             public var showToolCalls: Bool?
@@ -101324,6 +101390,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func toMap() -> [String : Any] {
                 var map = super.toMap()
+                if self.groupSession != nil {
+                    map["groupSession"] = self.groupSession!
+                }
                 if self.showThinking != nil {
                     map["showThinking"] = self.showThinking!
                 }
@@ -101335,6 +101404,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
 
             public override func fromMap(_ dict: [String: Any?]?) -> Void {
                 guard let dict else { return }
+                if let value = dict["groupSession"] as? Bool {
+                    self.groupSession = value
+                }
                 if let value = dict["showThinking"] as? Bool {
                     self.showThinking = value
                 }
@@ -101407,6 +101479,8 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
 
         public var updateTime: String?
 
+        public var webhookUrl: String?
+
         public var workspaceId: String?
 
         public override init() {
@@ -101464,6 +101538,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
             if self.updateTime != nil {
                 map["updateTime"] = self.updateTime!
             }
+            if self.webhookUrl != nil {
+                map["webhookUrl"] = self.webhookUrl!
+            }
             if self.workspaceId != nil {
                 map["workspaceId"] = self.workspaceId!
             }
@@ -101514,6 +101591,9 @@ public class UpdateAgentIMChannelResponseBody : Tea.TeaModel {
             }
             if let value = dict["updateTime"] as? String {
                 self.updateTime = value
+            }
+            if let value = dict["webhookUrl"] as? String {
+                self.webhookUrl = value
             }
             if let value = dict["workspaceId"] as? String {
                 self.workspaceId = value
